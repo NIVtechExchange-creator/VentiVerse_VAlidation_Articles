@@ -25,7 +25,7 @@ E(t)=\frac{e^{-t/t_e}-e^{-t/t_a}}{e^{-t_p/t_e}-e^{-t_p/t_a}},\qquad
 t_p=\frac{t_a t_e\ln(t_e/t_a)}{t_e-t_a},
 \label{eq:adj-pk}
 \end{equation}
-where $t$ is the time since the dose, $t_a$ the absorption (onset) constant, $t_e$ the elimination constant and $t_p$ the time of peak effect, at which $E=1$ (\cref{fig:adj-pk}). Repeated doses of one drug combine as $1-\prod(1-E_i)$, and the parameter multiplier is $\prod_d\bigl[1-(1-f_d)E_d\bigr]$. In COPD the salbutamol resistance factor is 0.86, not 0.65, reflecting the smaller reversibility of fixed obstruction~\citep{calverley2003}.
+where $t$ is the time since the dose, $t_a$ the absorption (onset) constant, $t_e$ the elimination constant and $t_p$ the time of peak effect, at which $E=1$ (\cref{fig:adj-pk}). Repeated doses of one drug combine as $1-\prod(1-E_i)$, and the parameter multiplier is $\prod_d\bigl[1-(1-f_d)E_d\bigr]$. In COPD the salbutamol resistance factor is 0.86, not 0.65, in both the default and the physiological timing, reflecting the smaller reversibility of fixed obstruction~\citep{calverley2003}. With this value one simulated dose lowers PaCO\textsubscript{2} by about \SI{2}{\mmHg} in stable hypercapnic COPD, close to the \SI{2.3}{\mmHg} fall measured after nebulized albuterol by Whale et al.\ (2006).
 
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}

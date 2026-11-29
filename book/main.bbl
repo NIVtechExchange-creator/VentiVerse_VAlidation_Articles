@@ -1,4 +1,4 @@
-\begin{thebibliography}{245}
+\begin{thebibliography}{340}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -20,6 +20,15 @@ J{\o}rgen Vestbo, Lisa~D. Edwards, Paul~D. Scanlon, et~al.
 \newblock Changes in forced expiratory volume in 1 second over time in {COPD}.
 \newblock \emph{New England Journal of Medicine}, 365\penalty0 (13):\penalty0
   1184--1192, 2011.
+
+\bibitem[Estenne et~al.(1983)Estenne, Heilporn, Delhez, Yernault, and
+  De~Troyer]{estenne1983}
+M.~Estenne, A.~Heilporn, L.~Delhez, J.~C. Yernault, and A.~De~Troyer.
+\newblock Chest wall stiffness in patients with chronic respiratory muscle
+  weakness.
+\newblock \emph{Am Rev Respir Dis}, 128\penalty0 (6):\penalty0 1002--1007,
+  1983.
+\newblock PMID 6228174.
 
 \bibitem[Bates(2009)]{bates2009}
 Jason H.~T. Bates.
@@ -1133,6 +1142,17 @@ R.~L. Chatburn, M.~El-Khatib, and E.~Mireles-Cabodevila.
 \newblock A taxonomy for mechanical ventilation: 10 fundamental maxims.
 \newblock \emph{Respiratory Care}, 59\penalty0 (11):\penalty0 1747--1763, 2014.
 
+\bibitem[Kacmarek(2011)]{kacmarek2011hist}
+R.~M. Kacmarek.
+\newblock The mechanical ventilator: past, present, and future.
+\newblock \emph{Respiratory Care}, 56\penalty0 (8):\penalty0 1170--1180, 2011.
+
+\bibitem[Ashbaugh et~al.(1967)Ashbaugh, Bigelow, Petty, and
+  Levine]{ashbaugh1967}
+D.~G. Ashbaugh, D.~B. Bigelow, T.~L. Petty, and B.~E. Levine.
+\newblock Acute respiratory distress in adults.
+\newblock \emph{Lancet}, 2\penalty0 (7511):\penalty0 319--323, 1967.
+
 \bibitem[Prinianakis et~al.(2004)Prinianakis, Delmastro, Carlucci, Ceriana, and
   Nava]{prinianakis2004}
 G.~Prinianakis, M.~Delmastro, A.~Carlucci, P.~Ceriana, and S.~Nava.
@@ -1155,6 +1175,120 @@ P.~B. Murphy, S.~Rehal, G.~Arbane, et~al.
   exacerbation: a randomized clinical trial.
 \newblock \emph{JAMA}, 317\penalty0 (21):\penalty0 2177--2186, 2017.
 
+\bibitem[Gregory et~al.(1971)Gregory, Kitterman, Phibbs, Tooley, and
+  Hamilton]{gregory1971}
+G.~A. Gregory, J.~A. Kitterman, R.~H. Phibbs, W.~H. Tooley, and W.~K. Hamilton.
+\newblock Treatment of the idiopathic respiratory-distress syndrome with
+  continuous positive airway pressure.
+\newblock \emph{New England Journal of Medicine}, 284\penalty0 (24):\penalty0
+  1333--1340, 1971.
+
+\bibitem[Sullivan et~al.(1981)Sullivan, Issa, Berthon-Jones, and
+  Eves]{sullivan1981}
+C.~E. Sullivan, F.~G. Issa, M.~Berthon-Jones, and L.~Eves.
+\newblock Reversal of obstructive sleep apnoea by continuous positive airway
+  pressure applied through the nares.
+\newblock \emph{Lancet}, 1\penalty0 (8225):\penalty0 862--865, 1981.
+
+\bibitem[Messineo et~al.(2024)Messineo, White, and Noah]{messineo2024}
+L.~Messineo, D.~P. White, and W.~H. Noah.
+\newblock Positive airway pressure delivery: overcoming old hurdles, exploring
+  new frontiers.
+\newblock \emph{Frontiers in Sleep}, 3:\penalty0 1522635, 2024.
+
+\bibitem[White et~al.(2024)White, Messineo, Thompson, Hughes, Lannom, Hete,
+  Joshi, and Noah]{white2024kpap}
+D.~P. White, L.~Messineo, E.~Thompson, B.~Hughes, W.~D. Lannom, B.~Hete,
+  A.~Joshi, and W.~H. Noah.
+\newblock Kairos positive airway pressure ({KPAP}) equals continuous {PAP} in
+  effectiveness, and offers superior comfort for obstructive sleep apnea
+  treatment.
+\newblock \emph{Sleep Medicine}, 124:\penalty0 268--275, 2024.
+
+\bibitem[Kacmarek and Branson(2016)]{kacmarek2016imv}
+R.~M. Kacmarek and R.~D. Branson.
+\newblock Should intermittent mandatory ventilation be abolished?
+\newblock \emph{Respiratory Care}, 61\penalty0 (6):\penalty0 854--866, 2016.
+
+\bibitem[Network(2000)]{ards2000}
+ARDS Network.
+\newblock Ventilation with lower tidal volumes as compared with traditional
+  tidal volumes for acute lung injury and the acute respiratory distress
+  syndrome, 2000.
+\newblock N Engl J Med. 2000;342(18):1301--1308.
+
+\bibitem[Kirby et~al.(1971)Kirby, Robison, Schulz, and deLemos]{kirby1971}
+R.~R. Kirby, E.~J. Robison, J.~Schulz, and R.~deLemos.
+\newblock A new pediatric volume ventilator.
+\newblock \emph{Anesthesia and Analgesia}, 50\penalty0 (4):\penalty0 533--537,
+  1971.
+
+\bibitem[Downs et~al.(1973)Downs, Klein, Desautels, Modell, and
+  Kirby]{downs1973}
+J.~B. Downs, E.~F. Klein, D.~Desautels, J.~H. Modell, and R.~R. Kirby.
+\newblock Intermittent mandatory ventilation: a new approach to weaning
+  patients from mechanical ventilators.
+\newblock \emph{Chest}, 64\penalty0 (3):\penalty0 331--335, 1973.
+
+\bibitem[Hewlett et~al.(1977)Hewlett, Platt, and Terry]{hewlett1977}
+A.~M. Hewlett, A.~S. Platt, and V.~G. Terry.
+\newblock Mandatory minute volume. a new concept in weaning from mechanical
+  ventilation.
+\newblock \emph{Anaesthesia}, 32\penalty0 (2):\penalty0 163--169, 1977.
+
+\bibitem[Chatburn et~al.(2023)Chatburn, Liu, et~al.]{chatburn2023imv}
+R.~L. Chatburn, P.-H. Liu, et~al.
+\newblock The evolution of intermittent mandatory ventilation.
+\newblock \emph{Respiratory Care}, 68\penalty0 (3):\penalty0 417--428, 2023.
+
+\bibitem[Marini et~al.(1988)Marini, Smith, and Lamb]{marini1988}
+J.~J. Marini, T.~C. Smith, and V.~J. Lamb.
+\newblock External work output and force generation during synchronized
+  intermittent mechanical ventilation. effect of machine assistance on
+  breathing effort.
+\newblock \emph{American Review of Respiratory Disease}, 138\penalty0
+  (5):\penalty0 1169--1179, 1988.
+
+\bibitem[Brochard et~al.(1994)Brochard, Rauss, Benito, et~al.]{brochard1994}
+L.~Brochard, A.~Rauss, S.~Benito, et~al.
+\newblock Comparison of three methods of gradual withdrawal from ventilatory
+  support during weaning from mechanical ventilation.
+\newblock \emph{American Journal of Respiratory and Critical Care Medicine},
+  150\penalty0 (4):\penalty0 896--903, 1994.
+
+\bibitem[Esteban et~al.(1995)Esteban, Frutos, Tobin, et~al.]{esteban1995}
+A.~Esteban, F.~Frutos, M.~J. Tobin, et~al.
+\newblock A comparison of four methods of weaning patients from mechanical
+  ventilation.
+\newblock \emph{New England Journal of Medicine}, 332\penalty0 (6):\penalty0
+  345--350, 1995.
+
+\bibitem[MacIntyre(1986)]{macintyre1986}
+N.~R. MacIntyre.
+\newblock Respiratory function during pressure support ventilation.
+\newblock \emph{Chest}, 89\penalty0 (5):\penalty0 677--683, 1986.
+
+\bibitem[Brochard et~al.(1989)Brochard, Harf, Lorino, and
+  Lemaire]{brochard1989}
+L.~Brochard, A.~Harf, H.~Lorino, and F.~Lemaire.
+\newblock Inspiratory pressure support prevents diaphragmatic fatigue during
+  weaning from mechanical ventilation.
+\newblock \emph{American Review of Respiratory Disease}, 139:\penalty0
+  513--521, 1989.
+
+\bibitem[Sanders and Kern(1990)]{sanders1990}
+M.~H. Sanders and N.~Kern.
+\newblock Obstructive sleep apnea treated by independently adjusted inspiratory
+  and expiratory positive airway pressures via nasal mask.
+\newblock \emph{Chest}, 98\penalty0 (2):\penalty0 317--324, 1990.
+
+\bibitem[Brochard et~al.(1990)Brochard, Isabey, Piquet, et~al.]{brochard1990}
+L.~Brochard, D.~Isabey, J.~Piquet, et~al.
+\newblock Reversal of acute exacerbations of chronic obstructive lung disease
+  by inspiratory assistance with a face mask.
+\newblock \emph{New England Journal of Medicine}, 323\penalty0 (22):\penalty0
+  1523--1530, 1990.
+
 \bibitem[Storre et~al.(2006)Storre, Seuthe, Fiechter, Milioglou, Dreher,
   Sorichter, and Windisch]{storre2006}
 J.~H. Storre, B.~Seuthe, R.~Fiechter, S.~Milioglou, M.~Dreher, S.~Sorichter,
@@ -1171,6 +1305,21 @@ J.~L. Kelly, J.~Jaye, R.~E. Pickersgill, M.~Chatwin, M.~J. Morrell, and A.~K.
   standard pressure support non-invasive ventilation: impact on adherence and
   physiological outcomes.
 \newblock \emph{Respirology}, 19\penalty0 (4):\penalty0 596--603, 2014.
+
+\bibitem[Brochard et~al.(1995)Brochard, Mancebo, Wysocki, et~al.]{brochard1995}
+L.~Brochard, J.~Mancebo, M.~Wysocki, et~al.
+\newblock Noninvasive ventilation for acute exacerbations of chronic
+  obstructive pulmonary disease.
+\newblock \emph{New England Journal of Medicine}, 333\penalty0 (13):\penalty0
+  817--822, 1995.
+
+\bibitem[K{\"o}hnlein et~al.(2014)K{\"o}hnlein, Windisch, K{\"o}hler,
+  et~al.]{kohnlein2014}
+T.~K{\"o}hnlein, W.~Windisch, D.~K{\"o}hler, et~al.
+\newblock Non-invasive positive pressure ventilation for the treatment of
+  severe stable chronic obstructive pulmonary disease.
+\newblock \emph{Lancet Respiratory Medicine}, 2\penalty0 (9):\penalty0
+  698--705, 2014.
 
 \bibitem[Younes(1992)]{younes1992}
 M.~Younes.
@@ -1198,6 +1347,54 @@ W.~M{\"o}ller, G.~Celik, S.~Feng, et~al.
 \newblock \emph{Journal of Applied Physiology}, 118\penalty0 (12):\penalty0
   1525--1532, 2015.
 
+\bibitem[M{\"o}ller et~al.(2017)M{\"o}ller, Feng, Domanski, Franke, Celik,
+  Bartenstein, Becker, Meyer, Schmid, Eickelberg, Tatkov, and
+  Nilius]{moller2017}
+Winfried M{\"o}ller, Sheng Feng, Ulrike Domanski, Karl-Josef Franke, G{\"u}lnaz
+  Celik, Peter Bartenstein, Sven Becker, Gabriele Meyer, Otmar Schmid, Oliver
+  Eickelberg, Stanislav Tatkov, and Georg Nilius.
+\newblock Nasal high flow reduces dead space.
+\newblock \emph{Journal of Applied Physiology}, 122:\penalty0 191--197, 2017.
+
+\bibitem[M{\"u}ndel et~al.(2013)M{\"u}ndel, Feng, Tatkov, and
+  Schneider]{mundel2013}
+Toby M{\"u}ndel, Sheng Feng, Stanislav Tatkov, and Hartmut Schneider.
+\newblock Mechanisms of nasal high flow on ventilation during wakefulness and
+  sleep.
+\newblock \emph{Journal of Applied Physiology}, 114:\penalty0 1058--1065, 2013.
+
+\bibitem[Pisani et~al.(2017)Pisani, Fasano, Corcione, Comellini, Musti,
+  Brandao, Bottone, Calderini, Navalesi, and Nava]{pisani2017}
+Lara Pisani, Luca Fasano, Nadia Corcione, Vittoria Comellini, Muriel~Assunta
+  Musti, Miguel Brandao, Damiano Bottone, Elena Calderini, Paolo Navalesi, and
+  Stefano Nava.
+\newblock Change in pulmonary mechanics and the effect on breathing pattern of
+  high flow oxygen therapy in stable hypercapnic {COPD}.
+\newblock \emph{Thorax}, 72:\penalty0 373--375, 2017.
+
+\bibitem[McKinstry et~al.(2018)McKinstry, Pilcher, Bardsley, Berry, Van~de Hei,
+  Braithwaite, Fingleton, Weatherall, and Beasley]{mckinstry2018}
+Steven McKinstry, Janine Pilcher, George Bardsley, Jenny Berry, Susan Van~de
+  Hei, Irene Braithwaite, James Fingleton, Mark Weatherall, and Richard
+  Beasley.
+\newblock Nasal high flow therapy and {PtCO2} in stable {COPD}: a randomized
+  controlled cross-over trial.
+\newblock \emph{Respirology}, 23:\penalty0 378--384, 2018.
+
+\bibitem[Frat et~al.(2015)Frat, Thille, Mercat, et~al.]{frat2015}
+J.-P. Frat, A.~W. Thille, A.~Mercat, et~al.
+\newblock High-flow oxygen through nasal cannula in acute hypoxemic respiratory
+  failure.
+\newblock \emph{New England Journal of Medicine}, 372\penalty0 (23):\penalty0
+  2185--2196, 2015.
+
+\bibitem[Hern{\'a}ndez et~al.(2016)Hern{\'a}ndez, Vaquero, Gonz{\'a}lez,
+  et~al.]{hernandez2016}
+G.~Hern{\'a}ndez, C.~Vaquero, P.~Gonz{\'a}lez, et~al.
+\newblock Effect of postextubation high-flow nasal cannula vs conventional
+  oxygen therapy on reintubation in low-risk patients.
+\newblock \emph{JAMA}, 315\penalty0 (13):\penalty0 1354--1361, 2016.
+
 \bibitem[L et~al.(2021)L, M, EC, and L]{sun2021}
 Sun L, Janus M, Goligher EC, and Brochard L.
 \newblock Comparison of actual performance in the flow and fio\textsubscript{2}
@@ -1211,6 +1408,29 @@ Sun L, Janus M, Goligher EC, and Brochard L.
   and high sag at >60 L/min; bellavista 1000 shows lowest sag; AIRVO 2 most
   commonly deployed device with intermediate performance).
 
+\bibitem[Bach et~al.(1987)Bach, Alba, Bohatiuk, Saporito, and Lee]{bach1987}
+J.~R. Bach, A.~S. Alba, G.~Bohatiuk, L.~Saporito, and M.~Lee.
+\newblock Mouth intermittent positive pressure ventilation in the management of
+  postpolio respiratory insufficiency.
+\newblock \emph{Chest}, 91\penalty0 (6):\penalty0 859--864, 1987.
+
+\bibitem[Toussaint et~al.(2006)Toussaint, Steens, Wasteels, and
+  Soudon]{toussaint2006}
+M.~Toussaint, M.~Steens, G.~Wasteels, and P.~Soudon.
+\newblock Diurnal ventilation via mouthpiece: survival in end-stage {Duchenne}
+  patients.
+\newblock \emph{European Respiratory Journal}, 28\penalty0 (3):\penalty0
+  549--555, 2006.
+
+\bibitem[Chatwin et~al.(2020)Chatwin, Gon{\c{c}}alves, Gonzalez-Bermejo, and
+  Toussaint]{chatwin2020}
+M.~Chatwin, M.~Gon{\c{c}}alves, J.~Gonzalez-Bermejo, and M.~Toussaint.
+\newblock 252nd {ENMC} international workshop: developing best practice
+  guidelines for management of mouthpiece ventilation in neuromuscular
+  disorders.
+\newblock \emph{Neuromuscular Disorders}, 30\penalty0 (9):\penalty0 772--781,
+  2020.
+
 \bibitem[Tobin et~al.(2001)Tobin, Jubran, and Laghi]{tobin2001}
 M.~J. Tobin, A.~Jubran, and F.~Laghi.
 \newblock Patient-ventilator interaction.
@@ -1222,9 +1442,9 @@ Akoumianaki E, Lyazidi A, Rey N, and et~al.
 \newblock Mechanical ventilation-induced reverse-triggered breaths, 2013.
 \newblock CHEST. 2013;143(4):927--938.
 
-\bibitem[M et~al.(2016)M, N, and L]{dres2016}
+\bibitem[M et~al.(2016{\natexlab{a}})M, N, and L]{dres2016}
 Dres M, Rittayamai N, and Brochard L.
-\newblock Monitoring patient-ventilator asynchrony, 2016.
+\newblock Monitoring patient-ventilator asynchrony, 2016{\natexlab{a}}.
 \newblock Curr Opin Crit Care. 2016;22(3):246--253.
 
 \bibitem[C et~al.(1986)C, L, D, R, and A]{graves1986}
@@ -1337,6 +1557,13 @@ Radwan L, Strugalska M, and Koziorowski A.
   myasthenia gravis.
 \newblock \emph{Eur Respir J}, 1:\penalty0 119--121, 1988.
 
+\bibitem[Bosma et~al.(2025)Bosma, Brochard, et~al.]{bosma2025}
+K.~J. Bosma, L.~Brochard, et~al.
+\newblock Proportional-assist ventilation for minimizing the duration of
+  mechanical ventilation.
+\newblock \emph{New England Journal of Medicine}, 2025.
+\newblock PROMIZING trial; doi:10.1056/NEJMoa2505708.
+
 \bibitem[Younes et~al.(1992)Younes, Puddy, Roberts, et~al.]{younes1992b}
 M.~Younes, A.~Puddy, D.~Roberts, et~al.
 \newblock Proportional assist ventilation: results of an initial clinical
@@ -1359,6 +1586,14 @@ N.~Xirouchaki, E.~Kondili, K.~Vaporidi, et~al.
 \newblock \emph{Intensive Care Medicine}, 34\penalty0 (11):\penalty0
   2026--2034, 2008.
 
+\bibitem[Kacmarek et~al.(2020)Kacmarek, Villar, Parrilla,
+  et~al.]{kacmarek2020nava}
+R.~M. Kacmarek, J.~Villar, D.~Parrilla, et~al.
+\newblock Neurally adjusted ventilatory assist in acute respiratory failure: a
+  randomized controlled trial.
+\newblock \emph{Intensive Care Medicine}, 46\penalty0 (12):\penalty0
+  2327--2337, 2020.
+
 \bibitem[Piquilloud et~al.(2011)Piquilloud, Vignaux, Bialais,
   et~al.]{piquilloud2011}
 L.~Piquilloud, L.~Vignaux, E.~Bialais, et~al.
@@ -1367,18 +1602,18 @@ L.~Piquilloud, L.~Vignaux, E.~Bialais, et~al.
 \newblock \emph{Intensive Care Medicine}, 37\penalty0 (2):\penalty0 263--271,
   2011.
 
+\bibitem[Otis et~al.(1950)Otis, Fenn, and Rahn]{otis1950}
+A.~B. Otis, W.~O. Fenn, and H.~Rahn.
+\newblock Mechanics of breathing in man.
+\newblock \emph{Journal of Applied Physiology}, 2\penalty0 (11):\penalty0
+  592--607, 1950.
+
 \bibitem[Laubscher et~al.(1994)Laubscher, Heinrichs, Weiler, Hartmann, and
   Brunner]{laubscher1994}
 T.~P. Laubscher, W.~Heinrichs, N.~Weiler, G.~Hartmann, and J.~X. Brunner.
 \newblock An adaptive lung ventilation controller.
 \newblock \emph{IEEE Transactions on Biomedical Engineering}, 41\penalty0
   (1):\penalty0 51--59, 1994.
-
-\bibitem[Otis et~al.(1950)Otis, Fenn, and Rahn]{otis1950}
-A.~B. Otis, W.~O. Fenn, and H.~Rahn.
-\newblock Mechanics of breathing in man.
-\newblock \emph{Journal of Applied Physiology}, 2\penalty0 (11):\penalty0
-  592--607, 1950.
 
 \bibitem[Arnal et~al.(2008)Arnal, Wysocki, Nafati, et~al.]{arnal2008}
 J.-M. Arnal, M.~Wysocki, C.~Nafati, et~al.
@@ -1393,12 +1628,26 @@ M.~C. Stock, J.~B. Downs, and D.~A. Frolicher.
 \newblock \emph{Critical Care Medicine}, 15\penalty0 (5):\penalty0 462--466,
   1987.
 
+\bibitem[Baum et~al.(1989)Baum, Benzer, Putensen, Koller, and Putz]{baum1989}
+M.~Baum, H.~Benzer, C.~Putensen, W.~Koller, and G.~Putz.
+\newblock Biphasic positive airway pressure ({BIPAP})---a new form of augmented
+  ventilation.
+\newblock \emph{Anaesthesist}, 38\penalty0 (9):\penalty0 452--458, 1989.
+
 \bibitem[Habashi(2005)]{habashi2005}
 N.~M. Habashi.
 \newblock Other approaches to open-lung ventilation: airway pressure release
   ventilation.
 \newblock \emph{Critical Care Medicine}, 33\penalty0 (3 Suppl):\penalty0
   S228--S240, 2005.
+
+\bibitem[Jain et~al.(2016)Jain, Kollisch-Singule, Sadowitz,
+  et~al.]{jain2016aprv}
+S.~V. Jain, M.~Kollisch-Singule, B.~Sadowitz, et~al.
+\newblock The 30-year evolution of airway pressure release ventilation
+  ({APRV}).
+\newblock \emph{Intensive Care Medicine Experimental}, 4\penalty0 (1):\penalty0
+  11, 2016.
 
 \bibitem[Putensen et~al.(2001)Putensen, Zech, Wrigge, et~al.]{putensen2001}
 C.~Putensen, S.~Zech, H.~Wrigge, et~al.
@@ -1414,6 +1663,417 @@ Y.~Zhou, X.~Jin, Y.~Lv, et~al.
   syndrome.
 \newblock \emph{Intensive Care Medicine}, 43\penalty0 (11):\penalty0
   1648--1659, 2017.
+
+\bibitem[BJ(1974)]{devine1974}
+Devine BJ.
+\newblock Gentamicin therapy, 1974.
+\newblock Drug Intell Clin Pharm. 1974;8:650--655.
+
+\bibitem[Pai and Paloucek(2000)]{pai2000}
+M.~P. Pai and F.~P. Paloucek.
+\newblock The origin of the ``ideal'' body weight equations.
+\newblock \emph{Annals of Pharmacotherapy}, 34:\penalty0 1066--1069, 2000.
+
+\bibitem[Traub and Kichen(1983)]{traub1983}
+S.~L. Traub and L.~Kichen.
+\newblock Estimating ideal body mass in children.
+\newblock \emph{American Journal of Hospital Pharmacy}, 40:\penalty0 107--110,
+  1983.
+
+\bibitem[Emeriaud et~al.(2023)Emeriaud, L{\'o}pez-Fern{\'a}ndez, Iyer, Bembea,
+  et~al.]{emeriaud2023}
+G.~Emeriaud, Y.~M. L{\'o}pez-Fern{\'a}ndez, N.~P. Iyer, M.~M. Bembea, et~al.
+\newblock Executive summary of the second international guidelines for the
+  diagnosis and management of pediatric acute respiratory distress syndrome
+  ({PALICC-2}).
+\newblock \emph{Pediatric Critical Care Medicine}, 24:\penalty0 143--168, 2023.
+
+\bibitem[Fern{\'a}ndez et~al.(2023)Fern{\'a}ndez, Modesto, Rimensberger,
+  Korang, Iyer, and Cheifetz]{fernandez2023}
+A.~Fern{\'a}ndez, V.~Modesto, P.~C. Rimensberger, S.~K. Korang, N.~P. Iyer, and
+  I.~M. Cheifetz.
+\newblock Invasive ventilatory support in patients with pediatric acute
+  respiratory distress syndrome: from the second pediatric acute lung injury
+  consensus conference.
+\newblock \emph{Pediatric Critical Care Medicine}, 24\penalty0 (Suppl
+  2):\penalty0 S61--S75, 2023.
+
+\bibitem[Keszler et~al.(2009)Keszler, Nassabeh-Montazami, and
+  Abubakar]{keszler2009}
+M.~Keszler, S.~Nassabeh-Montazami, and K.~Abubakar.
+\newblock Evolution of tidal volume requirement during the first 3 weeks of
+  life in infants $<$800 g ventilated with volume guarantee.
+\newblock \emph{Archives of Disease in Childhood. Fetal and Neonatal Edition},
+  94:\penalty0 F279--F282, 2009.
+
+\bibitem[Klingenberg et~al.(2017)Klingenberg, Wheeler, McCallion, Morley, and
+  Davis]{klingenberg2017}
+C.~Klingenberg, K.~I. Wheeler, N.~McCallion, C.~J. Morley, and P.~G. Davis.
+\newblock Volume-targeted versus pressure-limited ventilation in neonates.
+\newblock \emph{Cochrane Database of Systematic Reviews}, 10:\penalty0
+  CD003666, 2017.
+
+\bibitem[Graham et~al.(2019)Graham, Steenbruggen, Miller, Barjaktarevic,
+  et~al.]{graham2019}
+B.~L. Graham, I.~Steenbruggen, M.~R. Miller, I.~Z. Barjaktarevic, et~al.
+\newblock Standardization of spirometry 2019 update. an official {American
+  Thoracic Society} and {European Respiratory Society} technical statement.
+\newblock \emph{American Journal of Respiratory and Critical Care Medicine},
+  200:\penalty0 e70--e88, 2019.
+
+\bibitem[Luj{\'a}n et~al.(2013)Luj{\'a}n, Sogo, Pomares, Mons{\'o}, Sales, and
+  Blanch]{lujan2013}
+M.~Luj{\'a}n, A.~Sogo, X.~Pomares, E.~Mons{\'o}, B.~Sales, and L.~Blanch.
+\newblock Effect of leak and breathing pattern on the accuracy of tidal volume
+  estimation by commercial home ventilators: a bench study.
+\newblock \emph{Respiratory Care}, 58:\penalty0 770--777, 2013.
+
+\bibitem[Sogo et~al.(2013)Sogo, Montany{\`a}, Mons{\'o}, Blanch, Pomares, and
+  Luj{\`a}n]{sogo2013}
+A.~Sogo, J.~Montany{\`a}, E.~Mons{\'o}, L.~Blanch, X.~Pomares, and
+  M.~Luj{\`a}n.
+\newblock Effect of dynamic random leaks on the monitoring accuracy of home
+  mechanical ventilators: a bench study.
+\newblock \emph{BMC Pulmonary Medicine}, 13:\penalty0 75, 2013.
+
+\bibitem[Tobin(2001)]{tobin2001adv}
+M.~J. Tobin.
+\newblock Advances in mechanical ventilation.
+\newblock \emph{New England Journal of Medicine}, 344:\penalty0 1986--1996,
+  2001.
+
+\bibitem[Fleming et~al.(2011)Fleming, Thompson, Stevens, Heneghan,
+  et~al.]{fleming2011}
+S.~Fleming, M.~Thompson, R.~Stevens, C.~Heneghan, et~al.
+\newblock Normal ranges of heart rate and respiratory rate in children from
+  birth to 18 years of age: a systematic review of observational studies.
+\newblock \emph{Lancet}, 377:\penalty0 1011--1018, 2011.
+
+\bibitem[Hess(2014)]{hess2014}
+D.~R. Hess.
+\newblock Respiratory mechanics in mechanically ventilated patients.
+\newblock \emph{Respiratory Care}, 59:\penalty0 1773--1794, 2014.
+
+\bibitem[MBP et~al.(2015)MBP, MO, AS, and et~al]{amato2015}
+Amato MBP, Meade MO, Slutsky AS, and et~al.
+\newblock Driving pressure and survival in the acute respiratory distress
+  syndrome, 2015.
+\newblock N Engl J Med. 2015;372(8):747--755.
+
+\bibitem[Akoumianaki et~al.(2014)Akoumianaki, Maggiore, Valenza, Bellani,
+  et~al.]{akoumianaki2014}
+E.~Akoumianaki, S.~M. Maggiore, F.~Valenza, G.~Bellani, et~al.
+\newblock The application of esophageal pressure measurement in patients with
+  respiratory failure.
+\newblock \emph{American Journal of Respiratory and Critical Care Medicine},
+  189:\penalty0 520--531, 2014.
+
+\bibitem[Mauri et~al.(2016)Mauri, Yoshida, Bellani, Goligher,
+  et~al.]{mauri2016}
+T.~Mauri, T.~Yoshida, G.~Bellani, E.~C. Goligher, et~al.
+\newblock Esophageal and transpulmonary pressure in the clinical setting:
+  meaning, usefulness and perspectives.
+\newblock \emph{Intensive Care Medicine}, 42:\penalty0 1360--1373, 2016.
+
+\bibitem[L et~al.(2016)L, T, M, and et~al]{gattinoni2016}
+Gattinoni L, Tonetti T, Cressoni M, and et~al.
+\newblock Ventilator-related causes of lung injury: the mechanical power, 2016.
+\newblock Intensive Care Med. 2016;42(10):1567--1575.
+
+\bibitem[M et~al.(2016{\natexlab{b}})M, M, C, and et~al]{cressoni2016}
+Cressoni M, Gotti M, Chiurazzi C, and et~al.
+\newblock Mechanical power and development of ventilator-induced lung injury,
+  2016{\natexlab{b}}.
+\newblock Anesthesiology. 2016;124(5):1100--1108.
+
+\bibitem[A et~al.(2018)A, RO, AEW, and et~al]{serpa2018}
+Serpa~Neto A, Deliberato RO, Johnson AEW, and et~al.
+\newblock Mechanical power of ventilation is associated with mortality in
+  critically ill patients, 2018.
+\newblock Intensive Care Med. 2018;44(11):1914--1922.
+
+\bibitem[U et~al.(2005)U, F, and L]{lucangelo2005}
+Lucangelo U, Bernabé F, and Blanch L.
+\newblock Respiratory mechanics derived from signals in the ventilator circuit,
+  2005.
+\newblock Respir Care. 2005;50(1):55--65.
+
+\bibitem[Dhand(2005)]{dhand2005}
+R.~Dhand.
+\newblock Ventilator graphics and respiratory mechanics in the patient with
+  obstructive lung disease.
+\newblock \emph{Respiratory Care}, 50:\penalty0 246--261, 2005.
+
+\bibitem[Georgopoulos et~al.(2006)Georgopoulos, Prinianakis, and
+  Kondili]{georgopoulos2006}
+D.~Georgopoulos, G.~Prinianakis, and E.~Kondili.
+\newblock Bedside waveforms interpretation as a tool to identify
+  patient-ventilator asynchronies.
+\newblock \emph{Intensive Care Medicine}, 32:\penalty0 34--47, 2006.
+
+\bibitem[Ranieri et~al.(2000)Ranieri, Zhang, Mascia, Aubin,
+  et~al.]{ranieri2000}
+V.~M. Ranieri, H.~Zhang, L.~Mascia, M.~Aubin, et~al.
+\newblock Pressure-time curve predicts minimally injurious ventilatory strategy
+  in an isolated rat lung model.
+\newblock \emph{Anesthesiology}, 93:\penalty0 1320--1328, 2000.
+
+\bibitem[Grasso et~al.(2004)Grasso, Terragni, Mascia, Fanelli,
+  et~al.]{grasso2004}
+S.~Grasso, P.~Terragni, L.~Mascia, V.~Fanelli, et~al.
+\newblock Airway pressure-time curve profile (stress index) detects tidal
+  recruitment/hyperinflation in experimental acute lung injury.
+\newblock \emph{Critical Care Medicine}, 32:\penalty0 1018--1027, 2004.
+
+\bibitem[Nilsestuen and Hargett(2005)]{nilsestuen2005}
+J.~O. Nilsestuen and K.~D. Hargett.
+\newblock Using ventilator graphics to identify patient-ventilator asynchrony.
+\newblock \emph{Respiratory Care}, 50:\penalty0 202--234, 2005.
+
+\bibitem[Mead and Whittenberger(1953)]{mead1953}
+J.~Mead and J.~L. Whittenberger.
+\newblock Physical properties of human lungs measured during spontaneous
+  respiration.
+\newblock \emph{Journal of Applied Physiology}, 5:\penalty0 779--796, 1953.
+
+\bibitem[Cabello and Mancebo(2006)]{cabello2006}
+B.~Cabello and J.~Mancebo.
+\newblock Work of breathing.
+\newblock \emph{Intensive Care Medicine}, 32:\penalty0 1311--1314, 2006.
+
+\bibitem[Goligher et~al.(2020)Goligher, Dres, Patel, Sahetya,
+  et~al.]{goligher2020}
+E.~C. Goligher, M.~Dres, B.~K. Patel, S.~K. Sahetya, et~al.
+\newblock Lung- and diaphragm-protective ventilation.
+\newblock \emph{American Journal of Respiratory and Critical Care Medicine},
+  202:\penalty0 950--961, 2020.
+
+\bibitem[Whitelaw et~al.(1975)Whitelaw, Derenne, and Milic-Emili]{whitelaw1975}
+W.~A. Whitelaw, J.~P. Derenne, and J.~Milic-Emili.
+\newblock Occlusion pressure as a measure of respiratory center output in
+  conscious man.
+\newblock \emph{Respiration Physiology}, 23:\penalty0 181--199, 1975.
+
+\bibitem[Telias et~al.(2020)Telias, Junhasavasdikul, Rittayamai, Piquilloud,
+  et~al.]{telias2020}
+I.~Telias, D.~Junhasavasdikul, N.~Rittayamai, L.~Piquilloud, et~al.
+\newblock Airway occlusion pressure as an estimate of respiratory drive and
+  inspiratory effort during assisted ventilation.
+\newblock \emph{American Journal of Respiratory and Critical Care Medicine},
+  201:\penalty0 1086--1098, 2020.
+
+\bibitem[{American Thoracic Society/European Respiratory
+  Society}(2002)]{ats2002}
+{American Thoracic Society/European Respiratory Society}.
+\newblock {ATS/ERS} statement on respiratory muscle testing.
+\newblock \emph{American Journal of Respiratory and Critical Care Medicine},
+  166:\penalty0 518--624, 2002.
+
+\bibitem[Quanjer et~al.(2012)Quanjer, Stanojevic, Cole, Baur,
+  et~al.]{quanjer2012}
+P.~H. Quanjer, S.~Stanojevic, T.~J. Cole, X.~Baur, et~al.
+\newblock Multi-ethnic reference values for spirometry for the 3--95-yr age
+  range: the global lung function 2012 equations.
+\newblock \emph{European Respiratory Journal}, 40:\penalty0 1324--1343, 2012.
+
+\bibitem[MacIntyre et~al.(2001)MacIntyre, Cook, Ely, Epstein,
+  et~al.]{macintyre2001}
+N.~R. MacIntyre, D.~J. Cook, E.~W. Ely, S.~K. Epstein, et~al.
+\newblock Evidence-based guidelines for weaning and discontinuing ventilatory
+  support.
+\newblock \emph{Chest}, 120\penalty0 (6 Suppl):\penalty0 375S--395S, 2001.
+
+\bibitem[Jubran(2015)]{jubran2015}
+A.~Jubran.
+\newblock Pulse oximetry.
+\newblock \emph{Critical Care}, 19:\penalty0 272, 2015.
+
+\bibitem[Sjoding et~al.(2020)Sjoding, Dickson, Iwashyna, Gay, and
+  Valley]{sjoding2020}
+M.~W. Sjoding, R.~P. Dickson, T.~J. Iwashyna, S.~E. Gay, and T.~S. Valley.
+\newblock Racial bias in pulse oximetry measurement.
+\newblock \emph{New England Journal of Medicine}, 383:\penalty0 2477--2478,
+  2020.
+
+\bibitem[O'Driscoll et~al.(2017)O'Driscoll, Howard, Earis, and
+  Mak]{odriscoll2017}
+B.~R. O'Driscoll, L.~S. Howard, J.~Earis, and V.~Mak.
+\newblock {BTS} guideline for oxygen use in adults in healthcare and emergency
+  settings.
+\newblock \emph{Thorax}, 72\penalty0 (Suppl 1):\penalty0 ii1--ii90, 2017.
+
+\bibitem[Azarbarzin et~al.(2019)]{azarbarzin2019}
+A.~Azarbarzin et~al.
+\newblock The hypoxic burden of sleep apnoea predicts cardiovascular
+  disease-related mortality: the osteoporotic fractures in men study and the
+  sleep heart health study.
+\newblock \emph{European Heart Journal}, 40:\penalty0 1149--1157, 2019.
+
+\bibitem[Davis et~al.(2013)Davis, Walsh, Sittig, and Restrepo]{davis2013}
+M.~D. Davis, B.~K. Walsh, S.~E. Sittig, and R.~D. Restrepo.
+\newblock {AARC} clinical practice guideline: blood gas analysis and
+  hemoximetry: 2013.
+\newblock \emph{Respiratory Care}, 58:\penalty0 1694--1703, 2013.
+
+\bibitem[Byrne et~al.(2014)Byrne, Bennett, Chatterji, Symons,
+  et~al.]{byrne2014}
+A.~L. Byrne, M.~Bennett, R.~Chatterji, R.~Symons, et~al.
+\newblock Peripheral venous and arterial blood gas analysis in adults: are they
+  comparable? a systematic review and meta-analysis.
+\newblock \emph{Respirology}, 19:\penalty0 168--175, 2014.
+
+\bibitem[Severinghaus(2002)]{severinghaus2002}
+J.~W. Severinghaus.
+\newblock The invention and development of blood gas analysis apparatus.
+\newblock \emph{Anesthesiology}, 97:\penalty0 253--256, 2002.
+
+\bibitem[Severinghaus and Bradley(1958)]{severinghaus1958}
+J.~W. Severinghaus and A.~F. Bradley.
+\newblock Electrodes for blood {pO$_2$} and {pCO$_2$} determination.
+\newblock \emph{Journal of Applied Physiology}, 13:\penalty0 515--520, 1958.
+
+\bibitem[Siobal(2016)]{siobal2016}
+M.~S. Siobal.
+\newblock Monitoring exhaled carbon dioxide.
+\newblock \emph{Respiratory Care}, 61:\penalty0 1397--1416, 2016.
+
+\bibitem[Colman and Krauss(1999)]{colman1999}
+Y.~Colman and B.~Krauss.
+\newblock Microstream capnography technology: a new approach to an old problem.
+\newblock \emph{Journal of Clinical Monitoring and Computing}, 15:\penalty0
+  403--409, 1999.
+
+\bibitem[Walsh et~al.(2011)Walsh, Crotwell, and Restrepo]{walsh2011}
+B.~K. Walsh, D.~N. Crotwell, and R.~D. Restrepo.
+\newblock Capnography/capnometry during mechanical ventilation: 2011.
+\newblock \emph{Respiratory Care}, 56:\penalty0 503--509, 2011.
+
+\bibitem[G et~al.(2012)G, F, and SH]{tusman2012}
+Tusman G, Suárez-Sipmann F, and Bohm SH.
+\newblock Rationale of dead space measurement by volumetric capnography, 2012.
+\newblock Anesth Analg. 2012;114(4):866--874.
+
+\bibitem[S et~al.(2016)S, PB, F, P, and S]{verscheure2016}
+Verscheure S, Massion PB, Verschuren F, Damas P, and Magder S.
+\newblock Volumetric capnography: lessons from the past and current clinical
+  applications, 2016.
+\newblock Crit Care. 2016;20(1):184.
+
+\bibitem[RH et~al.(2004)RH, JA, JF, and MA]{kallet2004}
+Kallet RH, Alonso JA, Pittet JF, and Matthay MA.
+\newblock Prognostic value of the pulmonary dead-space fraction during the
+  first 6 days of acute respiratory distress syndrome, 2004.
+\newblock Respir Care. 2004;49(9):1008--1014.
+
+\bibitem[Huttmann et~al.(2014)Huttmann, Windisch, and Storre]{huttmann2014}
+S.~E. Huttmann, W.~Windisch, and J.~H. Storre.
+\newblock Techniques for the measurement and monitoring of carbon dioxide in
+  the blood.
+\newblock \emph{Annals of the American Thoracic Society}, 11:\penalty0
+  645--652, 2014.
+
+\bibitem[Restrepo et~al.(2012)Restrepo, Hirst, Wittnebel, and
+  Wettstein]{restrepo2012}
+R.~D. Restrepo, K.~R. Hirst, L.~Wittnebel, and R.~Wettstein.
+\newblock {AARC} clinical practice guideline: transcutaneous monitoring of
+  carbon dioxide and oxygen: 2012.
+\newblock \emph{Respiratory Care}, 57:\penalty0 1955--1962, 2012.
+
+\bibitem[Janssens et~al.(1998)]{janssens1998}
+J.~P. Janssens et~al.
+\newblock Transcutaneous {PCO$_2$} to monitor noninvasive mechanical
+  ventilation in adults: assessment of a new transcutaneous {PCO$_2$} device.
+\newblock \emph{Chest}, 113:\penalty0 768--773, 1998.
+
+\bibitem[Janssens et~al.(2001)Janssens, Perrin, Bennani, de~Muralt, Titelion,
+  and Picaud]{janssens2001}
+J.~P. Janssens, E.~Perrin, I.~Bennani, B.~de~Muralt, V.~Titelion, and
+  C.~Picaud.
+\newblock Is continuous transcutaneous monitoring of {PCO$_2$} ({TcPCO$_2$})
+  over 8 h reliable in adults?
+\newblock \emph{Respiratory Medicine}, 95:\penalty0 331--335, 2001.
+
+\bibitem[Storre et~al.(2007)Storre, Steurer, Kabitz, Dreher, and
+  Windisch]{storre2007}
+J.~H. Storre, B.~Steurer, H.~J. Kabitz, M.~Dreher, and W.~Windisch.
+\newblock Transcutaneous {PCO$_2$} monitoring during initiation of noninvasive
+  ventilation.
+\newblock \emph{Chest}, 132:\penalty0 1810--1816, 2007.
+
+\bibitem[Storre et~al.(2011)]{storre2011}
+J.~H. Storre et~al.
+\newblock Transcutaneous monitoring as a replacement for arterial {PCO$_2$}
+  monitoring during nocturnal non-invasive ventilation.
+\newblock \emph{Respiratory Medicine}, 105:\penalty0 143--150, 2011.
+
+\bibitem[Berger et~al.(2002)]{berger2002}
+K.~I. Berger et~al.
+\newblock Postevent ventilation as a function of {CO$_2$} load during
+  respiratory events in obstructive sleep apnea.
+\newblock \emph{Journal of Applied Physiology}, 93:\penalty0 917--924, 2002.
+
+\bibitem[Ayappa et~al.(2002)Ayappa, Berger, Norman, Oppenheimer,
+  et~al.]{ayappa2002}
+I.~Ayappa, K.~I. Berger, R.~G. Norman, B.~W. Oppenheimer, et~al.
+\newblock Hypercapnia and ventilatory periodicity in obstructive sleep apnea
+  syndrome.
+\newblock \emph{American Journal of Respiratory and Critical Care Medicine},
+  166:\penalty0 1112--1115, 2002.
+
+\bibitem[Kalkanis et~al.(2025)Kalkanis, Eleftheriou, Demolder, Borz{\'e}e,
+  Parsons, Buyse, and Testelmans]{kalkanis2025}
+A.~Kalkanis, M.~Eleftheriou, S.~Demolder, P.~Borz{\'e}e, B.~Parsons, B.~Buyse,
+  and D.~Testelmans.
+\newblock Hypercapnic burden: a new method for evaluation of nighttime
+  hypercapnia in patients with {OHS}.
+\newblock \emph{Respiratory Medicine}, 237:\penalty0 107941, 2025.
+\newblock \doi{10.1016/j.rmed.2025.107941}.
+
+\bibitem[Kalkanis et~al.(2026)Kalkanis, Eleftheriou, Karkala, Buyse, and
+  Testelmans]{kalkanis2026}
+A.~Kalkanis, M.~Eleftheriou, A.~Karkala, B.~Buyse, and D.~Testelmans.
+\newblock Beyond mean and maximum {CO$_2$}: introducing hypercapnic burden as a
+  marker of sleep-related hypoventilation.
+\newblock \emph{International Journal of Obesity}, 50:\penalty0 1337--1342,
+  2026.
+\newblock \doi{10.1038/s41366-026-02077-4}.
+
+\bibitem[Benkerrou et~al.(2026)Benkerrou, Dolecki, Melone, Tank{\'e}r{\'e},
+  Bossard, Pillot, Patout, Bao, Prigent, and Leotard]{benkerrou2026}
+S.~Benkerrou, P.~Dolecki, M.~A. Melone, P.~Tank{\'e}r{\'e}, I.~Bossard,
+  A.~Pillot, M.~Patout, G.~Bao, H.~Prigent, and A.~Leotard.
+\newblock Hypercapnic burden derived from nocturnal transcutaneous {CO$_2$}
+  measurement: a preliminary study in patients with slowly progressive
+  neuromuscular diseases.
+\newblock \emph{Archivos de Bronconeumolog{\'i}a}, 2026.
+\newblock \doi{10.1016/j.arbres.2026.07.010}.
+\newblock Online ahead of print.
+
+\bibitem[Aarrestad et~al.(2016)]{aarrestad2016}
+S.~Aarrestad et~al.
+\newblock Validity of transcutaneous {PCO$_2$} in monitoring chronic
+  hypoventilation treated with non-invasive ventilation.
+\newblock \emph{Respiratory Medicine}, 112:\penalty0 112--118, 2016.
+
+\bibitem[Randerath et~al.(2026)Randerath, Fanfulla, and
+  P{\'e}pin]{randerath2026}
+W.~J. Randerath, F.~Fanfulla, and J.~L. P{\'e}pin.
+\newblock Nocturnal hypercapnia in obstructive sleep apnoea and obesity
+  hypoventilation: from pathophysiology to measurement and treatment.
+\newblock \emph{European Respiratory Review}, 35:\penalty0 250260, 2026.
+
+\bibitem[Noah et~al.(2025)Noah, White, Hete, and Messineo]{noah2025}
+W.~H. Noah, D.~P. White, B.~Hete, and L.~Messineo.
+\newblock Rebreathing during {CPAP} therapy and its implications in obstructive
+  sleep apnea.
+\newblock \emph{Journal of Clinical Sleep Medicine}, 21:\penalty0 1759--1771,
+  2025.
+
+\bibitem[Humbert et~al.(2022)Humbert, Kovacs, Hoeper, et~al.]{humbert2022}
+M.~Humbert, G.~Kovacs, M.~M. Hoeper, et~al.
+\newblock 2022 {ESC/ERS} guidelines for the diagnosis and treatment of
+  pulmonary hypertension.
+\newblock \emph{European Heart Journal}, 43:\penalty0 3618--3731, 2022.
 
 \bibitem[Robinson et~al.(2000)Robinson, Freiberg, Regnis, and
   Young]{robinson2000}
@@ -1489,19 +2149,6 @@ Leatherman JW, McArthur C, and Shapiro RS.
 \newblock Effect of prolongation of expiratory time on dynamic hyperinflation
   in mechanically ventilated patients with severe asthma, 2004.
 \newblock Crit Care Med. 2004;32(7):1542--1545.
-
-\bibitem[Network(2000)]{ards2000}
-ARDS Network.
-\newblock Ventilation with lower tidal volumes as compared with traditional
-  tidal volumes for acute lung injury and the acute respiratory distress
-  syndrome, 2000.
-\newblock N Engl J Med. 2000;342(18):1301--1308.
-
-\bibitem[MBP et~al.(2015)MBP, MO, AS, and et~al]{amato2015}
-Amato MBP, Meade MO, Slutsky AS, and et~al.
-\newblock Driving pressure and survival in the acute respiratory distress
-  syndrome, 2015.
-\newblock N Engl J Med. 2015;372(8):747--755.
 
 \bibitem[C et~al.(2013{\natexlab{b}})C, J, JC, and et~al]{guerin2013a}
 Guérin C, Reignier J, Richard JC, and et~al.

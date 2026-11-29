@@ -1,0 +1,557 @@
+\chapter{Monitored Parameters During Ventilation}
+\label{ch:monitor}
+
+The preceding chapters describe how VentiVerse computes the patient and the ventilator. This chapter describes what it reports. Every breath ends with a record of about 45 values: timing, volumes, pressures, blood gases, circulation, sleep stage, body position and respiratory-muscle state. At the end of a run, or when a recorded run is played back, the end-of-run report condenses these records into the monitored parameters below. A clinician sees the same quantities on a ventilator screen, a pulse oximeter, a capnograph, a transcutaneous monitor and a polysomnogram. VentiVerse has the advantage that the arterial values behind those devices are also known.
+
+Each parameter is given with its definition, the formula used in the code, its units and the color the report assigns: green at target, amber borderline, red outside target. The colors are teaching conventions. Where a published cut-off exists (for example the rapid shallow breathing index), it is used and cited. Where none exists, the bands are VentiVerse conventions and are labelled as such.
+
+\section{Where the values appear}
+
+VentiVerse reports monitored values in four places.
+\begin{itemize}
+\item \textbf{The live monitor.} Bold readouts of peak pressure, exhaled tidal volume (3-breath average) and respiratory rate (6-breath harmonic mean) sit above the waveforms. The \emph{Mechanics audit} panel shows V$_T$, $\dot V_E$, $\dot V_A$, respiratory-system compliance, the slow time constant, $T_E/\tau$, intrinsic PEEP, V$_T$ per kg of ideal body weight, plateau pressure and driving pressure. The \emph{Gas exchange} panel shows PaO$_2$, SaO$_2$, V$_D$/V$_T$, $\dot V/\dot Q$ and shunt. The \emph{Estimated arterial blood gas} panel shows pH, PaCO$_2$, bicarbonate and base excess. The \emph{Patient physiology} panel shows work of breathing, P$_\mathrm{mus}$, $\dot V$CO$_2$, the respiratory exchange ratio, breathing power, neural rate and inspiratory time, delivered rate and the trigger source. The \emph{Dead-space analyzer} shows anatomic, alveolar and physiological dead space, mixed-expired PCO$_2$ and the Bohr and Enghoff fractions. The \emph{Power} panel shows patient and ventilator mechanical power and respiratory-muscle oxygen consumption.
+\item \textbf{The breath record.} Every breath writes about 45 values to the exported file: timing, sleep stage, mode and trigger, rate, V$_T$, $\dot V_E$, $\dot V_A$, PIP, PEEP, pressure support, FiO$_2$, P$_\mathrm{mus}$, work, PaCO$_2$, PaO$_2$, SaO$_2$, pH, bicarbonate, end-tidal CO$_2$, V$_D$/V$_T$, heart rate, cardiac output, stroke volume, oxygen delivery, mixed venous saturation and PO$_2$, pulmonary artery pressure, body position, maximal inspiratory pressure, muscle capacity at FRC, effort as a percentage of capacity, the tension--time index, fatigue, modeled vital capacity and FVC \% predicted, intrinsic PEEP, effective airway resistance, airway-collapse indices and P$_{0.1}$. A simulated esophageal pressure is also written with the waveforms.
+\item \textbf{The end-of-run report}, which condenses the breath record into the parameters of this chapter.
+\item \textbf{The night table}, which compares whole-night sleep values between runs.
+\end{itemize}
+
+The model differs from a real patient in one fundamental way. A clinician sees the patient only through sensors, each with its own error, delay and failure mode. VentiVerse knows the true value of every quantity, so each section below describes first how the quantity is measured in patients, then what it means, its normal value and the traditional targets, and finally how VentiVerse computes it. Where a clinical device would read differently from the true value, as a pulse oximeter, a capnograph or a transcutaneous sensor does, the model says so.
+
+\section{Sources of the reported values}
+
+All values come from the per-breath record. Time-weighted means use the breath duration $d_k$ as the weight,
+\begin{equation}
+\bar{x} = \frac{\sum_k x_k\, d_k}{\sum_k d_k},
+\end{equation}
+so that long breaths and pauses count in proportion to the time they occupy. Means of breath-level quantities such as tidal volume or peak pressure are unweighted averages over breaths. Values at the end of the run are averages over the last 10\% of breaths (at least five). The run is called stable when the standard deviation of PaCO$_2$ in that window is below 2~mmHg and that of SaO$_2$ below 1.5 percentage points. The report then gives a one-line verdict: physiologically acceptable (pH 7.35--7.45 and SaO$_2$ at least 90\%) or not, stable or still changing, and the change in PaCO$_2$ and SaO$_2$ from the start of the run.
+
+\section{Body size: ideal and predicted body weight}
+\label{sec:ibw}
+
+\subsection{Why volumes are scaled to height}
+
+Lung size is set by height and sex, not by body weight. A man 175~cm tall has about the same total lung capacity whether he weighs 70 or 140~kg, because adipose tissue adds weight without adding alveoli. Tidal volume, dead space and compliance are therefore expressed per kilogram of a \emph{reference} weight computed from height, not per kilogram of actual weight. Scaling a tidal volume to actual weight in an obese patient would over-distend the lung.
+
+\subsection{The adult formula}
+
+The formula used in almost every ventilator and clinical trial was published by Devine in 1974 to dose gentamicin, not to set ventilators~\citep{devine1974}. It was not derived from a measured population; Pai and Paloucek traced it to earlier insurance-table estimates and noted that it was never validated for drug dosing either~\citep{pai2000}. The ARDS Network adopted it in 2000 as the \emph{predicted body weight} (PBW)~\citep{ards2000}:
+\begin{equation}
+\mathrm{PBW}_\text{men} = 50 + 0.91\,(h - 152.4), \qquad \mathrm{PBW}_\text{women} = 45.5 + 0.91\,(h - 152.4),
+\label{eq:ibw}
+\end{equation}
+with height $h$ in cm and PBW in kg. The constant 152.4~cm is 5~feet; the original form is 50~kg plus 2.3~kg for each inch over 5~feet. The terms ideal body weight (IBW) and predicted body weight are used interchangeably at the bedside. Strictly, PBW is the ARDS Network name for the same equation. A 175~cm man has a PBW of 70.6~kg, so 6~mL/kg PBW is 424~mL whatever his actual weight. A 160~cm woman has a PBW of 52.4~kg and 6~mL/kg is 314~mL.
+
+Two practical points follow. First, the result depends on height, and height is often estimated rather than measured in critically ill patients; an error of 5~cm changes the PBW and the set tidal volume by about 4.5~kg, or 6--9\%. Second, for the same height, women receive about 4.5~kg less, so a woman and a man of the same height have tidal volumes that differ by 27~mL at 6~mL/kg.
+
+\subsection{Infants and children}
+
+Equation~\eqref{eq:ibw} is linear and was written for adults at least 5~feet tall. Below 152.4~cm it falls by 0.91~kg for each centimetre and reaches zero at about 98~cm for men and 102~cm for women (Figure~\ref{fig:ibw}). It cannot be used for infants or young children, and it underestimates the reference weight of older children below 5~feet. Three other approaches are used.
+
+\paragraph{Height-based pediatric formulas.} Traub and Kichen defined the ideal body mass of a child as the 50th-percentile weight for the child's height in more than 20,000 U.S.\ children aged 1--17 years from the National Center for Health Statistics surveys~\citep{traub1983}:
+\begin{equation}
+\mathrm{IBW}_\text{child} = 2.396\, e^{0.01863\,h},
+\label{eq:ibwchild}
+\end{equation}
+with $h$ in cm. The adult formulas were unsuitable for children in their comparison. At 100~cm the equation gives 15.5~kg, at 120~cm 22.3~kg and at 150~cm 39.1~kg. At 152.4~cm it gives 40.9~kg, against 50~kg from the adult male formula, so the two formulas do not meet at 5~feet. Growth-chart methods are a related family: they take the weight at the 50th percentile of weight-for-height or of body-mass index for the child's age and sex from a national growth chart.
+
+\paragraph{Pediatric practice.} The pediatric ARDS consensus conferences scale tidal volume to predicted or ideal body weight and recommend matching it to disease severity and respiratory-system compliance rather than to one fixed number~\citep{emeriaud2023,fernandez2023}. The evidence is much weaker than in adults; the 2023 review found 26 pediatric studies and relied in part on adult meta-analyses~\citep{fernandez2023}. In everyday practice many pediatric units use actual weight in children who are not obese and a height-based ideal weight only when actual weight is well above it.
+
+\paragraph{Newborns.} In neonates, and particularly in preterm infants, there is no ideal body weight. Body composition changes too fast after birth for a weight-for-height standard to be meaningful, and length is hard to measure accurately in a ventilated infant. Tidal volume is expressed per kilogram of birth weight in the first days and of current weight afterward. Volume-targeted ventilation commonly aims at 4--6~mL/kg. In infants under 800~g ventilated with volume guarantee, the tidal volume that kept PCO$_2$ in range rose from 5.15~mL/kg on days 1--2 to 6.07~mL/kg on days 18--21, which Keszler and colleagues attributed to dilatation of the upper airways and increasing dead space~\citep{keszler2009}. In very small infants the flow sensor and connectors add a dead space that is a large fraction of tidal volume. A Cochrane review found that volume-targeted ventilation reduced death or bronchopulmonary dysplasia compared with pressure-limited ventilation~\citep{klingenberg2017}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.92\textwidth]{figures/fig_ibw_height.png}
+\caption{Ideal or predicted body weight against height. The adult formula of Devine and the ARDS Network, Equation~\eqref{eq:ibw}, is linear and becomes zero near 100~cm. The Traub--Kichen pediatric equation, Equation~\eqref{eq:ibwchild}, is the 50th-percentile weight for height of U.S.\ children aged 1--17. Points: the default weights of the VentiVerse neonate, infant and child profiles plotted at typical heights for their age.}
+\label{fig:ibw}
+\end{figure}
+
+\subsection{How VentiVerse computes it}
+
+The patient panel takes height and sex. The live monitor uses Equation~\eqref{eq:ibw} with a slope of 0.906~kg/cm when height is at least 152.4~cm, and the actual weight entered for the patient when height is below that. The end-of-run report uses Equation~\eqref{eq:ibw} with a slope of 0.91 whenever a height is recorded and omits the per-kilogram rows when the result is not positive. The pediatric profiles set actual weights of 1.5 (preterm), 3.5 (neonate), 8 (infant) and 25~kg (child) and scale dead space, compliance and metabolic rate to those weights (Chapter~\ref{ch:ch12}). The model therefore follows neonatal practice in scaling to actual weight, but the two adult-formula paths give different reference weights for children between about 100 and 152~cm, and neither uses a pediatric formula. Equation~\eqref{eq:ibwchild} would be the natural replacement for ages 1--17.
+
+\section{Volumes and flows}
+
+\subsection{How flow and volume are measured}
+
+A ventilator measures flow, not volume, and integrates flow over time to obtain volume. Three sensor types are common. A differential-pressure pneumotachograph places a small resistance (a screen, capillary bundle or variable-orifice flap) in the gas path; the pressure drop across it is proportional to flow for a laminar element, and to flow squared for an orifice, so it is linearized by calibration. A heated-wire or hot-film anemometer measures the electrical power needed to keep a wire at a fixed temperature while the gas cools it; the power rises with mass flow. An ultrasonic sensor measures the difference in transit time of sound pulses sent with and against the flow. Sensors sit either inside the ventilator on the inspiratory and expiratory limbs, or at the airway opening between the circuit and the endotracheal tube, where they see the patient's flow directly but add dead space and are exposed to secretions and condensation. Spirometers use the same pneumotachographs, or turbines whose rotation rate is proportional to flow~\citep{graham2019}.
+
+Several errors separate the displayed tidal volume from the volume that entered the lung. Gas compressed in the circuit and humidifier during inspiration (the compressible volume, about 1--3~mL per cmH$_2$O in adult circuits) never reaches the patient; ICU ventilators measure the circuit compliance at start-up and subtract it. Leak around a cuff or a mask is lost from the inspired volume and missing from the expired volume. The tube, filters and connectors are dead space that is ventilated but takes no part in gas exchange.
+
+\subsection{Gas conditions and units}
+\label{sec:btps}
+
+A volume of gas has no meaning until its temperature, pressure and water-vapor content are stated, because gas expands when warmed or decompressed and when water evaporates into it. Four standard conditions are used.
+\begin{itemize}
+\item \textbf{ATPS}, ambient temperature and pressure, saturated: gas as measured in a water-sealed spirometer at room temperature.
+\item \textbf{ATPD}, ambient temperature and pressure, dry: gas from a cylinder or a wall outlet as it enters the ventilator.
+\item \textbf{STPD}, standard temperature (0~$^\circ$C) and pressure (760~mmHg), dry: used for amounts of gas exchanged, such as $\dot V$O$_2$ and $\dot V$CO$_2$, because it counts molecules.
+\item \textbf{BTPS}, body temperature (37~$^\circ$C), ambient pressure, saturated with water vapor (47~mmHg at 37~$^\circ$C): the condition of gas in the lung. Lung volumes, tidal volume, flows and minute ventilation are reported at BTPS~\citep{graham2019}.
+\end{itemize}
+The conversions follow from the ideal gas law. With $T$ the measurement temperature in $^\circ$C, $P_B$ the barometric pressure and $P_{H_2O}(T)$ the water-vapor pressure at $T$ (0 for dry gas),
+\begin{equation}
+V_\mathrm{BTPS} = V_T\, \frac{310}{273 + T}\, \frac{P_B - P_{H_2O}(T)}{P_B - 47},
+\qquad
+V_\mathrm{STPD} = V_\mathrm{BTPS}\, \frac{273}{310}\, \frac{P_B - 47}{760}.
+\label{eq:btps}
+\end{equation}
+Dry gas at 21~$^\circ$C expands by about 14\% when it is warmed to 37~$^\circ$C and saturated at sea level, and a BTPS volume is about 21\% larger than the same amount of gas at STPD. The constant 0.863 in Equation~\eqref{eq:alv} is exactly this conversion: it relates $\dot V$CO$_2$ at STPD to $\dot V_A$ at BTPS.
+
+\paragraph{The pressure reference: BTPS-A.} The definition of BTPS leaves one choice open: whether ``pressure'' means ambient (atmospheric) pressure or the actual pressure of the gas where it is measured. Gas in a ventilator circuit is not at atmospheric pressure. At an inspiratory pressure of 20~cmH$_2$O (14.7~mmHg) it is compressed by about 1.9\% relative to atmosphere, and at an expiratory pressure of 5~cmH$_2$O by about 0.5\%. A flow sensor that reports volume at the local circuit pressure therefore reports inspired gas, measured at IPAP, and expired gas, measured at EPAP, on different scales. In bilevel therapy the inspired and expired volumes of the same breath do not balance, the difference grows with the pressure difference, and an algorithm that infers leak from the inspired--expired imbalance attributes it to leak. In this book we recommend, and VentiVerse uses, \emph{BTPS-A}: body temperature, saturated, referenced to ambient atmospheric pressure. Every volume is then the volume the gas would occupy in the lung at atmospheric pressure, independent of the airway pressure at which it was measured, and inspired and expired volumes of a closed system balance at any IPAP and EPAP. The convention matters most in noninvasive bilevel ventilation, where leak estimation depends on volume balance, and at altitude, where ambient pressure differs from 760~mmHg.
+
+\subsection{Leak and leak compensation}
+
+In noninvasive ventilation the circuit leaks on purpose, through the exhalation port, and by accident, around the mask or through the mouth. A single-limb device measures only the total flow leaving the blower. It estimates the leak, usually from the pressure--flow relation of the port and the flow at end-expiration, subtracts it, and reports an \emph{estimated} patient tidal volume (Chapter~\ref{ch:leak}). These estimates are imperfect. On a bench, five home ventilators underestimated tidal volume by 22--84~mL (3.6--14.7\%), and in four of them the error grew by 2.3--5.4\% for each 10~L/min of added leak~\citep{lujan2013}. With random leaks during inspiration, four commercial algorithms overestimated tidal volume by 18--36\%~\citep{sogo2013}. Downloaded tidal volumes from home devices should therefore be read as trends, not as measured volumes.
+
+\subsection{Tidal volume}
+
+\paragraph{Meaning and normal values.} Tidal volume is the volume inspired or expired per breath. A resting adult breathes about 6--7~mL/kg PBW, roughly 400--500~mL, with a sigh of two to three times this volume every few minutes. Inspired and expired volumes differ slightly because the respiratory exchange ratio is below one, and by much more when there is leak.
+
+\paragraph{Traditional targets.} Until the late 1990s, anesthesia and intensive-care practice used 10--15~mL/kg of actual weight to prevent atelectasis~\citep{tobin2001adv}. The ARDS Network trial compared 6 with 12~mL/kg PBW in acute lung injury and found a mortality of 31.0\% against 39.8\%~\citep{ards2000}. Since then, 6~mL/kg PBW (range 4--8) has been the standard in ARDS, with plateau pressure kept at or below 30~cmH$_2$O, and 6--8~mL/kg is widely used in patients without ARDS. In home noninvasive ventilation, the target volume of volume-assured modes is also set from PBW, usually higher than in ARDS because in neuromuscular disease and obesity hypoventilation the lung is normal and the problem is the pump. A neonatal volume target is 4--6~mL/kg of actual weight.
+
+\paragraph{VentiVerse.} V$_T$ is the volume that enters the respiratory system during inspiration. All volumes are BTPS-A (Section~\ref{sec:btps}). The model has no sensor error and no circuit compression. The leak panel shows the model's leak estimate beside the true leak, but the tidal volume reported in the monitor, the breath record and the report is the true patient volume. VentiVerse does not model the errors of commercial leak-compensation algorithms, so its tidal volumes are what a perfect leak-compensated device would report; in a real patient on NIV, the displayed volume can be wrong by the amounts above. The bold readout is a 3-breath moving average, green from 250 to 700~mL and red below 150 or above 900~mL. The report gives mean V$_T$, V$_T$ per kg PBW and the percentage of breaths between 6 and 8~mL/kg PBW (green at least 60\%, red below 30\%). The live V$_T$/PBW readout is green up to 6, amber up to 8 and red above 8~mL/kg.
+
+\subsection{Respiratory rate and timing}
+
+\paragraph{Meaning and normal values.} The adult resting rate is 12--20 breaths/min. In children, centile charts from 3881 healthy children show the median falling from 44 breaths/min at birth to 26 at 2 years, with the steepest fall in the first two years, and then more slowly through early adolescence~\citep{fleming2011}. Ranges published in older guidelines often disagreed with these centiles~\citep{fleming2011}. A ventilator displays the total rate, which mixes patient-triggered and machine-timed breaths, and the inspiratory time and I:E ratio.
+
+\paragraph{Use.} A rising rate is the earliest sign of an increased load or of inadequate support. A rate falling to the backup rate in a sleeping patient on bilevel ventilation indicates central apnea or ineffective triggering. The rapid shallow breathing index below combines rate and volume.
+
+\paragraph{VentiVerse.} The breath record keeps the delivered rate $60/d$, the neural rate generated by the rhythm generator (Chapter~\ref{ch:ch08}) and the trigger source of each breath. The bold readout uses the harmonic mean of the last six breaths, $N/\sum (1/f_i)$, which is the rate that reproduces their total duration. The report gives mean rate (green within 10 of 15/min, red more than 18 away), the percentage of patient-triggered breaths and pauses longer than 10~s per hour (green up to 5, red above 15). Breaths that the patient attempts but fails to trigger are counted by the asynchrony module (Chapter~\ref{ch:async}).
+
+\subsection{Minute and alveolar ventilation}
+
+\paragraph{Meaning.} Minute ventilation $\dot V_E = f\,V_T$ is the total gas moved per minute: 5--8~L/min in a resting adult, about 70--110~mL/kg/min. Because tidal volume per kilogram is nearly the same at all ages (6--8~mL/kg) while the rate is about three times higher at birth, minute ventilation per kilogram is roughly three times the adult value in a newborn, matching a metabolic rate per kilogram that is about twice the adult value (Table~\ref{tab:agenorm}). Only alveolar ventilation, $\dot V_A = f\,(V_T - V_D)$, removes carbon dioxide, and PaCO$_2$ is set by the ratio of CO$_2$ production to alveolar ventilation,
+\begin{equation}
+\mathrm{PaCO_2} = 0.863\, \frac{\dot V\mathrm{CO_2}}{\dot V_A},
+\label{eq:alv}
+\end{equation}
+with $\dot V$CO$_2$ in mL/min STPD and $\dot V_A$ in L/min BTPS. A resting adult produces about 200~mL/min of CO$_2$ and needs about 4.3~L/min of alveolar ventilation for a PaCO$_2$ of 40~mmHg. Alveolar ventilation cannot be measured directly; in patients it is inferred from PaCO$_2$ and $\dot V$CO$_2$, or from minute ventilation and a dead-space measurement.
+
+\begin{table}[!htbp]
+\centering
+\caption{Approximate resting values by age. Rate: median from Fleming et al.~\citep{fleming2011} (birth, 2 years) and conventional adult range. V$_T$ is per kg of actual weight in neonates and infants and of PBW from childhood. Minute ventilation per kg is the product of the two columns before it. Oxygen consumption and dead space per kg are the VentiVerse profile defaults (Chapter~\ref{ch:ch12}).}
+\label{tab:agenorm}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Age & RR (/min) & V$_T$ (mL/kg) & $\dot V_E$ (mL/kg/min) & $\dot V$O$_2$ (mL/kg/min) & V$_{D,\mathrm{anat}}$ (mL/kg) \\
+\midrule
+Term neonate & 44 & 5--7 & 220--310 & 7.0 & 3.0 \\
+Infant (6 mo) & 30--35 & 6--8 & 180--280 & 8.0 & 3.0 \\
+2 years & 26 & 6--8 & 160--210 & 5--6 & 2.5--3 \\
+Child (7 y) & 18--22 & 6--8 & 110--180 & 5.0 & 2.5 \\
+Adult & 12--20 & 6--7 & 70--110 & 3.5 & 2.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{VentiVerse.} Both are computed every breath from the dead-space volumes of Chapter~\ref{ch:ch10}. The report gives their time-weighted means. The live panels also show expired $\dot V$CO$_2$, metabolic $\dot V$CO$_2$, the respiratory exchange ratio at the airway and the metabolic respiratory quotient; the difference between metabolic and expired $\dot V$CO$_2$ is CO$_2$ entering or leaving the body stores.
+
+\section{Airway pressures and respiratory mechanics}
+
+\subsection{How pressure is measured}
+
+Ventilators measure airway pressure with transducers in the inspiratory and expiratory limbs and estimate pressure at the airway opening, or measure it directly at the Y-piece. The pressure at the airway opening during inspiration is the sum of the pressure needed to push flow through the resistance and the pressure needed to expand the elastic respiratory system above its end-expiratory pressure, minus the pressure generated by the patient's muscles. Two short maneuvers separate these components~\citep{hess2014}. An \emph{end-inspiratory hold} of 0.5--2~s stops flow, so the resistive pressure disappears and airway pressure falls to the plateau pressure, which reflects alveolar pressure. An \emph{end-expiratory hold} lets alveolar and airway pressure equilibrate and reveals intrinsic PEEP. Both require a passive patient; any muscle activity during the hold invalidates them.
+
+\subsection{Peak, plateau and driving pressure}
+
+\paragraph{Peak inspiratory pressure.} PIP is the highest airway pressure in the breath. In volume control it rises with resistance, flow and elastance; in pressure-targeted modes it is the set pressure. A rising PIP with an unchanged plateau points to the airways (secretions, bronchospasm, a kinked tube); a rising PIP with a rising plateau points to the lung, chest wall or abdomen.
+
+\paragraph{Plateau pressure.} Pplat approximates the end-inspiratory alveolar pressure. The ARDS Network kept it at or below 30~cmH$_2$O~\citep{ards2000}. It includes the pressure needed to expand the chest wall, so in obesity or abdominal hypertension a higher plateau can be safe for the lung; esophageal pressure separates the two (below).
+
+\paragraph{Driving pressure.} The driving pressure is $\Delta P = P_\mathrm{plat} - \mathrm{PEEP} = V_T / C_{rs}$: the tidal volume scaled to the compliance of the ventilated lung rather than to body size. In a reanalysis of 3562 patients from nine ARDS trials, driving pressure was the ventilation variable most strongly associated with survival, and changes in tidal volume or PEEP were beneficial only when they lowered driving pressure~\citep{amato2015}. A driving pressure at or below about 15~cmH$_2$O is a common target.
+
+\paragraph{VentiVerse.} PIP is the maximum of the modeled airway pressure in each breath; the bold readout is amber above 30 and red above 40~cmH$_2$O, and the report colors the run maximum green up to 30 and red above 35. Plateau and driving pressures are computed from the model's mechanics, as if a perfect hold had been done:
+\begin{equation}
+P_\mathrm{plat} = \mathrm{PEEP} + \mathrm{PEEP}_i + \frac{V_T}{C_{rs}}, \qquad \Delta P = \frac{V_T}{C_{rs}} + \mathrm{PEEP}_i,
+\end{equation}
+where $\mathrm{PEEP}_i$ is the intrinsic PEEP from the end-expiratory volume above relaxation volume. Plateau pressure is green up to 28, amber up to 30 and red above 30~cmH$_2$O; driving pressure is green up to 14, amber up to 16 and red above 16~cmH$_2$O. Because the model knows alveolar pressure, its plateau is valid even when the patient is breathing, which is not true at the bedside.
+
+\subsection{PEEP and intrinsic PEEP}
+
+PEEP is the airway pressure the ventilator holds during expiration. Intrinsic PEEP (auto-PEEP) is the alveolar pressure above set PEEP at the end of expiration, present when expiration is too short for the lung to empty: high resistance, high minute ventilation or a short expiratory time. It must be overcome by the patient's muscles before a breath can trigger, so it adds a threshold load and causes ineffective efforts. At the bedside it is measured with an end-expiratory hold in a passive patient, or estimated from esophageal pressure in an active one. VentiVerse reports the true value every breath from the end-expiratory volume of both lung compartments (Chapter~\ref{ch:ch06}).
+
+\subsection{Compliance, resistance and time constants}
+
+\paragraph{Meaning and normal values.} Static respiratory-system compliance is $C_{rs} = V_T/(P_\mathrm{plat} - \mathrm{PEEP}_\text{total})$. In healthy adults it is about 100~mL/cmH$_2$O, or roughly 1.4~mL/cmH$_2$O per kg of body weight; the lung and the chest wall each contribute about 200~mL/cmH$_2$O, and they add like springs in series. In ventilated patients without lung disease it is usually 50--80~mL/cmH$_2$O, and in ARDS often below 40~\citep{hess2014}. Dynamic compliance, $V_T/(\mathrm{PIP} - \mathrm{PEEP})$, also contains the resistive pressure and is lower. Inspiratory airway resistance $(\mathrm{PIP} - P_\mathrm{plat})/\dot V$ is 1--3~cmH$_2$O$\cdot$s/L at the mouth in healthy adults, 5--10 through an adult endotracheal tube, and 15--30 or more in acute bronchospasm. The product $\tau = R\,C$ is the time constant of passive emptying; about three time constants are needed to exhale 95\% of the tidal volume.
+
+\paragraph{VentiVerse.} The monitor shows $C_{rs} = 1/(1/C_L + 1/C_{cw})$ from the current, recruitment-adjusted lung compliance and the chest-wall compliance, the time constant of the slow compartment and the ratio of expiratory time to it. A ratio below 3 warns of gas trapping. The loops panel of the playback shows the dynamic compliance of the last breath. The breath record keeps the effective airway resistance, which includes flow-limitation and collapse terms, and the airway-collapse indices of tracheobronchomalacia.
+
+\subsection{Esophageal and transpulmonary pressure}
+
+Esophageal pressure is measured with an air-filled balloon catheter in the lower third of the esophagus and approximates pleural pressure~\citep{akoumianaki2014}. It separates the lung from the chest wall: transpulmonary pressure, airway pressure minus esophageal pressure, is the pressure that distends the lung. It also measures patient effort directly, because the swing in esophageal pressure during inspiration is the pressure the muscles generate against the chest wall~\citep{mauri2016}. VentiVerse writes a simulated esophageal pressure with each waveform sample, from the pressure across the chest wall, the posture-dependent offset and the muscle pressure (Chapter~\ref{ch:ch06}).
+
+\subsection{Mechanical power}
+
+The energy delivered by the ventilator to the respiratory system per minute is the mechanical power. Gattinoni and colleagues expressed it as the sum of elastic, resistive and PEEP-related terms that grow with tidal volume, flow, rate and PEEP~\citep{gattinoni2016}. In pigs, lung injury appeared above about 12~J/min~\citep{cressoni2016}, and in large ICU databases higher mechanical power was associated with mortality~\citep{serpa2018}. VentiVerse integrates airway pressure times flow over each breath for the ventilator's share and $P_\mathrm{mus}$ times flow for the patient's share, and multiplies by the rate. The power panel labels ventilator power below 7~J/min as below the experimental reference region and 7--12~J/min as approaching the experimental threshold.
+
+\section{Scalars and loops}
+\label{sec:scalars}
+
+Ventilators display three signals against time, the \emph{scalars}: airway pressure, flow and volume. Monitors with an esophageal balloon or a diaphragm electrode add esophageal pressure or the diaphragm electrical activity. Plotting two signals against each other gives the \emph{loops}: pressure--volume and flow--volume. Reading them is the most direct way to assess mechanics, effort and synchrony at the bedside~\citep{lucangelo2005,dhand2005,georgopoulos2006}. Figure~\ref{fig:scalars} shows VentiVerse scalars for a healthy adult breathing without support and for a hypercapnic emphysema patient on S/T 17/5, and Figure~\ref{fig:loops} the corresponding loops.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_scalars.png}
+\caption{Scalars recorded at 100~Hz by VentiVerse, 30~s after 10 minutes of each run. Left: healthy adult without support (airway pressure 0). Right: hypercapnic emphysema on S/T, IPAP 17, EPAP 5~cmH$_2$O. Rows: airway pressure, flow (inspiration positive), volume, and simulated esophageal pressure with muscle pressure. In emphysema, expiratory flow has not returned to zero when the next breath starts (intrinsic PEEP), the expiratory flow decays slowly, and the muscle pressure falls by several cmH$_2$O before inspiratory flow begins. The small breath at 25~s is a weak effort that triggers late.}
+\label{fig:scalars}
+\end{figure}
+
+\subsection{Pressure--time}
+
+In volume control with constant flow, airway pressure rises in a step (the resistive pressure, flow $\times$ resistance) and then linearly (the elastic pressure, volume/compliance) to the peak; an end-inspiratory hold then reveals the plateau. The shape of the pressure rise during constant flow is the \emph{stress index}: fitting $P = a\,t^b + c$, a value of $b$ below 1 (concave down) indicates tidal recruitment and above 1 (concave up) overdistension~\citep{ranieri2000,grasso2004}. In pressure control and pressure support, pressure is square by design and its information lies in the rise time, overshoot, and the dips and bumps that patient effort imposes on it: a dip at the start of inspiration shows the effort needed to trigger, a scooped pressure during a flow-cycled breath shows effort exceeding the set flow (flow starvation in volume control), and a spike at the end of inspiration shows active expiration against a breath that has not cycled.
+
+\subsection{Flow--time}
+
+The inspiratory flow is square in constant-flow volume control and decelerating in pressure-targeted breaths, where flow falls as alveolar pressure approaches the set pressure with the time constant of the respiratory system. Expiratory flow is passive in most patients: a rapid peak followed by an exponential decay with time constant $\tau = R\,C$. Three features are read from it~\citep{dhand2005,nilsestuen2005}:
+\begin{itemize}
+\item \textbf{End-expiratory flow not reaching zero} before the next breath is the bedside sign of intrinsic PEEP and dynamic hyperinflation (Figure~\ref{fig:scalars}, right).
+\item \textbf{A sharp early peak followed by a low, flat flow} indicates expiratory flow limitation, as airways collapse once pleural pressure exceeds their internal pressure.
+\item \textbf{Brief positive deflections of expiratory flow} without a delivered breath are ineffective triggering efforts; two breaths separated by a very short expiration are double triggering (Chapter~\ref{ch:async}).
+\end{itemize}
+
+\subsection{Volume--time}
+
+Volume rises during inspiration and should return to the baseline in expiration. A volume trace that does not return, with the ventilator resetting it to zero at the start of the next breath, means that less gas came back than went in: leak, a bronchopleural fistula or, on a single-limb device, an error in leak compensation. A trace that drifts in the other direction indicates active expiration below the relaxed end-expiratory volume.
+
+\subsection{Pressure--volume loop}
+
+The dynamic pressure--volume loop plots airway pressure on the horizontal axis against volume. During a passive mandatory breath it runs counter-clockwise: the inspiratory limb lies to the right of the expiratory limb by the resistive pressure, so the width of the loop reflects resistance and flow, and the slope of the line joining its end points is the dynamic compliance. A flattening of the inspiratory limb at the top (a ``beak'') suggests overdistension. A spontaneous effort appears as a small clockwise tail to the left of PEEP at the start of inspiration: the pressure the patient pulls to trigger. In pressure-targeted modes the loop is nearly rectangular, because pressure rises to the set level almost before volume begins to change (Figure~\ref{fig:loops}, left); its useful information is then in volume, not shape. The quasi-static pressure--volume curve, obtained with a very slow inflation or a series of occlusions, is a different measurement; its lower and upper inflection points were once used to set PEEP and limit inflation pressure~\citep{hess2014}.
+
+\subsection{Flow--volume loop}
+
+The flow--volume loop plots flow against volume. In a passive healthy lung the expiratory limb is almost a straight line from peak expiratory flow to zero: flow is proportional to the volume still to be exhaled, with slope $1/\tau$ (Figure~\ref{fig:loops}, right, green). In flow limitation the expiratory limb is concave, or ``scooped'', and in emphysema with intrinsic PEEP it ends at a non-zero flow when inspiration begins (red). A sawtooth pattern superimposed on either limb indicates secretions or water in the circuit, and a loop that does not close indicates leak. The forced flow--volume loop of spirometry is the same plot made during a maximal effort, where the expiratory limb is effort-independent below peak flow~\citep{graham2019}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_loops.png}
+\caption{Loops of one breath from the runs of Figure~\ref{fig:scalars}. Left: pressure--volume. The healthy, unsupported breath is a vertical line at 0~cmH$_2$O because airway pressure does not change; the S/T breath is nearly rectangular between EPAP 5 and IPAP 17~cmH$_2$O. Right: flow--volume, inspiration positive. The healthy passive expiration returns linearly to zero flow; in emphysema expiratory flow is low, decays slowly and is still about 2~L/min when the next breath starts.}
+\label{fig:loops}
+\end{figure}
+
+\section{Esophageal-pressure analysis}
+\label{sec:campbell}
+
+Airway signals alone cannot separate the patient's work from the ventilator's, or the lung from the chest wall. With esophageal pressure as an estimate of pleural pressure, two classical methods do both. Figure~\ref{fig:campbell} applies them to VentiVerse waveforms.
+
+\subsection{The Mead--Whittenberger method}
+
+Mead and Whittenberger measured esophageal pressure, flow and volume during spontaneous breathing and partitioned the transpulmonary pressure $P_{tp} = P_{aw} - P_{es}$ into an elastic and a resistive part~\citep{mead1953}. At the two instants in each breath when flow is zero, end-expiration and end-inspiration, there is no resistive pressure, so the change in $P_{tp}$ between them is purely elastic and gives the dynamic lung compliance,
+\begin{equation}
+C_{L,\mathrm{dyn}} = \frac{\Delta V}{\Delta P_{tp}}\bigg|_{\dot V = 0}.
+\end{equation}
+Subtracting the elastic pressure $V/C_{L,\mathrm{dyn}}$ from $P_{tp}$ at every instant leaves the resistive pressure, and its ratio to flow is the pulmonary resistance, which includes airway and lung-tissue resistance:
+\begin{equation}
+P_{res}(t) = P_{tp}(t) - P_{tp,0} - \frac{V(t)}{C_{L,\mathrm{dyn}}}, \qquad R_L = \frac{P_{res}}{\dot V}.
+\end{equation}
+The work done on the lung is $\int P_{tp}\, dV$. Dynamic compliance equals static compliance only when all lung units have similar time constants. When they do not, as in emphysema, slow units fill less during a breath and dynamic compliance falls with breathing frequency. In Figure~\ref{fig:campbell} the method recovers the model's lung compliance (196 against a set 200~mL/cmH$_2$O) and resistance (5.1 against 5~cmH$_2$O$\cdot$s/L) in the healthy run. In emphysema it gives a dynamic compliance of 138~mL/cmH$_2$O against a static lung compliance of 230, the frequency dependence of compliance produced by the slow compartment, and a resistance of 15.8 against 15. The expiratory limb of the resistive plot loops away from the fitted line, the signature of expiratory flow limitation.
+
+\subsection{The Campbell diagram}
+
+Campbell plotted esophageal pressure against lung volume and drew two reference lines~\citep{campbell1958,cabello2006}. The \emph{chest-wall relaxation line} is the esophageal pressure that would exist at each volume if the respiratory muscles were relaxed; its slope is the chest-wall compliance and it passes through the relaxed end-expiratory point. The \emph{lung compliance line} joins the end-expiratory and end-inspiratory zero-flow points of the loop. The horizontal distance between the chest-wall line and the esophageal-pressure loop at each volume is the pressure generated by the inspiratory muscles, and the areas between the lines measure the components of the work of breathing:
+\begin{itemize}
+\item \textbf{Elastic work on the lung}: the triangle between the lung line, the chest-wall line and the end-inspiratory volume.
+\item \textbf{Resistive inspiratory work}: the area between the lung line and the inspiratory limb of the loop.
+\item \textbf{Work against intrinsic PEEP}: the pressure the muscles must generate before inspiratory flow begins, shown as a horizontal shift of the start of the loop to the left of the chest-wall line, multiplied by the tidal volume.
+\item \textbf{Expiratory muscle work}: any part of the expiratory limb to the right of the chest-wall line.
+\end{itemize}
+In a patient on pressure support, the ventilator does part of the inspiratory work, so esophageal pressure becomes less negative, or positive, during inspiration, and the loop moves to the right (Figure~\ref{fig:campbell}, left, red). The patient's share is the part of the loop to the left of the chest-wall line.
+
+\paragraph{VentiVerse.} The model writes airway pressure, flow, volume, muscle pressure and a simulated esophageal pressure at 100~Hz with every breath. The playback draws a Campbell diagram of the last breath from $P_{pl} = V/C_{cw} - P_\mathrm{mus}$ with the chest-wall relaxation line, the work of that breath and the mean work per minute. Figure~\ref{fig:campbell} was made from the exported waveforms with the equations of this section; the same analysis can be applied to any exported run.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_campbell_mw.png}
+\caption{Esophageal-pressure analysis of one breath from each run of Figure~\ref{fig:scalars}. Left: Campbell diagram, esophageal pressure against volume, with the chest-wall relaxation line (dashed, slope $C_{cw} = 200$~mL/cmH$_2$O). Middle: Mead--Whittenberger elastic partition, transpulmonary pressure against volume; the dashed line joins the zero-flow points and its slope is the dynamic lung compliance. Right: resistive transpulmonary pressure against flow; the slope is the pulmonary resistance. VentiVerse output analyzed as in Section~\ref{sec:campbell}.}
+\label{fig:campbell}
+\end{figure}
+
+\section{Patient effort and respiratory-muscle function}
+
+\subsection{Muscle pressure and work of breathing}
+
+\paragraph{Measurement.} Muscle pressure cannot be measured directly. It is estimated from esophageal pressure with a Campbell diagram (Section~\ref{sec:campbell}), which compares the measured pleural pressure with the chest-wall relaxation line, or from the electrical activity of the diaphragm. The work of breathing is the area of the pressure--volume loop, $W = \int P\, dV$, given per breath, per litre of ventilation or per minute (power). The pressure--time product, the integral of muscle pressure over time, tracks oxygen cost better because it includes isometric effort, such as the effort spent overcoming intrinsic PEEP before flow begins~\citep{cabello2006}.
+
+\paragraph{Normal values and use.} Resting work is about 0.3--0.6~J/L, which at 6--8~L/min is about 2--5~J/min~\citep{cabello2006}. It rises severalfold in obstruction, restriction and ARDS. Pressure support was shown to unload the diaphragm and prevent fatigue during weaning~\citep{brochard1989}, and current practice aims to avoid both excessive effort, which injures the lung and diaphragm, and too little effort, which leads to diaphragm atrophy~\citep{goligher2020}.
+
+\paragraph{VentiVerse.} P$_\mathrm{mus}$ is the model's muscle pressure (Chapter~\ref{ch:ch07}); the report gives its mean peak. Work counts only volume-increasing segments and is converted with 1~cmH$_2$O$\cdot$L $=$ 0.0981~J. The report gives work per minute and per litre (green up to 1, red above 1.5~J/L), and the playback draws the Campbell diagram of the last breath. Respiratory-muscle oxygen consumption, from work and a muscle efficiency of 5\%, is added to whole-body oxygen consumption.
+
+\subsection{Occlusion pressure P$_{0.1}$}
+
+P$_{0.1}$ is the airway pressure 100~ms after the start of an inspiratory effort against an occluded airway. Because no volume or flow has yet occurred, it is independent of the mechanics of the respiratory system and is too short to provoke a conscious response, so it measures the output of the respiratory center~\citep{whitelaw1975}. Healthy adults at rest have values of about 1~cmH$_2$O. Modern ventilators measure it automatically during a brief occlusion at the start of a triggered breath. In patients on assisted ventilation, ventilator P$_{0.1}$ tracked drive and could identify potentially injurious high effort and too-low effort, though ventilators differ in how they compute it~\citep{telias2020}. VentiVerse records P$_{0.1}$ on every breath as the muscle pressure 0.1~s after neural onset, limited by the volume- and flow-dependent muscle capacity (Chapter~\ref{ch:ch08}).
+
+\subsection{Muscle strength and endurance}
+
+\paragraph{Maximal inspiratory pressure.} MIP (also PImax or NIF) is the most negative pressure generated against an occluded airway from residual volume or FRC, held for at least 1~s. An MIP stronger than about 80~cmH$_2$O makes clinically important inspiratory weakness unlikely~\citep{ats2002}. It is effort-dependent and its normal range is wide. In neuromuscular disease, a falling MIP and vital capacity are used to time the start of noninvasive ventilation.
+
+\paragraph{Vital capacity.} The slow or forced vital capacity is measured by spirometry and expressed as a percentage of a reference value from age, height, sex and ethnicity~\citep{quanjer2012}. A fall of more than about 20\% from upright to supine indicates diaphragm weakness.
+
+\paragraph{Tension--time index.} Bellemare and Grassino showed that the diaphragm fatigues when the product of mean pressure as a fraction of maximum and the fraction of the breath spent in inspiration, $(\bar P_{di}/P_{di,\max})(T_I/T_{tot})$, exceeds about 0.15~\citep{bellemare1982}.
+
+\paragraph{VentiVerse.} The breath record keeps MIP, the muscle capacity at FRC, effort as a percentage of capacity, the tension--time index $\mathrm{TT_{mus}} = (\bar P_\mathrm{mus}/P_\mathrm{cap})(T_I/T_{tot})$, fatigue, the modeled vital capacity and FVC \% predicted. A tension--time index above 0.15 depletes muscle capacity (Chapter~\ref{ch:ch07}); the trend display colors it from 0.10.
+
+\subsection{Rapid shallow breathing index}
+
+$\mathrm{RSBI} = f/V_T$, with $V_T$ in litres, is measured during one minute of unsupported breathing. Yang and Tobin found that a value above 105 breaths/min/L predicted failure of a weaning trial~\citep{yang1991}, and it became one of the most used weaning predictors, although guidelines caution that no single index decides extubation~\citep{macintyre2001}. Measured on pressure support it is lower than off support. VentiVerse computes it on every breath under the current support and colors the mean green up to 80 and red above 105.
+
+\section{Oxygenation}
+
+\subsection{Pulse oximetry}
+
+\paragraph{How it works.} A pulse oximeter shines red (about 660~nm) and infrared (about 940~nm) light through a finger, ear or forehead. Oxyhemoglobin absorbs less red and more infrared light than deoxyhemoglobin. The device isolates the pulsatile part of the absorbance, which comes from arterial blood, and converts the ratio of the red to infrared pulsatile signals to saturation with an empirical calibration curve obtained by desaturating healthy volunteers~\citep{jubran2015}. The result is SpO$_2$, an estimate of arterial SaO$_2$.
+
+\paragraph{Accuracy and limits.} Manufacturers quote an accuracy of about 2--3\% between 70 and 100\% saturation; below 70\% the calibration is extrapolated~\citep{jubran2015}. The reading is averaged over several seconds, so brief desaturations are smoothed and delayed, and a finger probe lags an ear probe by tens of seconds. Motion, low perfusion and nail polish degrade the signal. Carboxyhemoglobin absorbs like oxyhemoglobin at 660~nm and reads as oxygenated, so SpO$_2$ overestimates oxygenation in carbon monoxide poisoning; methemoglobin drives the reading toward 85\%. Skin pigmentation matters: in paired measurements, occult hypoxemia (SaO$_2$ below 88\% with SpO$_2$ of 92--96\%) occurred in 11.7\% of Black patients against 3.6\% of White patients in one hospital cohort~\citep{sjoding2020}.
+
+\paragraph{Targets.} For acutely ill adults, British guidance targets SpO$_2$ of 94--98\%, and 88--92\% in patients at risk of hypercapnic respiratory failure, because high oxygen can raise PaCO$_2$ in them~\citep{odriscoll2017}. The ARDS Network protocol accepted SpO$_2$ of 88--95\%~\citep{ards2000}.
+
+\paragraph{Oximetry indices.} T90 is the percentage of time with SpO$_2$ below 90\%. The oxygen desaturation index (ODI) is the number of falls of at least 3\% (or 4\%) from a preceding baseline per hour~\citep{berry2012}. The nadir is the lowest value. Hypoxic burden, the area of desaturation linked to each respiratory event, predicted cardiovascular mortality better than the AHI~\citep{azarbarzin2019}.
+
+\paragraph{VentiVerse.} The model computes the true SaO$_2$ of each breath from the gas-exchange solution (Chapter~\ref{ch:ch09}). It then forms an 8-s moving average as a pulse oximeter would, and uses that for every oximetry index. The report gives mean SaO$_2$ and the 8-s nadir (green at 90\% or above, red below 85\%) with the lowest single-breath value in its tooltip; time at or above 94\% (green at least 90\%, red below 70\%); T90 (green up to 1\%, red above 10\%); and ODI at 3\% (green up to 5/h, red above 15/h). A desaturation is counted when the 8-s value falls at least 3 points below the maximum of the preceding 2~min, and the detector re-arms when saturation recovers to within 1 point of that maximum. The model has no motion artifact, pigmentation bias or dyshemoglobin, so its oximetry is what a perfect oximeter would show. Hypoxic burden is not yet computed.
+
+\subsection{Arterial oxygen tension and the P/F ratio}
+
+PaO$_2$ on room air is 80--100~mmHg in young adults and falls with age. Below about 60~mmHg the oxyhemoglobin curve steepens, so small falls in PaO$_2$ cause large falls in saturation. The ratio PaO$_2$/FiO$_2$ grades the severity of ARDS: 200--300~mmHg mild, 100--200 moderate and 100 or less severe, at a PEEP of at least 5~cmH$_2$O~\citep{ards2012}. VentiVerse reports the time-weighted mean PaO$_2$ (green from 60, red below 55~mmHg); the ratio can be computed from PaO$_2$ and FiO$_2$ in the breath record. The live gas-exchange panel also shows the true right-to-left shunt and the mean $\dot V/\dot Q$, which in patients can be estimated only with the multiple inert gas elimination technique.
+
+\section{Arterial blood gases}
+\label{sec:abg}
+
+\subsection{Sampling}
+
+Arterial blood is drawn from the radial artery, after checking collateral flow to the hand with a modified Allen test, or from an indwelling arterial catheter, into a syringe with dry heparin. Air bubbles must be expelled at once, because air equilibration moves PO$_2$ toward about 150~mmHg and lowers PCO$_2$. The sample should be analyzed promptly, usually within 30~minutes at room temperature in a plastic syringe; with delay, white-cell metabolism lowers PO$_2$ and raises PCO$_2$, most in leukocytosis. Excess liquid heparin dilutes the sample and lowers PCO$_2$ and bicarbonate. The AARC guideline summarizes these pre-analytical requirements~\citep{davis2013}. An arterialized capillary sample from a warmed earlobe gives PCO$_2$ and pH close to arterial values but underestimates PO$_2$. A peripheral venous sample gives a pH about 0.03 lower than arterial, but its PCO$_2$ cannot replace the arterial value: the 95\% prediction interval of the difference ran from $-10.7$ to $+2.4$~mmHg in a meta-analysis~\citep{byrne2014}.
+
+\subsection{Analysis}
+
+A blood gas analyzer measures three quantities with electrodes held at 37~$^\circ$C~\citep{severinghaus2002}:
+\begin{itemize}
+\item \textbf{pH} with a glass electrode, whose potential is proportional to the hydrogen-ion activity difference across a pH-sensitive glass membrane.
+\item \textbf{PCO$_2$} with the Stow--Severinghaus electrode: CO$_2$ diffuses from the sample through a gas-permeable membrane into a thin bicarbonate solution, where it lowers the pH that a glass electrode measures. The pH change is proportional to the logarithm of PCO$_2$~\citep{severinghaus1958}.
+\item \textbf{PO$_2$} with the Clark polarographic electrode: oxygen diffuses through a membrane and is reduced at a platinum cathode held at a negative voltage, producing a current proportional to PO$_2$~\citep{severinghaus1958}.
+\end{itemize}
+Bicarbonate is not measured but calculated from pH and PCO$_2$ with the Henderson--Hasselbalch equation, and base excess from bicarbonate and pH (Chapter~\ref{ch:ch09}). A co-oximeter, usually built into the analyzer, measures total hemoglobin, oxyhemoglobin, carboxyhemoglobin and methemoglobin by absorbance at many wavelengths and reports a measured SaO$_2$. Some analyzers instead calculate saturation from PO$_2$ with a standard dissociation curve~\citep{severinghaus1979}, which is wrong when the curve is shifted or dyshemoglobins are present. Analyzers are calibrated against gases of known composition and buffers of known pH, and checked with control samples.
+
+\subsection{Normal values and interpretation}
+
+Arterial pH is 7.35--7.45, PaCO$_2$ 35--45~mmHg, bicarbonate 22--26~mmol/L, base excess $-2$ to $+2$~mmol/L, PaO$_2$ 80--100~mmHg on room air and SaO$_2$ 95--100\%. Interpretation starts with the pH (acidemia or alkalemia), identifies the primary process from PaCO$_2$ and bicarbonate, and checks whether the compensation is as expected; in chronic respiratory acidosis bicarbonate rises by about 3.5~mmol/L for each 10~mmHg of PaCO$_2$ above 40~\citep{narins1980}. A raised bicarbonate in a patient with a normal daytime PaCO$_2$ suggests nocturnal hypoventilation.
+
+\subsection{VentiVerse}
+
+VentiVerse computes an estimated blood gas every frame: PaCO$_2$ and PaO$_2$ from gas exchange, bicarbonate from the slow renal and buffer model, pH from Henderson--Hasselbalch and base excess from the Van Slyke equation (Chapter~\ref{ch:ch09}). It is the blood gas an ideal analyzer would report from a perfectly handled sample drawn at that instant. The report gives the end-of-run pH, PaCO$_2$, SaO$_2$ and the acid--base label; the time-weighted mean PaCO$_2$ with its range (green within 5~mmHg of 40, red more than 12 away); the time with PaCO$_2$ of 35--45~mmHg (green at least 80\%, red below 50\%); the time with pH 7.35--7.45; the time with a fully normal acid--base state (pH, PaCO$_2$ and bicarbonate all normal); and the pH range.
+
+\section{Carbon dioxide monitoring at the airway}
+
+\subsection{Capnometry and time capnography}
+
+\paragraph{The measurement.} Capnometers measure CO$_2$ by its absorption of infrared light near 4.26~µm. Light from an infrared source passes through a sample cell to a detector behind a narrow-band filter; by the Beer--Lambert law the fraction absorbed rises with the CO$_2$ partial pressure in the cell. A reference channel at a wavelength CO$_2$ does not absorb corrects for window contamination and source drift. Nitrous oxide and high oxygen broaden the CO$_2$ absorption band, and water vapor absorbs nearby, so analyzers correct for gas composition and must keep liquid water out of the optical path~\citep{siobal2016}. Colorimetric detectors, paper that changes color in exhaled CO$_2$, give only a yes or no for tracheal intubation.
+
+\paragraph{Mainstream sensors.} A mainstream sensor clips onto an airway adapter between the Y-piece and the endotracheal tube and measures in the gas stream itself. It responds within tens of milliseconds, needs no sampling pump and does not remove gas from the circuit, so the capnogram is sharp and synchronous with the flow signal; that is what makes volumetric capnography possible. The window is heated slightly above body temperature so that exhaled water does not condense on it. The penalties are weight on the tube, an adapter dead space of a few millilitres (infant adapters are smaller, but still significant against a 15~mL tidal volume), and exposure to secretions.
+
+\paragraph{Sidestream sensors.} A sidestream monitor aspirates gas continuously through a fine tube from the airway adapter, a mask port or a nasal cannula with sampling prongs, to an analyzer in the monitor. A pump draws a constant flow, conventionally 150--250~mL/min in older devices and about 50~mL/min in low-flow microstream systems, which use a very small sample cell~\citep{colman1999}. Because sampled gas is warm and saturated and cools in the tube, water condenses; it is removed by a water trap with a hydrophobic filter before the analyzer, and many sampling lines include a segment of Nafion tubing, a polymer permeable to water vapor but not to CO$_2$, which equilibrates the sample humidity with room air so that condensation does not form. The sampled gas is vented or returned to the expiratory limb. The cost of sidestream sampling is a transit delay of one to several seconds, a slower rise time that rounds the capnogram, and dilution: when the sampling flow is a large fraction of the patient's expiratory flow, as in neonates or with high bias flow in the circuit, the line draws in fresh gas and end-tidal CO$_2$ reads low. Sidestream sampling allows continuous CO$_2$ monitoring in non-intubated patients and during NIV through the mask or a cannula, though mask leak and the high-flow flushing of the mask dilute the sample.
+
+\paragraph{The capnogram.} The time capnogram has four phases: inspiratory baseline near zero, the expiratory upstroke as dead-space gas gives way to alveolar gas, the alveolar plateau, and the inspiratory downstroke. The end-tidal value P$_{ET}$CO$_2$ is the PCO$_2$ at the end of the plateau~\citep{siobal2016}. Its shape is diagnostic: a sloping, ``shark-fin'' plateau in bronchospasm and COPD; a cleft in the plateau when a weak spontaneous effort interrupts expiration; a baseline that does not return to zero with rebreathing or an exhausted absorber; sudden loss of the waveform with disconnection or esophageal intubation; and an exponential fall over several breaths when pulmonary blood flow falls, as in cardiac arrest or massive pulmonary embolism. The monitor also derives a respiratory rate from the capnogram and reports inspired CO$_2$.
+
+\paragraph{Normal values and use.} In healthy lungs P$_{ET}$CO$_2$ is 2--5~mmHg below PaCO$_2$. The gap widens with alveolar dead space (emphysema, pulmonary embolism, low cardiac output, high PEEP) and when expiration is incomplete. Capnography is the standard to confirm tracheal intubation and to detect disconnection, and it trends ventilation in intubated patients, but because the gap varies, PaCO$_2$ must be checked against a blood gas~\citep{walsh2011}. In noninvasive ventilation with an open mask and leak, the expired gas is diluted and the end-tidal value is unreliable.
+
+\subsection{Volumetric capnography}
+
+Volumetric capnography combines a mainstream CO$_2$ sensor with a flow sensor (a pneumotachograph or spirometer) at the airway opening and plots expired PCO$_2$ against expired volume rather than time~\citep{tusman2012,verscheure2016}. The same three expiratory phases appear: phase I, gas from the conducting airways and apparatus with no CO$_2$; phase II, the rapid rise as alveolar gas arrives; and phase III, the alveolar plateau whose slope increases with ventilation inhomogeneity. Four quantities follow.
+\begin{itemize}
+\item \textbf{CO$_2$ elimination.} $\dot V\mathrm{CO_2} = f \int F\mathrm{CO_2}\, dV$, the area under the curve times the rate, about 2.6--3~mL/kg/min at rest. A sudden fall in $\dot V$CO$_2$ without a change in ventilation indicates a fall in pulmonary blood flow.
+\item \textbf{Airway dead space}, by Fowler's equal-area method on phase II~\citep{fowler1948}.
+\item \textbf{Bohr dead space.} $V_D/V_T = (P_A\mathrm{CO_2} - P_{\bar E}\mathrm{CO_2})/P_A\mathrm{CO_2}$, where $P_{\bar E}$CO$_2$ is the mixed-expired PCO$_2$ (the volume-weighted mean of the curve) and $P_A$CO$_2$ the mean alveolar PCO$_2$ at the midpoint of phase III~\citep{bohr1891}.
+\item \textbf{Enghoff dead space.} The same equation with PaCO$_2$ in place of $P_A$CO$_2$~\citep{enghoff1938}. It also counts shunt and low-$\dot V/\dot Q$ units as dead space, so it exceeds the Bohr value whenever arterial blood carries CO$_2$ from poorly ventilated lung.
+\end{itemize}
+Physiological V$_D$/V$_T$ is 0.2--0.35 in healthy adults. In early ARDS it averaged 0.58, and each increase of 0.05 raised the odds of death by 45\%~\citep{nuckton2002}; it remained prognostic over the first six days~\citep{kallet2004}.
+
+\subsection{VentiVerse}
+
+The model computes physiological dead space as a sum of volumes (anatomic, interface, rebreathed and alveolar; Chapter~\ref{ch:ch10}) and reports V$_D$/V$_T$ from them each breath. The dead-space analyzer shows each volume, the mixed-expired PCO$_2$ and the Bohr and Enghoff fractions; in the model they differ only through shunt, so they are close in a homogeneous lung. The time and volumetric capnograms are synthesized from these volumes and PaCO$_2$. The end-tidal value follows Equation~\eqref{eq:co2-etco2}. The report colors mean V$_D$/V$_T$ green up to 35\% and red above 50\%, and the mean arterial--end-tidal gap green up to 5 and red above 10~mmHg.
+
+\section{Transcutaneous carbon dioxide}
+
+\paragraph{How it works.} A transcutaneous sensor is a Stow--Severinghaus electrode, often combined with an oximeter, attached to the earlobe, forehead or chest~\citep{huttmann2014,restrepo2012}. It heats the skin to 42--45~$^\circ$C, which dilates capillaries and arterializes the local blood and makes the skin more permeable to CO$_2$. Heating also raises the local PCO$_2$ by increasing tissue metabolism and by the temperature coefficient of CO$_2$ solubility, so the device subtracts a correction to report a value comparable with PaCO$_2$ (PtcCO$_2$). The sensor must be calibrated, its membrane changed periodically, and its site changed after some hours to avoid burns; lower temperatures allow longer use.
+
+\paragraph{Accuracy.} In stable patients PtcCO$_2$ agreed closely with PaCO$_2$, with a mean bias of 0.75~mmHg; the signal began to respond within 60~s of a change in ventilation and lagged the arterial value by $5 \pm 3$~min (range 1--9)~\citep{janssens1998}. At 43~$^\circ$C an 8-h recording showed no significant drift, with a bias of $-2.8 \pm 3.8$~mmHg~\citep{janssens2001}. During initiation of NIV, when PaCO$_2$ fell rapidly, bias was 4.6~mmHg with limits of agreement of $-3.9$ to 13.2~mmHg and a lag of about 2~min~\citep{storre2007}. Overnight in patients on NIV, calibration drift of three modern devices was 0.1, $-0.4$ and $-0.5$~mmHg/h, and the best device had a bias of 1.0 (limits $-4.7$ to 6.7)~mmHg~\citep{storre2011}. Transcutaneous monitoring is therefore suited to trends and to overnight studies, where it shows variations in ventilation that four intermittent capillary samples miss~\citep{storre2011}, but each recording should be checked against at least one blood gas.
+
+\paragraph{Use.} PtcCO$_2$ is used to diagnose sleep hypoventilation (with PaCO$_2$ or end-tidal CO$_2$ as alternatives, AASM criteria below), to titrate home NIV overnight, to monitor during weaning and in children and neonates, and to compute capnic burden (Section~\ref{sec:capnic}).
+
+\paragraph{VentiVerse.} The model forms a simulated PtcCO$_2$ as a first-order lag of PaCO$_2$ (Section~\ref{sec:ptcco2}) and reports its mean, maximum and burden during sleep.
+
+\section{Sleep monitoring}
+
+\paragraph{Clinical measurement.} Polysomnography records EEG, eye movements and chin EMG for sleep staging, oronasal thermal and nasal pressure flow, chest and abdominal effort belts, oximetry and often CO$_2$. In patients on PAP or NIV, the device's flow signal replaces the oronasal sensors. An apnea is a fall in flow of at least 90\% for at least 10~s; a hypopnea is a fall of at least 30\% for at least 10~s with a 3\% desaturation or an arousal under the recommended AASM rule. The apnea--hypopnea index (AHI) is events per hour of sleep: below 5 normal, 5--15 mild, 15--30 moderate and 30 or more severe. Sleep hypoventilation in adults is PaCO$_2$ (or a surrogate) above 55~mmHg for at least 10~min, or a rise of at least 10~mmHg to above 50~mmHg for at least 10~min~\citep{berry2012}.
+
+\paragraph{VentiVerse.} Sleep is staged by the stage engine (Chapter~\ref{ch:ch11}). An event is at least 10~s with tidal volume below 70\% of the median of the preceding 2~min of breaths (the median awake V$_T$ when fewer than three breaths are available). It is an apnea when at least half of its breaths have V$_T$ below 20\% of that median. A hypopnea counts only with a fall of at least 3 points in 8-s SaO$_2$ within 20~s of its end; the model has no EEG arousals to score. The report gives total sleep time, REM percentage, AHI overall and in REM and NREM (green below 5, red above 15), sleep SaO$_2$ mean and T90, the nadir, and mean and maximum sleep PaCO$_2$ (green below 45, red above 55~mmHg), then the capnic burden below. The time asleep in each stage and in each body position closes the report.
+
+\section{Capnic burden}
+\label{sec:capnic}
+
+\subsection{Rationale}
+
+The AHI counts events but says nothing about their consequence, and two patients with the same AHI can differ widely in desaturation and in CO$_2$ retention~\citep{azarbarzin2019}. During an obstructive apnea, alveolar ventilation stops while metabolic CO$_2$ production continues, so PaCO$_2$ rises. The ventilation after the event may clear the accumulated CO$_2$ fully, partly, or to below the baseline~\citep{berger2002}. When clearance between events is incomplete, CO$_2$ accumulates, and the balance between CO$_2$ loading during events and unloading between them has been linked to chronic hypercapnia in OSA~\citep{ayappa2002}. In sustained hypoventilation, as in obesity hypoventilation or neuromuscular disease, mean and maximum nocturnal CO$_2$ do not capture how long, and by how much, CO$_2$ stays elevated. Kalkanis and colleagues therefore proposed the hypercapnic burden: the area of the overnight transcutaneous CO$_2$ curve above a threshold of 45 or 50~mmHg~\citep{kalkanis2025}. In 31 patients with obesity hypoventilation it correlated strongly with maximum and mean nocturnal CO$_2$, but it identified patients whose CO$_2$ elevation was modest or intermittent yet cumulative~\citep{kalkanis2026}. The same index has been applied to slowly progressive neuromuscular disease~\citep{benkerrou2026}. VentiVerse calls the family of these indices the capnic burden and computes it for every simulated night.
+
+\subsection{Definitions}
+
+Let $T_s$ be total sleep time, $P(t)$ PaCO$_2$, and $[x]_+ = \max(0,x)$. All integrals run over sleep only and are evaluated as sums over breaths, $\int f\, dt \approx \sum_k f_k d_k$. Burden is expressed per hour of sleep in mmHg$\cdot$min/h.
+
+\paragraph{Threshold burden.}
+\begin{equation}
+\mathrm{CB}_\theta = \frac{1}{T_s}\int_\text{sleep} \left[P(t) - \theta\right]_+ dt, \qquad \theta = 45 \text{ or } 50~\text{mmHg}.
+\label{eq:cbtheta}
+\end{equation}
+Dividing $\mathrm{CB}_\theta$ by 60 gives the mean excess above $\theta$ across the night in mmHg. A patient whose PaCO$_2$ stays at 55~mmHg all night has $\mathrm{CB}_{45} = 600$ and $\mathrm{CB}_{50} = 300$~mmHg$\cdot$min/h. The report also gives the percentage of sleep with PaCO$_2$ above 50~mmHg and the minutes above 55~mmHg. The latter tests the AASM definition of sleep hypoventilation, PaCO$_2$ above 55~mmHg for at least 10~minutes~\citep{berry2012}.
+
+\paragraph{Event-associated burden.} For each scored apnea or hypopnea $i$, the baseline $P_{b,i}$ is the median PaCO$_2$ of the breaths in the 60~s before the event. The window $W_i$ runs from the event onset to the first breath after the event at which PaCO$_2$ returns to $P_{b,i}$, at most 60~s after the event ends and never past the start of the next event. Then
+\begin{equation}
+\mathrm{CB}_\mathrm{ev} = \frac{1}{T_s}\sum_i \int_{W_i} \left[P(t) - P_{b,i}\right]_+ dt,
+\end{equation}
+with each breath counted once where windows overlap. Unlike $\mathrm{CB}_\theta$, it is not zero when a patient with a baseline of 37~mmHg repeatedly reaches 44~mmHg.
+
+\paragraph{Hypocapnic burden and variability.} A running baseline $P_b(t)$ is the median of sleep PaCO$_2$ in a centered 5-min window. Then
+\begin{equation}
+\mathrm{CB}_- = \frac{1}{T_s}\int_\text{sleep}\left[P_b(t) - P(t)\right]_+ dt, \qquad \mathrm{CVI} = \sqrt{\frac{1}{T_s}\int_\text{sleep}\left[P(t) - P_b(t)\right]^2 dt}.
+\end{equation}
+$\mathrm{CB}_-$ measures post-event overshoot below the baseline, and the capnic variability index (in mmHg) measures how much PaCO$_2$ oscillates about its slow trend in either direction.
+
+\paragraph{CO$_2$ load and clearance per event.} CO$_2$ elimination per breath is $\dot E = \dot V_A\, P / 0.863$ (mL/min, $\dot V_A$ in L/min BTPS), from the alveolar ventilation equation. With $\dot E_{b,i}$ the median elimination in the 60~s before event $i$, the CO$_2$ load is the elimination lost during the event,
+\begin{equation}
+L_i = \int_\text{event} \left(\dot E_{b,i} - \dot E\right) dt \quad (\text{mL}),
+\end{equation}
+and the clearance is the excess elimination in the 60~s after the event (or until the next event) as a percentage of $L_i$. The report gives the mean load and mean clearance per event. Clearance well below 100\% means that CO$_2$ is carried into the next event~\citep{berger2002}.
+
+\subsection{Simulated transcutaneous CO$_2$}
+\label{sec:ptcco2}
+
+Kalkanis measured the burden with transcutaneous CO$_2$, which lags and smooths the arterial value. VentiVerse therefore also computes every threshold burden on a simulated transcutaneous signal, a first-order lag of PaCO$_2$:
+\begin{equation}
+\tau_s \frac{d P_\mathrm{tc}}{dt} = P(t) - P_\mathrm{tc}, \qquad P_{\mathrm{tc},k} = P_{\mathrm{tc},k-1} + \left(P_k - P_{\mathrm{tc},k-1}\right)\left(1 - e^{-d_k/\tau_s}\right),
+\end{equation}
+updated exactly per breath as in Chapter~\ref{ch:ch03}, with $\tau_s = 120$~s. Janssens and colleagues found that the transcutaneous signal began to respond within 60~s of a change in ventilation but lagged the arterial value by $5 \pm 3$~min (range 1--9)~\citep{janssens1998}; 120~s lies between the two and is a model assumption. The sensor has no bias or drift in the model. Measured overnight drift was 0.1~mmHg/h with mean bias 1.0~mmHg for one current device~\citep{storre2011}, and bias was also small in patients on long-term NIV~\citep{aarrestad2016}.
+
+\subsection{Colors}
+
+No cut-offs for capnic burden have been published. The report colors are VentiVerse conventions tied to the existing sleep-PaCO$_2$ colors and to the AASM rule:
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Metric & Green & Amber & Red \\
+\midrule
+$\mathrm{CB}_{45}$ (mmHg$\cdot$min/h) & $<$ 60 & 60--600 & $>$ 600 \\
+$\mathrm{CB}_{50}$ (mmHg$\cdot$min/h) & $<$ 30 & 30--300 & $>$ 300 \\
+Time PaCO$_2 > 50$ (\% of sleep) & $<$ 2 & 2--25 & $>$ 25 \\
+Time PaCO$_2 > 55$ (min) & $<$ 10 & -- & $\geq$ 10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A $\mathrm{CB}_{45}$ of 60 corresponds to a mean excess of 1~mmHg over 45, and 600 to a mean excess of 10~mmHg, equivalent to a mean sleep PaCO$_2$ of 55~mmHg, the existing red limit. Two percent of an 8-hour night is about 10~minutes, the AASM duration. The burden row takes the worse of the $\mathrm{CB}_{45}$ and $\mathrm{CB}_{50}$ colors. Event burden, hypocapnic burden, the variability index and the load and clearance values are not colored.
+
+\subsection{Capnic burden in simulated nights}
+
+Figure~\ref{fig:capnic_trace} shows 15~minutes of NREM sleep in a simulated severe OSA night without treatment. Each event raises PaCO$_2$ by 3--25~mmHg above a running baseline of about 42~mmHg, and recovery breathing returns it to or below the baseline. The transcutaneous signal follows the slow trend but loses most of the peaks, so almost none of its area lies above 45~mmHg.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_capnic_trace.png}
+\caption{Simulated severe obstructive sleep apnea (no treatment, 3.4 h of sleep, AHI 90/h): 15 minutes of NREM sleep. Top: PaCO$_2$ per breath, simulated transcutaneous PCO$_2$ ($\tau_s = 120$~s), the 5-min running median used as the baseline for hypocapnic burden and variability, and the area above 45~mmHg that forms the threshold burden. Bottom: 8-s SaO$_2$. VentiVerse output.}
+\label{fig:capnic_trace}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Capnic burden in six simulated nights (VentiVerse output). OSA A and B: untreated OSA nights from the blind runs (about 3.5~h of sleep). Overlap: COPD/OSA overlap on CPAP 10~cmH$_2$O (2.5~h of sleep). Emphysema: hypercapnic emphysema at month 235 of the COPD clock (FEV$_1$ 50\%), room air. ALS: limb-onset ALS at month 120 on fixed S/T (PS 7, backup 12) or VAPS (target 450~mL). Burden in mmHg$\cdot$min/h; tc, simulated transcutaneous.}
+\label{tab:capnic_nights}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+ & OSA A & OSA B & Overlap & Emphysema & ALS S/T & ALS VAPS \\
+\midrule
+AHI (/h) & 64 & 90 & 0.4 & 1.0 & 0 & 0 \\
+T90 (\% of sleep) & 47 & 44 & 86 & 21 & 0.3 & 0 \\
+Sleep PaCO$_2$ mean / max (mmHg) & 45 / 62 & 45 / 75 & 55 / 64 & 55 / 68 & 54 / 67 & 51 / 53 \\
+$\mathrm{CB}_{45}$ & 68 & 90 & 600 & 614 & 543 & 371 \\
+$\mathrm{CB}_{50}$ & 7 & 30 & 300 & 317 & 243 & 72 \\
+Time $> 50$ (\% of sleep) & 5 & 11 & 99 & 95 & 100 & 96 \\
+Time $> 55$ (min) & 1 & 8 & 55 & 148 & 66 & 0 \\
+$\mathrm{CB}_\mathrm{ev}$ & 61 & 90 & 4 & 11 & 0 & 0 \\
+$\mathrm{CB}_-$ & 67 & 53 & 29 & 30 & 10 & 12 \\
+CVI (mmHg) & 2.8 & 3.8 & 1.2 & 1.3 & 0.5 & 0.5 \\
+Load per event (mL) / clearance (\%) & 55 / 80 & 58 / 55 & -- & -- & -- & -- \\
+$\mathrm{CB}_{45,\mathrm{tc}}$ / $\mathrm{CB}_{50,\mathrm{tc}}$ & 17 / 0 & 51 / 5 & 596 / 296 & 600 / 301 & 537 / 237 & 371 / 71 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:capnic_nights} and Figure~\ref{fig:capnic_nights} compare six simulated nights.
+\begin{itemize}
+\item \textbf{The AHI and the threshold burden measure different things.} The two OSA nights have the highest AHI and the lowest threshold burden. Their CO$_2$ excursions are large but brief and are cleared between events. The four sustained-hypoventilation nights have an AHI near zero and a threshold burden 4--9 times higher.
+\item \textbf{Event burden separates intermittent from sustained hypercapnia.} In the OSA nights almost all of the burden is event-associated, and the hypocapnic burden is similar in size, because recovery overshoots the baseline. In the other nights the event burden is near zero.
+\item \textbf{Clearance identifies the carry-over.} In OSA B, recovery breathing removed only 55\% of the CO$_2$ load of each event, against 80\% in OSA A. That is the mechanism by which intermittent events can raise the baseline~\citep{ayappa2002}.
+\item \textbf{The transcutaneous signal underestimates intermittent burden.} The 120-s sensor lag reduced $\mathrm{CB}_{45}$ by 75\% in OSA A and 44\% in OSA B, but by less than 3\% in the sustained-hypoventilation nights. A burden measured transcutaneously is therefore suited to sustained hypoventilation, where it was introduced~\citep{kalkanis2025}. In OSA, the arterial or event-associated burden is needed.
+\item \textbf{Treatment shows in the burden.} In ALS at month 120, VAPS lowered $\mathrm{CB}_{50}$ from 243 to 72 and the time above 55~mmHg from 66 to 0 minutes compared with fixed pressure support. Mean sleep PaCO$_2$ fell only from 54 to 51~mmHg.
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_capnic_nights.png}
+\caption{Capnic burden in the six simulated nights of Table~\ref{tab:capnic_nights}: threshold burden above 45~mmHg from PaCO$_2$ and from the simulated transcutaneous signal, event-associated burden and hypocapnic burden. Dashed lines: the green (60) and red (600) limits for $\mathrm{CB}_{45}$. VentiVerse output.}
+\label{fig:capnic_nights}
+\end{figure}
+
+\subsection{Limitations}
+
+Capnic burden is a research measure, not a validated clinical metric. Its thresholds, baseline definitions, integration windows and normalization are not standardized~\citep{randerath2026}. The report bands are conventions, not outcome-based cut-offs. The simulated transcutaneous signal uses an assumed time constant and no drift or bias. Positive airway pressure can leave a residual burden through rebreathing in the circuit and interface~\citep{noah2025}, which VentiVerse represents only through interface dead space and the exhalation port (Chapter~\ref{ch:ch10}). The values in Table~\ref{tab:capnic_nights} are model output and have not yet been compared with published burden measurements. Kalkanis reported correlations rather than distributions~\citep{kalkanis2026}, and a comparison will need patient-level transcutaneous recordings.
+
+\section{Circulation and oxygen transport}
+
+\paragraph{Clinical measurement.} Heart rate comes from the ECG or the oximeter pulse. Cardiac output is measured by thermodilution with a pulmonary artery catheter, by the Fick principle ($\mathrm{CO} = \dot V\mathrm{O_2}/(C_a\mathrm{O_2} - C_{\bar v}\mathrm{O_2})$), or estimated from the arterial pulse contour or echocardiography. Mixed venous saturation is measured in pulmonary artery blood; central venous saturation from a superior vena cava catheter is a common substitute. Pulmonary artery pressure is measured by right-heart catheterization or estimated by echocardiography.
+
+\paragraph{Normal values.} Resting cardiac output is 4--8~L/min (cardiac index 2.5--4~L/min/m$^2$). Oxygen delivery $\mathrm{DO_2} = \mathrm{CO}\times C_a\mathrm{O_2}$ is about 1000~mL/min in a resting adult, with arterial oxygen content $C_a\mathrm{O_2} = 1.34\,\mathrm{Hb}\,\mathrm{SaO_2} + 0.003\,\mathrm{PaO_2}$ of about 20~mL/dL. Mixed venous saturation is 65--75\%; values below about 50\% indicate that delivery no longer meets demand. Mean pulmonary artery pressure is about 14~mmHg; pulmonary hypertension is now defined as a mean above 20~mmHg~\citep{humbert2022}.
+
+\paragraph{VentiVerse.} When the circulation model is active (Chapter~\ref{ch:ch09}), the report adds mean heart rate and cardiac output, mean and minimum oxygen delivery (minimum green from 500, red below 330~mL/min), mean and minimum mixed venous saturation (minimum green from 65\%, red below 50\%) and mean pulmonary artery pressure (green up to 20, red above 25~mmHg). The breath record also keeps stroke volume and mixed venous PO$_2$.
+
+\section{Summary of monitored parameters}
+
+Table~\ref{tab:monitor_summary} lists the main parameters with their usual normal values, traditional targets and the VentiVerse report colors.
+
+\begin{table}[p]
+\centering
+\caption{Monitored parameters: adult normal values, traditional targets and VentiVerse report colors (G, green; R, red; values between are amber). PBW, predicted body weight. Colors are VentiVerse conventions unless the target column cites a source.}
+\label{tab:monitor_summary}
+\footnotesize
+\begin{tabular}{p{3.3cm}p{2.6cm}p{3.6cm}p{3.2cm}}
+\toprule
+Parameter & Adult normal & Traditional target or threshold & VentiVerse colors \\
+\midrule
+V$_T$ & 6--7 mL/kg PBW & 6 (4--8) mL/kg PBW in ARDS~\citep{ards2000}; 4--6 mL/kg actual weight in neonates & breaths at 6--8 mL/kg: G $\geq$60\%, R $<$30\% \\
+Respiratory rate & 12--20 /min & -- & G within 10 of 15, R beyond 18 \\
+$\dot V_E$ / $\dot V_A$ & 5--8 / 4--5 L/min & -- & -- \\
+PIP & -- & -- & max G $\leq$30, R $>$35 cmH$_2$O \\
+Plateau pressure & -- & $\leq$30 cmH$_2$O~\citep{ards2000} & G $\leq$28, R $>$30 \\
+Driving pressure & -- & $\leq$15 cmH$_2$O~\citep{amato2015} & G $\leq$14, R $>$16 \\
+C$_{rs}$ & $\approx$100 mL/cmH$_2$O & -- & -- \\
+Work of breathing & 0.3--0.6 J/L & -- & G $\leq$1, R $>$1.5 J/L \\
+P$_{0.1}$ & $\approx$1 cmH$_2$O & -- & -- \\
+MIP & $>$80 cmH$_2$O & weakness below~\citep{ats2002} & -- \\
+Tension--time index & $<$0.05 & fatigue $>$0.15~\citep{bellemare1982} & trend from 0.10 \\
+RSBI & $<$105 & weaning failure $>$105~\citep{yang1991} & G $\leq$80, R $>$105 \\
+SpO$_2$ / SaO$_2$ & 95--100\% & 94--98\%; 88--92\% if hypercapnic risk~\citep{odriscoll2017} & nadir G $\geq$90, R $<$85 \\
+T90 & $\approx$0\% & -- & G $\leq$1\%, R $>$10\% \\
+ODI 3\% & $<$5 /h & -- & G $\leq$5, R $>$15 /h \\
+PaO$_2$ & 80--100 mmHg & 55--80 in ARDS~\citep{ards2000} & G $\geq$60, R $<$55 \\
+PaCO$_2$ & 35--45 mmHg & -- & mean G within 5 of 40, R beyond 12 \\
+pH & 7.35--7.45 & -- & time in range G $\geq$80\%, R $<$50\% \\
+HCO$_3^-$ / BE & 22--26 / $\pm$2 mmol/L & -- & part of normal acid--base time \\
+P(a--ET)CO$_2$ & 2--5 mmHg & -- & G $\leq$5, R $>$10 \\
+V$_D$/V$_T$ & 0.2--0.35 & prognostic in ARDS~\citep{nuckton2002} & G $\leq$35\%, R $>$50\% \\
+AHI & $<$5 /h & mild 5, moderate 15, severe 30~\citep{berry2012} & G $<$5, R $>$15 \\
+Sleep PaCO$_2$ & $<$45 mmHg & hypoventilation $>$55 for 10 min~\citep{berry2012} & mean G $<$45, R $>$55 \\
+Capnic burden & -- & none published & Section~\ref{sec:capnic} \\
+DO$_2$ & $\approx$1000 mL/min & -- & min G $\geq$500, R $<$330 \\
+SvO$_2$ & 65--75\% & -- & min G $\geq$65, R $<$50 \\
+mPAP & $\approx$14 mmHg & PH $>$20~\citep{humbert2022} & G $\leq$20, R $>$25 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The monitored parameters fall into three groups. The first is what a ventilator shows: pressures, volumes, rate and triggering. The second is what the patient's monitors show: oximetry, capnography and transcutaneous CO$_2$. The third can be measured only intermittently, invasively or in the laboratory, or computed only in a model: arterial blood gases, esophageal pressure, work of breathing, P$_{0.1}$, dead space, shunt and capnic burden. VentiVerse reports all three on the same breaths. That makes it possible to see what each monitor misses, for example the CO$_2$ peaks that a transcutaneous sensor cannot follow during obstructive events, or the plateau pressure that a hold maneuver cannot measure in a breathing patient.

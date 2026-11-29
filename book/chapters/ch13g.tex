@@ -5,6 +5,9 @@
 \emph{Not modeled in VentiVerse.} This chapter describes the mode and what the model would need to simulate it. Author commentary to be added.
 \end{authornote}
 
+\section{History, controlled variable and where it fits}
+ASV descends from Hewlett's 1977 mandatory minute volume~\citep{hewlett1977}. It used the minimum-work relation of Otis, Fenn and Rahn (1950)~\citep{otis1950}, first in Laubscher's adaptive lung ventilation controller of 1994~\citep{laubscher1994}. Hamilton Medical marketed it in Europe from 1998 and in the United States from 2007. It was the first commercial mode with an optimal targeting scheme: the device chooses the tidal volume and rate itself~\citep{chatburn2023imv}. The controlled variable is pressure (pressure control and pressure support), with a minute-ventilation target set by the clinician. INTELLiVENT-ASV adds closed loops on end-tidal CO\textsubscript{2} for ventilation and on SpO\textsubscript{2} for PEEP and FiO\textsubscript{2}. ASV suits invasive ventilation from full support through liberation in both passive and active patients. Its targets rest on an estimated dead space and time constant, and these can be wrong with high drive, severe obstruction or leak.
+
 \section{Principle}
 Adaptive support ventilation (ASV) is a closed-loop mode that chooses tidal volume and rate to deliver a target minute ventilation with the least work of breathing~\citep{laubscher1994}. The clinician sets the percentage of a normal minute ventilation, \SI{0.1}{\liter\per\minute\per\kilo\gram} of ideal body weight for adults. The device estimates the expiratory time constant $RC_e$ from the expiratory flow--volume curve and a dead space of \SI{2.2}{\milli\liter\per\kilo\gram}, then picks the rate from the minimum-work relation of \citet{otis1950}:
 \begin{equation}

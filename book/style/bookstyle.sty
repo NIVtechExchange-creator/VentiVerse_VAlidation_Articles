@@ -1,7 +1,7 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{style/bookstyle}
-% Page: 8.5 x 11 in textbook trim, binding-aware margins
-\RequirePackage[letterpaper,inner=1in,outer=1.1in,top=0.95in,bottom=1in,headsep=0.3in,footskip=0.45in]{geometry}
+% Page: 8 x 10 in textbook trim, binding-aware margins
+\RequirePackage[paperwidth=8in,paperheight=10in,inner=0.8in,outer=0.7in,top=0.8in,bottom=0.8in,headsep=0.25in,footskip=0.4in]{geometry}
 \RequirePackage[T1]{fontenc}
 \RequirePackage{tgpagella}
 \RequirePackage[sc]{mathpazo}
@@ -42,14 +42,15 @@
 \RequirePackage{titlesec}
 \titleformat{\chapter}[display]
   {\normalfont\color{bkblue}}
-  {\filleft\sffamily\fontsize{14}{16}\selectfont\scshape\color{bkgray}Chapter\hspace{0.4em}{\fontsize{60}{60}\selectfont\color{bkteal}\thechapter}}
+  {\filleft\sffamily\fontsize{14}{16}\selectfont\scshape\color{bkgray}Chapter\hspace{0.4em}{\fontsize{40}{40}\selectfont\color{bkteal}\thechapter}}
   {6pt}
-  {\titlerule[1.5pt]\vspace{8pt}\filright\sffamily\bfseries\fontsize{26}{30}\selectfont}
+  {\titlerule[1.5pt]\vspace{8pt}\filright\sffamily\bfseries\fontsize{22}{26}\selectfont}
   [\vspace{4pt}{\color{bkteal}\titlerule[0.6pt]}]
-\titlespacing*{\chapter}{0pt}{-10pt}{36pt}
+\titlespacing*{\chapter}{0pt}{-24pt}{18pt}
 \titleformat{\section}{\sffamily\Large\bfseries\color{bkblue}}{\thesection}{0.8em}{}
 \titleformat{\subsection}{\sffamily\large\bfseries\color{bkteal}}{\thesubsection}{0.8em}{}
 \titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{bkgray}}{\thesubsubsection}{0.8em}{}
+\makeatletter\def\@endpart{\vfil\newpage}\makeatother
 \titleformat{\part}[display]{\centering\sffamily\color{bkblue}}{\Large\scshape Part \thepart}{14pt}{\fontsize{32}{38}\selectfont\bfseries}
 
 % Running heads

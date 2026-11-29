@@ -1,0 +1,44 @@
+\section{Describing a mode}
+\label{sec:modes-classify}
+Each mode in this chapter is described under the same headings: its history, the variable it controls, how the VentiVerse algorithm implements it, the conditions it suits and those it does not, the main evidence, and recent innovations. The controlled variable is the one the device holds to its target within a breath, regardless of the patient's mechanics: pressure (pressure control, pressure support, CPAP), flow and therefore volume (volume control), or the patient's own effort (proportional assist, NAVA). Any variable the device does not control is decided by the patient's resistance, compliance and effort. A mode is then defined by three choices~\citep{chatburn2014}:
+\begin{itemize}[leftmargin=*,nosep]
+\item \emph{Breath sequence:} continuous mandatory ventilation (CMV, every breath mandatory), intermittent mandatory ventilation (IMV, mandatory breaths with spontaneous breaths between them) or continuous spontaneous ventilation (CSV, every breath patient-triggered and patient-cycled).
+\item \emph{Trigger and cycle:} whether the patient or the machine starts and ends each breath.
+\item \emph{Targeting scheme:} set-point (a fixed pressure or flow), dual (pressure-controlled with a volume target), servo (support proportional to effort), adaptive (the target is adjusted between breaths) or optimal (the device chooses the target).
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Modes and therapies in this part. CV, controlled variable; P, pressure; F, flow (volume). Modes marked $\ast$ are implemented in VentiVerse.}
+\label{tab:modes-class}
+\small
+\begin{tabularx}{\linewidth}{@{}l c l l X@{}}
+\toprule
+Mode & CV & Sequence & Introduced & Typical uses\\
+\midrule
+CPAP$^\ast$ & P & CSV & 1971 (neonates), 1981 (OSA) & OSA, cardiogenic edema, neonatal RDS\\
+KPAP & P & CSV & 2024 & OSA, CPAP intolerance\\
+Volume control$^\ast$ & F & CMV/IMV & 1950s & passive ARDS, lung-protective control\\
+Pressure control$^\ast$ & P & CMV/IMV & 1981 & ARDS, leak, pediatrics, home NIV\\
+PRVC / volume support & P & CMV/CSV & 1991 & volume-assured invasive ventilation\\
+IMV / SIMV & F or P & IMV & 1971/1973 & historical weaning; rarely needed now\\
+MMV & F or P & IMV & 1977 & precursor of ASV\\
+Pressure support$^\ast$ & P & CSV & 1981 & weaning, spontaneous ventilation, NIV\\
+Bilevel S/T$^\ast$ & P & IMV & 1990 & hypercapnic COPD, NMD, OHS\\
+VAPS / iVAPS$^\ast$ & P & IMV & 2007 / 2010s & home NIV with changing load\\
+PAV & effort & CSV & 1992 & asynchrony, weaning\\
+NAVA & effort & CSV & 1999 & asynchrony, infants, NIV\\
+ASV & P & IMV & 1994 & closed-loop invasive ventilation\\
+APRV & P & IMV & 1987 & recruitment in ARDS (contested)\\
+High flow$^\ast$ & F & -- & 2000 (adults) & hypoxemic failure, post-extubation\\
+Mouthpiece ventilation & F or P & CSV/IMV & 1953 & daytime support in NMD\\
+HOT-HMV$^\ast$ & P & IMV & 2017 & hypercapnic COPD after admission\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{A short history}
+\label{sec:modes-history}
+Mechanical ventilation began with negative pressure. Drinker and Shaw's iron lung (Harvard, 1928) and Emerson's cheaper tank (1931) lowered the pressure around the body so that air entered through the open mouth; the patient's airway was not touched. The turn to positive pressure came from the Copenhagen polio epidemic of 1952, in which Blegdam Hospital admitted up to 50 patients a day and most with bulbar polio died in tank ventilators. The anesthetist Bj{\o}rn Ibsen proposed tracheostomy with a cuffed tube and manual positive-pressure ventilation, and medical students ventilated patients by hand in shifts for weeks~\citep{kacmarek2011hist}. Mechanical positive-pressure ventilators followed: the Engstr\"om volume ventilator (Sweden, mid-1950s), which already allowed end-expiratory pressure, and later the Bennett MA-1 and the Siemens Servo 900. In 1967 Ashbaugh and colleagues, using a 1954 Engstr\"om ventilator found in a Denver storeroom, described the acute respiratory distress syndrome and reported that positive end-expiratory pressure (PEEP) improved hypoxemia~\citep{ashbaugh1967}.
+
+The first ventilators gave controlled breaths only: the patient could not trigger a breath and had to be sedated or paralyzed to match the machine. Each later mode tried to give back some control to the patient. Patient triggering came first, then IMV (1971--1973), which let the patient breathe between mandatory breaths. The Servo 900C (1981) introduced pressure control and pressure support~\citep{kacmarek2011hist}. Microprocessor ventilators in the 1990s added dual modes (PRVC, 1991) and the first closed-loop modes (ASV, 1994--1998). Proportional assist (1992) and NAVA (1999) tied the support to the patient's own effort. In parallel, home and sleep medicine produced nasal CPAP (1981), bilevel pressure (1990), volume-assured pressure support (2007) and, most recently, KPAP (2024). The sections below follow each line of development.

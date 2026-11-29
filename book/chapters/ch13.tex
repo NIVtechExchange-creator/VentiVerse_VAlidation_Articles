@@ -12,6 +12,8 @@
 
 This chapter covers the modes that the model implements. Leak is treated in \cref{ch:leak} and patient--ventilator asynchrony in \cref{ch:async}; here leak appears only where a mode's equations depend on it. The terms follow the taxonomy of Chatburn and colleagues~\citep{chatburn2014}: a breath is \emph{triggered} (started), \emph{targeted} (pressure or flow controlled within the breath) and \emph{cycled} (ended).
 
+\input{chapters/modes/hist_overview}
+
 \section{The pressure command}
 \label{sec:modes-cmd}
 In every pressure-targeted mode the device sets a command pressure and the airway pressure follows it with a first-order response (\cref{ch:ch03}):
@@ -80,6 +82,8 @@ F_{I\mathrm{O_2}} = 0.21 + 0.79\,\frac{\dot Q_{\mathrm{O_2}}}{\dot Q_{\mathrm{O_
 with $\dot Q_{\mathrm{O_2}}$ the oxygen flow, $\dot V_E$ minute ventilation and $\bar Q_{\mathrm{leak}}$ the mean intentional plus unintentional leak, all in \si{\liter\per\minute}, so delivered oxygen falls as pressure and leak rise. Unintentional leak also lowers delivered IPAP by \SI{0.026}{\cmH} per \si{\liter\per\minute} of leak, from bench data.
 \end{description}
 
+\input{chapters/modes/cpap}
+
 \section{Volume control}
 \label{sec:modes-vc}
 Volume control commands flow, not pressure. The set volume $V_{\mathrm{set}}$ is delivered over $T_I$ as a square or descending-ramp waveform,
@@ -93,6 +97,12 @@ and the airway pressure that produces this flow is found from the two-compartmen
 \label{eq:modes-vcp}
 \end{equation}
 where $V_i$ are the compartment volumes above end-expiration and $P_{\mathrm{mus}}$ (negative during inspiratory effort) is the muscle pressure. An inspiring patient therefore lowers the airway pressure during the breath, the scooped pressure waveform of flow starvation. If the computed pressure exceeds \SI{60}{\cmH} (\SI{90}{\cmH} in the status asthmaticus phenotype) the device limits it. Expiration is a decay from the peak pressure to PEEP with $\tau_{\mathrm{fall}}$.
+
+\input{chapters/modes/vcpc}
+
+\input{chapters/modes/imv}
+
+\input{chapters/modes/psv}
 
 \section{Adaptive modes}
 \label{sec:modes-adapt}
@@ -124,10 +134,17 @@ P_{\mathrm{insp}} = K_e\,Q,\qquad P_{\mathrm{exp}} = 3\,K_e\,Q,
 \end{equation}
 with $Q$ in \si{\liter\per\second} and nasopharyngeal resistance $K_e = 2.0$ (men) or 2.4 (women) \si{\cmH\per(\liter\per\second)}. The expiratory value acts as PEEP; at \SI{40}{\liter\per\minute} it is about \SI{4}{\cmH} in a man, near the values measured with the mouth closed~\citep{parke2009}. The fraction of anatomic dead space washed out is
 \begin{equation}
-w_{\mathrm{HF}} = w_{\max}\,\frac{Q}{Q + 30}\,\bigl(1 - 0.9\,m\bigr),
+w_{\mathrm{HF}} = \min\!\Bigl[0.85,\; w_{\max}\,\frac{Q}{Q + 30}\,\bigl(1 - 0.9\,m\bigr)\Bigl(\frac{T_E}{2.5}\Bigr)^{\beta}\Bigr],
 \label{eq:modes-hfw}
 \end{equation}
-with $Q$ in \si{\liter\per\minute}, $w_{\max} = 0.52$ (men) or 0.43 (women), and $m = 1$ when the mouth is open. Bilevel high flow uses separate inspiratory and expiratory flows in the same equations and allows a backup rate.
+with $Q$ in \si{\liter\per\minute}, $w_{\max} = 0.52$ (men) or 0.43 (women), $m = 1$ when the mouth is open, $T_E$ is the expiratory time in seconds and $\beta = 2$. The flow flushes the upper airway during expiration, so a longer expiratory time clears more of the dead space \citep{moller2017}. High flow also opposes exhalation and slows breathing \citep{mundel2013,pisani2017}. The neural rate is multiplied by
+\begin{equation}
+f_{\mathrm{HF}} = 1 - A\,\frac{Q_m^{4}}{Q_m^{4} + Q_{50}^{4}},\qquad Q_m = Q\,(1-0.9\,m),
+\label{eq:modes-hfte}
+\end{equation}
+with $A = 0.15$ and $Q_{50} = \SI{24}{\liter\per\minute}$. Inspiratory time is unchanged, so the longer breath is all expiration. $A$, $Q_{50}$ and $\beta$ were calibrated only to the breathing rate and PaCO\textsubscript{2} changes at 15, 30 and \SI{45}{\liter\per\minute} in \citet{mckinstry2018} (rate $-1.5$, $-4.1$, $-4.3$ breaths/min; PtCO\textsubscript{2} $-0.6$, $-1.3$, $-2.4$ mmHg). The model gives $-1.0$, $-1.4$ and $-1.2$ mmHg, so it misses the further fall at \SI{45}{\liter\per\minute}, where the washout reaches its cap. Without the expiratory-time coupling, slowing the rate lowered minute ventilation and PaCO\textsubscript{2} rose. During inspiration the flow also unloads the inspiratory muscles by $P_{\mathrm{unload}} = K_e\,\min(Q_{\mathrm{del}},Q_{\mathrm{dem}}) + \min(3,\,K_e\,Q_{\mathrm{del}})$, where $Q_{\mathrm{dem}}=V_T/T_I$ is the patient's mean inspiratory flow. Only the nasopharyngeal resistance $K_e$ is unloaded: the gas enters at the nose, so it cannot take over the pressure needed to move flow through the lower airways. An earlier version multiplied $Q_{\mathrm{dem}}$ by the total airway resistance, which in COPD overpredicted the fall in PaCO\textsubscript{2} on high flow by 2--3 times compared with Storgaard 2018, Crimi 2020 and Li 2020. Without refitting, the current model gives $-3.4$, $-3.8$ and $-3.6$ mmHg for those three studies (published $-2.3$, $-4.5$ and $-2.8$), $-2.3$ for Fraser 2016 ($-3.4$) and $-3.2$ for the COPD-AE comparison with Cortegiani 2020 ($-6.8$). Bilevel high flow uses separate inspiratory and expiratory flows in the same equations and allows a backup rate.
+
+\input{chapters/modes/hfhist}
 
 \paragraph{Device performance.} Bench testing shows that high-flow devices do not hold the set flow when the patient's inspiratory demand is high~\citep{sun2021}. For a selected device the delivered flow is
 \begin{equation}
@@ -150,6 +167,8 @@ bellavista 1000 & 0.039 / 0.054 / 0.282 & $-0.7$ / $-1.4$ / 0.6 & 0.009 / 0.025 
 \bottomrule
 \end{tabular}
 \end{table}
+
+\input{chapters/modes/mpv}
 
 \section{Invasive airways}
 \label{sec:modes-tubes}
