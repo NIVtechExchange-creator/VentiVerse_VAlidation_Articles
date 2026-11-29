@@ -2,7 +2,22 @@
 \label{sec:modes-psvfull}
 \paragraph{History.} Pressure support reached the ICU on the Servo 900C in 1981. Its engineers ended each breath when inspiratory flow fell to 25\% of its peak, which gave the patient control of breath timing for the first time~\citep{kacmarek2011hist}. MacIntyre (1986) showed that, compared with SIMV, it made patients more comfortable and reduced their work of breathing~\citep{macintyre1986}. Brochard showed that adequate pressure support prevented diaphragm fatigue during weaning~\citep{brochard1989}. The bilevel device came from sleep medicine. In 1990 Sanders and Kern in Pittsburgh, supported by Respironics, built a nasal device with separately adjustable inspiratory and expiratory pressures (BiPAP), reasoning that the pharynx needed less pressure in expiration than in inspiration~\citep{sanders1990}. The same year Brochard used inspiratory pressure by face mask in acute COPD exacerbations: only 1 of 13 patients needed intubation, against 11 of 13 historical controls~\citep{brochard1990}. Adding a backup rate produced the spontaneous/timed (S/T) mode. Philips introduced average volume-assured pressure support (AVAPS) in 2007, and ResMed later introduced iVAPS, which targets alveolar ventilation~\citep{storre2006,kelly2014}.
 
+\begin{plate}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/plate_M6.png}
+\caption{A pressure-support breath: patient trigger, rise time, the set pressure support above PEEP, and flow cycling at 25\% of peak flow. Every breath is spontaneous. \Cref{fig:modes-vv-psvst} shows the VentiVerse trace. AI generated.}
+\label{plate:modes-M6}
+\end{plate}
+
 \paragraph{Controlled variable and breath types.} Pressure. PSV gives only spontaneous breaths: the patient triggers and, through the flow-cycle criterion, ends each one, and tidal volume depends on effort, mechanics and the support level. S/T and the volume-assured modes are a mix of spontaneous breaths and mandatory backup breaths. On many recent machines the spontaneous breaths are time-limited by Ti min and Ti max. In AVAPS-AE, the auto-backup breaths are machine-triggered but patient-cycled when the patient is inflating the lungs. VAPS and iVAPS change the pressure support between breaths toward a volume or alveolar-ventilation target, an adaptive scheme.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/vv_mode_PSV.png}\\[2pt]
+\includegraphics[width=\textwidth]{figures/vv_mode_ST.png}
+\caption{VentiVerse monitor screenshots, healthy adult preset, EPAP 5~cmH$_2$O. Top: pressure support 4~cmH$_2$O above PEEP, no backup rate; every breath is triggered by the patient (green) and flow-cycled, so all breaths are spontaneous. Bottom: S/T, IPAP 8~cmH$_2$O, backup rate 12/min, Ti 1.0~s; five timed mandatory breaths (red) are followed by a spontaneous breath (green) when the patient's effort comes before the backup timer. Rows: airway pressure, flow (inspiration positive) and volume. The color of the pressure rise marks the trigger: red, machine-triggered (timed); green, patient-triggered.}
+\label{fig:modes-vv-psvst}
+\end{figure}
 
 \paragraph{Where it fits.} Pressure support is the standard mode for patients who breathe spontaneously during recovery and liberation. Noninvasive bilevel ventilation is first-line for acute hypercapnic COPD exacerbation. In a randomized trial of 85 patients it cut intubation from 74\% to 26\% and in-hospital mortality from 29\% to 9\%~\citep{brochard1995}. At home, high-intensity bilevel ventilation aimed at lowering PaCO\textsubscript{2} by at least 20\% reduced 1-year mortality in stable hypercapnic COPD from 33\% to 12\%~\citep{kohnlein2014}. Bilevel S/T is also the usual mode for neuromuscular disease, chest-wall disease and obesity hypoventilation, where the backup rate covers central apneas and REM hypoventilation. Volume-assured modes are useful when load or drive change during the night or as disease progresses, although the leak-based estimate of tidal volume limits their accuracy (\cref{ch:leak}).
 

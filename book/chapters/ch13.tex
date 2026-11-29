@@ -82,6 +82,13 @@ F_{I\mathrm{O_2}} = 0.21 + 0.79\,\frac{\dot Q_{\mathrm{O_2}}}{\dot Q_{\mathrm{O_
 with $\dot Q_{\mathrm{O_2}}$ the oxygen flow, $\dot V_E$ minute ventilation and $\bar Q_{\mathrm{leak}}$ the mean intentional plus unintentional leak, all in \si{\liter\per\minute}, so delivered oxygen falls as pressure and leak rise. Unintentional leak also lowers delivered IPAP by \SI{0.026}{\cmH} per \si{\liter\per\minute} of leak, from bench data.
 \end{description}
 
+\begin{plate}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/plate_M12.png}
+\caption{High-pressure NIV with home oxygen (HOT-HMV): a bilevel ventilator on room air, with oxygen from a concentrator entrained at the oronasal mask. High pressure support lowers PaCO$_2$. AI generated.}
+\label{plate:modes-M12}
+\end{plate}
+
 \input{chapters/modes/cpap}
 
 \section{Volume control}
@@ -114,6 +121,20 @@ where $V_i$ are the compartment volumes above end-expiration and $P_{\mathrm{mus
 \label{eq:modes-vaps}
 \end{equation}
 with $s$ the adjustment speed in \si{\cmH\per\minute} (default 2.5) and $f$ the breathing rate, so the change per minute does not depend on rate. The factor $\tfrac12$ corrects half the estimated error each breath.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/vv_mode_VAPS.png}
+\caption{VAPS in VentiVerse, healthy adult preset: EPAP 5~cmH$_2$O, pressure support 3--15~cmH$_2$O, target 350~mL, backup rate 8/min. The screen is from the first minute, while the controller is still lowering the pressure support from its starting value (the midpoint, 9~cmH$_2$O) toward the target at its limited speed. Three timed mandatory breaths (red) are followed by a spontaneous breath (green). Rows: airway pressure, flow (inspiration positive) and volume. The color of the pressure rise marks the trigger: red, machine-triggered (timed); green, patient-triggered.}
+\label{fig:modes-vv-vaps}
+\end{figure}
+
+\begin{plate}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/plate_M7.png}
+\caption{Volume-assured pressure support. Left: VAPS (AVAPS) adjusts pressure support between its limits to bring the estimated tidal volume to the target. Right: iVAPS does the same for the estimated alveolar ventilation, $(V_T-V_D)\times RR$. AI generated.}
+\label{plate:modes-M7}
+\end{plate}
 
 \paragraph{Alveolar-ventilation targeting (iVAPS).} The device estimates anatomic dead space from height, $V_{D,\mathrm{est}} = 0.00093\,h^{2.33}$ \si{\milli\liter} with $h$ in centimeters (\SI{152}{\milli\liter} at \SI{170}{\centi\meter}), computes alveolar ventilation $\dot V_{A,\mathrm{est}} = f\,(V_T - V_{D,\mathrm{est}})$ averaged over three breaths and adjusts support by a proportional rule~\citep{kelly2014}:
 \begin{equation}

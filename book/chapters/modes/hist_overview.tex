@@ -7,6 +7,13 @@ Each mode in this chapter is described under the same headings: its history, the
 \item \emph{Targeting scheme:} set-point (a fixed pressure or flow), dual (pressure-controlled with a volume target), servo (support proportional to effort), adaptive (the target is adjusted between breaths) or optimal (the device chooses the target).
 \end{itemize}
 
+\begin{plate}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/plate_M2.png}
+\caption{The controlled variable. In volume control the flow is set, and the pressure depends on resistance and compliance. In pressure control the pressure is set, and the flow and volume depend on resistance, compliance and effort. Every breath is described by its trigger, target and cycle. AI generated.}
+\label{plate:modes-M2}
+\end{plate}
+
 \subsection{Breath types}
 \label{sec:modes-breaths}
 Every breath is classified by who starts it (the trigger) and who ends it (the cycle). This book uses three breath types:
@@ -32,7 +39,7 @@ Each mode is then described by its mix of breath types. For example, S/T is a mi
 Mode & CV & Sequence & Breaths & Introduced & Typical uses\\
 \midrule
 CPAP$^\ast$ & P & CSV & S & 1971 (neonates), 1981 (OSA) & OSA, cardiogenic edema, neonatal RDS\\
-KPAP & P & CSV & S & 2024 & OSA, CPAP intolerance\\
+KPAP$^\ast$ & P & CSV & S & 2024 & OSA, CPAP intolerance\\
 Volume control$^\ast$ & F & CMV/IMV & M, A & 1950s & passive ARDS, lung-protective control\\
 Pressure control$^\ast$ & P & CMV/IMV & M, A & 1981 & ARDS, leak, pediatrics, home NIV\\
 PRVC / volume support & P & CMV/CSV & M, A / S & 1991 & volume-assured invasive ventilation\\
@@ -55,5 +62,12 @@ HOT-HMV$^\ast$ & P & IMV & M, S & 2017 & hypercapnic COPD after admission\\
 \section{A short history}
 \label{sec:modes-history}
 Mechanical ventilation began with negative pressure. Drinker and Shaw's iron lung (Harvard, 1928) and Emerson's cheaper tank (1931) lowered the pressure around the body so that air entered through the open mouth; the patient's airway was not touched. The turn to positive pressure came from the Copenhagen polio epidemic of 1952, in which Blegdam Hospital admitted up to 50 patients a day and most with bulbar polio died in tank ventilators. The anesthetist Bj{\o}rn Ibsen proposed tracheostomy with a cuffed tube and manual positive-pressure ventilation, and medical students ventilated patients by hand in shifts for weeks~\citep{kacmarek2011hist}. Mechanical positive-pressure ventilators followed: the Engstr\"om volume ventilator (Sweden, mid-1950s), which already allowed end-expiratory pressure, and later the Bennett MA-1 and the Siemens Servo 900. In 1967 Ashbaugh and colleagues, using a 1954 Engstr\"om ventilator found in a Denver storeroom, described the acute respiratory distress syndrome and reported that positive end-expiratory pressure (PEEP) improved hypoxemia~\citep{ashbaugh1967}.
+
+\begin{plate}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/plate_M1.png}
+\caption{From negative to positive pressure. Left: the Drinker tank respirator (1928) lowers the pressure around the body. Right: in Copenhagen in 1952, medical students ventilated polio patients by hand through a cuffed tracheostomy tube, raising the pressure in the airway. AI generated.}
+\label{plate:modes-M1}
+\end{plate}
 
 The first ventilators gave controlled breaths only: the patient could not trigger a breath and had to be sedated or paralyzed to match the machine. Each later mode tried to give back some control to the patient. Patient triggering came first, then IMV (1971--1973), which let the patient breathe between mandatory breaths. The Servo 900C (1981) introduced pressure control and pressure support~\citep{kacmarek2011hist}. Microprocessor ventilators in the 1990s added dual modes (PRVC, 1991) and the first closed-loop modes (ASV, 1994--1998). Proportional assist (1992) and NAVA (1999) tied the support to the patient's own effort. In parallel, home and sleep medicine produced nasal CPAP (1981), bilevel pressure (1990), volume-assured pressure support (2007) and, most recently, KPAP (2024). The sections below follow each line of development.

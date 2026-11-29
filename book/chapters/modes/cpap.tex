@@ -2,6 +2,13 @@
 \label{sec:modes-cpapfull}
 \paragraph{History.} Continuous positive airway pressure began in neonatal intensive care. Gregory and colleagues in San Francisco noticed that grunting infants with hyaline membrane disease held a positive pressure in their lungs, and in 1971 they applied up to \SI{12}{\mmHg} of continuous pressure to 20 such infants. Oxygen tension rose in all of them and 16 survived~\citep{gregory1971}. Ten years later Colin Sullivan in Sydney applied 4.5--\SI{10}{\cmH} through a nose mask to five patients with severe obstructive sleep apnea and abolished the apneas for a whole night, describing CPAP as a ``pneumatic splint'' for the pharynx~\citep{sullivan1981}. Auto-titrating devices, which raise pressure when they detect flow limitation or apnea and lower it slowly when breathing is stable, followed in the 1990s. Expiratory pressure relief (C-Flex, EPR), which lowers pressure by 1--\SI{3}{\cmH} in early expiration, followed in the 2000s~\citep{messineo2024}.
 
+\begin{plate}[!htbp]
+\centering
+\includegraphics[width=.42\textwidth]{figures/plate_M3.png}
+\caption{CPAP as a pneumatic splint. Top: the collapsed pharynx in obstructive sleep apnea, and the same airway held open by CPAP. Bottom: the pharyngeal dilator muscles (genioglossus, tensor and levator veli palatini) and the hypoglossal nerve. AI generated.}
+\label{plate:modes-M3}
+\end{plate}
+
 \paragraph{Controlled variable.} Pressure, held at one level through the breath; the device supplies whatever flow is needed. CPAP gives no inspiratory assistance, so tidal volume and rate are entirely the patient's.
 
 \paragraph{VentiVerse algorithm.} \Cref{eq:modes-cmd} with PS $= 0$ (\cref{sec:modes-pressure}). The pressure acts by raising $\Paw$ above the pharyngeal closing pressure and above the lower-airway pressures at which flow becomes limited.
@@ -15,4 +22,52 @@
 \item \emph{Efficacy:} in a split-night trial of 48 treated patients, the AHI was 0.5 events/h lower on KPAP than on CPAP, and unintentional leak was 2.5 L/min lower, more than halved.
 \item \emph{Comfort:} 69\% of 150 PAP-naive patients preferred KPAP at \SI{9}{\cmH}, and 84\% at \SI{13}{\cmH}.
 \end{itemize}
-The Kricket device received FDA 510(k) clearance in December 2025, for patients over 66~lb. KPAP is a CPAP variant with the controlled variable unchanged (pressure). What changes is the timing of the pressure within the breath, so it is not bilevel ventilation. It is not implemented in VentiVerse. Doing so would need a phase-dependent pressure command and an upper airway whose closing pressure depends on the phase of the breath.
+The Kricket device received FDA 510(k) clearance in December 2025, for patients over 66~lb. KPAP is a CPAP variant with the controlled variable unchanged (pressure). What changes is the timing of the pressure within the breath, so it is not bilevel ventilation.
+
+\begin{plate}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/plate_M4.png}
+\caption{Where in the breath the pressure is applied: CPAP, CPAP with expiratory relief, bilevel and KPAP, with schematic patient flow and late expiration shaded. KPAP lowers the pressure at inspiration onset and again at peak inspiratory flow, and restores it after peak expiratory flow~\citep{white2024kpap}. Illustrative waveforms, not device recordings; \cref{fig:modes-vv-kpap} shows the VentiVerse trace. AI generated.}
+\label{plate:modes-M4}
+\end{plate}
+
+\paragraph{KPAP in VentiVerse.} KPAP is a VentiVerse mode. The set KPAP level $P_K$ is the therapeutic pressure, and two settings give the reductions $\Delta P_1$ and $\Delta P_2$. The pressure command is
+\begin{equation}
+P_{\mathrm{cmd}}(t)=P_K-\Delta P(t),
+\label{eq:modes-kpap}
+\end{equation}
+where $\Delta P(t)$ follows the phase of the patient's flow, as in the published algorithm~\citep{white2024kpap}:
+\begin{itemize}[leftmargin=*,nosep]
+\item \emph{Late expiration:} $\Delta P=0$, full therapeutic pressure.
+\item \emph{Inspiration onset} (the start of the patient's breath, the same event that triggers a breath in the other modes): $\Delta P=\Delta P_1$.
+\item \emph{Peak inspiratory flow} (flow \SI{5}{\percent} below its peak): $\Delta P=\Delta P_1+\Delta P_2$, held through the start of expiration.
+\item \emph{After peak expiratory flow:} $\Delta P$ falls linearly to zero over \SI{0.8}{\second}.
+\end{itemize}
+As in the trial protocol, the total reduction is limited to \SI{5}{\cmH} and the pressure never falls below \SI{5}{\cmH}. If peak inspiratory or expiratory flow is not found within \SI{3}{\second}, as in an apnea, the recovery starts anyway, so the patient is never left at the reduced pressure. The \SI{0.8}{\second} recovery and the \SI{3}{\second} limit are VentiVerse assumptions: the published descriptions give the order of the steps but not their timing. The command passes through the same rise and fall filter as the other pressure modes. Every breath is spontaneous, and there is no backup rate.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/vv_mode_CPAP.png}\\[2pt]
+\includegraphics[width=\textwidth]{figures/vv_mode_KPAP.png}
+\caption{CPAP and KPAP in VentiVerse, COPD--OSA overlap preset, awake. Top: CPAP 13~cmH$_2$O; the pressure is flat and the patient's own effort makes the flow. Bottom: KPAP 13~cmH$_2$O with reductions of 2 and 3~cmH$_2$O (KPAP 2/3). At each breath onset (yellow) the pressure falls by 2~cmH$_2$O, falls by another 3 to 8~cmH$_2$O after peak inspiratory flow, stays low through early expiration and returns to 13~cmH$_2$O after peak expiratory flow. The first breath (red) is the timed breath that starts every run; no flow peak follows it, so after 3~s the pressure returns to 13~cmH$_2$O. The pressure drop pulls some gas out of the lungs during inspiration, and the recovery refills them in late expiration, which makes the extra expiratory and inspiratory deflections in the flow trace. Rows: airway pressure, flow (inspiration positive) and volume.}
+\label{fig:modes-vv-kpap}
+\end{figure}
+
+The upper-airway model in VentiVerse is a Starling resistor that limits inspiratory flow to $(\Paw-P_{\mathrm{crit}})/R_{\mathrm{us}}$ during sleep (\cref{sec:mech-ua}); it is used in the COPD--OSA overlap presets. It has no expiratory collapse. The model therefore cannot test the KPAP hypothesis that the airway is lost in late expiration. It shows only what lowering the inspiratory pressure does to an airway that is kept above its closing pressure. Simulated 8-hour nights (2 h awake, 6 h asleep) in the COPD--OSA overlap preset gave:
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & CPAP 9 & KPAP 9 (2/2) & CPAP 13 & KPAP 13 (2/3)\\
+\midrule
+Lowest pressure (\si{\cmH}) & 9 & 5 & 13 & 8\\
+AHI (events/h) & 1.0 & 0.9 & 0.9 & 0.7\\
+Awake tidal volume (mL) & 482 & 456 & 484 & 456\\
+Awake PaCO\textsubscript{2} (mmHg) & 44.8 & 46.4 & 44.7 & 46.5\\
+Sleep PaCO\textsubscript{2} (mmHg) & 52.6 & 53.3 & 51.2 & 53.5\\
+T90 (\% of sleep) & 48 & 63 & 39 & 79\\
+\bottomrule
+\end{tabular}
+\end{center}
+KPAP controlled the airway at least as well as CPAP, which agrees with the trial (AHI within 0.5 events/h). However, the falling pressure during inspiration works against the patient's effort, so tidal volume was about 25~mL smaller and PaCO\textsubscript{2} about 2~mmHg higher. In this overlap patient, whose lungs already cause hypoxemia, the time spent below 90\% saturation increased. The KPAP trials enrolled patients with OSA, not COPD, so this result is a model prediction to be tested, not a published finding.

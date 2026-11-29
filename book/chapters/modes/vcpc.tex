@@ -1,3 +1,18 @@
 \paragraph{History of volume and pressure control.} The Engstr\"om ventilator of the mid-1950s was a volume ventilator, built for the Scandinavian polio epidemics, and volume control remained the standard ICU mode through the Bennett MA-1 era. Tidal volumes of 12--\SI{15}{\milli\liter\per\kilo\gram} were normal practice~\citep{kacmarek2016imv}. Pressure control reached the ICU with the Servo 900C in 1981. Its constant pressure and decelerating flow were expected to lower peak pressure and the risk of barotrauma, and it was quickly adopted for uncuffed tubes in infants~\citep{kacmarek2011hist}. The Servo 300 (1991) combined the two in pressure-regulated volume control (PRVC) and volume support. These are pressure-controlled breaths whose pressure is adjusted from breath to breath toward a set tidal volume, a dual targeting scheme.
 
 \paragraph{Controlled variable and where each fits.} Volume control fixes flow and volume, so airway pressure varies with compliance, resistance and effort. That makes it the natural mode for the passive patient with ARDS in whom tidal volume must be held to \SI{6}{\milli\liter\per\kilo\gram} of predicted body weight, and for measuring plateau pressure. Its weakness is the actively breathing patient: a strong effort meets a fixed flow, causing flow starvation (\cref{eq:modes-vcp}). Pressure control fixes pressure, so volume varies with mechanics and effort. It tolerates leak, which makes it the basis of noninvasive and home ventilation and of uncuffed pediatric ventilation, and it caps the pressure applied to the lung. But tidal volume rises unchecked when a strong patient pulls, and falls when compliance worsens. Neither mode has been shown better for outcome when tidal volume and pressure are matched; the gain in ARDS came from the lower tidal volume, not the mode~\citep{ards2000}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/vv_mode_VC.png}\\[2pt]
+\includegraphics[width=\textwidth]{figures/vv_mode_PC.png}
+\caption{VentiVerse monitor screenshots, healthy adult preset, PEEP 5~cmH$_2$O. Top: volume control, VT 450~mL, Ti 0.8~s, rate 8/min; the flow is constant (square) and the pressure rises through the breath. Bottom: pressure control 5~cmH$_2$O above PEEP, Ti 1.0~s, rate 6/min; the pressure is square and the flow decelerates. In both, the timed breaths (red) are mandatory and the patient-triggered breath (yellow) is assisted: patient-triggered and machine-cycled. Rows: airway pressure, flow (inspiration positive) and volume. The color of the pressure rise marks the trigger: red, machine-triggered (timed); yellow, patient-triggered.}
+\label{fig:modes-vv-vcpc}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/vv_mode_VC_starve.png}
+\caption{Flow starvation in volume control (VentiVerse, healthy adult preset). VT 380~mL over Ti 1.0~s gives a set flow of only 23~L/min. Every breath is assisted (yellow), and the patient's effort, which demands more flow than the set flow, pulls the airway pressure below PEEP during each inspiration (the scooped pressure trace). A pressure-targeted breath would instead have raised the flow to meet the demand.}
+\label{fig:modes-vv-vcstarve}
+\end{figure}
