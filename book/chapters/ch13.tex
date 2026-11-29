@@ -52,7 +52,7 @@ where PS is the pressure support (IPAP minus EPAP on bilevel devices). The rise 
 
 \section{Triggering and the backup rate}
 \label{sec:modes-trigger}
-A breath starts either at the onset of neural inspiration (a patient-triggered breath) or when the backup timer expires (a timed breath). The breath length is
+A breath starts either at the onset of neural inspiration (a patient-triggered breath) or when the backup timer expires (a machine-triggered, timed breath). Combined with the cycling rules below, this gives the breath types of \cref{sec:modes-breaths}. The breath length is
 \begin{equation}
 T = \min\bigl(t_{\mathrm{neural}},\;60/f_{\mathrm{backup}}\bigr),
 \label{eq:modes-T}
@@ -61,19 +61,19 @@ where $t_{\mathrm{neural}}$ is the time to the next neural onset from the oscill
 
 \section{Cycling}
 \label{sec:modes-cycle}
-Timed breaths and all breaths in pressure control and volume control end at the set inspiratory time $T_I$, limited to 90\% of the breath. Patient-triggered breaths in S/T, PSV and the volume-assured modes are flow-cycled. Support ends when, after at least \SI{0.25}{\second}, inspiratory flow falls below the inspired volume divided by \SI{3}{\second}:
+Timed breaths and all breaths in pressure control and volume control end at the set inspiratory time $T_I$, limited to 90\% of the breath: timed breaths are mandatory and patient-triggered breaths in these two modes are assisted. Patient-triggered breaths in S/T, PSV and the volume-assured modes are flow-cycled, and so are spontaneous. Support ends when, after at least \SI{0.25}{\second}, inspiratory flow falls below the inspired volume divided by \SI{3}{\second}:
 \begin{equation}
 \dot V(t) \le \frac{V(t) - V_{\mathrm{EE}}}{\SI{3}{\second}},\qquad t \ge \SI{0.25}{\second},
 \label{eq:modes-set}
 \end{equation}
-where $V_{\mathrm{EE}}$ is the end-expiratory volume. Unlike a fixed percentage of peak flow, this criterion scales with breath size. Patient effort is not stopped by cycling. If the effort is still present \SI{80}{\milli\second} after an early cycle and generates inspiratory flow above \SI{1.2}{\liter\per\minute}, the device triggers once more, which reproduces double triggering from premature cycling~\citep{thille2006}.
+where $V_{\mathrm{EE}}$ is the end-expiratory volume. Unlike a fixed percentage of peak flow, this criterion scales with breath size. Patient effort is not stopped by cycling. If the effort is still present \SI{80}{\milli\second} after an early cycle and generates inspiratory flow above \SI{1.2}{\liter\per\minute}, the device triggers once more, which reproduces double triggering from premature cycling~\citep{thille2006}. The fixed \SI{0.25}{\second} acts as a Ti min. VentiVerse has no adjustable Ti min or Ti max and no machine-triggered, patient-cycled breath of the AVAPS-AE type.
 
 \section{Pressure-targeted modes}
 \label{sec:modes-pressure}
 \begin{description}[leftmargin=*,style=nextline]
 \item[CPAP] \Cref{eq:modes-cmd} with PS $= 0$. The airway pressure stays at the set level, and its effects come from raising $\Paw$ above the upper-airway closing pressure (\cref{sec:mech-ua}) and above flow-limiting pressures in the lower airways.
-\item[PSV and S/T] Patient-triggered, pressure-targeted and flow-cycled breaths; S/T adds timed breaths at the backup rate, time-cycled at $T_I$.
-\item[Pressure control] All breaths, triggered or timed, are time-cycled at $T_I$.
+\item[PSV and S/T] PSV gives only spontaneous breaths: patient-triggered, pressure-targeted and flow-cycled. S/T is a mix of these spontaneous breaths and mandatory breaths, timed at the backup rate and time-cycled at $T_I$.
+\item[Pressure control] All breaths are time-cycled at $T_I$: timed breaths are mandatory and patient-triggered breaths are assisted. No breath is spontaneous.
 \item[HOT-HMV] S/T or pressure control with oxygen entrained at the mask and a room-air ventilator gas source~\citep{murphy2017}. The inspired oxygen fraction is estimated as
 \begin{equation}
 F_{I\mathrm{O_2}} = 0.21 + 0.79\,\frac{\dot Q_{\mathrm{O_2}}}{\dot Q_{\mathrm{O_2}} + \dot V_E + \bar Q_{\mathrm{leak}}},

@@ -2,37 +2,52 @@
 \label{sec:modes-classify}
 Each mode in this chapter is described under the same headings: its history, the variable it controls, how the VentiVerse algorithm implements it, the conditions it suits and those it does not, the main evidence, and recent innovations. The controlled variable is the one the device holds to its target within a breath, regardless of the patient's mechanics: pressure (pressure control, pressure support, CPAP), flow and therefore volume (volume control), or the patient's own effort (proportional assist, NAVA). Any variable the device does not control is decided by the patient's resistance, compliance and effort. A mode is then defined by three choices~\citep{chatburn2014}:
 \begin{itemize}[leftmargin=*,nosep]
-\item \emph{Breath sequence:} continuous mandatory ventilation (CMV, every breath mandatory), intermittent mandatory ventilation (IMV, mandatory breaths with spontaneous breaths between them) or continuous spontaneous ventilation (CSV, every breath patient-triggered and patient-cycled).
+\item \emph{Breath sequence:} continuous mandatory ventilation (CMV, every breath machine-cycled, either mandatory or assisted), intermittent mandatory ventilation (IMV, mandatory or assisted breaths with spontaneous breaths between them) or continuous spontaneous ventilation (CSV, every breath spontaneous). The breath types are defined in \cref{sec:modes-breaths}.
 \item \emph{Trigger and cycle:} whether the patient or the machine starts and ends each breath.
 \item \emph{Targeting scheme:} set-point (a fixed pressure or flow), dual (pressure-controlled with a volume target), servo (support proportional to effort), adaptive (the target is adjusted between breaths) or optimal (the device chooses the target).
 \end{itemize}
 
+\subsection{Breath types}
+\label{sec:modes-breaths}
+Every breath is classified by who starts it (the trigger) and who ends it (the cycle). This book uses three breath types:
+\begin{description}[leftmargin=*,nosep]
+\item[Mandatory] machine-triggered and machine-cycled. The breath starts on the backup timer and ends at the set inspiratory time or set volume.
+\item[Assisted] patient-triggered and machine-cycled. The patient starts the breath and the machine ends it at the set inspiratory time or volume, as in the patient-triggered breaths of pressure control and volume control.
+\item[Spontaneous] patient-triggered and patient-cycled. The patient starts the breath and the end of the patient's effort ends it, usually detected as inspiratory flow falling to a threshold. Spontaneous breaths may be unsupported (CPAP) or supported (pressure support).
+\end{description}
+Two exceptions do not fit these types:
+\begin{itemize}[leftmargin=*,nosep]
+\item \emph{Machine-triggered, patient-cycled breaths.} In Philips AVAPS-AE, the auto-backup rate delivers timed breaths that are machine-triggered. If the patient's own effort is inflating the lungs, these breaths are then cycled by the patient's flow, like a spontaneous breath.
+\item \emph{Time-limited spontaneous breaths.} Many recent home ventilators set a minimum and a maximum inspiratory time (Ti min and Ti max) for spontaneous breaths. The breath is patient-triggered and normally flow-cycled. Ti min prevents cycling before the set minimum, and Ti max ends the breath at the set maximum if the flow criterion has not been reached. A breath that reaches Ti max is patient-triggered and time-cycled.
+\end{itemize}
+Each mode is then described by its mix of breath types. For example, S/T is a mix of mandatory breaths (the timed backup breaths) and spontaneous breaths, and in many recent machines those spontaneous breaths are time-limited by Ti min and Ti max.
+
 \begin{table}[ht]
 \centering
-\caption{Modes and therapies in this part. CV, controlled variable; P, pressure; F, flow (volume). Modes marked $\ast$ are implemented in VentiVerse.}
+\caption{Modes and therapies in this part. CV, controlled variable; P, pressure; F, flow (volume). Breaths: M, mandatory; A, assisted; S, spontaneous. Modes marked $\ast$ are implemented in VentiVerse.}
 \label{tab:modes-class}
 \small
-\begin{tabularx}{\linewidth}{@{}l c l l X@{}}
+\begin{tabularx}{\linewidth}{@{}l c l c l X@{}}
 \toprule
-Mode & CV & Sequence & Introduced & Typical uses\\
+Mode & CV & Sequence & Breaths & Introduced & Typical uses\\
 \midrule
-CPAP$^\ast$ & P & CSV & 1971 (neonates), 1981 (OSA) & OSA, cardiogenic edema, neonatal RDS\\
-KPAP & P & CSV & 2024 & OSA, CPAP intolerance\\
-Volume control$^\ast$ & F & CMV/IMV & 1950s & passive ARDS, lung-protective control\\
-Pressure control$^\ast$ & P & CMV/IMV & 1981 & ARDS, leak, pediatrics, home NIV\\
-PRVC / volume support & P & CMV/CSV & 1991 & volume-assured invasive ventilation\\
-IMV / SIMV & F or P & IMV & 1971/1973 & historical weaning; rarely needed now\\
-MMV & F or P & IMV & 1977 & precursor of ASV\\
-Pressure support$^\ast$ & P & CSV & 1981 & weaning, spontaneous ventilation, NIV\\
-Bilevel S/T$^\ast$ & P & IMV & 1990 & hypercapnic COPD, NMD, OHS\\
-VAPS / iVAPS$^\ast$ & P & IMV & 2007 / 2010s & home NIV with changing load\\
-PAV & effort & CSV & 1992 & asynchrony, weaning\\
-NAVA & effort & CSV & 1999 & asynchrony, infants, NIV\\
-ASV & P & IMV & 1994 & closed-loop invasive ventilation\\
-APRV & P & IMV & 1987 & recruitment in ARDS (contested)\\
-High flow$^\ast$ & F & -- & 2000 (adults) & hypoxemic failure, post-extubation\\
-Mouthpiece ventilation & F or P & CSV/IMV & 1953 & daytime support in NMD\\
-HOT-HMV$^\ast$ & P & IMV & 2017 & hypercapnic COPD after admission\\
+CPAP$^\ast$ & P & CSV & S & 1971 (neonates), 1981 (OSA) & OSA, cardiogenic edema, neonatal RDS\\
+KPAP & P & CSV & S & 2024 & OSA, CPAP intolerance\\
+Volume control$^\ast$ & F & CMV/IMV & M, A & 1950s & passive ARDS, lung-protective control\\
+Pressure control$^\ast$ & P & CMV/IMV & M, A & 1981 & ARDS, leak, pediatrics, home NIV\\
+PRVC / volume support & P & CMV/CSV & M, A / S & 1991 & volume-assured invasive ventilation\\
+IMV / SIMV & F or P & IMV & M, A, S & 1971/1973 & historical weaning; rarely needed now\\
+MMV & F or P & IMV & M, S & 1977 & precursor of ASV\\
+Pressure support$^\ast$ & P & CSV & S & 1981 & weaning, spontaneous ventilation, NIV\\
+Bilevel S/T$^\ast$ & P & IMV & M, S & 1990 & hypercapnic COPD, NMD, OHS\\
+VAPS / iVAPS$^\ast$ & P & IMV & M, S & 2007 / 2010s & home NIV with changing load\\
+PAV & effort & CSV & S & 1992 & asynchrony, weaning\\
+NAVA & effort & CSV & S & 1999 & asynchrony, infants, NIV\\
+ASV & P & IMV & M, S & 1994 & closed-loop invasive ventilation\\
+APRV & P & IMV & M, S & 1987 & recruitment in ARDS (contested)\\
+High flow$^\ast$ & F & -- & -- & 2000 (adults) & hypoxemic failure, post-extubation\\
+Mouthpiece ventilation & F or P & CMV & A & 1953 & daytime support in NMD\\
+HOT-HMV$^\ast$ & P & IMV & M, S & 2017 & hypercapnic COPD after admission\\
 \bottomrule
 \end{tabularx}
 \end{table}
