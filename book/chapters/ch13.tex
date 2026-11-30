@@ -59,11 +59,19 @@ T = \min\bigl(t_{\mathrm{neural}},\;60/f_{\mathrm{backup}}\bigr),
 \end{equation}
 where $t_{\mathrm{neural}}$ is the time to the next neural onset from the oscillator of \cref{ch:ch08} and $f_{\mathrm{backup}}$ the backup rate (none in high-flow therapy and the neural mode). How a patient-triggered breath is detected is set by the trigger selector in S/T, PSV, VAPS and iVAPS; timed breaths and the time-cycled modes are not affected.
 \begin{description}[leftmargin=*,style=nextline]
-\item[PLL neural (default)] Support starts at the neural onset, with no trigger delay and no missed efforts. All calibrated disease presets use this setting.
+\item[PLL neural] Support starts at the neural onset, with no trigger delay and no missed efforts. The disease presets were calibrated with this setting; in 8-hour runs of four calibrated diseases, changing to Auto moved sleep PaCO\textsubscript{2} by at most \SI{0.5}{\mmHg}.
 \item[Flow trigger] Support starts when patient inspiratory flow reaches the flow trigger (0.5--\SI{9}{\liter\per\minute}, default 2) and the trigger delay (10--\SI{60}{\milli\second}, default 30) has passed. These breaths are flow-cycled at a set percentage of peak flow (\cref{sec:modes-cycle}).
-\item[Auto] Support starts when the volume inspired since the end of expiration exceeds \SI{6}{\milli\liter}, a volume trigger of the Auto-Trak type. Cycling follows \cref{eq:modes-set}.
+\item[Auto (default)] Support starts when the volume inspired since the end of expiration exceeds \SI{6}{\milli\liter}, a volume trigger of the Auto-Trak type. Cycling follows \cref{eq:modes-set}.
 \end{description}
-With the flow and auto triggers, an effort that never reaches the threshold receives no support. It is an ineffective effort, shown as MISSED TRIGGER and not counted as patient-triggered. The trigger is armed only after patient flow has gone negative, both after a cycle and at the start of the next effort, so that residual inspiratory flow cannot start a second breath. After a timed breath the neural oscillator is either reset or continues its phase, according to a user setting; the choice determines whether timed breaths entrain the patient's rhythm.
+With the flow and auto triggers, an effort that never reaches the threshold receives no support. It is an ineffective effort, shown as MISSED TRIGGER and not counted as patient-triggered. The trigger is armed only after patient flow has gone negative, both after a cycle and at the start of the next effort, so that residual inspiratory flow cannot start a second breath.
+
+\paragraph{Trigger algorithms.} Let $\dot V(t)$ be patient flow (positive inspiratory), $V(t)$ lung volume, $t_n$ the neural onset and $t_{\mathrm{arm}}$ the last sample at which $\dot V<0$. The trigger is armed, $a(t)=1$, from $t_{\mathrm{arm}}$ until support starts, and support starts at $t_{\mathrm{trig}}$:
+\begin{align}
+\text{PLL neural:}\quad & t_{\mathrm{trig}} = t_n, \label{eq:modes-trig-pll}\\
+\text{Flow:}\quad & t_{\mathrm{det}} = \min\{\,t \ge t_n : a(t)=1,\ \dot V(t) \ge \dot V_{\mathrm{trig}}\,\},\qquad t_{\mathrm{trig}} = t_{\mathrm{det}} + \tau_{\mathrm{d}}, \label{eq:modes-trig-flow}\\
+\text{Auto:}\quad & t_{\mathrm{trig}} = \min\{\,t \ge t_n : a(t)=1,\ V(t) - V(t_{\mathrm{arm}}) > \SI{6}{\milli\liter}\,\}, \label{eq:modes-trig-auto}
+\end{align}
+with $\dot V_{\mathrm{trig}} = 0.5$--\SI{9}{\liter\per\minute} and $\tau_{\mathrm{d}} = 10$--\SI{60}{\milli\second}. If flow goes negative again before $t_{\mathrm{trig}}$, detection restarts from the new $t_{\mathrm{arm}}$. If no $t_{\mathrm{trig}}$ exists before the breath ends, the effort is ineffective. After a cycle, one further trigger in the same effort is allowed with the same criterion once flow has gone negative, which gives a double trigger. With PLL the second trigger instead requires \SI{80}{\milli\second} after the cycle, patient flow of at least \SI{1.2}{\liter\per\minute} and $P_{\mathrm{mus}} < -0.25$~cmH$_2$O. Support then follows the pressure command of \cref{eq:modes-cmd} from $t_{\mathrm{trig}}$, so the trigger delay $t_{\mathrm{trig}} - t_n$ shortens the delivered inspiration and lowers P300 and P500 (\cref{sec:monitor-vent}). After a timed breath the neural oscillator is either reset or continues its phase, according to a user setting; the choice determines whether timed breaths entrain the patient's rhythm.
 
 \section{Cycling}
 \label{sec:modes-cycle}

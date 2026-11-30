@@ -6,7 +6,7 @@
 \end{authornote}
 
 \section{Asynchronies produced by the model}
-The model produces premature cycling with double triggering (\cref{sec:modes-cycle}), timed breaths that do or do not reset the patient's rhythm (\cref{sec:modes-trigger}), and flow starvation in volume control (\cref{sec:modes-vc}). Trigger delay, ineffective efforts and delayed cycling are not yet modeled~\citep{tobin2001,thille2006}.
+The model produces premature cycling with double triggering (\cref{sec:modes-cycle}), timed breaths that do or do not reset the patient's rhythm (\cref{sec:modes-trigger}), and flow starvation in volume control (\cref{sec:modes-vc}). With the flow and auto triggers (\cref{sec:modes-trigger}) it also produces trigger delay and ineffective efforts, and a low flow-cycle threshold produces delayed cycling~\citep{tobin2001,thille2006}. The ventilation metrics of \cref{sec:monitor-vent} report these events.
 
 \section{Reverse triggering}
 \label{sec:async-reverse}
@@ -18,4 +18,4 @@ P_{\mathrm{mus,ref}}(t)=-A_{\mathrm{ref}}\sin\!\left(\pi\frac{t-t_0-t_L}{T_{\mat
 A_{\mathrm{ref}}=\min\bigl(A_{\max},\,G_{\mathrm{ref}}\,\Delta V\bigr),
 \label{eq:async-reflex}
 \end{equation}
-for $0\le t-t_0-t_L<T_{\mathrm{ref}}$, where $t_0$ is the start of inflation, $\Delta V$ is the inflated volume in liters when the latency ends, $G_{\mathrm{ref}}$ is the reflex gain, $A_{\max}$ the maximal reflex pressure and $T_{\mathrm{ref}}$ the reflex duration. Defaults are $t_L=\SI{180}{\milli\second}$, $G_{\mathrm{ref}}=\SI{12}{\cmH\per\liter}$, $A_{\max}=\SI{6}{\cmH}$ and $T_{\mathrm{ref}}=\SI{0.8}{\second}$; these are class~A values. If the reflex effort meets the trigger criterion during expiration, a stacked breath follows. Sedation with paralysis sets $A_{\mathrm{ref}}=0$ (\cref{sec:ctl-prebotc}).
+for $0\le t-t_0-t_L<T_{\mathrm{ref}}$, where $t_0$ is the start of inflation, $\Delta V$ is the inflated volume in liters when the latency ends, $G_{\mathrm{ref}}$ is the reflex gain, $A_{\max}$ the maximal reflex pressure and $T_{\mathrm{ref}}$ the reflex duration. Defaults are $t_L=\SI{180}{\milli\second}$, $G_{\mathrm{ref}}=\SI{12}{\cmH\per\liter}$, $A_{\max}=\SI{6}{\cmH}$ and $T_{\mathrm{ref}}=\SI{0.8}{\second}$; these are class~A values. A Reverse triggering switch in the application turns the reflex on or off; it is on by default and off by default in the ALS presets. If the reflex effort meets the trigger criterion during expiration, a stacked breath follows. Sedation with paralysis sets $A_{\mathrm{ref}}=0$ (\cref{sec:ctl-prebotc}).
