@@ -57,7 +57,13 @@ A breath starts either at the onset of neural inspiration (a patient-triggered b
 T = \min\bigl(t_{\mathrm{neural}},\;60/f_{\mathrm{backup}}\bigr),
 \label{eq:modes-T}
 \end{equation}
-where $t_{\mathrm{neural}}$ is the time to the next neural onset from the oscillator of \cref{ch:ch08} and $f_{\mathrm{backup}}$ the backup rate (none in high-flow therapy and the neural mode). Triggering is ideal: support starts at the neural onset with no trigger delay or missed efforts. After a timed breath the neural oscillator is either reset or continues its phase, according to a user setting; the choice determines whether timed breaths entrain the patient's rhythm.
+where $t_{\mathrm{neural}}$ is the time to the next neural onset from the oscillator of \cref{ch:ch08} and $f_{\mathrm{backup}}$ the backup rate (none in high-flow therapy and the neural mode). How a patient-triggered breath is detected is set by the trigger selector in S/T, PSV, VAPS and iVAPS; timed breaths and the time-cycled modes are not affected.
+\begin{description}[leftmargin=*,style=nextline]
+\item[PLL neural (default)] Support starts at the neural onset, with no trigger delay and no missed efforts. All calibrated disease presets use this setting.
+\item[Flow trigger] Support starts when patient inspiratory flow reaches the flow trigger (0.5--\SI{9}{\liter\per\minute}, default 2) and the trigger delay (10--\SI{60}{\milli\second}, default 30) has passed. These breaths are flow-cycled at a set percentage of peak flow (\cref{sec:modes-cycle}).
+\item[Auto] Support starts when the volume inspired since the end of expiration exceeds \SI{6}{\milli\liter}, a volume trigger of the Auto-Trak type. Cycling follows \cref{eq:modes-set}.
+\end{description}
+With the flow and auto triggers, an effort that never reaches the threshold receives no support. It is an ineffective effort, shown as MISSED TRIGGER and not counted as patient-triggered. The trigger is armed only after patient flow has gone negative, both after a cycle and at the start of the next effort, so that residual inspiratory flow cannot start a second breath. After a timed breath the neural oscillator is either reset or continues its phase, according to a user setting; the choice determines whether timed breaths entrain the patient's rhythm.
 
 \section{Cycling}
 \label{sec:modes-cycle}
@@ -67,6 +73,13 @@ Timed breaths and all breaths in pressure control and volume control end at the 
 \label{eq:modes-set}
 \end{equation}
 where $V_{\mathrm{EE}}$ is the end-expiratory volume. Unlike a fixed percentage of peak flow, this criterion scales with breath size. Patient effort is not stopped by cycling. If the effort is still present \SI{80}{\milli\second} after an early cycle and generates inspiratory flow above \SI{1.2}{\liter\per\minute}, the device triggers once more, which reproduces double triggering from premature cycling~\citep{thille2006}. The fixed \SI{0.25}{\second} acts as a Ti min. VentiVerse has no adjustable Ti min or Ti max and no machine-triggered, patient-cycled breath of the AVAPS-AE type.
+
+With the flow trigger, the cycle criterion is a fixed fraction $c$ of peak flow instead of \cref{eq:modes-set}. Support ends once flow has passed its peak and fallen to
+\begin{equation}
+\dot V(t) \le c\,\dot V_{\mathrm{peak}},\qquad c = 0.1\text{--}0.9 \ (\text{default } 0.2),\quad t - t_{\mathrm{trig}} \ge \SI{0.25}{\second},
+\label{eq:modes-flowcycle}
+\end{equation}
+or after \SI{3}{\second} (or 90\% of the breath) at the latest, and the airway pressure falls to EPAP. A high $c$ cycles early and shortens the delivered $T_I$; a low $c$ prolongs it. A second trigger within the same effort is allowed once, and only after flow has gone negative.
 
 \section{Pressure-targeted modes}
 \label{sec:modes-pressure}
@@ -208,7 +221,10 @@ Symbol & Meaning & Default & Class \\
 $\tau_{\mathrm{rise}}$ & Pressurization time constant & 0.05--\SI{0.6}{\second} (setting) & R~\citep{prinianakis2004} \\
 $\tau_{\mathrm{fall}}$ & Depressurization time constant & \SI{0.15}{\second} & A \\
 -- & Flow-cycle criterion & $V/(\SI{3}{\second})$ after \SI{0.25}{\second} & A \\
--- & Retrigger threshold & \SI{1.2}{\liter\per\minute} after \SI{80}{\milli\second} & A \\
+-- & Retrigger threshold (PLL) & \SI{1.2}{\liter\per\minute} after \SI{80}{\milli\second} & A \\
+-- & Flow trigger / trigger delay & 0.5--\SI{9}{\liter\per\minute} (2) / 10--\SI{60}{\milli\second} (30) & S \\
+$c$ & Flow-cycle fraction of peak flow & 10--90\% (20\%) & S \\
+-- & Auto (volume) trigger & \SI{6}{\milli\liter} & A \\
 $s$ & VAPS adjustment speed & \SI{2.5}{\cmH\per\minute} & R~\citep{storre2006} \\
 -- & iVAPS gain and step limit & 0.5 \si{\cmH} per \si{\liter\per\minute}, $\pm2$ per breath & A \\
 $K_e$ & Nasopharyngeal resistance in high flow & 2.0 / 2.4 \si{\cmH\per(\liter\per\second)} & R~\citep{parke2009} \\

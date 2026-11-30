@@ -294,6 +294,31 @@ P$_{0.1}$ is the airway pressure 100~ms after the start of an inspiratory effort
 
 $\mathrm{RSBI} = f/V_T$, with $V_T$ in litres, is measured during one minute of unsupported breathing. Yang and Tobin found that a value above 105 breaths/min/L predicted failure of a weaning trial~\citep{yang1991}, and it became one of the most used weaning predictors, although guidelines caution that no single index decides extubation~\citep{macintyre2001}. Measured on pressure support it is lower than off support. VentiVerse computes it on every breath under the current support and colors the mean green up to 80 and red above 105.
 
+\section{Ventilation metrics}
+\label{sec:monitor-vent}
+The VENTILATION box beside Gas exchange summarizes triggering, pressurization and synchrony. PIP and PIF are taken from the last breath; the other values are averages or counts over the last 50 breaths.
+\begin{description}[leftmargin=*,style=nextline]
+\item[PIP and PIF] Peak airway pressure and peak patient inspiratory flow of the last breath.
+\item[Triggered] Patient-triggered breaths as a percentage of the last 50 breaths. Timed backup breaths and ineffective efforts are not counted.
+\item[Trigger delay] Time from the onset of neural inspiration to the start of pressure support, averaged over patient-triggered breaths. It is zero with the PLL neural trigger and includes the set delay with the flow trigger.
+\item[P300 / P500] Pressurization indices~\citep{prinianakis2004}: the area of airway pressure above PEEP during the first 300 and \SI{500}{\milli\second} from effort onset, as a percentage of an ideal square wave at the set pressure support,
+\begin{equation}
+P_{300} = 100\,\frac{\int_0^{\SI{0.3}{\second}} (\Paw - \mathrm{PEEP})\,dt}{PS \times \SI{0.3}{\second}},
+\label{eq:monitor-p300}
+\end{equation}
+and likewise for \SI{0.5}{\second}. A slow rise time or a long trigger delay lowers both.
+\item[PTP] Pressure--time product of the inspiratory muscles, $\int P_{\mathrm{mus}}\,dt$ per breath, converted to cmH$_2$O$\cdot$s/min.
+\item[I:E and Ti/Ttot] Delivered inspiratory time against expiratory time, and inspiratory time as a fraction of the whole breath (duty cycle).
+\item[Ti/Tneural] Mean delivered inspiratory time and the patient's neural inspiratory time on patient-triggered breaths. A delivered Ti shorter than the neural Ti means the ventilator cycled before the effort ended; a longer one means it cycled late.
+\item[Ineffective and double triggers] Efforts that did not trigger the ventilator (flow and auto triggers only), as a percentage of breaths, and the number of efforts that triggered two cycles.
+\item[Asynchrony index] Following Thille~\citep{thille2006},
+\begin{equation}
+\mathrm{AI} = 100\,\frac{N_{\mathrm{ineffective}} + N_{\mathrm{double}}}{N_{\mathrm{cycles}} + N_{\mathrm{ineffective}}},
+\label{eq:monitor-ai}
+\end{equation}
+shown in orange at 10\% or more, the level Thille associated with a longer duration of ventilation. Auto-triggering from leak or cardiac oscillations is not simulated, so it does not enter the index.
+\end{description}
+
 \section{Oxygenation}
 
 \subsection{Pulse oximetry}
