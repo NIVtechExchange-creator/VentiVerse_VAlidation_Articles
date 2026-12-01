@@ -1,4 +1,4 @@
-\begin{thebibliography}{341}
+\begin{thebibliography}{351}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -405,14 +405,11 @@ J.~Duffin, R.~M. Mohan, P.~Vasiliou, R.~Stephenson, and S.~Mahamed.
 \newblock \emph{Respiration Physiology}, 120\penalty0 (1):\penalty0 13--26,
   2000.
 
-\bibitem[Smith et~al.(2006)Smith, Rodman, Chenuel, Henderson, and
-  Dempsey]{smith2006}
-C.~A. Smith, J.~R. Rodman, B.~J.~A. Chenuel, K.~S. Henderson, and J.~A.
-  Dempsey.
-\newblock Response time and sensitivity of the ventilatory response to {CO$_2$}
-  in unanesthetized intact dogs: central vs. peripheral chemoreceptors.
-\newblock \emph{Journal of Applied Physiology}, 100\penalty0 (1):\penalty0
-  13--19, 2006.
+\bibitem[PG et~al.(2019)PG, RL, GMPR, and et~al]{guyenet2019}
+Guyenet PG, Stornetta RL, Souza GMPR, and et~al.
+\newblock The retrotrapezoid nucleus: central chemoreceptor and regulator of
+  breathing automaticity, 2019.
+\newblock Trends Neurosci. 2019;42(11):807--824.
 
 \bibitem[Lloyd et~al.(1958)Lloyd, Jukes, and Cunningham]{lloyd1958}
 B.~B. Lloyd, M.~G.~M. Jukes, and D.~J.~C. Cunningham.
@@ -420,6 +417,11 @@ B.~B. Lloyd, M.~G.~M. Jukes, and D.~J.~C. Cunningham.
   response to carbon dioxide in man.
 \newblock \emph{Quarterly Journal of Experimental Physiology}, 43\penalty0
   (2):\penalty0 214--227, 1958.
+
+\bibitem[M and H(1952)]{nielsen1952}
+Nielsen M and Smith H.
+\newblock Studies on the regulation of respiration in acute hypoxia, 1952.
+\newblock Acta Physiol Scand. 1952;24(4):293--313.
 
 \bibitem[Skatrud and Dempsey(1983)]{skatrud1983}
 J.~B. Skatrud and J.~A. Dempsey.
@@ -434,6 +436,33 @@ M.~J. Tobin, T.~S. Chadha, G.~Jenouri, S.~J. Birch, H.~B. Gazeroglu, and M.~A.
   Sackner.
 \newblock Breathing patterns. 2. {Diseased} subjects.
 \newblock \emph{Chest}, 84\penalty0 (3):\penalty0 286--294, 1983.
+
+\bibitem[Smith et~al.(2006)Smith, Rodman, Chenuel, Henderson, and
+  Dempsey]{smith2006}
+C.~A. Smith, J.~R. Rodman, B.~J.~A. Chenuel, K.~S. Henderson, and J.~A.
+  Dempsey.
+\newblock Response time and sensitivity of the ventilatory response to {CO$_2$}
+  in unanesthetized intact dogs: central vs. peripheral chemoreceptors.
+\newblock \emph{Journal of Applied Physiology}, 100\penalty0 (1):\penalty0
+  13--19, 2006.
+
+\bibitem[Severinghaus(1979)]{severinghaus1979}
+J.~W. Severinghaus.
+\newblock Simple, accurate equations for human blood {O$_2$} dissociation
+  computations.
+\newblock \emph{Journal of Applied Physiology}, 46\penalty0 (3):\penalty0
+  599--602, 1979.
+
+\bibitem[DJC(1967)]{read1967}
+Read DJC.
+\newblock A clinical method for assessing the ventilatory response to carbon
+  dioxide, 1967.
+\newblock Australas Ann Med. 1967;16(1):20--32.
+
+\bibitem[J(2011)]{duffin2011}
+Duffin J.
+\newblock Measuring the respiratory chemoreflexes in humans, 2011.
+\newblock Respir Physiol Neurobiol. 2011;177(2):71--79.
 
 \bibitem[Yang and Tobin(1991)]{yang1991}
 K.~L. Yang and M.~J. Tobin.
@@ -451,17 +480,6 @@ P.~Dejours.
 Brackett NC, Wingo CF, Muren O, and Solano JT.
 \newblock Acid-base response to chronic hypercapnia in man.
 \newblock \emph{N Engl J Med}, 280:\penalty0 124--130, 1969.
-
-\bibitem[DJC(1967)]{read1967}
-Read DJC.
-\newblock A clinical method for assessing the ventilatory response to carbon
-  dioxide, 1967.
-\newblock Australas Ann Med. 1967;16(1):20--32.
-
-\bibitem[J(2011)]{duffin2011}
-Duffin J.
-\newblock Measuring the respiratory chemoreflexes in humans, 2011.
-\newblock Respir Physiol Neurobiol. 2011;177(2):71--79.
 
 \bibitem[DC and JS(1967)]{flenley1967}
 Flenley DC and Millar JS.
@@ -485,6 +503,54 @@ Lopata M and Onal E.
 Piper AJ and Grunstein RR.
 \newblock Obesity hypoventilation syndrome: mechanisms and management, 2011.
 \newblock Am J Respir Crit Care Med. 2011;183(3):292--298.
+
+\bibitem[S et~al.(2007)S, L, G, and et~al]{redolfi2007}
+Redolfi S, Corda L, La~Piana G, and et~al.
+\newblock Long-term non-invasive ventilation increases chemosensitivity and
+  leptin in obesity-hypoventilation syndrome, 2007.
+\newblock Respir Med. 2007;101(6):1191--1195.
+
+\bibitem[ME et~al.(2017)ME, AJ, B, and et~al]{howard2017}
+Howard ME, Piper AJ, Stevens B, and et~al.
+\newblock A randomised controlled trial of cpap versus non-invasive ventilation
+  for initial treatment of obesity hypoventilation syndrome, 2017.
+\newblock Thorax. 2017;72(5):437--444.
+
+\bibitem[CW et~al.(1975)CW, FD, DJ, and et~al]{zwillich1975}
+Zwillich CW, Sutton FD, Pierson DJ, and et~al.
+\newblock Decreased hypoxic ventilatory drive in the obesity-hypoventilation
+  syndrome, 1975.
+\newblock Am J Med. 1975;59(3):343--348.
+
+\bibitem[S(1999)]{javaheri1999}
+Javaheri S.
+\newblock A mechanism of central sleep apnea in patients with heart failure,
+  1999.
+\newblock N Engl J Med. 1999;341(13):949--954.
+
+\bibitem[A et~al.(2008{\natexlab{a}})A, M, R, and et~al]{giannoni2008}
+Giannoni A, Emdin M, Poletti R, and et~al.
+\newblock Clinical significance of chemosensitivity in chronic heart failure:
+  influence on neurohormonal derangement, cheyne--stokes respiration and
+  arrhythmias, 2008{\natexlab{a}}.
+\newblock Clin Sci (Lond). 2008;114(7):489--497.
+
+\bibitem[MJ et~al.(1996)MJ, A, R, and et~al]{hall1996}
+Hall MJ, Xie A, Rutherford R, and et~al.
+\newblock Cycle length of periodic breathing in patients with and without heart
+  failure, 1996.
+\newblock Am J Respir Crit Care Med. 1996;154(2 Pt 1):376--381.
+
+\bibitem[H et~al.(2001)H, J, YM, and M]{teschler2001}
+Teschler H, Döhring J, Wang YM, and Berthon-Jones M.
+\newblock Adaptive pressure support servo-ventilation: a novel treatment for
+  cheyne--stokes respiration in heart failure, 2001.
+\newblock Am J Respir Crit Care Med. 2001;164(4):614--619.
+
+\bibitem[S et~al.(2009)S, J, and E]{javaheri2009}
+Javaheri S, Smith J, and Chung E.
+\newblock The prevalence and natural history of complex sleep apnea, 2009.
+\newblock J Clin Sleep Med. 2009;5(3):205--211.
 
 \bibitem[M and E(2000)]{ursino2000}
 Ursino M and Magosso E.
@@ -522,13 +588,6 @@ F.~J.~W. Roughton and R.~E. Forster.
   determining rate of exchange of gases in the human lung.
 \newblock \emph{Journal of Applied Physiology}, 11\penalty0 (2):\penalty0
   290--302, 1957.
-
-\bibitem[Severinghaus(1979)]{severinghaus1979}
-J.~W. Severinghaus.
-\newblock Simple, accurate equations for human blood {O$_2$} dissociation
-  computations.
-\newblock \emph{Journal of Applied Physiology}, 46\penalty0 (3):\penalty0
-  599--602, 1979.
 
 \bibitem[Ellis(1989)]{ellis1989}
 R.~K. Ellis.
@@ -918,11 +977,11 @@ Gattinoni L and Pesenti A.
 \newblock The concept of "baby lung", 2005{\natexlab{b}}.
 \newblock Intensive Care Med. 2005;31(6):776--784.
 
-\bibitem[A et~al.(2008)A, J-CM, B, and et~al]{mercat2008}
+\bibitem[A et~al.(2008{\natexlab{b}})A, J-CM, B, and et~al]{mercat2008}
 Mercat A, Richard J-CM, Vielle B, and et~al.
 \newblock Positive end-expiratory pressure setting in adults with acute lung
   injury and acute respiratory distress syndrome: a randomized controlled trial
-  (express study), 2008.
+  (express study), 2008{\natexlab{b}}.
 \newblock JAMA. 2008;299(6):646--655.
 
 \bibitem[JF et~al.(2019)JF, B, I, and et~al]{masa2019}
