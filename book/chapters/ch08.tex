@@ -196,7 +196,7 @@ Cycle length, untreated & 61.2~s & 59.0 $\pm$ 4.9~s~\citep{hall1996} & --\\\bott
 
 \paragraph{Treatment-emergent central apnea.} The preset combines the delays of the heart-failure preset with a lower gain ($d_g = 3$) and a collapsible upper airway (critical pressure $-5$~cmH\textsubscript{2}O). The gain was chosen from a grid so that untreated events were predominantly obstructive and central events persisted on CPAP, the definition used by Javaheri et al.~\citep{javaheri2009}. In an 8-h run the untreated AHI is 32.9/h with a central index of 8.7/h; on CPAP 10 the AHI is 12.8/h, of which 10.1/h are central. ASV and S/T capture remove the events. In Javaheri's series the condition resolved within weeks of CPAP in most patients; the model has no adaptation on that time scale.
 
-\paragraph{Other phenotypes.} The central hypoventilation phenotypes reduce both gains because the defect is in chemosensitivity itself. Neuromuscular phenotypes keep normal chemosensitivity because their hypoventilation is mechanical; myasthenic crisis is an exception at $d_g = f_g = 0.6$, chosen to reproduce published blood gases. The primary central sleep apnea, central nervous system Cheyne--Stokes and preterm periodic-breathing presets use $d_g = 1.8$--2.2 with default timing; they have not been recalibrated against published case data. \Cref{tab:ctl-gain} lists the values in the code.
+\paragraph{Other phenotypes.} The central hypoventilation phenotypes reduce both gains because the defect is in chemosensitivity itself. Neuromuscular phenotypes keep normal chemosensitivity because their hypoventilation is mechanical; myasthenic crisis is an exception at $d_g = f_g = 0.6$, chosen to reproduce published blood gases. The central nervous system Cheyne--Stokes and preterm periodic-breathing presets use $d_g = 1.8$--2.2 with default timing; they have not been recalibrated against published case data. \Cref{tab:ctl-gain} lists the values in the code.
 
 \begin{table}[htbp]\centering\small
 \caption{Chemoreflex gain multipliers by phenotype in the code, the resulting gains from \cref{eq:ctl-gain}, and other controller overrides.}
@@ -219,7 +219,6 @@ Cheyne--Stokes (heart failure, stroke) & 10 & 2.50 & 2.2 & 0.40 & $f_p$ 0.75; $T
 Treatment-emergent central apnea & 3.0 & 0.75 & 2.2 & 0.40 & as above; upper-airway $P_{\mathrm{crit}}$ $-5$\\
 Cheyne--Stokes (CNS tumor / AVM), child & 2.2 & 0.55 & 2.2 & 0.40 & --\\
 Cheyne--Stokes (immature CNS), preterm & 2.0 & 0.50 & 2.0 & 0.36 & --\\
-Primary central sleep apnea & 2.0 & 0.50 & 2.0 & 0.36 & --\\
 Periodic breathing (ex-preterm) & 1.8 & 0.45 & 1.8 & 0.32 & --\\
 Opioid-induced central apnea; brainstem malformation & 0.30 & 0.075 & 0.30 & 0.054 & --\\
 Rett syndrome & 0.50 & 0.125 & 0.50 & 0.090 & --\\
