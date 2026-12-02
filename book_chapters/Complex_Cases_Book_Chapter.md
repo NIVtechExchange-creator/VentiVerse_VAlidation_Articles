@@ -6,7 +6,7 @@
 
 - A complex case is a built-in preset whose mechanics or control of breathing are changed so that the usual ventilator settings do not reach the clinical goal. The user has to find the setting that works, and the simulator judges the result only by the physiology: PaCO₂, pH, oxygenation, pressures and event indices.
 - Nine presets are in the Complex category: three Cheyne–Stokes presets (adult, child, preterm), treatment-emergent central apnea (TECSA), bronchopleural fistula (BPF), obese ARDS, severe metabolic acidosis, ARDS in pregnancy and infant abdominal compartment syndrome.
-- Every case is built from ordinary ventilator settings. Therapies that need other equipment (added dead space, CO₂ gas, independent lung ventilation, ECMO, endobronchial valves, surgical decompression) are described but not simulated.
+- Every case is built from ordinary ventilator settings. Therapies that need other equipment (added dead space, CO₂ gas, independent lung ventilation, ECMO, endobronchial valves, surgical decompression, native-lung volume reduction) are described but not simulated.
 - Each case is compared with a published case or series. The simulator reaches the published conclusion in every case, and the numbers that do not match are reported, not tuned away.
 - Both adaptive servo-ventilation (ASV) controllers are generic. They are built on assumptions from published descriptions and are not the ResMed or Philips algorithms.
 
@@ -39,6 +39,7 @@ Each complex preset is an ordinary VentiVerse phenotype (mechanics, gas exchange
 | Pleural-pressure offset | Raises pleural and esophageal pressure; moves the recruitment thresholds by the same amount; shows P<sub>L,ee</sub> and P<sub>L,ei</sub> | `pplOff` | Obese ARDS, infant ACS |
 | Acid–base drive | Low bicarbonate, renal compensation off, higher pH gain | `hco3, phgain, renalOff` | Metabolic acidosis |
 | Pregnancy physiology | Female, higher VO₂, HCO₃⁻ 20 mmol/L, stiff chest wall, lower FRC | `sex, vo2, hco3, Ccw, frcP` | Pregnancy ARDS |
+| Two lungs | Slow compartment = native lung (compliance share above 50%), per-lung perfusion, graft compression by native trapped gas (assumption) | `sfMax, sltQn, sltKc` | Single-lung transplant |
 
 ### 2.1 Success is judged on physiology
 
@@ -53,6 +54,10 @@ Sleep cases were run for 8 h (2 h awake, then 6 h of sleep). Events were scored 
 ### 3.1 The clinical problem
 
 Cheyne–Stokes respiration (CSR) is a crescendo–decrescendo pattern of breathing alternating with central apnea. In heart failure it comes from a high loop gain: the ventilatory response to CO₂ is about twice normal (5.1 ± 3.1 against 2.1 ± 1.0 L/min/mmHg in Javaheri 1999, n = 20), PaCO₂ sits close to the apneic threshold, and the long lung-to-chemoreceptor circulation time delays the feedback [1,2]. The cycle is long: 59.0 ± 4.9 s in heart failure, with a lung-to-ear circulation time of 24.3 ± 2.0 s [3]. Because the instability is in the controller, treatments aimed at the airway help only partly. In Teschler 2001 (n = 14), AHI was 44.5/h untreated, 28.2/h on oxygen, 26.8/h on CPAP, 14.8/h on bilevel and 6.3/h on ASV [4]. ASV is contraindicated in heart failure with reduced ejection fraction (LVEF ≤ 45%) after SERVE-HF, where it controlled events (AHI 6.6/h at 12 months) but raised all-cause mortality (hazard ratio 1.28, 95% CI 1.06–1.55) [5].
+
+![Plate 1](fig_cc/cc_csr_plate.png)
+
+*Plate 1. Cheyne–Stokes respiration as a high-loop-gain oscillation: a high CO₂ sensitivity and a slow lung-to-chemoreceptor circulation make ventilation overshoot (A, B); ASV support opposes the patient's swings (C). Traces are schematic, not VentiVerse runs or clinical recordings. AI-generated educational schematic, not a clinical image.*
 
 ### 3.2 How the preset is built
 
@@ -112,6 +117,10 @@ Untreated events are mostly obstructive, and on CPAP most remaining events are c
 
 A bronchopleural fistula (BPF) connects the airways to the pleural space. Gas that enters the fistula leaves through the chest drain, so part of each breath never takes part in gas exchange, and the leak grows with airway pressure and chest-drain suction. The concise review by Grotberg et al. (2021) found the same themes across case reports: lower peak inspiratory pressure, lower tidal volume, lower PEEP, shorter inspiratory time and lower rate, while limiting negative intrapleural pressure, reduce flow across the fistula. Lung isolation, independent lung ventilation (ILV), ECMO and endobronchial valves are reserved for refractory cases [12,13].
 
+![Plate 2](fig_cc/cc_bpf_plate.png)
+
+*Plate 2. Bronchopleural fistula: gas leaves the airway through the fistula into the pleural space and out through the chest drain, bubbling through the water seal of a three-chamber drainage unit with regulated suction. AI-generated educational schematic, not a clinical image.*
+
 ### 5.2 How the preset is built
 
 The preset "Bronchopleural fistula (ARDS, chest drain)" is the moderate ARDS phenotype with a fistula on the alveolar compartment. Flow through the fistula is
@@ -141,6 +150,10 @@ With ARDS-style settings, 35% of each breath leaves through the fistula and PaCO
 ### 6.1 The clinical problem
 
 Obesity raises pleural pressure, so a PEEP that is adequate in a lean patient leaves the dependent lung collapsed. In Fumagalli 2019 (n = 14, obese ARDS), PEEP set by the ARDSNet table (13 ± 1 cmH₂O) left the end-expiratory transpulmonary pressure negative (−5 ± 5 cmH₂O); after a recruitment maneuver, PEEP titrated to the best compliance was 21 ± 4 cmH₂O and P/F rose from 194 ± 111 to 329 ± 82 [14]. De Santis Santiago 2021 (n = 21, BMI 57 ± 12 kg/m²) found the best PEEP after recruitment to be 8 cmH₂O (95% CI 7–10) above the ARDSNet table, with better oxygenation and no hemodynamic impairment [15]. A lung rescue team using this approach was associated with lower 28-day mortality (16% against 31%) [16]. In a published case, a 31-year-old man with refractory hypoxemia improved after recruitment and decremental PEEP and was extubated from a PEEP of 22 cmH₂O [17].
+
+![Plate 3](fig_cc/cc_obese_plate.png)
+
+*Plate 3. Esophageal pressure as a surrogate of pleural pressure in obese ARDS. The pressures drawn are those of the preset at PEEP 22 (Table 5): transpulmonary pressure +2.6 cmH₂O at end-expiration and +13.3 cmH₂O at end-inspiration. Time axis not to scale. AI-generated educational schematic, not a clinical image.*
 
 ### 6.2 How the preset is built
 
@@ -223,6 +236,10 @@ The usual ARDS settings leave the patient with a PaCO₂ of 51–66 mmHg and a p
 
 Intra-abdominal hypertension pushes the diaphragm into the chest, stiffens the chest wall and raises pleural pressure. In the case reported by Fu and Luo (2024), an infant with abdominal compartment syndrome (ACS) could not be ventilated after induction and intubation, any ventilator management was ineffective, and ventilation resumed only after emergency abdominal decompression. The authors conclude that decompression is the primary treatment [23].
 
+![Plate 4](fig_cc/cc_acs_plate.png)
+
+*Plate 4. Infant abdominal compartment syndrome before (A) and after (B) decompressive laparotomy. The surgery is not simulated; the simulator represents decompression by restoring the chest-wall compliance to normal (Section 9.2). AI-generated educational schematic, not a clinical image.*
+
 ### 9.2 How the preset is built
 
 "Abdominal compartment syndrome (infant)" (Infant category) is a 7-kg, 6-month-old infant with chest-wall compliance 12% of normal, a pleural-pressure offset of 5 cmH₂O, a shunt fraction of 0.30 and pressure-dependent recruitment. Decompression is represented by restoring the chest-wall compliance to normal.
@@ -241,24 +258,72 @@ Intra-abdominal hypertension pushes the diaphragm into the chest, stiffens the c
 
 With a typical infant pressure limit the tidal volume is about 6 mL/kg and the infant becomes severely hypercapnic (PaCO₂ 80 mmHg). Adequate ventilation needs a peak pressure of about 30 cmH₂O, and the end-inspiratory transpulmonary pressure shows that this pressure is spent on the chest wall, not the lung. When the abdomen is decompressed the same low settings deliver 71 mL (10 mL/kg) and PaCO₂ falls to 25 mmHg, so pressure must be lowered at once. **Where the model fails:** the model never reaches the complete ventilation failure of the published case, oxygenation stays good (PaO₂ about 190–220 mmHg), recruitment is keyed to airway pressure so decompression lowers the recruited fraction, and the effect of intra-abdominal pressure on venous return is not modeled. The case shows why the pressures must be high and why they must come down after decompression; it does not show that decompression is the only treatment.
 
-## 10. Cases described but not built
+## 10. Early single-lung transplant for emphysema
+
+### 10.1 The clinical problem
+
+![Plate 5](fig_slt/slt_plate1.png)
+
+*Plate 5. Single-lung transplant for emphysema: the early stable state (left) and progressive native-lung hyperinflation with graft compression and mediastinal shift (right). AI-generated educational schematic, not a clinical image.*
+
+After single-lung transplantation for emphysema the two lungs share one airway and one ventilator but have opposite mechanics. The native lung is highly compliant and empties slowly; the graft is normal or stiff and receives most of the pulmonary blood flow, 83 ± 8% at rest in stable recipients [28]. Positive pressure goes preferentially to the native lung, which traps gas, shifts the mediastinum and compresses the graft. Acute native-lung hyperinflation was seen radiographically in 16 of 51 recipients, symptomatic in 8 and severe in 2; most were managed with reduced minute ventilation, early extubation and pressors [27]. A review puts the incidence at 15–30% and recommends a tidal volume of 4–6 mL/kg, a low rate, a long expiratory time and little or no external PEEP [29]. In 13 of 132 recipients who needed differential lung ventilation for severe hyperinflation, PaO₂ was 8.23 kPa (61.7 mmHg) before and 16.6 kPa (124.5 mmHg) one hour after; the estimated native-to-graft dynamic compliance ratio was 2.69 [26]. When the graft itself fails, independent lung ventilation with high PEEP on the graft and low PEEP on the native lung has been used [30, 31].
+
+### 10.2 How the preset is built
+
+![Plate 6](fig_slt/slt_plate2.png)
+
+*Plate 6. Imaging appearance of native-lung hyperinflation: chest radiograph, coronal and axial CT. Synthetic images, not patient scans. AI-generated educational schematic, not a clinical image.*
+
+"Single-lung transplant, emphysema (early post-op native hyperinflation)" (Adult, Complex cases) is a 58-year-old, 65-kg patient. Three preset-only fields turn the existing fast and slow lung compartments into two lungs:
+
+- **`sfMax` 0.80, slow fraction 0.73:** the slow compartment is the native lung and holds 73% of respiratory compliance, the share implied by Mitchell's ratio of 2.69 [26]. Its time constant is 3 times the graft's. Other presets keep the usual 50% cap.
+- **`sltQn` 0.20:** the native lung receives 20% of pulmonary blood flow. Each breath, the native lung's share of tidal ventilation is computed; the lung whose ventilation share is below its perfusion share becomes the low-V/Q unit, with a V/Q ratio set by that mismatch.
+- **`sltKc` 4 (assumption):** gas trapped in the native lung compresses the graft. Added shunt is 4 × the native trapped volume in litres (4% per 100 mL, capped at 40%). No study gives this relationship; its size was fitted to Mitchell's PaO₂ of 62 mmHg at FiO₂ 0.50, an FiO₂ the paper does not report.
+
+The tidal split between the lungs is uncertain: Mitchell's compliance ratio implies that the native lung takes about 73% of each breath, whereas branch values with a slowly filling native lung give it only 30–46%; the preset gives it 56%. Native auto-PEEP reaches the circulation only through the existing heart–lung coupling (mean airway pressure lowers cardiac output). The mediastinal shift itself is not modelled.
+
+### 10.3 What the simulator shows
+
+*Table 9. Early single-lung transplant, intubated and sedated, FiO₂ 0.50, 4-min runs.*
+
+| Settings | Native trapped volume (mL) | PaCO₂ (mmHg) | PaO₂ (mmHg) | Cardiac output (L/min) |
+|---|---|---|---|---|
+| VC 520 mL (8 mL/kg), RR 16, PEEP 5 | 82 | 37 | 64 | 4.2 |
+| VC 520 mL, RR 16, PEEP 10 | 82 | 37 | 60 | 3.6 |
+| VC 330 mL (5 mL/kg), RR 16, PEEP 5 | 52 | 48 | 90 | 4.2 |
+| VC 520 mL, RR 10, PEEP 5 | 18 | 43 | 128 | 4.2 |
+| VC 330 mL, RR 10, PEEP 0 | 21 | 50 | 130 | 5.0 |
+| PC 14 above PEEP 8, RR 16 (VT 737 mL) | 114 | 29 | 48 | 3.9 |
+
+![Plate 7](fig_slt/slt_plate3.png)
+
+*Plate 7. Differential mechanics: the graft fills and empties quickly; the native emphysematous lung has low recoil, expiratory flow limitation and air trapping. AI-generated educational schematic, not a clinical image.*
+
+Standard settings reproduce the severe hypoxemia of Mitchell's patients (PaO₂ 64 against 62 mmHg; fitted). A lower rate with a longer expiratory time is the strongest lever: trapped volume falls from 82 to 18 mL and PaO₂ rises to 128 mmHg, close to the 124.5 mmHg Mitchell reported after differential ventilation (not fitted, and a different intervention). Raising PEEP to 10 lowers both PaO₂ and cardiac output, as the review warns [29]. The low-rate, low-volume strategy costs a PaCO₂ of about 50 mmHg, the permissive hypercapnia of Weill's series [27]. **Where the model fails:** the graft-compression term is an assumption fitted to one number; the mediastinal shift and the hemodynamic collapse of severe cases are not produced; with Ueno's pre-ILV settings (PC 14, PEEP 8) PaCO₂ is 29 mmHg against 70 mmHg in her patient, whose rejected graft is not modelled [30]; and independent lung ventilation, the rescue in the published cases, is not simulated.
+
+## 11. Cases described but not built
 
 These therapies need equipment or a second circuit that the simulator does not have.
 
+![Plate 8](fig_slt/slt_plate4.png)
+
+*Plate 8. Native-lung volume reduction for persistent hyperinflation: graft compression and mediastinal shift (A), resection or bronchoscopic exclusion of the most hyperinflated native lung (B) and re-expansion of the graft (C). Volume reduction is described but not simulated (Section 11). AI-generated educational schematic, not a clinical image.*
+
 - **ECMO, when mechanical ventilation fails.** In EOLIA (n = 249, very severe ARDS), 60-day mortality was 35% with early venovenous ECMO and 46% with conventional management (relative risk 0.76, 95% CI 0.55–1.04); 28% of the control group crossed over to ECMO, and 57% of them died [24]. It is the escalation step for the obese ARDS and pregnancy ARDS presets when recruitment and PEEP fail. ECMO was also used in the H1N1 pregnancy case [22].
-- **Independent lung ventilation** for BPF or strongly asymmetric lung disease, through a double-lumen tube and two ventilators [13].
+- **Independent lung ventilation** for BPF or strongly asymmetric lung disease, including the single-lung transplant case of Section 10, through a double-lumen tube and two ventilators [13, 26, 30, 31].
 - **Endobronchial valves or occlusion devices** for a persistent fistula [12].
 - **Added dead space, CO₂ gas or permissive rebreathing** for Cheyne–Stokes respiration and TECSA.
 - **Surgical decompression** for abdominal compartment syndrome [23].
 - **Renal replacement therapy and bicarbonate** for severe metabolic acidosis [19].
+- **Native-lung volume reduction** (surgical or bronchoscopic) for persistent hyperinflation after single-lung transplantation; six of twelve patients with hyperinflation in one series needed surgery [32].
 
 Status asthmaticus with dynamic hyperinflation and hypotension, where the solution is a low rate and a long expiratory time [25], already has its own preset in the obstructive group and is not repeated here.
 
-## 11. Discussion
+## 12. Discussion
 
-Every complex preset reaches the conclusion of its published case: ASV or ventilator capture stabilizes Cheyne–Stokes respiration where oxygen and CPAP do not; CPAP exposes central apnea in a high-loop-gain OSA patient; low pressure and no suction reduce a fistula leak; obese ARDS needs a PEEP set by transpulmonary pressure, not by the plateau limit; a ventilated patient with severe metabolic acidosis needs the minute ventilation he had before intubation; a pregnant patient needs a lower PaCO₂ target and higher oxygenation; and an infant with ACS needs high pressures that must be reduced after decompression.
+Every complex preset reaches the conclusion of its published case: ASV or ventilator capture stabilizes Cheyne–Stokes respiration where oxygen and CPAP do not; CPAP exposes central apnea in a high-loop-gain OSA patient; low pressure and no suction reduce a fistula leak; obese ARDS needs a PEEP set by transpulmonary pressure, not by the plateau limit; a ventilated patient with severe metabolic acidosis needs the minute ventilation he had before intubation; a pregnant patient needs a lower PaCO₂ target and higher oxygenation; an infant with ACS needs high pressures that must be reduced after decompression; and a single-lung transplant recipient with a hyperinflated native lung needs a low rate and a long expiratory time rather than more PEEP.
 
-The quantitative fit is weaker. The model overstates ASV and understates CPAP in Cheyne–Stokes, lacks the weeks-scale resolution of TECSA, understates the oxygenation gain of recruitment in obesity, understates the hypercapnia of salicylate patients after intubation and does not produce complete ventilation failure in ACS. Most of these mismatches come from mechanisms the model does not have: heart–lung interaction, cardiac filling pressure and circulation time, slow adaptation of the controller, drug kinetics, the circulation's response to pH and a fetal compartment. They are listed with the other limitations of the model in the next chapter.
+The quantitative fit is weaker. The model overstates ASV and understates CPAP in Cheyne–Stokes, lacks the weeks-scale resolution of TECSA, understates the oxygenation gain of recruitment in obesity, understates the hypercapnia of salicylate patients after intubation does not produce complete ventilation failure in ACS, and reaches the single-lung transplant hypoxemia only through a fitted graft-compression assumption. Most of these mismatches come from mechanisms the model does not have: heart–lung interaction, cardiac filling pressure and circulation time, slow adaptation of the controller, drug kinetics, the circulation's response to pH and a fetal compartment. They are listed with the other limitations of the model in the next chapter.
 
 ## References
 
@@ -287,3 +352,10 @@ The quantitative fit is weaker. The model overstates ASV and understates CPAP in
 23. Fu Y, Luo Z. Ventilation failure after endotracheal intubation in an infant with abdominal compartment syndrome: a case report. Clin Case Rep. 2024;12(1):e8424. PMID 38197065.
 24. Combes A, Hajage D, Capellier G, et al. Extracorporeal membrane oxygenation for severe acute respiratory distress syndrome. N Engl J Med. 2018;378(21):1965-1975. PMID 29791822.
 25. Pepe PE, Marini JJ. Occult positive end-expiratory pressure in mechanically ventilated patients with airflow obstruction: the auto-PEEP effect. Am Rev Respir Dis. 1982;126(1):166-70. PMID 7046541.
+26. Mitchell JB, Shaw AD, Donald S, et al. Differential lung ventilation after single-lung transplantation for emphysema. J Cardiothorac Vasc Anesth. 2002;16(4):459-62. PMID 12154426.
+27. Weill D, Torres F, Hodges TN, et al. Acute native lung hyperinflation is not associated with poor outcomes after single lung transplant for emphysema. J Heart Lung Transplant. 1999;18(11):1080-7. PMID 10598731.
+28. Starobin D, Shitrit D, Steinmetz A, et al. Quantitative lung perfusion following single lung transplantation. Thorac Cardiovasc Surg. 2007;55(1):48-52. PMID 17285474.
+29. Shehata IM, Elhassan A, Urits I, et al. Postoperative Management of Hyperinflated Native Lung in Single-Lung Transplant Recipients with Chronic Obstructive Pulmonary Disease: A Review Article. Pulm Ther. 2021;7(1):37-46. PMID 33263926.
+30. Ueno Y, Harada S, Sato K, et al. Independent lung ventilation for the management of acute allograft rejection after single-lung transplantation for end-stage emphysema. J Med Invest. 2022;69(3.4):323-327. PMID 36244790.
+31. Gavazzeni V, Iapichino G, Mascheroni D, et al. Prolonged independent lung respiratory treatment after single lung transplantation in pulmonary emphysema. Chest. 1993;103(1):96-100. PMID 8417944.
+32. Yonan NA, el-Gamel A, Egan J, et al. Single lung transplantation for emphysema: predictors for native lung hyperinflation. J Heart Lung Transplant. 1998;17(2):192-201. PMID 9513858.
