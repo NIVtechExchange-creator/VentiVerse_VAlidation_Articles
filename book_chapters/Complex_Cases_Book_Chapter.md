@@ -5,7 +5,7 @@
 **Key points**
 
 - A complex case is a built-in preset whose mechanics or control of breathing are changed so that the usual ventilator settings do not reach the clinical goal. The user has to find the setting that works, and the simulator judges the result only by the physiology: PaCO₂, pH, oxygenation, pressures and event indices.
-- Nine presets are in the Complex category: three Cheyne–Stokes presets (adult, child, preterm), treatment-emergent central apnea (TECSA), bronchopleural fistula (BPF), obese ARDS, severe metabolic acidosis, ARDS in pregnancy and infant abdominal compartment syndrome.
+- Ten presets are in the Complex category: three Cheyne–Stokes presets (adult, child, preterm), treatment-emergent central apnea (TECSA), bronchopleural fistula (BPF), obese ARDS, severe metabolic acidosis, ARDS in pregnancy, infant abdominal compartment syndrome and early single-lung transplant for emphysema.
 - Every case is built from ordinary ventilator settings. Therapies that need other equipment (added dead space, CO₂ gas, independent lung ventilation, ECMO, endobronchial valves, surgical decompression, native-lung volume reduction) are described but not simulated.
 - Each case is compared with a published case or series. The simulator reaches the published conclusion in every case, and the numbers that do not match are reported, not tuned away.
 - Both adaptive servo-ventilation (ASV) controllers are generic. They are built on assumptions from published descriptions and are not the ResMed or Philips algorithms.
