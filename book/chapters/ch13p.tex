@@ -1,0 +1,43 @@
+\chapter{Pressure- and Volume-Targeted Modes}
+\label{ch:modes-pv}
+
+\section{Pressure-targeted modes}
+\label{sec:modes-pressure}
+\begin{description}[leftmargin=*,style=nextline]
+\item[CPAP] \Cref{eq:modes-cmd} with PS $= 0$. The airway pressure stays at the set level, and its effects come from raising $\Paw$ above the upper-airway closing pressure (\cref{sec:mech-ua}) and above flow-limiting pressures in the lower airways.
+\item[PSV and S/T] PSV gives only spontaneous breaths: patient-triggered, pressure-targeted and flow-cycled. S/T is a mix of these spontaneous breaths and mandatory breaths, timed at the backup rate and time-cycled at $T_I$.
+\item[Pressure control] All breaths are time-cycled at $T_I$: timed breaths are mandatory and patient-triggered breaths are assisted. No breath is spontaneous.
+\item[HOT-HMV] S/T or pressure control with oxygen entrained at the mask and a room-air ventilator gas source~\citep{murphy2017}. The inspired oxygen fraction is estimated as
+\begin{equation}
+F_{I\mathrm{O_2}} = 0.21 + 0.79\,\frac{\dot Q_{\mathrm{O_2}}}{\dot Q_{\mathrm{O_2}} + \dot V_E + \bar Q_{\mathrm{leak}}},
+\label{eq:modes-hot}
+\end{equation}
+with $\dot Q_{\mathrm{O_2}}$ the oxygen flow, $\dot V_E$ minute ventilation and $\bar Q_{\mathrm{leak}}$ the mean intentional plus unintentional leak, all in \si{\liter\per\minute}, so delivered oxygen falls as pressure and leak rise. Unintentional leak also lowers delivered IPAP by \SI{0.026}{\cmH} per \si{\liter\per\minute} of leak, from bench data.
+\end{description}
+
+\begin{plate}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/plate_M12.png}
+\caption{High-pressure NIV with home oxygen (HOT-HMV): a bilevel ventilator on room air, with oxygen from a concentrator entrained at the oronasal mask. High pressure support lowers PaCO$_2$.}
+\label{plate:modes-M12}
+\end{plate}
+
+\input{chapters/modes/cpap}
+
+\section{Volume control}
+\label{sec:modes-vc}
+Volume control commands flow, not pressure. The set volume $V_{\mathrm{set}}$ is delivered over $T_I$ as a square or descending-ramp waveform,
+\begin{equation}
+\dot V_{\mathrm{cmd}} = \frac{V_{\mathrm{set}}}{T_I}\quad\text{or}\quad \dot V_{\mathrm{cmd}} = \frac{V_{\mathrm{set}}}{T_I}\left(\frac43 - \frac23\,\frac{t}{T_I}\right),
+\label{eq:modes-vc}
+\end{equation}
+and the airway pressure that produces this flow is found from the two-compartment equation of motion,
+\begin{equation}
+\Paw = \mathrm{PEEP} + P_{\mathrm{mus}} + \frac{\dot V_{\mathrm{cmd}} + V_1/(R_1C_1) + V_2/(R_2C_2)}{1/R_1 + 1/R_2},
+\label{eq:modes-vcp}
+\end{equation}
+where $V_i$ are the compartment volumes above end-expiration and $P_{\mathrm{mus}}$ (negative during inspiratory effort) is the muscle pressure. An inspiring patient therefore lowers the airway pressure during the breath, the scooped pressure waveform of flow starvation. If the computed pressure exceeds \SI{60}{\cmH} (\SI{90}{\cmH} in the status asthmaticus phenotype) the device limits it. Expiration is a decay from the peak pressure to PEEP with $\tau_{\mathrm{fall}}$.
+
+\input{chapters/modes/vcpc}
+
+\input{chapters/modes/imv}

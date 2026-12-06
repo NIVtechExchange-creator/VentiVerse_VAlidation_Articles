@@ -1,15 +1,6 @@
 \chapter{Respiratory Muscles}
 \label{ch:ch07}
 
-\begin{objectives}
-\begin{itemize}[leftmargin=*]
-  \item Describe the shape of the simulated inspiratory muscle pressure and its breath-to-breath variation.
-  \item Explain how muscle capacity depends on strength, lung volume and shortening velocity.
-  \item Relate the tension--time index to fatigue and recovery.
-  \item Compute work of breathing and the oxygen cost of the respiratory muscles.
-\end{itemize}
-\end{objectives}
-
 \section{The muscle pressure waveform}
 \label{sec:mus-wave}
 The respiratory muscles enter the equation of motion (\cref{eq:num-eom}) as a single pressure source $P_m(t)$, the pressure the inspiratory muscles generate across the respiratory system. Its amplitude is set each breath by the controller (\cref{ch:ch08}) and its duration by the neural inspiratory time $T_I^{n}$. Its shape follows the rise and decline of diaphragm electrical activity~\citep{roussos1982}. With $\theta = t/T_I^{n}$ the fraction of neural inspiration elapsed and $\theta_p$ the fraction at which effort peaks,

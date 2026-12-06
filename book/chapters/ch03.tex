@@ -1,15 +1,6 @@
 \chapter{Numerical Methods: Euler Integration and Exact Updates}
 \label{ch:ch03}
 
-\begin{objectives}
-\begin{itemize}[leftmargin=*]
-  \item Write the model's fast and slow state equations as ordinary differential equations.
-  \item Apply the explicit Euler method to the equation of motion and state its stability limit.
-  \item Derive the exact one-step update used for the slow chemical states.
-  \item Choose a step size from the shortest time constant in the model.
-\end{itemize}
-\end{objectives}
-
 \section{Two kinds of state}
 \label{sec:num-states}
 The model has two kinds of state variable. \emph{Fast states} change appreciably within a single breath: the volume of each lung compartment, the airway pressure delivered by the ventilator, and the muscle pressure. \emph{Slow states} change appreciably only over several breaths: the arterial partial pressure of carbon dioxide (PaCO\textsubscript{2}), the carbon dioxide stored in the tissues, the chemoreceptor signals, and the plasma bicarbonate concentration. The fast states are integrated with a fixed step $\Delta t = \SI{2}{\milli\second}$ through the breath. The slow states are advanced once at the end of each breath using the average ventilation of that breath, by the exact solution of a first-order equation. This split follows directly from the time scales in \cref{tab:overview-timescales}.
@@ -24,7 +15,7 @@ R_i\,\frac{\dd V_i}{\dd t} \;=\; \bigl(\Paw(t) - \PEEP\bigr) \;-\; P_m(t) \;-\; 
 \label{eq:num-eom}
 \end{equation}
 \end{keyequation}
-Here $V_i$ is the volume of compartment $i$ above its end-expiratory volume (\si{\liter}); $\dd V_i/\dd t$ is the flow into it (\si{\liter\per\second}); $R_i$ is its airway resistance (\si{\cmH\per\liter\second}); $C_i$ is its compliance (\si{\liter\per\cmH}); $\Paw$ is the pressure at the airway opening; $\PEEP$ is the set end-expiratory pressure; $P_m$ is the muscle pressure, which the model takes as negative while the inspiratory muscles contract, in the same direction as the fall in pleural pressure they produce; and $s(V)\ge 1$ is a stiffening factor that rises as total volume $V = V_1+V_2$ approaches total lung capacity (\cref{ch:ch06}). With a ventilator absent, $\Paw = \PEEP$ and $P_m$ alone drives the flow.
+Here $V_i$ is the volume of compartment $i$ above its end-expiratory volume (\si{\liter}); $\dd V_i/\dd t$ is the flow into it (\si{\liter\per\second}); $R_i$ is its airway resistance (\si{\cmH\per\liter\per\second}); $C_i$ is its compliance (\si{\liter\per\cmH}); $\Paw$ is the pressure at the airway opening; $\PEEP$ is the set end-expiratory pressure; $P_m$ is the muscle pressure, which the model takes as negative while the inspiratory muscles contract, in the same direction as the fall in pleural pressure they produce; and $s(V)\ge 1$ is a stiffening factor that rises as total volume $V = V_1+V_2$ approaches total lung capacity (\cref{ch:ch06}). With a ventilator absent, $\Paw = \PEEP$ and $P_m$ alone drives the flow.
 
 In pressure-targeted modes the ventilator does not apply its set pressure instantly. The delivered airway pressure follows the commanded pressure $P_{\mathrm{cmd}}$ with a first-order lag,
 \begin{equation}
@@ -128,7 +119,7 @@ Writing the PaCO\textsubscript{2} update as a mass balance, rather than as a rel
 \end{equation}
 updated once per breath by \cref{eq:num-exact} with $x_\infty = \mathrm{PaCO_2}(t-D)$, read from a stored history of PaCO\textsubscript{2} by linear interpolation. The peripheral receptors use $D = \SI{6}{\second}$, $\tau_c = \SI{8}{\second}$ and the central receptors $D = \SI{10}{\second}$, $\tau_c = \SI{120}{\second}$ (\cref{ch:ch08}).
 
-\paragraph{Renal bicarbonate.} Plasma bicarbonate relaxes toward the value that would restore pH 7.40 at the current PaCO\textsubscript{2} with time constant $\tau_r \approx \SI{48}{\hour}$, also by \cref{eq:num-exact} (\cref{ch:ch08}).
+\paragraph{Renal bicarbonate.} When arterial pH is outside 7.35--7.40, plasma bicarbonate relaxes toward $0.6\,\mathrm{PaCO_2}$ with time constant $\tau_r \approx \SI{48}{\hour}$, also by \cref{eq:num-exact} (\cref{ch:ch08}).
 
 \section{Coupling the two regimes}
 \label{sec:num-coupling}

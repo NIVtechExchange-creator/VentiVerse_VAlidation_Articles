@@ -1,21 +1,13 @@
 \chapter{Validation Methodology: Simulations Compared with Published Cases}
 \label{ch:ch14}
 
-\begin{objectives}
-\begin{itemize}[leftmargin=*]
-  \item Define verification, calibration and validation for a mechanistic respiratory model.
-  \item Describe how simulated patients are compared with published studies.
-  \item State the rule that decides whether a model error is an accepted limitation.
-\end{itemize}
-\end{objectives}
-
 \section{Verification, calibration and validation}
 \label{sec:val-terms}
 The credibility of a computational model rests on three activities~\citep{asme_vv40,oberkampf2010}. \emph{Verification} asks whether the equations are solved correctly: for VentiVerse, the step-size, solver and CO\textsubscript{2}-conservation checks of \cref{ch:ch03,ch:ch04,ch:ch05}. \emph{Calibration} chooses free parameters so that the model reproduces a named target (\cref{sec:par-calib}). \emph{Validation} compares the model with data that were not used to choose its parameters. ASME V\&V~40 adds that the evidence needed depends on the context of use: what the model is used for, and how much a wrong answer would matter~\citep{asme_vv40}. The intended use here is to explain the physiology of ventilatory failure and to rank the direction of response to therapies, not to predict an individual patient's blood gases for clinical decisions.
 
 \section{Building a validation case}
 \label{sec:val-case}
-Each disease chapter of Part~V follows the same steps.
+Each disease chapter of Part~VI follows the same steps.
 \begin{enumerate}[leftmargin=*]
   \item A published study or case report is chosen that reports the patient's characteristics and the blood gases, breathing pattern or effort before and after an intervention.
   \item The patient is built from the reported age, sex, height and weight and the disease parameters of \cref{ch:ch12}, each classed as measured, cited range, fitted or assumption.

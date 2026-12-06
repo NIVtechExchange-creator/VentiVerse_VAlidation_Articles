@@ -1,14 +1,165 @@
 \chapter{Patient--Ventilator Asynchrony}
 \label{ch:async}
 
-\begin{authornote}
-\emph{Chapter reserved for expansion. The sections below describe the asynchronies the model already produces.}
-\end{authornote}
+An assisted breath is a partnership between two control systems (\cref{fig:intro-two-systems}). The patient's controller decides when a breath should start, how large it should be and when it should end; the ventilator decides when to start pressurizing, how fast and how much, and when to stop. In the language of the three equations (\cref{sec:three-equations}), the muscles and the ventilator together supply the work of \cref{eq:three-3} for the tidal volume the controller has requested. When the two systems agree, the ventilator takes over part of that work and the patient rests. Patient--ventilator asynchrony is the failure of that partnership: a mismatch, in time or in magnitude, between the patient's neural inspiration and the support the ventilator delivers~\citep{holanda2018,bulleri2018}. This chapter starts with why asynchrony matters, then follows a breath from the patient's effort to the ventilator's response, maps the types of asynchrony onto the phases of the breath, and ends with how they are recognized and corrected, and how far the model reproduces them.
 
-\section{Asynchronies produced by the model}
-The model produces premature cycling with double triggering (\cref{sec:modes-cycle}), timed breaths that do or do not reset the patient's rhythm (\cref{sec:modes-trigger}), and flow starvation in volume control (\cref{sec:modes-vc}). With the flow and auto triggers (\cref{sec:modes-trigger}) it also produces trigger delay and ineffective efforts, and a low flow-cycle threshold produces delayed cycling~\citep{tobin2001,thille2006}. The ventilation metrics of \cref{sec:monitor-vent} report these events.
+\section{Why asynchrony matters}
+\label{sec:async-why}
+Asynchrony can change the effect of ventilation profoundly. An effort that fails to trigger a breath is work the patient performs for no tidal volume. A breath that cycles too early leaves the patient pulling against falling pressure; one that cycles too late forces the patient to exhale against the machine and shortens the time to empty the lungs, raising intrinsic PEEP and making the next trigger harder. A breath delivered without an effort, or stacked on top of another, gives a tidal volume the controller did not request. Each of these undoes part of what the ventilator is meant to do: unload the respiratory muscles and deliver the alveolar ventilation of \cref{eq:three-1,eq:three-2}.
 
-\section{Reverse triggering}
+The clinical consequences are measurable. In assisted invasive ventilation, a quarter of patients had an asynchrony index of 10\% or more, and they needed longer ventilation~\citep{thille2006}. In a study of 50 patients and 8.7~million breaths, asynchrony was present in every patient and every mode, and patients with an index above 10\% had higher intensive-care and hospital mortality~\citep{blanch2015}; whether asynchrony is a cause of that mortality or a marker of severity is not settled. In noninvasive ventilation for acute respiratory failure, 43\% of patients had an index above 10\%, leak was associated with ineffective efforts and delayed cycling, and comfort was lower in the patients with more asynchrony~\citep{vignaux2009}. In home ventilation the cost falls on sleep. In patients with neuromuscular disease, pressure support set to the patient's measured effort reduced ineffective efforts and raised sleep efficiency from 72\% to 81\% and REM sleep from 9\% to 17\% of the night~\citep{fanfulla2005}. In stable COPD on home NIV, adjusting the settings under polysomnography lowered the asynchrony index from $40\pm30\%$ and relieved morning dyspnea, without a rise in CO\textsubscript{2}; in every patient the adjustment was a \emph{reduction} in pressure support~\citep{adler2012}.
+
+Removing asynchrony should therefore be a goal of the clinician whenever a patient is ventilated, and it is achieved mainly by adjusting the settings: the trigger, the rise time, the level of support, the cycle criterion, the inspiratory time limits, PEEP and, in noninvasive ventilation, the interface and the leak. The last example is a reminder that more support is not always better support. Over-assistance is a common cause of asynchrony, because it lowers drive, enlarges the tidal volume and lengthens inspiration beyond the patient's neural time.
+
+\section{Two signals, not one}
+\label{sec:async-signals}
+Asynchrony is a disagreement between two signals: the patient's effort (neural drive, muscle pressure, diaphragm electrical activity or chest and abdominal movement) and the ventilator's response (pressure, flow, volume and the timing of trigger and cycle) (\cref{fig:async-signals}). It cannot be read from a single number. The apnea--hypopnea index, leak, tidal volume, rate or peak pressure can all be normal while most efforts go unsupported. Asynchrony is a mismatch of timing and shape, and it is identified from waveforms, from loops, or from a lack of correlation between two or more signals~\citep{holanda2018,gonzalezbermejo2019}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_async_two_signals.jpg}
+\caption{Asynchrony is a misalignment between two or more signals, the patient's effort and the ventilator's response, identified from waveforms, loops or a lack of correlation between signals rather than from a single number.}
+\label{fig:async-signals}
+\end{figure}
+
+At the bedside the ventilator's flow and pressure scalars (\cref{sec:scalars}) are the usual evidence. The patient's side is seen directly only with esophageal pressure, diaphragm electrical activity or respiratory belts; without them, effort is inferred from distortions of the flow and pressure waveforms. The pressure--volume and flow--volume loops (\cref{fig:loops}) add shape information, and the Campbell diagram (\cref{sec:campbell}) shows how the work of a breath is divided between the patient and the ventilator~\citep{campbell1958,nunezsilveira2026}.
+
+\section{How the ventilator follows the patient}
+\label{sec:async-rise}
+Every assisted breath passes through three phases, and in each the ventilator must match the patient. In the \emph{trigger} phase it must detect the start of the effort quickly and without false alarms. In the \emph{flow} or pressurization phase it must deliver flow at least as fast as the patient demands. In the \emph{cycling} phase it must end inspiration when the patient's neural inspiration ends. Three settings govern these phases: the trigger, the rise time and the cycle criterion.
+
+A flow trigger starts support when patient inspiratory flow exceeds a set threshold, typically 0.5--\SI{2}{\liter\per\minute}; a pressure trigger waits for airway pressure to fall below PEEP, and a volume trigger for a small inspired volume. A shape trigger compares flow with a filtered, delayed copy of itself, so that it responds to a change in the shape of the flow signal rather than to an absolute level. In pressure support the breath is cycled when flow falls to a set percentage of its peak; 20\% is typical, but too low a value prolongs inspiration and too high a value cycles before the effort ends.
+
+The rise time is a therapeutic control, not only a comfort setting (\cref{fig:async-rise}). A fast rise delivers more of the pressure support early, while the effort is strongest, and raises peak flow, tidal volume and the pressurization indices (\cref{sec:monitor-vent}); in a restrictive respiratory system it also brings the flow peak forward and can cycle the breath early. A slow rise leaves the patient doing more of the early work and, in obstruction, may not meet the patient's flow demand. Devices of different generations with the same nominal setting do not necessarily deliver the same pressure curve. In VentiVerse the rise setting $k=0$--6 sets the time constant of the pressure command (\cref{eq:modes-cmd}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig_async_rise_time.jpg}
+\caption{Rise time is a therapeutic control. Pressure--volume loops for rise-time settings 1--6 in normal, restrictive and obstructive respiratory systems: the rise time changes tidal volume, the timing of flow cycling and the work left to the patient.}
+\label{fig:async-rise}
+\end{figure}
+
+\subsection{From analog comparators to Auto-Trak}
+The way ventilators detect the patient has evolved with their electronics.
+The first bilevel devices for noninvasive ventilation triggered and cycled with analog circuits: a flow sensor, an instrumentation amplifier and comparators that switched between IPAP and EPAP. Later analog designs, such as the Harmony S/T, used precision operational amplifiers with a lower noise floor and better common-mode rejection, which reduced false triggers from mask leak and cardiac artifact. Analog designs were inflexible: every change in a parameter needed a hardware revision.
+
+Auto-Trak moved trigger and cycle logic into firmware. Its components are a volume trigger (inspiratory support starts once about \SI{6}{\milli\liter} has been inspired above baseline), a shape-signal trigger and cycle (patient flow crossing a filtered, delayed shadow of itself), a spontaneous expiratory threshold that cycles the breath when flow falls below it, and a safety timer that limits inspiration to \SI{3}{\second}. All of these sit on top of a leak estimate. In 2006 leak estimation was separated from the trigger and cycle detectors and made an independent, continuous background estimator, so that both Auto-Trak and a conventional flow trigger receive the same leak-compensated patient flow. This made the single-limb circuit usable in tracheostomized and pediatric patients, whose tidal volumes of 5--\SI{30}{\milli\liter} can be no larger than the leak. Leak estimation is treated in \cref{ch:leak}.
+
+\subsection{Flow trigger and shape trigger}
+The flow trigger and the shape trigger described above differ mainly in what they detect. Apart from this, the two use the same leak estimate and the same cycling, expiratory threshold and safety timer. The practical difference is in cycling. With a flow trigger in pressure support the clinician sets the cycle threshold as a percentage of peak flow (\cref{sec:async-rise}). The spontaneous expiratory threshold adapts to the patient's flow pattern automatically and protects against inspiratory hang when leak varies. In a bench study with a simulated patient, Auto-Trak eliminated auto-triggering, and the obstructive profile produced delayed cycling while the restrictive profile produced premature cycling~\citep{vasconcelos2017}.
+
+
+\section{A map of the asynchronies}
+\label{sec:async-class}
+Because the ventilator must match the patient in each phase of the breath, asynchronies are classified by the phase in which the mismatch occurs (\cref{fig:async-class})~\citep{holanda2018,bulleri2018}:
+\begin{description}[leftmargin=*,style=nextline]
+\item[Trigger phase] ineffective effort, trigger delay, auto-triggering, double triggering and reverse triggering.
+\item[Flow phase] flow starvation (insufficient flow) and excessive flow or pressure overshoot.
+\item[Cycling phase] premature cycling and delayed cycling.
+\end{description}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/fig_async_classification.jpg}
+\caption{Classification of patient--ventilator asynchrony by the phase of the breath: trigger, flow and cycling asynchronies.}
+\label{fig:async-class}
+\end{figure}
+
+For long-term noninvasive ventilation, the SomnoNIV group proposed a framework built on recordings of pressure, flow, respiratory belts and electromyography~\citep{gonzalezbermejo2019}. It separates \emph{flow asynchronies} (underassistance over the entire cycle or its second half, and overshoot), \emph{phase asynchronies} (premature and delayed cycling), and \emph{triggering and rate asynchronies}: double triggering and auto-triggering when the ventilator rate exceeds the patient's, ineffective efforts when the patient's rate exceeds the ventilator's, and complete uncoupling when the two are dissociated.
+
+\section{The seven asynchronies}
+\label{sec:async-types}
+The seven asynchronies most often reported are described below by definition, causes, waveform signs and correction~\citep{holanda2018,bulleri2018,thille2006}, followed by what VentiVerse reproduces.
+
+\subsection{Ineffective effort}
+An inspiratory effort that fails to trigger a breath, also called a missed or wasted trigger; it is the most common asynchrony. Causes are intrinsic PEEP and dynamic hyperinflation, which the effort must overcome before flow reaches the trigger; a trigger set too insensitive; weak muscles or low drive; deep sedation; and over-assistance, which lowers drive and enlarges the tidal volume and the intrinsic PEEP. On the flow waveform the effort appears as a brief upward deflection that interrupts expiratory flow, with a matching bump in volume, but no breath follows. Esophageal pressure or diaphragm activity confirms an effort without a breath. Management is to make the trigger more sensitive (a flow trigger rather than a pressure trigger), to offset intrinsic PEEP with external PEEP, to shorten inspiration or lower pressure support, and to lighten sedation. In VentiVerse ineffective efforts occur with the flow and Auto triggers (\cref{sec:modes-trigger}) and are counted in the asynchrony index (\cref{eq:monitor-ai}). \Cref{fig:async-ie} shows why the pressure waveform no longer reveals them.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_async_ineffective_effort.jpg}
+\caption{Ineffective effort on an older ventilator with a pressure trigger and on a modern ventilator with a flow trigger and pressure compensation. On the modern device the effort appears only as a small change in expiratory flow, with no dip in airway pressure.}
+\label{fig:async-ie}
+\end{figure}
+
+\subsection{Auto-triggering}
+A breath delivered without a patient effort, triggered by an artifact: circuit leak that keeps flow above the trigger, water in the tubing, or cardiac oscillations transmitted to the airway. It appears as regular breaths at a rate above the patient's, often above 30--40 breaths/min, with no sign of effort before them. Management is to correct the leak or drain the circuit, make the trigger less sensitive and, if cardiac oscillations are the cause, consider a change of trigger. Auto-triggering is not simulated in VentiVerse (\cref{sec:async-model}).
+
+\subsection{Double triggering}
+Two ventilator breaths in rapid succession within one effort. It occurs when the neural inspiratory time is longer than the ventilator's inspiratory time: the breath ends while the patient is still pulling, and the residual effort triggers a second breath, often stacking the two tidal volumes. Causes are a short set inspiratory time in volume or pressure control, a high cycle threshold, high drive, and lung-protective ventilation with small tidal volumes. The second breath begins with little or no expiration between the two. Management is to lengthen inspiratory time, lower the cycle threshold in pressure support, move from volume to pressure control so that tidal volume can follow demand, and treat high drive. VentiVerse produces double triggering from premature cycling (\cref{sec:modes-cycle}) and counts it in the asynchrony index.
+
+\subsection{Reverse triggering}
+A passive, ventilator-initiated breath that evokes a patient effort, the reverse of normal triggering; it is a form of respiratory entrainment~\citep{akoumianaki2013a}. It is seen mostly in deeply sedated patients on controlled ventilation, including early ARDS. The evoked effort starts during or after the machine breath and can trigger a second breath, causing breath stacking~\citep{dres2016}. Management is to adjust sedation, change the rate or inspiratory time to break entrainment, or change mode. The reverse-triggering reflex of VentiVerse is described in \cref{sec:async-reverse}.
+
+\subsection{Flow starvation}
+Delivered flow below the patient's demand, so the patient keeps pulling during inspiration. It is typical of volume control with a fixed, low inspiratory flow, and of pressure support with a slow rise or too little support; high drive raises the demand. The pressure waveform is scooped or concave during inspiration instead of rising to a plateau, and the patient's work rises. Management is to raise inspiratory flow or use a decelerating flow pattern, move to a pressure-targeted mode, shorten the rise time and treat the causes of high drive. VentiVerse produces flow starvation in volume control (\cref{sec:modes-vc}).
+
+\subsection{Premature cycling}
+The ventilator ends inspiration before the patient's neural inspiration ends. Causes are a high cycle threshold, a short inspiratory time, and a restrictive respiratory system, whose short time constant makes flow fall quickly. Expiratory flow shows a notch or a reversal soon after cycling, as the persisting effort pulls against the falling pressure; if the effort is strong enough, a double trigger follows. Management is to lower the cycle threshold, set a minimum inspiratory time and raise support. In VentiVerse a delivered inspiratory time shorter than the neural one shows in Ti/Tneural (\cref{sec:monitor-vent}).
+
+\subsection{Delayed cycling}
+The ventilator continues inspiration after the patient's neural inspiration has ended, so the patient begins to exhale actively against the machine. Causes are a low cycle threshold, high pressure support, obstruction, whose long time constant slows the fall of flow, and leak, which keeps flow above the cycle threshold. The pressure waveform shows a spike at the end of inspiration as the patient pushes, and flow falls abruptly. Delayed cycling shortens expiratory time, raises intrinsic PEEP and so causes ineffective efforts on the next breath. Management is to raise the cycle threshold (often 40--60\% in obstruction), lower support, set a maximum inspiratory time and correct leak. VentiVerse produces delayed cycling with a low flow-cycle threshold (\cref{eq:modes-flowcycle}).
+
+\section{Recognizing asynchrony: from visual inspection to artificial intelligence}
+\label{sec:async-ai}
+Visual inspection of waveforms is the reference method for detecting asynchrony, but it is slow, subjective and inaccurate: without training, intensive care clinicians identified all types correctly in fewer than a quarter of cases~\citep{tlimat2025}. Automated methods aim at continuous, breath-by-breath detection.
+
+\paragraph{Signal-similarity methods.} A synchronous breath resembles its neighbors; an asynchronous one does not. \emph{Sample entropy} quantifies how unpredictable a segment of the waveform is from the preceding breaths, so that asynchrony appears as a brief rise in entropy. Comparing the probability density functions of successive breaths gives a similar measure. \emph{Cross-correlation} between pressure and flow measures whether the two signals rise and fall together: a high correlation at zero lag indicates synchrony, and a low or shifted correlation indicates a mismatch.
+
+\paragraph{Machine learning.} A systematic review screened 166 articles and included 13 original models, covering 332 patients and more than 5.8~million breaths~\citep{tlimat2025}. All used flow and pressure waveforms, five also used esophageal pressure, and ten of the thirteen had sensitivity and specificity above 0.9. The most common targets were ineffective effort (7 models), double triggering and cycling asynchrony (6 each), reverse triggering (4) and flow starvation (2). Classical methods (logistic regression, support vector machines, random forests and ensembles) performed well for ineffective effort and double triggering but less well for cycling asynchrony. Deep-learning models, about 60\% of the total, generally performed better; they include one-dimensional convolutional networks on the raw waveforms, two-dimensional networks on spectrograms, and recurrent (LSTM) networks that follow the sequence of trigger, flow, cycle and expiration. No transformer-based model had been published at the time of the review~\citep{tlimat2025}.
+
+\paragraph{Model-based methods.} Two approaches use a physical model of the patient and ventilator instead of a trained classifier. Hysteresis-loop analysis fits a piecewise model to each half of the pressure--volume loop, and classifies the seven common asynchronies from the number of segments and their elastances; in 5500 breaths from 11 patients its mean sensitivity was 94.6\% and specificity 99.3\%~\citep{chen2023hla}. It is interpretable and needs no large annotated dataset. A pneumatic model of patient and ventilator as two coupled pumps classifies asynchrony from the deviation of measured waveforms from model predictions and expresses synchrony as a vector index, intended as a feedback signal for ventilator control~\citep{hao2020}. VentiVerse belongs to this family: because it simulates both the effort and the ventilator, it knows the true neural timing of every breath and can label asynchronies without esophageal pressure.
+
+\paragraph{Limits.} Most models were trained on small, single-center datasets of invasively ventilated adults, with annotation by experts who may disagree, and few have been tested prospectively or in noninvasive ventilation, where leak distorts the signals~\citep{tlimat2025}. An automated label is a measurement with an error rate, not clinical truth.
+
+\section{Correcting asynchrony}
+\label{sec:async-correct}
+Correction follows from the phase in which the mismatch occurs: match the trigger to the start of the effort, the flow to the patient's demand and the cycle to the end of neural inspiration (\cref{tab:async-correct}). Three principles apply to all of them. First, look for over-assistance before adding support: a high pressure support or a long inspiratory time lowers drive, enlarges the tidal volume and the intrinsic PEEP, and is a common cause of ineffective efforts and delayed cycling~\citep{adler2012}. Second, in obstruction offset intrinsic PEEP with external PEEP and shorten inspiration to give the lungs time to empty. Third, in noninvasive ventilation correct the leak first, because it disturbs both trigger and cycle~\citep{vignaux2009}. After each change, the waveforms and, where available, the asynchrony index show whether the mismatch has gone.
+
+\begin{table}[ht]
+\centering\small
+\caption{First adjustments for each asynchrony.}
+\label{tab:async-correct}
+\begin{tabular}{p{0.22\linewidth}p{0.70\linewidth}}
+\toprule
+Asynchrony & Settings to adjust \\
+\midrule
+Ineffective effort & More sensitive trigger; external PEEP to offset intrinsic PEEP; lower pressure support or shorter inspiration; less sedation \\
+Auto-triggering & Correct leak, drain the circuit; less sensitive trigger \\
+Double triggering & Longer inspiratory time; lower cycle threshold; pressure-targeted mode; treat high drive \\
+Reverse triggering & Adjust sedation; change rate or inspiratory time; change mode \\
+Flow starvation & Higher or decelerating flow; pressure-targeted mode; faster rise; more support \\
+Premature cycling & Lower cycle threshold; set a minimum inspiratory time; more support \\
+Delayed cycling & Higher cycle threshold (40--60\% in obstruction); lower support; set a maximum inspiratory time; correct leak \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Asynchrony in the model and its limitations}
+\label{sec:async-model}
+Because VentiVerse simulates both the patient's effort and the ventilator, it knows the true neural timing of every breath and can produce, and label, most of the asynchronies (\cref{tab:async-model}). Trigger delay, ineffective efforts, double triggers and the asynchrony index are reported in the ventilation metrics of \cref{sec:monitor-vent}~\citep{tobin2001,thille2006}. Timed breaths may or may not reset the patient's rhythm (\cref{sec:modes-trigger}).
+
+\begin{table}[ht]
+\centering\small
+\caption{Asynchronies reproduced by VentiVerse.}
+\label{tab:async-model}
+\begin{tabular}{p{0.24\linewidth}p{0.68\linewidth}}
+\toprule
+Asynchrony & In VentiVerse \\
+\midrule
+Ineffective effort & Yes, with the flow and Auto triggers (\cref{sec:modes-trigger}); none with the PLL neural trigger \\
+Auto-triggering & No; leak artifact and cardiac oscillations are not simulated \\
+Double triggering & Yes, from premature cycling with a persisting effort (\cref{sec:modes-cycle}) \\
+Reverse triggering & Yes, a stretch-evoked reflex after timed breaths (\cref{sec:async-reverse}) \\
+Flow starvation & Yes, in volume control (\cref{sec:modes-vc}) \\
+Premature cycling & Yes; shown by Ti/Tneural below 1 (\cref{sec:monitor-vent}) \\
+Delayed cycling & Yes, with a low flow-cycle threshold (\cref{eq:modes-flowcycle}); leak-induced delayed cycling is not simulated \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+VentiVerse does not fully address asynchrony, because it does not attempt to model the complexities of leak. The intentional leak of a vented mask is modeled as a deterministic function of mask pressure, used for the leak estimator and for CO\textsubscript{2} rebreathing in a single-limb circuit, and a fixed unintentional leak can be set in high-flow home ventilation. The trigger and cycle, however, act on the flow into the lungs, as if leak compensation were perfect. Real unintentional leak, from the mouth or around the mask, is often stochastic and unpredictable: it changes with posture, sleep stage, jaw position, mask fit and pressure, from breath to breath and over the night. The asynchronies it causes in noninvasive ventilation, including auto-triggering, ineffective efforts and delayed cycling, are therefore not represented, and the model's asynchrony results apply to a leak-free or perfectly compensated circuit. This is a limitation of the model. Leak and its compensation are treated in \cref{ch:leak}.
+
+\section{Reverse triggering in the model}
 \label{sec:async-reverse}
 In sedated patients, passive inflation by a timed breath can itself evoke an inspiratory effort. This is reverse triggering, a form of respiratory entrainment~\citep{akoumianaki2013a}. When the evoked effort is strong enough it triggers a second breath on top of the first, causing breath stacking. Reverse triggering has been linked to diaphragm injury and to lung injury from the stacked volume~\citep{dres2016}. The afferent pathway is thought to involve pulmonary stretch receptors, the same receptors that mediate the Hering--Breuer inflation reflex~\citep{graves1986}.
 
@@ -18,4 +169,4 @@ P_{\mathrm{mus,ref}}(t)=-A_{\mathrm{ref}}\sin\!\left(\pi\frac{t-t_0-t_L}{T_{\mat
 A_{\mathrm{ref}}=\min\bigl(A_{\max},\,G_{\mathrm{ref}}\,\Delta V\bigr),
 \label{eq:async-reflex}
 \end{equation}
-for $0\le t-t_0-t_L<T_{\mathrm{ref}}$, where $t_0$ is the start of inflation, $\Delta V$ is the inflated volume in liters when the latency ends, $G_{\mathrm{ref}}$ is the reflex gain, $A_{\max}$ the maximal reflex pressure and $T_{\mathrm{ref}}$ the reflex duration. Defaults are $t_L=\SI{180}{\milli\second}$, $G_{\mathrm{ref}}=\SI{12}{\cmH\per\liter}$, $A_{\max}=\SI{6}{\cmH}$ and $T_{\mathrm{ref}}=\SI{0.8}{\second}$; these are class~A values. A Reverse triggering switch in the application turns the reflex on or off; it is on by default and off by default in the ALS presets. If the reflex effort meets the trigger criterion during expiration, a stacked breath follows. Sedation with paralysis sets $A_{\mathrm{ref}}=0$ (\cref{sec:ctl-prebotc}).
+for $0\le t-t_0-t_L<T_{\mathrm{ref}}$, where $t_0$ is the start of inflation, $\Delta V$ is the inflated volume in liters when the latency ends, $G_{\mathrm{ref}}$ is the reflex gain, $A_{\max}$ the maximal reflex pressure and $T_{\mathrm{ref}}$ the reflex duration. Defaults are $t_L=\SI{180}{\milli\second}$, $G_{\mathrm{ref}}=\SI{12}{\cmH\per\liter}$, $A_{\max}=\SI{6}{\cmH}$ and $T_{\mathrm{ref}}=\SI{0.8}{\second}$. A Reverse triggering switch in the patient settings turns the reflex on or off; it is off by default for every patient. If the reflex effort meets the trigger criterion during expiration, a stacked breath follows. Sedation with paralysis sets $A_{\mathrm{ref}}=0$ (\cref{sec:ctl-prebotc}).

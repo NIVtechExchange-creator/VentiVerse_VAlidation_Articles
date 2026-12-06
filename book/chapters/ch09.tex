@@ -1,15 +1,6 @@
 \chapter{Gas Exchange and Circulation}
 \label{ch:ch09}
 
-\begin{objectives}
-\begin{itemize}[leftmargin=*]
-  \item Compute alveolar PO\textsubscript{2} and mix end-capillary oxygen content from three perfusion compartments.
-  \item Use the Severinghaus dissociation curve with an in vivo P\textsubscript{50}.
-  \item Explain how hypoxic pulmonary vasoconstriction redistributes perfusion.
-  \item Describe cardiac output, mixed-venous blood and the Haldane effect in the model.
-\end{itemize}
-\end{objectives}
-
 \section{Alveolar gas}
 \label{sec:gx-alv}
 Once per breath, after the CO\textsubscript{2} update of \cref{eq:num-co2}, alveolar PO\textsubscript{2} is computed from the short form of the alveolar gas equation~\citep{west2012}:
@@ -17,7 +8,7 @@ Once per breath, after the CO\textsubscript{2} update of \cref{eq:num-co2}, alve
 P_{A\mathrm{O_2}} = F_{I\mathrm{O_2}}\,(P_B - 47) - \frac{P_{A\mathrm{CO_2}}}{R},
 \label{eq:gx-alv}
 \end{equation}
-where $F_{I\mathrm{O_2}}$ is the inspired oxygen fraction delivered by the therapy device (\cref{ch:ch13}), $P_B$ barometric pressure from the standard atmosphere at the set altitude, \SI{47}{\mmHg} the water-vapour pressure at body temperature and $R$ the respiratory exchange ratio (default 0.8).
+where $F_{I\mathrm{O_2}}$ is the inspired oxygen fraction delivered by the therapy device (\cref{ch:ch13}), $P_B$ barometric pressure from the standard atmosphere at the set altitude, \SI{47}{\mmHg} the water-vapor pressure at body temperature and $R$ the respiratory exchange ratio (default 0.8).
 
 \section{Three perfusion compartments}
 \label{sec:gx-vq}
@@ -172,7 +163,7 @@ describes how ventilation is distributed among perfused units and is about 0.8 i
 \mathrm{BE}=([\mathrm{HCO_3^-}]-24.4)+16.2\,(\mathrm{pH}-7.40),
 \label{eq:gx-abg}
 \end{equation}
-where 0.0307 \si{\milli\mole\per\liter\per\mmHg} is the plasma solubility of CO\textsubscript{2}~\citep{narins1980} and $[\mathrm{HCO_3^-}]$ is the dynamic bicarbonate of \cref{sec:ctl-other}. Base excess uses the Van Slyke form for extracellular fluid~\citep{siggaardandersen1963}, whose coefficient 16.2 equals $2.3\,\mathrm{Hb}+7.7$ evaluated at the extracellular hemoglobin of \SI{3.7}{\gram\per\deci\liter}. It is therefore the standard base excess, independent of blood hemoglobin. PaO\textsubscript{2} and SaO\textsubscript{2} come from the gas-exchange solution. A stepwise rule labels the result: respiratory when PaCO\textsubscript{2} is above 45 or below \SI{35}{\mmHg}, metabolic when base excess is outside $\pm2$, mixed when both push pH the same way, and compensated when pH is normal.
+where 0.0307 \si{\milli\mole\per\liter\per\mmHg} is the plasma solubility of CO\textsubscript{2}~\citep{narins1980} and $[\mathrm{HCO_3^-}]$ is the dynamic bicarbonate of \cref{sec:ctl-other}. Base excess uses the Van Slyke form for extracellular fluid~\citep{siggaardandersen1963}, whose coefficient 16.2 equals $2.3\,\mathrm{Hb}+7.7$ evaluated at the extracellular hemoglobin of \SI{3.7}{\gram\per\deci\liter}. It is therefore the standard base excess, independent of blood hemoglobin. PaO\textsubscript{2} and SaO\textsubscript{2} come from the gas-exchange solution.
 
 \paragraph{Acid--base classification.} The blood-gas display labels the result from pH, PaCO\textsubscript{2} and bicarbonate using conventional cut-offs~\citep{narins1980}: acidemia below pH 7.35 and alkalemia above 7.45; a respiratory process when PaCO\textsubscript{2} is above 45 (acidosis) or below \SI{35}{\mmHg} (alkalosis); and an added metabolic process when bicarbonate is below 22 or above \SI{26}{\milli\mole\per\liter} in the same direction. With a normal pH, a raised PaCO\textsubscript{2} with a raised bicarbonate is labeled compensated respiratory acidosis or metabolic alkalosis, and the reverse compensated respiratory alkalosis or metabolic acidosis. The label is a reading aid and does not feed back into the model.
 

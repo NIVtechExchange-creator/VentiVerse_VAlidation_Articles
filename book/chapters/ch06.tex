@@ -1,13 +1,7 @@
 \chapter{Respiratory Mechanics}
 \label{ch:ch06}
 
-\begin{objectives}
-\begin{itemize}[leftmargin=*]
-  \item Derive the two-compartment parameters from a measured resistance and compliance.
-  \item Explain how time-constant inequality produces gas trapping and intrinsic PEEP.
-  \item Describe the model's representations of lung stiffening near total lung capacity, expiratory flow limitation, upper-airway collapse and fixed airway narrowing.
-\end{itemize}
-\end{objectives}
+Part~III takes the patient apart one link of the loop in \cref{fig:overview-blocks} at a time. This chapter and the next describe the two terms on the right of \cref{eq:three-3}: the mechanical load of the lungs and chest wall, and the muscles that must overcome it. \Cref{ch:ch08} describes the controller that sets the ventilation of \cref{eq:three-1}; \cref{ch:ch09,ch:ch10} the gas exchange, carbon dioxide stores and dead space that link ventilation to the blood gases through \cref{eq:three-2}; and \cref{ch:ch11} sleep, which changes almost every term at once.
 
 \section{From one compartment to two}
 \label{sec:mech-two}
@@ -56,7 +50,7 @@ where $\mathrm{EELV}_i$ is the end-expiratory volume of compartment $i$ above it
 \node[font=\scriptsize,anchor=south east,gray] at (axis cs:3.2,0.55) {$T_E$ at 15/min};
 \end{groupplot}
 \end{tikzpicture}
-\caption{Passive emptying of the two compartments, $V_i(t) = V_i(0)\,e^{-t/\tau_i}$, with time constants from \cref{eq:mech-split}. Left: example normal adult ($R = \SI{5}{\cmH\per\liter\second}$, $\Crs = \SI{100}{\milli\liter\per\cmH}$, $f_s = 0.35$). Right: obstructive lung ($R = \SI{15}{\cmH\per\liter\second}$, $\Crs = \SI{100}{\milli\liter\per\cmH}$, $f_s = 0.35$). At 15 breaths/min with a \SI{0.8}{\second} inspiration, the slow obstructive compartment still holds 65\% of its volume when the next breath begins.}
+\caption{Passive emptying of the two compartments, $V_i(t) = V_i(0)\,e^{-t/\tau_i}$, with time constants from \cref{eq:mech-split}. Left: example normal adult ($R = \SI{5}{\cmH\per\liter\per\second}$, $\Crs = \SI{100}{\milli\liter\per\cmH}$, $f_s = 0.35$). Right: obstructive lung ($R = \SI{15}{\cmH\per\liter\per\second}$, $\Crs = \SI{100}{\milli\liter\per\cmH}$, $f_s = 0.35$). At 15 breaths/min with a \SI{0.8}{\second} inspiration, the slow obstructive compartment still holds 65\% of its volume when the next breath begins.}
 \label{fig:mech-exp}
 \end{figure}
 
@@ -85,7 +79,7 @@ External PEEP acts as a pneumatic stent~\citep{tobin1989}. The model expresses t
 G_{\mathrm{eff}} = \frac{G_{\mathrm{EFL}}}{1 + \exp\!\bigl[(\PEEP - P_{\mathrm{stent}})/\sigma\bigr]},\qquad \sigma = \max(0.5,\;0.15\,P_{\mathrm{stent}}),
 \label{eq:mech-stent}
 \end{equation}
-where $G_{\mathrm{EFL}}$ is the severity of flow limitation and $P_{\mathrm{stent}}$ represents the critical closing pressure of the intrathoracic airways. \Cref{fig:mech-curves} (centre) plots the resistance multiplier at several levels of PEEP.
+where $G_{\mathrm{EFL}}$ is the severity of flow limitation and $P_{\mathrm{stent}}$ represents the critical closing pressure of the intrathoracic airways. \Cref{fig:mech-curves} (center) plots the resistance multiplier at several levels of PEEP.
 
 \section{The upper airway}
 \label{sec:mech-ua}
@@ -119,7 +113,7 @@ P_{tm}=P_{\mathrm{lum}}-P_{pl},
 \end{equation}
 where $c$ is the largest fractional loss of area, $P_{50}$ is the transmural pressure at half of that loss, $S$ sets how sharply the airway closes, and $\tau_A = \SI{0.1}{\second}$. Pleural pressure is $P_{pl}=-5+P_{el}\,C_L/(C_L+C_{cw})+P_{\mathrm{mus}}$, the resting value plus the transmitted elastic recoil and the muscle pressure. The luminal pressure is the alveolar-side airway pressure minus 30\% of the resistive drop across the peripheral airways, $P_{\mathrm{lum}}=P_{aw,L}-0.3\,R_p\dot V$, so the segment sees part of the expiratory pressure gradient. The narrowed segment then adds the viscous and orifice losses of \cref{eq:mech-rohrer} with $A_s=A\,A_0$ (minimum $A=0.03$), less the Poiseuille loss of the normal segment. An endotracheal or tracheostomy tube bypasses it.
 
-The TBM curve ($c=0.90$, $P_{50}=\SI{6.2}{\cmH}$, $S=\SI{3}{\cmH}$) reproduces end-expiratory collapse of 29--36\% and dynamic collapse of 54--58\% measured by CT~\citep{baroni2005}. The EDAC curve ($P_{50}=1$, $S=\SI{1.5}{\cmH}$) keeps the airway open in quiet breathing and collapses it only when transmural pressure turns negative. A rigid-normal curve ($P_{50}=\SI{2}{\cmH}$) gives forced-expiratory collapse near the 54\% measured in healthy volunteers~\citep{boiselle2009}. Collapse above 90\% is the usual threshold for intervention~\citep{buitrago2017}. The sigmoid form, the lag and the 30\% luminal-pressure split are assumptions, not measured constants. A months-since-onset setting moves the maximum collapse $c$ along the disease time line.
+The TBM curve ($c=0.90$, $P_{50}=\SI{6.2}{\cmH}$, $S=\SI{3}{\cmH}$) reproduces end-expiratory collapse of 29--36\% and dynamic collapse of 54--58\% measured by CT~\citep{baroni2005}. The EDAC curve ($P_{50}=\SI{1}{\cmH}$, $S=\SI{1.5}{\cmH}$) keeps the airway open in quiet breathing and collapses it only when transmural pressure turns negative. A rigid-normal curve ($P_{50}=\SI{2}{\cmH}$) gives forced-expiratory collapse near the 54\% measured in healthy volunteers~\citep{boiselle2009}. Collapse above 90\% is the usual threshold for intervention~\citep{buitrago2017}. The sigmoid form, the lag and the 30\% luminal-pressure split are assumptions, not measured constants. A months-since-onset setting moves the maximum collapse $c$ along the disease time line.
 
 \paragraph{Active expiration.} A setting adds an expiratory muscle push of up to \SI{60}{\cmH},
 \begin{equation}
@@ -148,7 +142,7 @@ over the first 60\% of expiration. It raises pleural pressure and is the only ex
 \addplot[bkorange,thick,domain=-2:10,samples=80]{max(0,(x-0)/12)};\addlegendentry{$P_{\mathrm{crit}}=0$}
 \end{groupplot}
 \end{tikzpicture}}
-\caption{Nonlinear mechanical terms, plotted from the model's equations. Left: recoil multiplier near total lung capacity. Centre: expiratory resistance multiplier for $G_{\mathrm{EFL}} = 5$ and $P_{\mathrm{stent}} = \SI{8}{\cmH}$; PEEP 4 lowers the gain by only 3\%, at PEEP 8 the gain is halved, and at PEEP 10 it is 16\% of its unstented value. Right: maximum inspiratory flow through a collapsible pharynx with $R_{us} = \SI{12}{\cmH\per\liter\second}$, the model default.}
+\caption{Nonlinear mechanical terms, plotted from the model's equations. Left: recoil multiplier near total lung capacity. Center: expiratory resistance multiplier for $G_{\mathrm{EFL}} = 5$ and $P_{\mathrm{stent}} = \SI{8}{\cmH}$; PEEP 4 lowers the gain by only 3\%, at PEEP 8 the gain is halved, and at PEEP 10 it is 16\% of its unstented value. Right: maximum inspiratory flow through a collapsible pharynx with $R_{us} = \SI{12}{\cmH\per\liter\per\second}$, the model default.}
 \label{fig:mech-curves}
 \end{figure}
 
@@ -255,13 +249,13 @@ Several other descriptions of respiratory mechanics were considered and not adop
 \toprule
 Symbol & Meaning & Normal adult & Class \\
 \midrule
-$R$ & Total airway resistance & \SI{5}{\cmH\per\liter\second} & M/R \\
+$R$ & Total airway resistance & \SI{5}{\cmH\per\liter\per\second} & M/R \\
 $C_L$, $C_{cw}$ & Lung and chest-wall compliance & set per phenotype & M/R \\
 $f_s$ & Slow-compartment fraction of compliance & 0.35 (supine) & R \\
 $\kappa$ & Time-constant ratio $\tau_2/\tau_1$ & 1.5 (obstructive up to 7) & R/F \\
 $IC$ & Inspiratory capacity, onset of stiffening & measured when given & M \\
 $G_{\mathrm{EFL}}$, $P_{\mathrm{stent}}$ & Flow-limitation severity, stenting pressure & 0 (COPD/EFL: 5, \SI{8}{\cmH}) & F \\
-$P_{\mathrm{crit}}$, $R_{us}$ & Pharyngeal critical pressure, upstream resistance & sleep only; $R_{us}$ \SI{12}{\cmH\per\liter\second} & F/A \\
+$P_{\mathrm{crit}}$, $R_{us}$ & Pharyngeal critical pressure, upstream resistance & sleep only; $R_{us}$ \SI{12}{\cmH\per\liter\per\second} & F/A \\
 $\tau_{\mathrm{rise}}$, $\tau_{\mathrm{fall}}$ & Pressurization and release time constants & \SIrange{0.05}{0.6}{\second}, \SI{0.15}{\second} & A \\
 \bottomrule
 \end{tabularx}

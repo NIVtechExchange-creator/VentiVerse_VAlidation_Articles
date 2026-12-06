@@ -1,15 +1,6 @@
 \chapter{Programming Language Implementation and Verification}
 \label{ch:ch05}
 
-\begin{objectives}
-\begin{itemize}[leftmargin=*]
-  \item Describe how the model is organized as a program and why it is written in JavaScript.
-  \item Follow one breath through the code, from breath setup to the slow-state updates.
-  \item Use the blind-simulation export to obtain reproducible numerical results.
-  \item Distinguish verification (solving the equations correctly) from validation, and list the verification tests applied to the model.
-\end{itemize}
-\end{objectives}
-
 \section{Choice of language}
 \label{sec:impl-language}
 VentiVerse is written in JavaScript and runs entirely inside a web browser, as a single HTML file that contains the model, the user interface and the graphics. JavaScript was chosen for reach rather than speed: a learner needs only a browser, the same file runs on a desktop, a tablet or a phone, and nothing has to be installed or licensed. Modern browser engines compile JavaScript to machine code as it runs, so the \SI{2}{\milli\second} loop of \cref{ch:ch03} executes in double-precision floating point much faster than real time. The same equations could be written in MATLAB, Python or C; the cost per simulated second would change, but the results would not, because the method and step are fixed (\cref{ch:ch04}).

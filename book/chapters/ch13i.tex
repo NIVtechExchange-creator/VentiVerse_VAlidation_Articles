@@ -1,9 +1,9 @@
 \chapter{Monitored Parameters During Ventilation}
 \label{ch:monitor}
 
-The preceding chapters describe how VentiVerse computes the patient and the ventilator. This chapter describes what it reports. Every breath ends with a record of about 45 values: timing, volumes, pressures, blood gases, circulation, sleep stage, body position and respiratory-muscle state. At the end of a run, or when a recorded run is played back, the end-of-run report condenses these records into the monitored parameters below. A clinician sees the same quantities on a ventilator screen, a pulse oximeter, a capnograph, a transcutaneous monitor and a polysomnogram. VentiVerse has the advantage that the arterial values behind those devices are also known.
+Parts~III and IV describe the patient and the ventilator separately. Part~V puts them together. This chapter describes what VentiVerse reports when the two are connected; the next two describe leak and patient--ventilator asynchrony, which exist only because they are connected; and the last follows one simulated patient through every part of the model before the disease chapters begin. Every breath ends with a record of about 45 values: timing, volumes, pressures, blood gases, circulation, sleep stage, body position and respiratory-muscle state. At the end of a run, or when a recorded run is played back, the end-of-run report condenses these records into the monitored parameters below. A clinician sees the same quantities on a ventilator screen, a pulse oximeter, a capnograph, a transcutaneous monitor and a polysomnogram. VentiVerse has the advantage that the arterial values behind those devices are also known.
 
-Each parameter is given with its definition, the formula used in the code, its units and the color the report assigns: green at target, amber borderline, red outside target. The colors are teaching conventions. Where a published cut-off exists (for example the rapid shallow breathing index), it is used and cited. Where none exists, the bands are VentiVerse conventions and are labelled as such.
+Each parameter is given with its definition, the formula used in the code, its units and the color the report assigns: green at target, amber borderline, red outside target. The colors are teaching conventions. Where a published cut-off exists (for example the rapid shallow breathing index), it is used and cited. Where none exists, the bands are VentiVerse conventions and are labeled as such.
 
 \section{Where the values appear}
 
@@ -45,7 +45,7 @@ Two practical points follow. First, the result depends on height, and height is 
 
 \subsection{Infants and children}
 
-Equation~\eqref{eq:ibw} is linear and was written for adults at least 5~feet tall. Below 152.4~cm it falls by 0.91~kg for each centimetre and reaches zero at about 98~cm for men and 102~cm for women (Figure~\ref{fig:ibw}). It cannot be used for infants or young children, and it underestimates the reference weight of older children below 5~feet. Three other approaches are used.
+Equation~\eqref{eq:ibw} is linear and was written for adults at least 5~feet tall. Below 152.4~cm it falls by 0.91~kg for each centimeter and reaches zero at about 98~cm for men and 102~cm for women (Figure~\ref{fig:ibw}). It cannot be used for infants or young children, and it underestimates the reference weight of older children below 5~feet. Three other approaches are used.
 
 \paragraph{Height-based pediatric formulas.} Traub and Kichen defined the ideal body mass of a child as the 50th-percentile weight for the child's height in more than 20,000 U.S.\ children aged 1--17 years from the National Center for Health Statistics surveys~\citep{traub1983}:
 \begin{equation}
@@ -120,7 +120,7 @@ In noninvasive ventilation the circuit leaks on purpose, through the exhalation 
 
 \subsection{Minute and alveolar ventilation}
 
-\paragraph{Meaning.} Minute ventilation $\dot V_E = f\,V_T$ is the total gas moved per minute: 5--8~L/min in a resting adult, about 70--110~mL/kg/min. Because tidal volume per kilogram is nearly the same at all ages (6--8~mL/kg) while the rate is about three times higher at birth, minute ventilation per kilogram is roughly three times the adult value in a newborn, matching a metabolic rate per kilogram that is about twice the adult value (Table~\ref{tab:agenorm}). Only alveolar ventilation, $\dot V_A = f\,(V_T - V_D)$, removes carbon dioxide, and PaCO$_2$ is set by the ratio of CO$_2$ production to alveolar ventilation,
+\paragraph{Meaning.} Minute ventilation $\dot V_E = f\,V_T$ is the total gas moved per minute: 5--8~L/min in a resting adult, about 70--110~mL/kg/min. Because tidal volume per kilogram is nearly the same at all ages (6--8~mL/kg) while the rate is about three times higher at birth, minute ventilation per kilogram is roughly three times the adult value in a newborn, while metabolic rate per kilogram is about twice the adult value (Table~\ref{tab:agenorm}). Only alveolar ventilation, $\dot V_A = f\,(V_T - V_D)$, removes carbon dioxide, and PaCO$_2$ is set by the ratio of CO$_2$ production to alveolar ventilation,
 \begin{equation}
 \mathrm{PaCO_2} = 0.863\, \frac{\dot V\mathrm{CO_2}}{\dot V_A},
 \label{eq:alv}
@@ -270,11 +270,11 @@ In a patient on pressure support, the ventilator does part of the inspiratory wo
 
 \subsection{Muscle pressure and work of breathing}
 
-\paragraph{Measurement.} Muscle pressure cannot be measured directly. It is estimated from esophageal pressure with a Campbell diagram (Section~\ref{sec:campbell}), which compares the measured pleural pressure with the chest-wall relaxation line, or from the electrical activity of the diaphragm. The work of breathing is the area of the pressure--volume loop, $W = \int P\, dV$, given per breath, per litre of ventilation or per minute (power). The pressure--time product, the integral of muscle pressure over time, tracks oxygen cost better because it includes isometric effort, such as the effort spent overcoming intrinsic PEEP before flow begins~\citep{cabello2006}.
+\paragraph{Measurement.} Muscle pressure cannot be measured directly. It is estimated from esophageal pressure with a Campbell diagram (Section~\ref{sec:campbell}), which compares the measured pleural pressure with the chest-wall relaxation line, or from the electrical activity of the diaphragm. The work of breathing is the area of the pressure--volume loop, $W = \int P\, dV$, given per breath, per liter of ventilation or per minute (power). The pressure--time product, the integral of muscle pressure over time, tracks oxygen cost better because it includes isometric effort, such as the effort spent overcoming intrinsic PEEP before flow begins~\citep{cabello2006}.
 
 \paragraph{Normal values and use.} Resting work is about 0.3--0.6~J/L, which at 6--8~L/min is about 2--5~J/min~\citep{cabello2006}. It rises severalfold in obstruction, restriction and ARDS. Pressure support was shown to unload the diaphragm and prevent fatigue during weaning~\citep{brochard1989}, and current practice aims to avoid both excessive effort, which injures the lung and diaphragm, and too little effort, which leads to diaphragm atrophy~\citep{goligher2020}.
 
-\paragraph{VentiVerse.} P$_\mathrm{mus}$ is the model's muscle pressure (Chapter~\ref{ch:ch07}); the report gives its mean peak. Work counts only volume-increasing segments and is converted with 1~cmH$_2$O$\cdot$L $=$ 0.0981~J. The report gives work per minute and per litre (green up to 1, red above 1.5~J/L), and the playback draws the Campbell diagram of the last breath. Respiratory-muscle oxygen consumption, from work and a muscle efficiency of 5\%, is added to whole-body oxygen consumption.
+\paragraph{VentiVerse.} P$_\mathrm{mus}$ is the model's muscle pressure (Chapter~\ref{ch:ch07}); the report gives its mean peak. Work counts only volume-increasing segments and is converted with 1~cmH$_2$O$\cdot$L $=$ 0.0981~J. The report gives work per minute and per liter (green up to 1, red above 1.5~J/L), and the playback draws the Campbell diagram of the last breath. Respiratory-muscle oxygen consumption, from work and a muscle efficiency of 5\%, is added to whole-body oxygen consumption.
 
 \subsection{Occlusion pressure P$_{0.1}$}
 
@@ -292,7 +292,7 @@ P$_{0.1}$ is the airway pressure 100~ms after the start of an inspiratory effort
 
 \subsection{Rapid shallow breathing index}
 
-$\mathrm{RSBI} = f/V_T$, with $V_T$ in litres, is measured during one minute of unsupported breathing. Yang and Tobin found that a value above 105 breaths/min/L predicted failure of a weaning trial~\citep{yang1991}, and it became one of the most used weaning predictors, although guidelines caution that no single index decides extubation~\citep{macintyre2001}. Measured on pressure support it is lower than off support. VentiVerse computes it on every breath under the current support and colors the mean green up to 80 and red above 105.
+$\mathrm{RSBI} = f/V_T$, with $V_T$ in liters, is measured during one minute of unsupported breathing. Yang and Tobin found that a value above 105 breaths/min/L predicted failure of a weaning trial~\citep{yang1991}, and it became one of the most used weaning predictors, although guidelines caution that no single index decides extubation~\citep{macintyre2001}. Measured on pressure support it is lower than off support. VentiVerse computes it on every breath under the current support and colors the mean green up to 80 and red above 105.
 
 \section{Ventilation metrics}
 \label{sec:monitor-vent}
@@ -368,7 +368,7 @@ VentiVerse computes an estimated blood gas every frame: PaCO$_2$ and PaO$_2$ fro
 
 \paragraph{The measurement.} Capnometers measure CO$_2$ by its absorption of infrared light near 4.26~µm. Light from an infrared source passes through a sample cell to a detector behind a narrow-band filter; by the Beer--Lambert law the fraction absorbed rises with the CO$_2$ partial pressure in the cell. A reference channel at a wavelength CO$_2$ does not absorb corrects for window contamination and source drift. Nitrous oxide and high oxygen broaden the CO$_2$ absorption band, and water vapor absorbs nearby, so analyzers correct for gas composition and must keep liquid water out of the optical path~\citep{siobal2016}. Colorimetric detectors, paper that changes color in exhaled CO$_2$, give only a yes or no for tracheal intubation.
 
-\paragraph{Mainstream sensors.} A mainstream sensor clips onto an airway adapter between the Y-piece and the endotracheal tube and measures in the gas stream itself. It responds within tens of milliseconds, needs no sampling pump and does not remove gas from the circuit, so the capnogram is sharp and synchronous with the flow signal; that is what makes volumetric capnography possible. The window is heated slightly above body temperature so that exhaled water does not condense on it. The penalties are weight on the tube, an adapter dead space of a few millilitres (infant adapters are smaller, but still significant against a 15~mL tidal volume), and exposure to secretions.
+\paragraph{Mainstream sensors.} A mainstream sensor clips onto an airway adapter between the Y-piece and the endotracheal tube and measures in the gas stream itself. It responds within tens of milliseconds, needs no sampling pump and does not remove gas from the circuit, so the capnogram is sharp and synchronous with the flow signal; that is what makes volumetric capnography possible. The window is heated slightly above body temperature so that exhaled water does not condense on it. The penalties are weight on the tube, an adapter dead space of a few milliliters (infant adapters are smaller, but still significant against a 15~mL tidal volume), and exposure to secretions.
 
 \paragraph{Sidestream sensors.} A sidestream monitor aspirates gas continuously through a fine tube from the airway adapter, a mask port or a nasal cannula with sampling prongs, to an analyzer in the monitor. A pump draws a constant flow, conventionally 150--250~mL/min in older devices and about 50~mL/min in low-flow microstream systems, which use a very small sample cell~\citep{colman1999}. Because sampled gas is warm and saturated and cools in the tube, water condenses; it is removed by a water trap with a hydrophobic filter before the analyzer, and many sampling lines include a segment of Nafion tubing, a polymer permeable to water vapor but not to CO$_2$, which equilibrates the sample humidity with room air so that condensation does not form. The sampled gas is vented or returned to the expiratory limb. The cost of sidestream sampling is a transit delay of one to several seconds, a slower rise time that rounds the capnogram, and dilution: when the sampling flow is a large fraction of the patient's expiratory flow, as in neonates or with high bias flow in the circuit, the line draws in fresh gas and end-tidal CO$_2$ reads low. Sidestream sampling allows continuous CO$_2$ monitoring in non-intubated patients and during NIV through the mask or a cannula, though mask leak and the high-flow flushing of the mask dilute the sample.
 
@@ -446,7 +446,7 @@ and the clearance is the excess elimination in the 60~s after the event (or unti
 \subsection{Simulated transcutaneous CO$_2$}
 \label{sec:ptcco2}
 
-Kalkanis measured the burden with transcutaneous CO$_2$, which lags and smooths the arterial value. VentiVerse therefore also computes every threshold burden on a simulated transcutaneous signal, a first-order lag of PaCO$_2$:
+Kalkanis and colleagues measured the burden with transcutaneous CO$_2$~\citep{kalkanis2025}, which lags and smooths the arterial value. VentiVerse therefore also computes every threshold burden on a simulated transcutaneous signal, a first-order lag of PaCO$_2$:
 \begin{equation}
 \tau_s \frac{d P_\mathrm{tc}}{dt} = P(t) - P_\mathrm{tc}, \qquad P_{\mathrm{tc},k} = P_{\mathrm{tc},k-1} + \left(P_k - P_{\mathrm{tc},k-1}\right)\left(1 - e^{-d_k/\tau_s}\right),
 \end{equation}
@@ -484,25 +484,25 @@ Figure~\ref{fig:capnic_trace} shows 15~minutes of NREM sleep in a simulated seve
 
 \begin{table}[!htbp]
 \centering
-\caption{Capnic burden in six simulated nights (VentiVerse output). OSA A and B: untreated OSA nights from the blind runs (about 3.5~h of sleep). Overlap: COPD/OSA overlap on CPAP 10~cmH$_2$O (2.5~h of sleep). Emphysema: hypercapnic emphysema at month 235 of the COPD clock (FEV$_1$ 50\%), room air. ALS: limb-onset ALS at month 120 on fixed S/T (PS 7, backup 12) or VAPS (target 450~mL). Burden in mmHg$\cdot$min/h; tc, simulated transcutaneous.}
+\caption{Capnic burden in six simulated nights (VentiVerse output). OSA A and B: untreated OSA nights from the blind runs (about 3.5~h of sleep). Overlap: COPD/OSA overlap on CPAP 10~cmH$_2$O (2.5~h of sleep). Emphysema: hypercapnic emphysema at month 235 of the COPD clock (FEV$_1$ 50\%), room air. ALS: limb-onset ALS at month 29, as in the worked example (\cref{ch:worked}), on fixed S/T (PS 6, backup 10) or VAPS (target 450~mL, PS 4--15, backup 12), room air (about 5.7~h of sleep). Burden in mmHg$\cdot$min/h; tc, simulated transcutaneous.}
 \label{tab:capnic_nights}
 \small
 \begin{tabular}{lrrrrrr}
 \toprule
  & OSA A & OSA B & Overlap & Emphysema & ALS S/T & ALS VAPS \\
 \midrule
-AHI (/h) & 64 & 90 & 0.4 & 1.0 & 0 & 0 \\
-T90 (\% of sleep) & 47 & 44 & 86 & 21 & 0.3 & 0 \\
-Sleep PaCO$_2$ mean / max (mmHg) & 45 / 62 & 45 / 75 & 55 / 64 & 55 / 68 & 54 / 67 & 51 / 53 \\
-$\mathrm{CB}_{45}$ & 68 & 90 & 600 & 614 & 543 & 371 \\
-$\mathrm{CB}_{50}$ & 7 & 30 & 300 & 317 & 243 & 72 \\
-Time $> 50$ (\% of sleep) & 5 & 11 & 99 & 95 & 100 & 96 \\
-Time $> 55$ (min) & 1 & 8 & 55 & 148 & 66 & 0 \\
-$\mathrm{CB}_\mathrm{ev}$ & 61 & 90 & 4 & 11 & 0 & 0 \\
-$\mathrm{CB}_-$ & 67 & 53 & 29 & 30 & 10 & 12 \\
-CVI (mmHg) & 2.8 & 3.8 & 1.2 & 1.3 & 0.5 & 0.5 \\
+AHI (/h) & 64 & 90 & 0.4 & 1.0 & 0.2 & 0 \\
+T90 (\% of sleep) & 47 & 44 & 86 & 21 & 0 & 0 \\
+Sleep PaCO$_2$ mean / max (mmHg) & 45 / 62 & 45 / 75 & 55 / 64 & 55 / 68 & 53 / 59 & 51 / 55 \\
+$\mathrm{CB}_{45}$ & 68 & 90 & 600 & 614 & 446 & 385 \\
+$\mathrm{CB}_{50}$ & 7 & 30 & 300 & 317 & 150 & 93 \\
+Time $> 50$ (\% of sleep) & 5 & 11 & 99 & 95 & 91 & 86 \\
+Time $> 55$ (min) & 1 & 8 & 55 & 148 & 49 & 0 \\
+$\mathrm{CB}_\mathrm{ev}$ & 61 & 90 & 4 & 11 & 4 & 0 \\
+$\mathrm{CB}_-$ & 67 & 53 & 29 & 30 & 27 & 31 \\
+CVI (mmHg) & 2.8 & 3.8 & 1.2 & 1.3 & 1.2 & 1.2 \\
 Load per event (mL) / clearance (\%) & 55 / 80 & 58 / 55 & -- & -- & -- & -- \\
-$\mathrm{CB}_{45,\mathrm{tc}}$ / $\mathrm{CB}_{50,\mathrm{tc}}$ & 17 / 0 & 51 / 5 & 596 / 296 & 600 / 301 & 537 / 237 & 371 / 71 \\
+$\mathrm{CB}_{45,\mathrm{tc}}$ / $\mathrm{CB}_{50,\mathrm{tc}}$ & 17 / 0 & 51 / 5 & 596 / 296 & 600 / 301 & 441 / 141 & 381 / 82 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -513,7 +513,7 @@ Table~\ref{tab:capnic_nights} and Figure~\ref{fig:capnic_nights} compare six sim
 \item \textbf{Event burden separates intermittent from sustained hypercapnia.} In the OSA nights almost all of the burden is event-associated, and the hypocapnic burden is similar in size, because recovery overshoots the baseline. In the other nights the event burden is near zero.
 \item \textbf{Clearance identifies the carry-over.} In OSA B, recovery breathing removed only 55\% of the CO$_2$ load of each event, against 80\% in OSA A. That is the mechanism by which intermittent events can raise the baseline~\citep{ayappa2002}.
 \item \textbf{The transcutaneous signal underestimates intermittent burden.} The 120-s sensor lag reduced $\mathrm{CB}_{45}$ by 75\% in OSA A and 44\% in OSA B, but by less than 3\% in the sustained-hypoventilation nights. A burden measured transcutaneously is therefore suited to sustained hypoventilation, where it was introduced~\citep{kalkanis2025}. In OSA, the arterial or event-associated burden is needed.
-\item \textbf{Treatment shows in the burden.} In ALS at month 120, VAPS lowered $\mathrm{CB}_{50}$ from 243 to 72 and the time above 55~mmHg from 66 to 0 minutes compared with fixed pressure support. Mean sleep PaCO$_2$ fell only from 54 to 51~mmHg.
+\item \textbf{Treatment shows in the burden.} In ALS at month 29, VAPS lowered $\mathrm{CB}_{50}$ from 150 to 93 and the time above 55~mmHg from 49 to 0 minutes compared with fixed pressure support of 6~cmH$_2$O. Mean sleep PaCO$_2$ fell only from 52.5 to 51.4~mmHg.
 \end{itemize}
 
 \begin{figure}[!htbp]

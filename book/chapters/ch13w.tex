@@ -1,0 +1,74 @@
+\chapter{VentiVerse as a Whole: A Worked Example}
+\label{ch:worked}
+
+The preceding chapters took VentiVerse apart. This chapter puts it back together by following one simulated patient through the whole model, from the onset of a disease to treatment with noninvasive ventilation. The patient is a 59-year-old man weighing \SI{75}{\kilo\gram} with limb-onset amyotrophic lateral sclerosis (ALS), chosen because the disease begins in a single link of the loop, the respiratory muscles, and then spreads through every term of the three equations. Every number in this chapter is VentiVerse output from 8-hour blind runs: two hours awake followed by six hours of sleep, breathing room air, with leak assumed well managed (\cref{ch:leak}). The ALS model itself, and its comparison with published patients, belongs to Part~VI; here it serves only to show how the parts of the model interact.
+
+\section{The disease clock}
+\label{sec:worked-clock}
+The ALS preset is driven by months since onset (\cref{ch:ch12}). As the clock advances, maximal inspiratory pressure (MIP) and vital capacity fall, and the expiratory muscles and lung compliance follow. The runs were made at 0, 11, 17, 23 and 29 months (\cref{fig:worked-progress}A). Over that period MIP fell from 97 to \SI{13}{\cmH} and forced vital capacity (FVC) from 100\% to 21\% of predicted. Nothing else was changed by hand: the controller, gas exchange, sleep and metabolism are the same as in the normal subject, and every change in the blood gases follows from the weakened muscles.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_worked_progress.png}
+\caption{The unsupported ALS patient as the disease clock advances. (A) Maximal inspiratory pressure and forced vital capacity; open symbols at 29 months, when unsupported breathing fails. (B) Weighted mean PaCO\textsubscript{2} awake, in NREM sleep and in REM sleep. (C) Inspiratory effort as a percentage of muscle capacity.}
+\label{fig:worked-progress}
+\end{figure}
+
+\section{Following the loop}
+\label{sec:worked-loop}
+\paragraph{Equation 3: the work.} The mechanical load changes little in early ALS, but the capacity to meet it falls. Each breath therefore uses a larger fraction of the remaining strength: inspiratory effort rose from 12\% of capacity at onset to 47\% awake and 58\% in REM sleep at 23 months (\cref{fig:worked-progress}C). The controller responded as it does in any patient whose muscles are loaded close to their capacity (\cref{ch:ch07,ch:ch08}): it shortened the breath and raised the rate. Awake tidal volume fell from 489 to \SI{389}{\milli\liter} and the rate rose from 13.6 to 18.0~breaths/min.
+
+\paragraph{Equation 2: the ventilation.} Rapid shallow breathing costs alveolar ventilation, because the dead space is spent on every breath (\cref{ch:ch10}). The dead-space fraction rose from 37\% to 46\% awake, and in REM sleep, where tidal volume fell to \SI{229}{\milli\liter} at 27.6~breaths/min, it reached 78\%. Minute ventilation was largely preserved; alveolar ventilation was not.
+
+\paragraph{Equation 1: the carbon dioxide.} With carbon dioxide production unchanged and alveolar ventilation falling, PaCO\textsubscript{2} rose (\cref{fig:worked-progress}B). Awake, it rose only from 44.4 to \SI{48.9}{\mmHg} over 23 months, while the kidney retained bicarbonate, from 24.0 to \SI{26.8}{\milli\mole\per\liter}. In REM sleep it rose from 54 to \SI{63.5}{\mmHg}, with oxygen saturation falling to 88\%.
+
+\paragraph{Sleep: where the night fails first.} REM sleep removes the help of the accessory and intercostal muscles and lowers the drive (\cref{ch:ch11}), so the diaphragm alone must carry the load. The night therefore fails before the day: at 23 months the awake PaCO\textsubscript{2} was still close to normal, but each REM period produced a surge of carbon dioxide (\cref{fig:worked-night}A, red). This is the pattern that prompts noninvasive ventilation in clinical practice.
+
+\paragraph{Month 29: failure.} At 29 months, with MIP \SI{13}{\cmH}, the unsupported patient breathed at 29~breaths/min with an awake PaCO\textsubscript{2} of \SI{55.8}{\mmHg} and a bicarbonate of \SI{30.3}{\milli\mole\per\liter}. During the night the model could no longer sustain ventilation: sleep was repeatedly broken by arousals, and PaCO\textsubscript{2} rose without limit. The model was not tuned to produce this; it is what the loop does when the muscles can no longer meet the work of \cref{eq:three-3}.
+
+\section{Adding the ventilator}
+\label{sec:worked-vent}
+At 23 months the ventilator was added through an oronasal mask with an expiratory pressure of \SI{5}{\cmH}. \Cref{fig:worked-m23} compares no support, spontaneous--timed (S/T) bilevel ventilation with pressure support of 4, 6 and \SI{10}{\cmH} and a backup rate of 10~breaths/min, and volume-assured pressure support (VAPS) with a target of \SI{450}{\milli\liter}, pressure support limited to 4--\SI{15}{\cmH} and a backup rate of 12~breaths/min.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig_worked_m23.png}
+\caption{The ALS patient at 23 months, unsupported and on four ventilator settings. (A) Weighted mean PaCO\textsubscript{2}; the shaded band is 35--\SI{45}{\mmHg}. (B) Inspiratory effort as a percentage of muscle capacity. With S/T and pressure support of \SI{10}{\cmH} the patient makes no effort at all.}
+\label{fig:worked-m23}
+\end{figure}
+
+The ventilator enters the third equation as a second source of pressure, and the patient's controller decides how much of it to use. Pressure support of \SI{4}{\cmH} lowered REM PaCO\textsubscript{2} from 63.5 to \SI{53.7}{\mmHg} and effort from 58\% to 34\%. Support of \SI{6}{\cmH} lowered it to \SI{50.6}{\mmHg}. Support of \SI{10}{\cmH} over-assisted: tidal volume reached \SI{800}{\milli\liter}, PaCO\textsubscript{2} fell to about \SI{29}{\mmHg}, below the threshold for spontaneous breathing, and every breath was a timed backup breath with no patient effort. This is the closed loop of \cref{ch:ch02} at work: a passive test lung would simply have received the larger volume, whereas the simulated patient stopped breathing.
+
+Fixed pressure support is the same in every sleep stage, so the REM surges persisted, only smaller. VAPS behaved differently (\cref{fig:worked-night}). Awake, the patient exceeded the target and the support stayed at its minimum of \SI{4}{\cmH}; in NREM sleep it averaged \SI{4.9}{\cmH}, and in REM it rose to \SI{7.2}{\cmH}, holding REM tidal volume at \SI{445}{\milli\liter} against \SI{229}{\milli\liter} unsupported. REM PaCO\textsubscript{2} was \SI{49.1}{\mmHg}, within \SI{1}{\mmHg} of the NREM value, and the REM surges disappeared. The ventilator took over the work the sleeping muscles had dropped, and the patient's effort in REM fell to 14\% of capacity.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig_worked_night.png}
+\caption{One night at 23 months, unsupported (red) and on VAPS (blue). (A) PaCO\textsubscript{2}. (B) Tidal volume and, for VAPS, the pressure support it delivered. Traces are 25-breath moving averages; shading marks REM sleep in the unsupported night.}
+\label{fig:worked-night}
+\end{figure}
+
+\begin{wraptable}{r}{0.52\linewidth}
+\vspace{-2ex}
+\centering
+\small
+\caption{The ALS patient at 29 months: PaCO\textsubscript{2} (mmHg) and REM effort.}
+\label{tab:worked-m29}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & Awake & NREM & REM & Effort \\
+\midrule
+No support & 55.8 & fails & fails & -- \\
+S/T, PS 6 & 49.3 & 51.6 & 55.4 & 43\% \\
+VAPS & 49.6 & 51.2 & 52.1 & 2\% \\
+\bottomrule
+\end{tabular}
+\vspace{-2ex}
+\end{wraptable}
+At 29 months both modes sustained ventilation through the night (\cref{tab:worked-m29}), but in different ways. With fixed pressure support of \SI{6}{\cmH} the patient still supplied much of the work, and REM PaCO\textsubscript{2} reached \SI{55.4}{\mmHg}. VAPS raised the support to \SI{8.1}{\cmH} in REM and held REM PaCO\textsubscript{2} at \SI{52.1}{\mmHg}, at the cost of almost complete dependence on the ventilator during REM sleep: the patient's effort fell to 2\% of capacity. Choosing between these is a clinical decision; the model shows what each choice does to the three equations.
+
+\section{What the example shows}
+\label{sec:worked-lessons}
+A single change, weaker inspiratory muscles, propagated through every part of the model: the controller chose a faster, shallower pattern, dead space consumed more of each breath, alveolar ventilation fell, carbon dioxide rose first in REM sleep and later by day, and the kidney compensated. Adding the ventilator moved work from the patient to the machine, and the patient's own controller decided how much of that help to accept, to the point of apnea when the help was excessive. None of this was scripted. It is the behavior of the closed loop described in \cref{ch:ch02}, and it is what distinguishes the model from a passive test lung. Each disease chapter in Part~VI follows the same path through the loop, starting from the term the disease changes first.
+
+The example also shows the model's limits. Leak was assumed well managed and asynchrony from leak was not simulated (\cref{ch:leak,ch:async}); the patient's mask never moved and his mouth never opened. Real nights are less tidy.

@@ -1,14 +1,6 @@
 \chapter{Carbon Dioxide Stores, Dead Space and Capnography}
 \label{ch:ch10}
 
-\begin{objectives}
-\begin{itemize}[leftmargin=*]
-  \item Write the lung and tissue carbon dioxide store equations and explain why a mass balance is needed.
-  \item Compute dead space from its anatomic, apparatus and alveolar components.
-  \item Describe how expired CO\textsubscript{2} is derived from the model state.
-\end{itemize}
-\end{objectives}
-
 \section{Why carbon dioxide needs stores}
 \label{sec:co2-why}
 The steady-state alveolar ventilation equation, $\mathrm{PaCO_2} = 0.863\,\dot V_{\mathrm{CO_2}}/\dot V_A$, is exact only when ventilation is constant. When ventilation changes, PaCO\textsubscript{2} moves toward the new value at a rate set by the body's capacity to store carbon dioxide~\citep{farhi1955}. Gas in the lung equilibrates within seconds to a minute; blood and well-perfused tissue over minutes; muscle and bone over tens of minutes to hours. The model has two stores: a fast lung store and a slower tissue store.
@@ -27,7 +19,7 @@ solved exactly over each breath of length $T$. The store's size is expressed by 
 \tau_s = \tau_{\mathrm{CO_2}}\;\mathrm{clip}\!\left(\frac{\mathrm{FRC_{pred}} + V_{\mathrm{trap}}}{\mathrm{FRC_{pred}}},\;0.5,\;3\right),
 \label{eq:co2-tau}
 \end{equation}
-with $\tau_{\mathrm{CO_2}} = \SI{30}{\second}$, $V_{\mathrm{trap}}$ the gas trapped in the two mechanical compartments, and predicted functional residual capacity from the ERS equations~\citep{quanjer1993}: $2.34H + 0.009A - 1.09$ litres for men and $2.24H + 0.001A - 1.00$ for women, with height $H$ in metres and age $A$ in years. A hyperinflated lung therefore buffers PaCO\textsubscript{2} more slowly.
+with $\tau_{\mathrm{CO_2}} = \SI{30}{\second}$, $V_{\mathrm{trap}}$ the gas trapped in the two mechanical compartments, and predicted functional residual capacity from the ERS equations~\citep{quanjer1993}: $2.34H + 0.009A - 1.09$ liters for men and $2.24H + 0.001A - 1.00$ for women, with height $H$ in meters and age $A$ in years. A hyperinflated lung therefore buffers PaCO\textsubscript{2} more slowly.
 
 \paragraph{Why a mass balance.} Relaxing PaCO\textsubscript{2} toward $0.863\,\dot V_{\mathrm{CO_2}}/\dot V_A$ with a fixed time constant at every breath is correct only when breaths are regular. When they vary, a shallow breath raises that target far more than a deep breath lowers it, and PaCO\textsubscript{2} drifts upward. \Cref{eq:co2-lung} has no such bias, because elimination is proportional to $\dot V_A\,\mathrm{PaCO_2}$ breath by breath. \Cref{sec:impl-verification} shows that elimination and production balance within a few percent in one-hour runs.
 

@@ -1,17 +1,9 @@
-\chapter{Model Overview}
+\chapter{VentiVerse at a Glance}
 \label{ch:ch02}
-
-\begin{objectives}
-\begin{itemize}[leftmargin=*]
-  \item Name the subsystems of the respiratory model and the signals that pass between them.
-  \item Explain why the model runs on several time scales, from milliseconds to days.
-  \item Distinguish what the model represents mechanistically from what it simplifies or leaves out.
-\end{itemize}
-\end{objectives}
 
 \section{A mechanistic model of breathing}
 \label{sec:overview-mechanistic}
-The model in this book is built from physiology rather than fitted as a black box. Each part describes a physical or physiological process with an equation whose parameters have a measurable meaning: airway resistance in \si{\cmH\per\liter\second}, compliance in \si{\milli\liter\per\cmH}, chemoreflex gain in \si{\cmH} of muscle pressure per \si{\mmHg} of carbon dioxide, metabolic CO\textsubscript{2} production in \si{\milli\liter\per\minute}. A patient is described by setting those parameters, and the model then predicts the breathing pattern, the blood gases and the response to a ventilator. The approach follows the tradition of whole-system models of respiratory control that began with Grodins and colleagues~\citep{grodins1967} and was extended to the stability of breathing by Khoo and colleagues~\citep{khoo1982}.
+This chapter shows the whole VentiVerse system before Parts~II to V take it apart. The model in this book is built from physiology rather than fitted as a black box. Each part describes a physical or physiological process with an equation whose parameters have a measurable meaning: airway resistance in \si{\cmH\per\liter\per\second}, compliance in \si{\milli\liter\per\cmH}, chemoreflex gain in \si{\cmH} of muscle pressure per \si{\mmHg} of carbon dioxide, metabolic CO\textsubscript{2} production in \si{\milli\liter\per\minute}. A patient is described by setting those parameters, and the model then predicts the breathing pattern, the blood gases and the response to a ventilator. The approach follows the tradition of whole-system models of respiratory control that began with Grodins and colleagues~\citep{grodins1967} and was extended to the stability of breathing by Khoo and colleagues~\citep{khoo1982}.
 
 Because the parameters are physical, the same equations serve every patient. A disease is represented by changing the parameters the disease changes, within ranges reported in published studies, and not by writing new equations for each disease. \Cref{ch:ch12} describes how those parameters are chosen, and \cref{ch:ch14} how the resulting simulations are tested against published patients.
 
@@ -71,6 +63,10 @@ Ventilator and therapy devices & Airway pressure, delivered flow, FiO\textsubscr
 \end{tabularx}
 \end{table}
 
+\section{One breath through the system}
+\label{sec:overview-breath}
+A single breath shows how the blocks of \cref{fig:overview-blocks} work together. At the start of the breath the controller reads the chemoreceptor signals, which lag the arterial blood by their circulation delays, and sets the amplitude of the muscle pressure and the timing of the breath (\cref{ch:ch08}). The muscles generate $\Pmus(t)$, limited by their capacity and by fatigue (\cref{ch:ch07}). If a ventilator is connected, it detects the effort, starts its pressure command and later cycles to expiration (\cref{ch:ch13}). Every \SI{2}{\milli\second} the equation of motion of the lungs and chest wall converts the sum of the two pressures into flow and volume (\cref{ch:ch03,ch:ch06}). When the breath ends, the tidal volume minus the dead space is credited to alveolar ventilation, the alveolar gases and the carbon dioxide stores are updated exactly over the duration of the breath, and new arterial values are computed (\cref{ch:ch09,ch:ch10}). These become the input to the chemoreceptors for later breaths, closing the loop. At the end of the breath the program records about 45 values, from tidal volume and airway pressures to blood gases, sleep stage and respiratory-muscle state (\cref{ch:monitor}).
+
 \section{Time scales}
 \label{sec:overview-timescales}
 Breathing spans time scales that differ by eight orders of magnitude. Airflow changes within milliseconds as a ventilator pressurizes the airway; the chemoreceptors respond over seconds to minutes; the body's carbon dioxide stores fill and empty over tens of minutes; and the kidneys compensate a chronic change in PaCO\textsubscript{2} over days. A model that resolved every process at the shortest time scale would spend almost all of its computation on states that barely change within a breath. The model therefore uses two numerical regimes, described in \cref{ch:ch03}: within each breath, the mechanics are integrated in \SI{2}{\milli\second} steps, and between breaths the slow chemical states are advanced once per breath by exact solutions of their equations.
@@ -96,13 +92,24 @@ Renal bicarbonate compensation & about \SI{2}{\day} & Per breath, exact \\
 \end{tabularx}
 \end{table}
 
+\section{One night through the system}
+\label{sec:overview-night}
+Many of the diseases in this book fail first during sleep, so the model is usually run for a whole night rather than a few minutes. In a typical eight-hour run the patient is awake for the first part and then falls asleep. The sleep engine (\cref{ch:ch11}) moves through light, deep and REM sleep in cycles of about 90 minutes. Each stage lowers the drive to breathe and the tone of the upper airway and respiratory muscles by its own amount, and REM sleep removes most intercostal activity. The controller, the carbon dioxide stores and the kidneys respond on their own time scales (\cref{tab:overview-timescales}), so the blood gases drift over the night rather than jump. Arousals interrupt sleep when carbon dioxide, hypoxemia or airway obstruction exceed their thresholds. A night is run without drawing, as a blind run (\cref{sec:impl-blind}), and is exported as one record per breath. The figures in this book plot those records as moving averages over 15 breaths and summarize them by sleep stage.
+
+\section{What the user sees}
+\label{sec:overview-user}
+VentiVerse runs in a web browser (\cref{fig:overview-app}). The user chooses an age category and a patient preset, a normal subject or one of the disease phenotypes of \cref{ch:ch12}, and can adjust any parameter, including the months since onset of a progressive disease (\cref{sec:disease-duration}). A ventilator panel selects the mode and its settings (\cref{ch:ch13}). While the simulation runs, the screen shows the scalar waveforms and loops of a ventilator display and the values a clinician would monitor, from blood gases to sleep stage (\cref{ch:monitor}). Teaching cases set up a published patient and walk through its management; training cases ask the user to choose settings and then show the result. A night can be run in seconds, replayed as a polygraph and downloaded for analysis.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_app_overview.jpg}
+\caption{The VentiVerse screen during a simulation: the ALS limb-onset preset at 11 months since onset on bilevel S/T. Left, the patient panel with the disease-duration note and the preset's parameters; center, the scrolling pressure, flow and volume waveforms and the monitored values; right, the ventilator controls.}
+\label{fig:overview-app}
+\end{figure}
+
 \section{What the model includes and what it leaves out}
 \label{sec:overview-scope}
 A mechanism is included only when published studies measure it, its parameters can be set from those measurements, it stays bounded under every setting the simulator allows, and it changes an output that can be compared with patient data. Mechanisms that fail these tests are discussed as limitations in the chapter where they would belong. Examples of mechanisms the model includes are two parallel lung compartments with volume-dependent compliance, dynamic airway compression with a choke point, a collapsible upper airway during sleep, a respiratory-muscle capacity that falls with weakness and hyperinflation, peripheral and central chemoreflexes with circulatory delay, a three-compartment ventilation--perfusion model with oxygen and carbon dioxide dissociation, a conserved carbon dioxide mass balance, renal bicarbonate compensation, and a stochastic sleep-stage model with arousals. Examples it leaves out are spatial airway trees, gas transport along the airways, pulsatile blood flow and individual chemoreceptor cell physiology.
-
-\begin{simnote}
-Every chapter in this part ends with the simulator settings that correspond to its equations, so that each figure can be reproduced in VentiVerse.
-\end{simnote}
 
 \begin{summarybox}
 The model is a closed loop of mechanistic subsystems whose parameters have physical units. Fast mechanics and slow chemistry are computed by different numerical methods suited to their time scales. Diseases are represented by changing parameters within published ranges, not by changing equations.

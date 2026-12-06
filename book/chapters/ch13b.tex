@@ -1,6 +1,106 @@
 \chapter{Leak}
 \label{ch:leak}
 
-\begin{authornote}
-\emph{Reserved for the author: intentional and unintentional leak, leak compensation and its effect on triggering, cycling and delivered FiO\textsubscript{2}.}
-\end{authornote}
+Leak is gas that leaves the ventilator and the breathing circuit but does not enter the patient's airway. Some leak is intended: the exhalation port of a single-limb circuit or a vented mask washes exhaled carbon dioxide out of the circuit. Most of the trouble comes from leak that is not intended, around the mask, through the open mouth or around a tracheal tube. This chapter begins with why leak matters at the bedside, then describes the flows in a circuit, the physics of a leak orifice and how a ventilator estimates the patient's flow in the presence of leak. It ends with what VentiVerse does and does not represent.
+
+\section{Why leak matters}
+\label{sec:leak-why}
+Leak is often toxic to mechanical ventilation. A ventilator senses the patient through the flow and pressure it measures at its own outlet, and every assisted breath depends on separating the patient's flow from everything else. Unintentional leak corrupts that separation. Flow lost through a leak can hold the measured flow above the trigger threshold and start breaths the patient did not ask for (auto-triggering); it can mask the small flow change of a weak effort, so the effort goes unsupported (ineffective effort); and it can keep the flow from ever falling to the cycle threshold, so inspiration continues after the patient has begun to exhale (delayed cycling). Leak also lowers the pressure and volume that actually reach the lungs and dilutes oxygen entrained at the mask. In acute noninvasive ventilation, the magnitude of leak was associated with ineffective efforts and delayed cycling, and 43\% of patients had an asynchrony index above 10\%~\citep{vignaux2009}.
+
+In noninvasive ventilation, leak very often shows up as a massive disturbance. Unintentional leak at the mask edge or the mouth can be several times larger than the patient's own inspiratory flow, and it is not constant: it changes with posture, jaw position, mask fit, sleep stage and the pressure the ventilator is delivering, often abruptly. Ventilators that compensate well for a steady leak can still lag behind a sudden change, and on the bench the quality of compensation depended on the circuit configuration~\citep{carlucci2013}. Leak events are scored as a separate category in the systematic analysis of polygraphy and polysomnography during noninvasive ventilation~\citep{gonzalezbermejo2012}.
+
+\subsection{Mouth open, mouth closed}
+With a nasal mask, opening the mouth turns the upper airway into a second, uncontrolled leak path. During sleep the jaw relaxes and the mouth can open for minutes at a time, so a patient who is well ventilated while awake with the mouth closed may lose much of the delivered pressure during sleep. Mouth leak during nocturnal nasal ventilation fragmented sleep and caused arousals~\citep{meyer1997}, and it reduced the effectiveness of nasal bilevel ventilation and disturbed sleep architecture~\citep{teschler1999}. Chin straps, oronasal masks and a careful mask fit reduce the problem, but none removes it completely.
+
+\subsection{Leak around invasive airways}
+\begin{wrapfigure}{r}{0.5\linewidth}
+\vspace{-2ex}
+\centering
+\includegraphics[width=\linewidth]{figures/plate_invasive_leak.jpg}
+\caption{Leak around invasive airways. Left, a cuffless tracheostomy tube; right, a tracheal tube with a deflated cuff. In both, gas delivered in inspiration escapes between the tube and the tracheal wall and leaves through the larynx, pharynx and mouth.}
+\label{fig:leak-invasive}
+\vspace{-2ex}
+\end{wrapfigure}
+In invasive ventilation, leak takes a different form (\cref{fig:leak-invasive}). An inflated cuff seals the trachea, but uncuffed tubes, common in neonates and small children, a deflated tracheostomy cuff and a speaking valve all leave a path for gas between the tube and the tracheal wall. That leak is larger in inspiration, when airway pressure is high, than in expiration, so exhaled volume underestimates the volume delivered to the lungs, and it changes as the tube moves and the head and neck change position. In ventilated neonates with uncuffed tubes, tube leak was common and impaired the measurement of tidal volume~\citep{mahmoud2011}. Because the leak escapes through the larynx and upper airway, it also changes when the mouth opens or closes.
+
+\paragraph{What clinicians should take from this.} Leak can change the therapy as much as any setting. When triggering, cycling, delivered volume or oxygenation behave unexpectedly, leak is the first thing to look for and the first thing to correct, before the trigger, cycle or pressure settings are changed (\cref{sec:async-correct}).
+
+\section{The flows in a ventilator circuit}
+\label{sec:leak-flows}
+\Cref{fig:leak-flows} defines the flows in a noninvasive circuit. The ventilator delivers a machine flow $Q_{\mathrm{machine}}$ into the inhalation limb. Part of it, the correction flow $Q_{\mathrm{corr}}$, is stored in the compliance of the tubing or lost across its resistance, so the flow arriving at the leak port is $Q_{\mathrm{tube}} = Q_{\mathrm{machine}} - Q_{\mathrm{corr}}$. The leak flow $Q_{\mathrm{leak}}$ leaves through the exhalation port, the mask elbow or a vented interface, and the remainder is the patient flow
+\begin{equation}
+Q_p = Q_{\mathrm{tube}} - Q_{\mathrm{leak}} = Q_{\mathrm{machine}} - Q_{\mathrm{corr}} - Q_{\mathrm{leak}},
+\label{eq:leak-qp}
+\end{equation}
+with flow positive in the direction of the arrows.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/fig_leak_flows.png}
+\caption{Flows in a noninvasive ventilation circuit. $R_u$ and $R_d$ are the tubing resistances upstream and downstream of the tubing compliance $C_c$.}
+\label{fig:leak-flows}
+\end{figure}
+
+\subsection{Tubing compensation}
+The tubing between the ventilator and the patient has resistance and compliance, so the pressure at the patient differs from the pressure at the ventilator and part of the delivered flow is stored in the tubing. A simple representation is a T-filter: an upstream resistance $R_u$, a compliance $C_c$ and a downstream resistance $R_d$. With $P_c$ the pressure at the compliance,
+\begin{align}
+Q_{\mathrm{corr}} &= C_c\,\frac{dP_c}{dt}, \qquad P_c = P_{\mathrm{vent}} - R_u Q_{\mathrm{machine}}, \label{eq:leak-tfilter1}\\
+P_{\mathrm{patient}} &= P_c - R_d\,(Q_{\mathrm{machine}} - Q_{\mathrm{corr}}).
+\end{align}
+If the resistance is split evenly, $R_u = R_d = R_{\mathrm{tube}}/2$, the compliance sits in the middle of the tube and
+\begin{equation}
+P_{\mathrm{patient}} = P_{\mathrm{vent}} - \frac{R_{\mathrm{tube}}}{2}Q_{\mathrm{machine}} - \frac{R_{\mathrm{tube}}}{2}\Bigl(Q_{\mathrm{machine}} - C_c\frac{dP_c}{dt}\Bigr).
+\label{eq:leak-tfilter}
+\end{equation}
+When the patient pressure is measured through a proximal line, $R_{\mathrm{tube}}$ and $C_c$ can be fitted and updated continuously from \cref{eq:leak-tfilter}. Humidifiers and water traps change both parameters: they add resistance, the air above the water adds compliance, and draining a trap or changing the water level changes the compliance abruptly. Without continuous compensation these changes alter breath timing, the accuracy of the measured tidal volume and trigger sensitivity.
+
+\section{The physics of a leak orifice}
+\label{sec:leak-physics}
+Leak is usually represented as a power function of the pressure at the leak,
+\begin{equation}
+Q_{\mathrm{leak}} = G_{\mathrm{orf}}\,P_p^{\gamma},
+\label{eq:leak-power}
+\end{equation}
+where $G_{\mathrm{orf}}$ is the orifice conductance, $P_p$ the pressure at the leak, taken as the patient pressure, and $\gamma$ an exponent. The exponent follows from the pressure loss in a short tube. The Darcy--Weisbach equation gives the pressure drop across a passage of length $L$ and diameter $D$ for gas of density $\rho$ at velocity $v = 4Q/(\pi D^2)$:
+\begin{equation}
+\Delta P = f\,\frac{L}{D}\,\frac{\rho v^2}{2} = f\,\frac{8L\rho Q^2}{\pi^2 D^5}.
+\end{equation}
+For turbulent flow in a smooth passage the Blasius relation gives the friction factor from the Reynolds number $Re = 4\rho Q/(\pi D\mu)$, where $\mu$ is the viscosity: $f = 0.0791\,Re^{-0.25}$. Substituting,
+\begin{equation}
+\Delta P \propto \rho^{0.75}\mu^{0.25}\,Q^{1.75}\,D^{-4.75}\,L,
+\qquad\text{so}\qquad
+Q_{\mathrm{leak}} \propto \rho^{-0.429}\mu^{-0.143}D^{2.71}L^{-0.571}\,P^{0.571}.
+\end{equation}
+With the gas properties and the leak geometry constant over a breath, $Q_{\mathrm{leak}} = k\,P^{0.571}$, which is \cref{eq:leak-power} with $\gamma \approx 0.57$. A sharp-edged orifice gives $\gamma = 0.5$. The exponent matters most for the estimate of tidal volume, because it sets how much of the delivered flow is attributed to leak at each pressure. The derivation also shows why unintentional leak is so hard to handle: the geometry, $D$ and $L$, is exactly what changes when the mouth opens, the mask shifts or a tube moves, and the leak flow depends on $D$ to the power 2.7.
+
+\section{Estimating patient flow in the presence of leak}
+\label{sec:leak-estimate}
+\begin{wrapfigure}{r}{0.5\linewidth}
+\vspace{-1ex}
+\centering
+\includegraphics[width=\linewidth]{figures/fig_leak_estimator.png}
+\caption{Leak estimation by negative feedback. Any nonzero average patient flow changes the leak conductance until the estimated patient flow averages zero.}
+\label{fig:leak-estimator}
+\vspace{-2ex}
+\end{wrapfigure}
+A ventilator cannot measure the patient flow directly in a vented circuit; it must estimate it. The estimate rests on a simple property of breathing: over an extended period the average patient flow is zero, because the lungs cannot keep accumulating or losing volume,
+\begin{equation}
+\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n} Q_p[k] = 0 .
+\label{eq:leak-firstlaw}
+\end{equation}
+Combining \cref{eq:leak-firstlaw} with \cref{eq:leak-power} gives an estimator (\cref{fig:leak-estimator}). At each sample $n$, the estimated patient flow is the tube flow minus the predicted leak, and the leak conductance is nudged in the direction that drives the average estimated patient flow toward zero:
+\begin{equation}
+\hat Q_p[n] = Q_{\mathrm{tube}}[n] - K[n-1]\,P_p[n]^{\gamma}, \qquad K[n] = K[n-1] + G\,\hat Q_p[n],
+\label{eq:leak-estimator}
+\end{equation}
+where $G$ is a small adaptation gain. If more gas is delivered than the patient returns, $\hat Q_p$ averages above zero and $K$ rises until the excess is attributed to leak. The estimate $\hat Q_p$ is then the signal used for triggering, cycling and tidal volume.
+
+The estimator assumes that the leak conductance changes slowly compared with a breath. A steady mask leak satisfies that assumption; a mouth that opens in the middle of a breath does not. Until $K$ converges to the new leak, part of the leak is read as patient flow, which is how a sudden leak produces auto-triggering, missed efforts and delayed cycling, and why those asynchronies come and go with the leak.
+
+\section{Leak in VentiVerse}
+\label{sec:leak-model}
+VentiVerse does not attempt to estimate or simulate unintentional leak. Every simulation in this book assumes that leak is well managed, so that its disturbance to the therapy is minimal. The intentional leak of a vented mask or exhalation port is modeled as a deterministic function of mask pressure, proportional to its square root; it is used to compute the flow the ventilator delivers, the leak estimate and the oxygen fraction at the mask. A fixed unintentional leak can be set only in HOT-HMV, bilevel or pressure control with oxygen added at the mask, where it lowers the delivered pressure and the oxygen fraction. Invasive airways are modeled as sealed, with no leak around the tube. The ventilator's trigger and cycle act on the flow into the lungs, as if leak compensation were perfect. Real unintentional leak is stochastic and unpredictable, and the asynchronies it causes are not represented (\cref{sec:async-model}). Clinicians using the simulator should keep in mind that the patients they treat will rarely be as leak-free as the simulated ones.
+
+\begin{summarybox}
+Leak is gas that leaves the circuit without entering the patient. Unintentional leak is often toxic to ventilation: it causes auto-triggering, ineffective efforts and delayed cycling, lowers the delivered pressure and oxygen, and fragments sleep. In noninvasive ventilation it is frequently the largest disturbance, and it changes as the mouth opens and closes; in invasive ventilation it appears around uncuffed or deflated tubes. VentiVerse assumes well-managed leak and does not simulate unintentional leak.
+\end{summarybox}

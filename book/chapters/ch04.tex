@@ -1,14 +1,6 @@
 \chapter{Euler Integration Compared with Simulink ODE Solvers and Other Methods}
 \label{ch:ch04}
 
-\begin{objectives}
-\begin{itemize}[leftmargin=*]
-  \item Describe the fixed-step and variable-step solver families available in Simulink and similar environments.
-  \item Compare their accuracy and cost on the respiratory equation of motion.
-  \item Explain why a fixed-step explicit method suits a real-time, event-rich ventilator simulation.
-\end{itemize}
-\end{objectives}
-
 \section{Solver families}
 \label{sec:solv-families}
 Engineers who model ventilators often use MATLAB and Simulink, which offer two families of solvers~\citep{shampine1997,mathworks_solvers}. \emph{Fixed-step} solvers advance by the same $\Delta t$ every step: \texttt{ode1} is the explicit Euler method of \cref{ch:ch03}, \texttt{ode2} is Heun's method, \texttt{ode3} is the Bogacki--Shampine method, \texttt{ode4} is the classical fourth-order Runge--Kutta method (RK4), and \texttt{ode5} is the Dormand--Prince method used at a fixed step. \emph{Variable-step} solvers choose each step from an estimate of the local error: \texttt{ode45} uses the embedded Dormand--Prince pair~\citep{dormand1980}, \texttt{ode23} the Bogacki--Shampine pair, \texttt{ode113} a variable-order Adams method, and \texttt{ode15s}, \texttt{ode23s}, \texttt{ode23t} and \texttt{ode23tb} are implicit methods for \emph{stiff} systems, in which some time constants are far shorter than the interval of interest~\citep{hairer1996}. Outside MATLAB, the LSODA solver switches automatically between Adams and backward-differentiation (BDF) methods as stiffness changes~\citep{petzold1983}.
@@ -17,7 +9,7 @@ A higher-order method gains accuracy faster as the step shrinks. The error of ex
 
 \section{A direct comparison}
 \label{sec:solv-bench}
-To compare the methods on the equations the model actually solves, the two-compartment equation of motion (\cref{eq:num-eom}) with the airway-pressure lag (\cref{eq:num-paw}) was integrated for ten breaths of pressure control: inspiratory pressure \SI{15}{\cmH} above PEEP, inspiratory time \SI{1}{\second}, rate \SI{15}{\breath\per\minute}, $R_1 = 10$ and $R_2 = \SI{20}{\cmH\per\liter\second}$, $C_1 = C_2 = \SI{0.025}{\liter\per\cmH}$, rise time constant \SI{0.10}{\second} and fall time constant \SI{0.15}{\second}, as in the simulator at a rise setting of 1. The patient was passive ($P_m = 0$), so that every solver solved the same smooth problem between the two pressure switches of each breath. Variable-step solvers were restarted at each switch, which is what Simulink's zero-crossing detection achieves. The reference solution was computed with an eighth-order Dormand--Prince method at a relative tolerance of $10^{-12}$. Errors are the largest difference in lung volume during the last breath, as a percentage of the tidal volume of \SI{676}{\milli\liter}.
+To compare the methods on the equations the model actually solves, the two-compartment equation of motion (\cref{eq:num-eom}) with the airway-pressure lag (\cref{eq:num-paw}) was integrated for ten breaths of pressure control: inspiratory pressure \SI{15}{\cmH} above PEEP, inspiratory time \SI{1}{\second}, rate \SI{15}{\breath\per\minute}, $R_1 = 10$ and $R_2 = \SI{20}{\cmH\per\liter\per\second}$, $C_1 = C_2 = \SI{0.025}{\liter\per\cmH}$, rise time constant \SI{0.10}{\second} and fall time constant \SI{0.15}{\second}, as in the simulator at a rise setting of 1. The patient was passive ($P_m = 0$), so that every solver solved the same smooth problem between the two pressure switches of each breath. Variable-step solvers were restarted at each switch, which is what Simulink's zero-crossing detection achieves. The reference solution was computed with an eighth-order Dormand--Prince method at a relative tolerance of $10^{-12}$. Errors are the largest difference in lung volume during the last breath, as a percentage of the tidal volume of \SI{676}{\milli\liter}.
 
 \begin{table}[ht]
 \centering

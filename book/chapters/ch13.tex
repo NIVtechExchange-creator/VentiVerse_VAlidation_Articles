@@ -1,16 +1,7 @@
-\chapter{Ventilation Modes and Pressure Control}
+\chapter{Principles of Ventilator Control}
 \label{ch:ch13}
 
-\begin{objectives}
-\begin{itemize}[leftmargin=*]
-  \item Describe how each modeled mode sets the airway pressure or flow within a breath.
-  \item Explain triggering, cycling and the backup rate.
-  \item Write the adaptive rules of the volume-assured and alveolar-ventilation-targeted modes.
-  \item Describe how high-flow therapy and oxygen entrained at the mask are represented.
-\end{itemize}
-\end{objectives}
-
-This chapter covers the modes that the model implements. Leak is treated in \cref{ch:leak} and patient--ventilator asynchrony in \cref{ch:async}; here leak appears only where a mode's equations depend on it. The terms follow the taxonomy of Chatburn and colleagues~\citep{chatburn2014}: a breath is \emph{triggered} (started), \emph{targeted} (pressure or flow controlled within the breath) and \emph{cycled} (ended).
+Every mode in this part is built from the same few elements: what starts a breath, how pressure or flow is delivered within it, what ends it, and what rule, if any, changes the support from breath to breath. This chapter describes those shared elements and compares the mode families by who controls sustained ventilation. The chapters that follow describe pressure- and volume-targeted modes (\cref{ch:modes-pv}), noninvasive ventilation (\cref{ch:niv}), adaptive and proportional modes (\cref{ch:adaptive}), and high-flow therapy, invasive airways and adjunct therapy (\cref{ch:hfair}). Leak and asynchrony, which arise from the interaction of patient and ventilator, are left to Part~V (\cref{ch:leak,ch:async}).
 
 \input{chapters/modes/hist_overview}
 
@@ -75,7 +66,7 @@ with $\dot V_{\mathrm{trig}} = 0.5$--\SI{9}{\liter\per\minute} and $\tau_{\mathr
 
 \section{Cycling}
 \label{sec:modes-cycle}
-Timed breaths and all breaths in pressure control and volume control end at the set inspiratory time $T_I$, limited to 90\% of the breath: timed breaths are mandatory and patient-triggered breaths in these two modes are assisted. Patient-triggered breaths in S/T, PSV and the volume-assured modes are flow-cycled, and so are spontaneous. Support ends when, after at least \SI{0.25}{\second}, inspiratory flow falls below the inspired volume divided by \SI{3}{\second}:
+Timed breaths and all breaths in pressure control and volume control end at the set inspiratory time $T_I$, limited to 90\% of the breath: timed breaths are mandatory and patient-triggered breaths in these two modes are assisted. Patient-triggered breaths in S/T, PSV and the volume-assured modes are flow-cycled, and so are spontaneous breaths. Support ends when, after at least \SI{0.25}{\second}, inspiratory flow falls below the inspired volume divided by \SI{3}{\second}:
 \begin{equation}
 \dot V(t) \le \frac{V(t) - V_{\mathrm{EE}}}{\SI{3}{\second}},\qquad t \ge \SI{0.25}{\second},
 \label{eq:modes-set}
@@ -89,132 +80,31 @@ With the flow trigger, the cycle criterion is a fixed fraction $c$ of peak flow 
 \end{equation}
 or after \SI{3}{\second} (or 90\% of the breath) at the latest, and the airway pressure falls to EPAP. A high $c$ cycles early and shortens the delivered $T_I$; a low $c$ prolongs it. A second trigger within the same effort is allowed once, and only after flow has gone negative.
 
-\section{Pressure-targeted modes}
-\label{sec:modes-pressure}
-\begin{description}[leftmargin=*,style=nextline]
-\item[CPAP] \Cref{eq:modes-cmd} with PS $= 0$. The airway pressure stays at the set level, and its effects come from raising $\Paw$ above the upper-airway closing pressure (\cref{sec:mech-ua}) and above flow-limiting pressures in the lower airways.
-\item[PSV and S/T] PSV gives only spontaneous breaths: patient-triggered, pressure-targeted and flow-cycled. S/T is a mix of these spontaneous breaths and mandatory breaths, timed at the backup rate and time-cycled at $T_I$.
-\item[Pressure control] All breaths are time-cycled at $T_I$: timed breaths are mandatory and patient-triggered breaths are assisted. No breath is spontaneous.
-\item[HOT-HMV] S/T or pressure control with oxygen entrained at the mask and a room-air ventilator gas source~\citep{murphy2017}. The inspired oxygen fraction is estimated as
-\begin{equation}
-F_{I\mathrm{O_2}} = 0.21 + 0.79\,\frac{\dot Q_{\mathrm{O_2}}}{\dot Q_{\mathrm{O_2}} + \dot V_E + \bar Q_{\mathrm{leak}}},
-\label{eq:modes-hot}
-\end{equation}
-with $\dot Q_{\mathrm{O_2}}$ the oxygen flow, $\dot V_E$ minute ventilation and $\bar Q_{\mathrm{leak}}$ the mean intentional plus unintentional leak, all in \si{\liter\per\minute}, so delivered oxygen falls as pressure and leak rise. Unintentional leak also lowers delivered IPAP by \SI{0.026}{\cmH} per \si{\liter\per\minute} of leak, from bench data.
-\end{description}
 
-\begin{plate}[!htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/plate_M12.png}
-\caption{High-pressure NIV with home oxygen (HOT-HMV): a bilevel ventilator on room air, with oxygen from a concentrator entrained at the oronasal mask. High pressure support lowers PaCO$_2$.}
-\label{plate:modes-M12}
-\end{plate}
-
-\input{chapters/modes/cpap}
-
-\section{Volume control}
-\label{sec:modes-vc}
-Volume control commands flow, not pressure. The set volume $V_{\mathrm{set}}$ is delivered over $T_I$ as a square or descending-ramp waveform,
-\begin{equation}
-\dot V_{\mathrm{cmd}} = \frac{V_{\mathrm{set}}}{T_I}\quad\text{or}\quad \dot V_{\mathrm{cmd}} = \frac{V_{\mathrm{set}}}{T_I}\left(\frac43 - \frac23\,\frac{t}{T_I}\right),
-\label{eq:modes-vc}
-\end{equation}
-and the airway pressure that produces this flow is found from the two-compartment equation of motion,
-\begin{equation}
-\Paw = \mathrm{PEEP} + P_{\mathrm{mus}} + \frac{\dot V_{\mathrm{cmd}} + V_1/(R_1C_1) + V_2/(R_2C_2)}{1/R_1 + 1/R_2},
-\label{eq:modes-vcp}
-\end{equation}
-where $V_i$ are the compartment volumes above end-expiration and $P_{\mathrm{mus}}$ (negative during inspiratory effort) is the muscle pressure. An inspiring patient therefore lowers the airway pressure during the breath, the scooped pressure waveform of flow starvation. If the computed pressure exceeds \SI{60}{\cmH} (\SI{90}{\cmH} in the status asthmaticus phenotype) the device limits it. Expiration is a decay from the peak pressure to PEEP with $\tau_{\mathrm{fall}}$.
-
-\input{chapters/modes/vcpc}
-
-\input{chapters/modes/imv}
-
-\input{chapters/modes/psv}
-
-\section{Adaptive modes}
-\label{sec:modes-adapt}
-\label{sec:modes-adaptive}
-\paragraph{Volume-assured pressure support (VAPS).} After each breath the device estimates elastance from the delivered pressure and volume, $\hat E = \overline{\mathrm{PS}/V_T}$ averaged over up to eight breaths, and changes support toward the volume target $V_{T,\mathrm{tgt}}$~\citep{storre2006}:
-\begin{equation}
-\Delta\mathrm{PS} = \mathrm{clip}\!\left(-\frac{\hat E\,(V_T - V_{T,\mathrm{tgt}})}{2},\;\pm\frac{s}{f}\right),\qquad
-\mathrm{PS} \in [\mathrm{PS_{min}},\,\mathrm{PS_{max}}],
-\label{eq:modes-vaps}
-\end{equation}
-with $s$ the adjustment speed in \si{\cmH\per\minute} (default 2.5) and $f$ the breathing rate, so the change per minute does not depend on rate. The factor $\tfrac12$ corrects half the estimated error each breath.
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/vv_mode_VAPS.png}
-\caption{VAPS in VentiVerse, healthy adult preset: EPAP 5~cmH$_2$O, pressure support 3--15~cmH$_2$O, target 350~mL, backup rate 8/min. The screen is from the first minute, while the controller is still lowering the pressure support from its starting value (the midpoint, 9~cmH$_2$O) toward the target at its limited speed. Three timed mandatory breaths (red) are followed by a spontaneous breath (green). Rows: airway pressure, flow (inspiration positive) and volume. The color of the pressure rise marks the trigger: red, machine-triggered (timed); green, patient-triggered.}
-\label{fig:modes-vv-vaps}
-\end{figure}
-
-\begin{plate}[!htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/plate_M7.png}
-\caption{Volume-assured pressure support. Left: VAPS (AVAPS) adjusts pressure support between its limits to bring the estimated tidal volume to the target. Right: iVAPS does the same for the estimated alveolar ventilation, $(V_T-V_D)\times RR$.}
-\label{plate:modes-M7}
-\end{plate}
-
-\paragraph{Alveolar-ventilation targeting (iVAPS).} The device estimates anatomic dead space from height, $V_{D,\mathrm{est}} = 0.00093\,h^{2.33}$ \si{\milli\liter} with $h$ in centimeters (\SI{152}{\milli\liter} at \SI{170}{\centi\meter}), computes alveolar ventilation $\dot V_{A,\mathrm{est}} = f\,(V_T - V_{D,\mathrm{est}})$ averaged over three breaths and adjusts support by a proportional rule~\citep{kelly2014}:
-\begin{equation}
-\Delta\mathrm{PS} = \mathrm{clip}\bigl(0.5\,(\dot V_{A,\mathrm{tgt}} - \dot V_{A,\mathrm{est}}),\;\pm 2\bigr)\ \si{\cmH},\qquad
-\mathrm{PS} \in [\mathrm{PS_{min}},\,\mathrm{PS_{max}}].
-\label{eq:modes-ivaps}
-\end{equation}
-The device's dead-space estimate is not the model's dead space (\cref{ch:ch10}). When the two differ, as with an interface or in rapid shallow breathing, the device's target is met while true alveolar ventilation is not, as happens in practice.
-
-\paragraph{Neural pressure support.} An experimental mode delivers pressure in proportion to the patient's instantaneous effort, $P_{\mathrm{cmd}} = \mathrm{PEEP} + \min\bigl(P_{\max},\;g\,\max(0,-P_{\mathrm{mus}})\bigr)$, with $\tau_{\mathrm{rise}} = \SI{40}{\milli\second}$ so that pressure tracks effort. This is the principle of proportional assist and neurally adjusted ventilation~\citep{younes1992,sinderby1999}, applied to the model's known $P_{\mathrm{mus}}$; it has no backup rate and has not been validated against either device.
-
-\section{High-flow therapy}
-\label{sec:modes-hf}
-High-flow nasal therapy delivers a constant flow $Q$ and has no pressure support. It acts through a small positive pressure and through washout of anatomic dead space~\citep{parke2009,moller2015}. The pharyngeal pressure is modeled as
-\begin{equation}
-P_{\mathrm{insp}} = K_e\,Q,\qquad P_{\mathrm{exp}} = 3\,K_e\,Q,
-\label{eq:modes-hf}
-\end{equation}
-with $Q$ in \si{\liter\per\second} and nasopharyngeal resistance $K_e = 2.0$ (men) or 2.4 (women) \si{\cmH\per(\liter\per\second)}. The expiratory value acts as PEEP; at \SI{40}{\liter\per\minute} it is about \SI{4}{\cmH} in a man, near the values measured with the mouth closed~\citep{parke2009}. The fraction of anatomic dead space washed out is
-\begin{equation}
-w_{\mathrm{HF}} = \min\!\Bigl[0.85,\; w_{\max}\,\frac{Q}{Q + 30}\,\bigl(1 - 0.9\,m\bigr)\Bigl(\frac{T_E}{2.5}\Bigr)^{\beta}\Bigr],
-\label{eq:modes-hfw}
-\end{equation}
-with $Q$ in \si{\liter\per\minute}, $w_{\max} = 0.52$ (men) or 0.43 (women), $m = 1$ when the mouth is open, $T_E$ is the expiratory time in seconds and $\beta = 2$. The flow flushes the upper airway during expiration, so a longer expiratory time clears more of the dead space \citep{moller2017}. High flow also opposes exhalation and slows breathing \citep{mundel2013,pisani2017}. The neural rate is multiplied by
-\begin{equation}
-f_{\mathrm{HF}} = 1 - A\,\frac{Q_m^{4}}{Q_m^{4} + Q_{50}^{4}},\qquad Q_m = Q\,(1-0.9\,m),
-\label{eq:modes-hfte}
-\end{equation}
-with $A = 0.15$ and $Q_{50} = \SI{24}{\liter\per\minute}$. Inspiratory time is unchanged, so the longer breath is all expiration. $A$, $Q_{50}$ and $\beta$ were calibrated only to the breathing rate and PaCO\textsubscript{2} changes at 15, 30 and \SI{45}{\liter\per\minute} in \citet{mckinstry2018} (rate $-1.5$, $-4.1$, $-4.3$ breaths/min; PtCO\textsubscript{2} $-0.6$, $-1.3$, $-2.4$ mmHg). The model gives $-1.0$, $-1.4$ and $-1.2$ mmHg, so it misses the further fall at \SI{45}{\liter\per\minute}, where the washout reaches its cap. Without the expiratory-time coupling, slowing the rate lowered minute ventilation and PaCO\textsubscript{2} rose. During inspiration the flow also unloads the inspiratory muscles by $P_{\mathrm{unload}} = K_e\,\min(Q_{\mathrm{del}},Q_{\mathrm{dem}}) + \min(3,\,K_e\,Q_{\mathrm{del}})$, where $Q_{\mathrm{dem}}=V_T/T_I$ is the patient's mean inspiratory flow. Only the nasopharyngeal resistance $K_e$ is unloaded: the gas enters at the nose, so it cannot take over the pressure needed to move flow through the lower airways. An earlier version multiplied $Q_{\mathrm{dem}}$ by the total airway resistance, which in COPD overpredicted the fall in PaCO\textsubscript{2} on high flow by 2--3 times compared with Storgaard 2018, Crimi 2020 and Li 2020. Without refitting, the current model gives $-3.4$, $-3.8$ and $-3.6$ mmHg for those three studies (published $-2.3$, $-4.5$ and $-2.8$), $-2.3$ for Fraser 2016 ($-3.4$) and $-3.2$ for the COPD-AE comparison with Cortegiani 2020 ($-6.8$). Bilevel high flow uses separate inspiratory and expiratory flows in the same equations and allows a backup rate.
-
-\input{chapters/modes/hfhist}
-
-\paragraph{Device performance.} Bench testing shows that high-flow devices do not hold the set flow when the patient's inspiratory demand is high~\citep{sun2021}. For a selected device the delivered flow is
-\begin{equation}
-Q_{\mathrm{del}}=Q\bigl[1-s\,\min(1,\,D)\,(1-0.7\,m)\bigr]+b,\qquad \mathrm{FiO_{2,del}}=\mathrm{FiO_2}+100\,f,
-\label{eq:modes-hfdev}
-\end{equation}
-where $D$ is the ratio of the patient's peak inspiratory flow to the set flow, $m$ is the mouth-open fraction (0 nasal, 0.5 partial, 1 mouth breathing), and the sag $s$, bias $b$ (L/min) and FiO\textsubscript{2} offset $f$ are taken from the bench data by flow band (\cref{tab:modes-hfdev}). An ideal device holds the set flow.
+\section{Comparing the mode families}
+\label{sec:modes-compare}
+Every mode answers the same question differently: when the patient can no longer supply the work of \cref{eq:three-3}, who makes up the difference? The answer depends on the variable the ventilator feeds back. A mode with no feedback leaves the patient to compensate; a mode that feeds back tidal volume, minute ventilation or estimated alveolar ventilation transfers work to the ventilator when that variable falls; a proportional mode amplifies whatever effort the patient makes. \Cref{tab:modes-compare} compares the families against the three challenges a patient presents over the course of a disease: a rising mechanical load, a falling capacity to do work and a rising metabolic demand~\citep{storre2006,kelly2014,younes1992,sinderby1999}. Each family is then described in its own chapter, and the worked example in \cref{ch:worked} follows one patient through a falling capacity.
 
 \begin{table}[ht]
 \centering
-\caption{High-flow device factors from bench data~\citep{sun2021}. Sag and bias bands are set flow $\le$35 (sag) or $\le$40 (bias), to 60, and above 60 L/min; FiO\textsubscript{2} bands are set FiO\textsubscript{2} $\le$40, to 50, and above 50\%.}
-\label{tab:modes-hfdev}
-\begin{tabular}{lccc}
+\caption{Mode families compared by feedback variable and by their response to the three challenges. VT, tidal volume; PS, pressure support; VE, minute ventilation; VA, alveolar ventilation.}
+\label{tab:modes-compare}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}*{3}{>{\raggedright\arraybackslash}X}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.08\linewidth}@{}}
 \toprule
-Device & Sag $s$ & Bias $b$ (L/min) & FiO\textsubscript{2} offset $f$\\
+Family & Feedback & Load rises & Capacity falls & Demand rises & VT variability & In model \\
 \midrule
-OH-70C & 0.058 / 0.144 / 0.393 & 4.4 / 5.7 / 5.7 & 0.003 / $-0.017$ / $-0.024$\\
-AIRVO 2 & 0.083 / 0.314 / 0.314 & $-0.2$ / $-0.9$ / $-0.9$ & $-0.002$ / $-0.004$ / $-0.014$\\
-bellavista 1000 & 0.039 / 0.054 / 0.282 & $-0.7$ / $-1.4$ / 0.6 & 0.009 / 0.025 / 0.026\\
+Fixed pressure (PC, PS, S/T) & None & Support fixed; VT falls unless the patient works harder & Support fixed; the patient breathes faster & The patient must increase effort & Preserved & Yes \\
+Volume control & Set flow program & Airway pressure rises; VT delivered & The ventilator does the work & VT fixed; flow starvation if demand exceeds the set flow & Lost & Yes \\
+IMV, SIMV, MMV & Total VE (MMV) & Mandatory breaths only when VE falls below the floor & Mandatory breaths at the backup rate & Spontaneous breaths receive only PS & Partly preserved & Yes \\
+Volume-assured PS & Measured VT, averaged & PS rises slowly toward its maximum & PS rises slowly toward its maximum & PS falls if VT exceeds the target & Preserved & Yes \\
+VA-targeted PS (iVAPS) & Estimated VA & PS and backup rate adapt & PS and backup rate adapt & Support falls when VA exceeds the target & Preserved & Yes \\
+Proportional (PAV, NAVA) & Effort magnitude & Support rises with effort & Support falls with effort & Support rises with effort & Preserved & No \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
-\input{chapters/modes/mpv}
-
-\section{Invasive airways}
-\label{sec:modes-tubes}
-With an endotracheal or tracheostomy tube the interface dead space is removed and a tube resistance is added in series with the airway resistance, for example \num{4.0}, \num{3.0} and \SI{1.8}{\cmH\per(\liter\per\second)} for 7.5- and 8.0-mm endotracheal tubes and a 7.6-mm tracheostomy tube. The upper-airway, stenosis and central-airway collapse models of \cref{ch:ch06} are bypassed. In GBS, myasthenic crisis and spinal cord injury an invasive airway also multiplies airway resistance by 0.6 and anatomic dead space by 0.67, because the tube bypasses the upper airway of a patient whose problem is weakness rather than airway disease~\citep{brown2006}.
+The table makes one point that recurs through the disease chapters. Only the modes with a feedback variable transfer work to the ventilator automatically as capacity falls, and only the volume-assured and alveolar-ventilation-targeted modes do so while keeping the breath-to-breath variability of spontaneous breathing. Proportional modes preserve variability but cannot compensate for an effort that is no longer there.
 
 \section{Settings and adjustable parameters}
 \begin{table}[ht]
@@ -241,5 +131,5 @@ $K_e$ & Nasopharyngeal resistance in high flow & 2.0 / 2.4 \si{\cmH\per(\liter\p
 \end{table}
 
 \begin{summarybox}
-Pressure-targeted modes share one first-order pressure command; they differ in how breaths are triggered, cycled and how support is adapted. Volume control solves the equation of motion for the pressure that delivers a commanded flow. High-flow therapy is a flow-dependent pressure plus dead-space washout, and mask-entrained oxygen gives an FiO\textsubscript{2} that falls with ventilation and leak.
+Every mode is built from the same elements: a trigger, a pressure command or flow program within the breath, a cycle rule and, in some modes, a feedback rule that changes support from breath to breath. Pressure-targeted modes share one first-order pressure command and differ in how breaths are triggered and cycled. The families differ most in the variable they feed back: only modes that feed back tidal volume, minute ventilation or alveolar ventilation transfer work to the ventilator automatically as the patient's capacity falls.
 \end{summarybox}

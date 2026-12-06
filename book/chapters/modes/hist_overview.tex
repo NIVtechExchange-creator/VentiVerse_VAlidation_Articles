@@ -1,6 +1,6 @@
 \section{Describing a mode}
 \label{sec:modes-classify}
-Each mode in this chapter is described under the same headings: its history, the variable it controls, how the VentiVerse algorithm implements it, the conditions it suits and those it does not, the main evidence, and recent innovations. The controlled variable is the one the device holds to its target within a breath, regardless of the patient's mechanics: pressure (pressure control, pressure support, CPAP), flow and therefore volume (volume control), or the patient's own effort (proportional assist, NAVA). Any variable the device does not control is decided by the patient's resistance, compliance and effort. A mode is then defined by three choices~\citep{chatburn2014}:
+Each mode in this part is described under the same headings: its history, the variable it controls, how the VentiVerse algorithm implements it, the conditions it suits and those it does not, the main evidence, and recent innovations. The controlled variable is the one the device holds to its target within a breath, regardless of the patient's mechanics: pressure (pressure control, pressure support, CPAP), flow and therefore volume (volume control), or the patient's own effort (proportional assist, NAVA). Any variable the device does not control is decided by the patient's resistance, compliance and effort. A mode is then defined by three choices~\citep{chatburn2014}:
 \begin{itemize}[leftmargin=*,nosep]
 \item \emph{Breath sequence:} continuous mandatory ventilation (CMV, every breath machine-cycled, either mandatory or assisted), intermittent mandatory ventilation (IMV, mandatory or assisted breaths with spontaneous breaths between them) or continuous spontaneous ventilation (CSV, every breath spontaneous). The breath types are defined in \cref{sec:modes-breaths}.
 \item \emph{Trigger and cycle:} whether the patient or the machine starts and ends each breath.
@@ -51,6 +51,7 @@ VAPS / iVAPS$^\ast$ & P & IMV & M, S & 2007 / 2010s & home NIV with changing loa
 PAV & effort & CSV & S & 1992 & asynchrony, weaning\\
 NAVA & effort & CSV & S & 1999 & asynchrony, infants, NIV\\
 ASV & P & IMV & M, S & 1994 & closed-loop invasive ventilation\\
+Adaptive servo-ventilation$^\ast$ & P & IMV & M, S & 2001 & central sleep apnea, Cheyne--Stokes\\
 APRV & P & IMV & M, S & 1987 & recruitment in ARDS (contested)\\
 High flow$^\ast$ & F & -- & -- & 2000 (adults) & hypoxemic failure, post-extubation\\
 Mouthpiece ventilation & F or P & CMV & A & 1953 & daytime support in NMD\\
@@ -70,4 +71,4 @@ Mechanical ventilation began with negative pressure. Drinker and Shaw's iron lun
 \label{plate:modes-M1}
 \end{plate}
 
-The first ventilators gave controlled breaths only: the patient could not trigger a breath and had to be sedated or paralyzed to match the machine. Each later mode tried to give back some control to the patient. Patient triggering came first, then IMV (1971--1973), which let the patient breathe between mandatory breaths. The Servo 900C (1981) introduced pressure control and pressure support~\citep{kacmarek2011hist}. Microprocessor ventilators in the 1990s added dual modes (PRVC, 1991) and the first closed-loop modes (ASV, 1994--1998). Proportional assist (1992) and NAVA (1999) tied the support to the patient's own effort. In parallel, home and sleep medicine produced nasal CPAP (1981), bilevel pressure (1990), volume-assured pressure support (2007) and, most recently, KPAP (2024). The sections below follow each line of development.
+The first ventilators gave controlled breaths only: the patient could not trigger a breath and had to be sedated or paralyzed to match the machine. Each later mode tried to give back some control to the patient. Patient triggering came first, then IMV (1971--1973), which let the patient breathe between mandatory breaths. The Servo 900C (1981) introduced pressure control and pressure support~\citep{kacmarek2011hist}. Microprocessor ventilators in the 1990s added dual modes (PRVC, 1991) and the first closed-loop modes (ASV, 1994--1998). Proportional assist (1992) and NAVA (1999) tied the support to the patient's own effort. In parallel, home and sleep medicine produced nasal CPAP (1981), bilevel pressure (1990), volume-assured pressure support (2007) and, most recently, KPAP (2024). The chapters that follow take up each line of development.

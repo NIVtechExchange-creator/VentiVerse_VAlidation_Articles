@@ -1,86 +1,85 @@
 \chapter{Introduction}
 \label{ch:ch01}
 
-% STYLE SAMPLE -- placeholder text showing the book's layout elements. Replaced when Chapter 1 is written.
 
-\begin{objectives}
-\begin{itemize}[leftmargin=*]
-  \item Explain why mathematical models are useful at the bedside and in teaching.
-  \item State the single-compartment equation of motion.
-  \item Interpret pressure and volume waveforms during volume-controlled ventilation.
-  \item Use disease duration (months since onset) to project how a chronic progressive disease changes physiology and ventilatory needs.
-\end{itemize}
-\end{objectives}
+\section{Three equations: the story of respiratory physiology}
+\label{sec:three-equations}
+Respiratory physiology can be told at its most fundamental level with three equations\index{three equations}. The first says what the respiratory system regulates, the second how ventilation is assembled from breaths, and the third what it costs to deliver each breath and who pays. Every disease in this book changes one or more terms in these equations. The particular complexities of each disease are subplots within this broader story, and every ventilator mode is a way of taking over part of the third equation.
 
-\begin{authornote}
-\emph{Space reserved for the author's commentary.}
-\end{authornote}
-
-\section{Disease duration as a model input}
-\label{sec:disease-duration}
-For chronic progressive diseases, VentiVerse accepts a single additional input: \emph{months since onset}\index{months since onset}\index{disease progression}. Moving this input sets the patient parameters that change with the disease, inspiratory and expiratory strength (MIP, MEP), lung and chest-wall compliance, and the starting bicarbonate, along a population-average trajectory taken from published cohorts (\cref{fig:months-schematic}). The rest of the model is unchanged: the same equations for respiratory drive, muscle capacity, mechanics, sleep and renal compensation then predict the breathing pattern, blood gases and response to ventilation at that point in the disease.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\linewidth]{fig_schematic_months.png}
-\caption{Schematic of the disease-duration input. Choosing a disease and a month places the patient on a population-average trajectory; the simulator then predicts what that patient needs, now and at a later visit. Colors and months are illustrative.}
-\label{fig:months-schematic}
-\end{figure}
-
-This makes the simulator a teaching tool for the question clinicians face at every visit in a progressive disease: \emph{if these settings are right today, will they still be right at the next visit?} A patient can be simulated in the current state and then moved forward by the interval to the next appointment, with the same ventilator settings, to see when hypoventilation during sleep appears, when a backup rate becomes necessary, and when a fixed pressure support stops being enough. When visits are months apart, as is common in amyotrophic lateral sclerosis (ALS), this is the argument for volume-assured pressure support (VAPS), which raises pressure support automatically as the patient's own contribution falls.
-
-The trajectories describe population norms, not individual patients. In ALS, forced vital capacity (FVC) falls on average about 2.7 percentage points of predicted per month in clinical-trial cohorts~\citep{andrews2018}, but the rate differs several-fold between people and between onset types. The published data are not complete enough to calibrate an individual patient, and the simulator does not try to. Each existing simulated example sits exactly on its trajectory at an \emph{anchor month} (month 11 for limb-onset ALS, month 14 for bulbar-onset ALS, and 300 months of age for adult Duchenne muscular dystrophy, whose clock starts at birth), so the published validation runs are reproduced unchanged, and earlier or later months show the same patient at other stages (\cref{fig:months-trajectory}). In chronic obstructive pulmonary disease, chronic bronchitis and the COPD/OSA overlap, FEV$_1$ is not an input, but the months input moves FEV$_1$ along the published average decline~\citep{vestbo2011} and sets airway resistance, expiratory flow limitation, hyperinflation-limited inspiratory strength and gas exchange from it; the hypercapnic emphysema example sits at month 376 (FEV$_1$ 32\% of predicted). Because FEV$_1$ falls only about 0.1--0.2\% of predicted per month, the interval between visits matters far less in COPD than in ALS. Acute illnesses such as myasthenic crisis, the acute respiratory distress syndrome, exacerbations of COPD and status asthmaticus have no disease-duration input.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\linewidth]{fig_progression_months.png}
-\caption{VentiVerse output along the disease-duration input. (A) FVC and (B) MIP of the limb-onset and bulbar-onset ALS simulated examples from onset to 120 months; the dashed line is the published mean FVC decline of 2.7\% predicted per month in 893 placebo-treated trial participants~\citep{andrews2018}. Shading marks the commonly used thresholds for starting NIV (FVC below 50\% predicted, MIP below 60~\si{\cmH}); the gray region beyond month 30 represents patients surviving on ventilation, in whom chest-wall compliance falls to 65\% of normal by month 48~\citep{estenne1983} (panel B, right axis; values after month 60 are assumed). (C) Adult Duchenne muscular dystrophy from 18 to 30 years, with the published FVC at the start of home ventilation (mean $\pm$ SD). Circles mark the anchor months of the existing simulated examples. Curves are model output computed from piecewise-linear population trajectories of the inputs, not fitted patient data.}
-\label{fig:months-trajectory}
-\end{figure}
-
-\section{Layout sample}
-This page is a style sample showing how equations, figures, and teaching boxes will appear. The single-compartment model of the respiratory system\index{equation of motion} relates airway pressure to volume and flow~\citep{bates2009}:
-
-\begin{keyequation}[: Equation of Motion]
+\subsection{Equation 1: metabolism and ventilation set arterial CO\texorpdfstring{\textsubscript{2}}{2}}
+In the steady state, the carbon dioxide leaving the lungs equals the carbon dioxide produced by metabolism. Because inspired gas contains almost no CO\textsubscript{2}, the arterial partial pressure is set by the ratio of production to alveolar ventilation~\citep{riley1949,west2012}:
+\begin{keyequation}[: Alveolar ventilation equation]
 \begin{equation}
-  \Paw(t) = \Rrs\,\Vdot(t) + \frac{V(t)}{\Crs} + \PEEP - \Pmus(t)
-  \label{eq:eom}
+P_{a\mathrm{CO_2}} = 0.863\,\frac{\dot V_{\mathrm{CO_2}}}{\dot V_A},
+\label{eq:three-1}
 \end{equation}
 \end{keyequation}
+with $P_{a\mathrm{CO_2}}$ in mmHg, $\dot V_{\mathrm{CO_2}}$ in \si{\milli\liter\per\minute} (STPD) and $\dot V_A$ in \si{\liter\per\minute} (BTPS); 0.863 converts between the two gas conventions. A resting adult producing \SI{200}{\milli\liter\per\minute} of CO\textsubscript{2} with an alveolar ventilation of \SI{4.3}{\liter\per\minute} has a PaCO\textsubscript{2} of 40~mmHg. The controller of breathing (\cref{ch:ch08}) regulates the ratio of metabolism to ventilation: when $\dot V_{\mathrm{CO_2}}$ rises with fever or exercise, the chemoreflex raises $\dot V_A$ in proportion and PaCO\textsubscript{2} stays near its set point. When ventilation cannot follow, PaCO\textsubscript{2} rises in proportion to the shortfall. Equation~\ref{eq:three-1} contains no lung mechanics, no muscles and no ventilator. Whatever the disease and whatever the mode, PaCO\textsubscript{2} changes only through these two terms.
 
-With constant inspiratory flow $\Vdot$ and a passive patient ($\Pmus=0$), \cref{eq:eom} predicts a step rise in pressure of $\Rrs\Vdot$ followed by a linear rise of slope $\Vdot/\Crs$, as shown in \cref{fig:vc-sample}. During passive expiration, airway pressure returns to PEEP while alveolar pressure decays with time constant $\tau=\Rrs\Crs$.
+\subsection{Equation 2: tidal volume, dead space and rate make up ventilation}
+Alveolar ventilation is the part of each breath that reaches gas-exchanging alveoli, multiplied by the breathing rate~\citep{west2012}:
+\begin{keyequation}[: Alveolar ventilation]
+\begin{equation}
+\dot V_A = (V_T - V_D)\cdot RR.
+\label{eq:three-2}
+\end{equation}
+\end{keyequation}
+With $V_T$ \SI{500}{\milli\liter}, $V_D$ \SI{150}{\milli\liter} and 12.3~breaths/min, $\dot V_A$ is the \SI{4.3}{\liter\per\minute} of the example above. The dead space is subtracted from every breath, so the same minute ventilation delivers less alveolar ventilation when it is made of small fast breaths: at 30~breaths/min the same \SI{6.2}{\liter\per\minute} needs a $V_T$ of \SI{205}{\milli\liter}, of which \SI{150}{\milli\liter} is dead space, and $\dot V_A$ falls to \SI{1.7}{\liter\per\minute}. For a given rate and dead space, \cref{eq:three-2} turns the requirement of \cref{eq:three-1} into a required tidal volume. The tidal volume is the requirement; the rate is the patient's main lever for changing it (\cref{ch:ch08}), and the dead space is a property of the airways, the alveolar perfusion and the apparatus (\cref{ch:ch10}).
+
+\subsection{Equation 3: the work of each breath is shared by the muscles and the ventilator}
+Each tidal volume must be pushed into a respiratory system that resists flow, recoils elastically and may start the breath with intrinsic PEEP. The pressure that does this comes from the respiratory muscles, $\Pmus$, from the ventilator, $P_{\mathrm{vent}}$, or from both. The work per breath is pressure integrated over volume~\citep{otis1954,campbell1958}:
+\begin{keyequation}[: Work of the breath]
+\begin{equation}
+\int_0^{V_T}\!\bigl(P_{\mathrm{vent}}+\Pmus\bigr)\dd V
+= W_{\mathrm{res}} + W_{\mathrm{el}} + W_{\mathrm{th}}
+= \int_0^{T_I}\! R\,\dot V(t)^2\dd t + \tfrac12\,E\,V_T^2 + \mathrm{PEEP_i}\,V_T ,
+\label{eq:three-3}
+\end{equation}
+\end{keyequation}
+in \si{\cmH\liter} per breath (\SI{1}{\cmH\liter} $=\SI{0.098}{\joule}$). The resistive term follows from $P=R\dot V$ and $\dd V=\dot V\dd t$; the elastic term from $P=EV$, with $E=1/C$ the respiratory-system elastance; the threshold term is the intrinsic PEEP that must be overcome before inspiratory flow can begin. With $R=\SI{10}{\cmH\per\liter\per\second}$, $E=\SI{10}{\cmH\per\liter}$ and a \SI{500}{\milli\liter} breath delivered at \SI{0.5}{\liter\per\second}, the work is 2.5 + 1.25 = \SI{3.75}{\cmH\liter} (\SI{0.37}{\joule}). Doubling $R$ and adding an intrinsic PEEP of \SI{5}{\cmH}, as in an exacerbation of COPD, raises it to 5 + 1.25 + 2.5 = \SI{8.75}{\cmH\liter} (\SI{0.86}{\joule}) for the same tidal volume.
+
+The right side of \cref{eq:three-3} is set by the required tidal volume and the mechanics of the lung and chest wall (\cref{ch:ch06}). The left side says only that the total must be supplied; it does not say by whom. The respiratory muscles supply what they can, up to their capacity (\cref{ch:ch07}), and the ventilator supplies the rest. Each ventilation mode is a rule for dividing the left side: pressure support fixes $P_{\mathrm{vent}}$, volume control fixes the delivered volume and lets $P_{\mathrm{vent}}$ rise as the patient does less, and volume-assured and proportional modes adjust $P_{\mathrm{vent}}$ from measured tidal volume or measured effort (\cref{ch:ch13}).
+
+\subsection{The three equations as one loop}
+The equations close on each other. Metabolism sets the alveolar ventilation needed (\cref{eq:three-1}); the breathing pattern turns it into a tidal volume (\cref{eq:three-2}); the mechanics turn the tidal volume into work (\cref{eq:three-3}); and that work has an oxygen cost that adds to metabolism (\cref{sec:mus-wob}), raising the ventilation required. A patient fails when the work required exceeds what the muscles can sustain and the ventilator is not supplying the difference. Table~\ref{tab:three-subplots} places the diseases of this book within the three equations.
+
+\begin{table}[ht]
+\centering\small
+\caption{Diseases as subplots of the three equations: the terms each one changes first.}
+\label{tab:three-subplots}
+\begin{tabular}{p{0.30\linewidth}p{0.62\linewidth}}
+\toprule
+Disease & Terms changed \\
+\midrule
+COPD, asthma, bronchiectasis & $R$ and $\mathrm{PEEP_i}$ raise $W_{\mathrm{res}}$ and $W_{\mathrm{th}}$ (Eq.~3); emphysema raises $V_D$ (Eq.~2) \\
+Fibrosis, kyphoscoliosis, obesity & $E$ raises $W_{\mathrm{el}}$; small fast breaths raise the dead-space fraction (Eqs.~2, 3) \\
+ALS, DMD, SMA, myasthenia, GBS, spinal cord injury & Muscle capacity limits $\Pmus$, so the ventilator must supply more of the left side of Eq.~3 \\
+Central hypoventilation (CCHS, brainstem lesion) & The controller no longer matches $\dot V_A$ to $\dot V_{\mathrm{CO_2}}$ (Eq.~1), mechanics normal \\
+ARDS, pneumonia & $E$ (Eq.~3) and $V_D$ (Eq.~2) rise; shunt adds hypoxemia outside the three equations \\
+Fever, sepsis, exercise & $\dot V_{\mathrm{CO_2}}$ rises, so $\dot V_A$ must rise (Eq.~1) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Why build digital twins of patients on the ventilator}
+\label{sec:intro-motivation}
+Ventilators are designed, verified and taught on test lungs. The Michigan training test lung is a pair of spring-loaded bellows with adjustable compliance and interchangeable resistors, and other bellows lung testers work the same way. The ASL~5000 breathing simulator (IngMar Medical) replaces the bellows with a computer-driven piston that can add a programmed muscle pressure to a chosen resistance and compliance. These devices are essential for checking that a ventilator delivers the pressure, flow and volume it is set to deliver. They are also gross oversimplifications of respiratory physiology. A test lung has no metabolism, no chemoreceptors, no change in drive with sleep, no fatigue and none of the natural breath-to-breath variance of human breathing: every breath is the same as the last. The assumption that a ventilator that performs well on such a lung will perform well on a patient is false, because the patient responds to the ventilator and the ventilator responds to the patient.
+
+Mechanical ventilation is two interacting control systems (\cref{fig:intro-two-systems}). The human respiratory control system runs from metabolic demand through the chemoreceptors and neural drive to the respiratory muscles and the breathing pattern. The ventilator control system delivers pressure control, pressure support, volume control or one of the adaptive and proportional modes. The two meet at the airway and the lungs. If the ventilator supplies too little of the work in Equation~\eqref{eq:three-3}, PaCO\textsubscript{2} rises, drive rises and the patient breathes harder or faster. If it supplies too much, PaCO\textsubscript{2} falls and drive falls, and in sleep breathing may stop. A test lung shows none of these responses.
 
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}
-\begin{axis}[width=0.85\linewidth,height=5.2cm,xlabel={Time (\si{\second})},ylabel={Pressure (\si{\cmH})},
-  xmin=0,xmax=4,ymin=0,ymax=30,grid=major,grid style={gray!25},axis lines=left,
-  every axis plot/.style={line width=1.4pt}]
-  \addplot[bkblue] coordinates {(0,5) (0,10) (1,20) (1,5) (4,5)};
-  \addplot[bkteal,dashed,domain=0:1,samples=2] {5+10*x};
-  \addplot[bkteal,dashed,domain=1:4,samples=200] {5+10*exp(-(x-1)/0.5)};
-  \node[bkblue,anchor=south,font=\small] at (axis cs:0.55,19) {$\Paw$};
-  \node[bkteal,anchor=west,font=\small] at (axis cs:1.35,11) {$\Palv$};
-  \addplot[bkorange,dashed,line width=1pt,domain=0:4] {5};
-  \node[bkorange,anchor=south west,font=\small] at (axis cs:2.6,5) {PEEP};
-\end{axis}
-\end{tikzpicture}
-\caption{Sample figure: airway pressure (solid) and alveolar pressure (dashed) during volume-controlled ventilation with $\Rrs=\SI{10}{\cmH\per\liter\second}$, $\Crs=\SI{50}{\milli\liter\per\cmH}$, $\Vdot=\SI{0.5}{\liter\per\second}$.}
-\label{fig:vc-sample}
+\includegraphics[width=0.92\linewidth]{figures/fig_two_control_systems.jpg}
+\caption{Two interacting control systems regulate ventilation: the patient's respiratory control system (metabolic demand, chemoreceptors, neural drive, respiratory muscles and breathing pattern) and the ventilator's control system (pressure control, pressure support, volume control, AVAPS, proportional modes, mandatory minute ventilation and iVAPS), interacting at the airway and lungs.}
+\label{fig:intro-two-systems}
 \end{figure}
 
-\begin{example}{Peak and plateau pressure}
-With $\Rrs=\SI{10}{\cmH\per\liter\second}$, $\Vdot=\SI{0.5}{\liter\per\second}$, $\VT=\SI{500}{\milli\liter}$, $\Crs=\SI{50}{\milli\liter\per\cmH}$ and PEEP $=\SI{5}{\cmH}$:
-\[
-  P_{\text{peak}} = 10(0.5) + \frac{500}{50} + 5 = \SI{20}{\cmH},\qquad
-  P_{\text{plat}} = \frac{500}{50} + 5 = \SI{15}{\cmH}.
-\]
-\end{example}
+Patient--ventilator asynchrony is the clearest example. It is a mismatch in timing or size between the patient's neural effort and the ventilator's breath: an effort that fails to trigger, a breath that cycles before the effort ends, a second breath stacked on the first. Asynchrony arises from the interaction of the two control systems, so a lung with a fixed, scripted effort can display a waveform but cannot show how the patient's drive, rate and blood gases respond to the mismatch. \Cref{ch:async} describes the asynchronies and which of them the model reproduces.
 
-\begin{clinicalpearl}
-The difference between peak and plateau pressure reflects resistance; the difference between plateau pressure and PEEP (the driving pressure) reflects compliance.
-\end{clinicalpearl}
+This book takes a different approach. It starts from a model of normal respiratory physiology closed in a loop with a model of the ventilator, and presents each disease by modifying the set of parameters in that model. Some parameters are set at onset: airway resistance, lung and chest-wall compliance, dead space, shunt, muscle capacity, the gains of the controller. Others change over time as the disease progresses, driven by a clock in months or by a measured index such as FEV\textsubscript{1} or FVC (\cref{sec:intro-duration}). The result is a digital twin of a patient suffering from respiratory disease: a model that breathes, sleeps, responds to CO\textsubscript{2}, tires and varies from breath to breath like the patient it represents, connected to a ventilator that behaves like the real one.
 
-\begin{simnote}
-In VentiVerse, set the mode to volume control and add an inspiratory hold to read plateau pressure directly from the pressure waveform.
-\end{simnote}
+The model is imperfect, as every mathematical model is. Each disease model is calibrated to peer-reviewed studies, using as much of the published information as is given (blood gases, breathing pattern, lung function, respiratory muscle strength and the ventilator settings used) and reasonable assumptions where the literature is silent. The assumptions are stated, and where the model still disagrees with the published values the mismatch is reported rather than tuned away. The models in this book are therefore a step closer to reality than a test lung, not a replica of the patient. By running them against published cases, and then asking how each mode of ventilation would behave in the same patient, we arrive at a deeper understanding of how mechanical ventilation and respiratory physiology interact. The code is the reference: where the book and the model disagree, the model is corrected to the published evidence and the book is updated to match.
+
+\section{How to read this book}
+\label{sec:intro-roadmap}
+The book moves from the whole to the parts and back to the whole. Part~I tells the story and shows the system: the three equations above, and in \cref{ch:ch02} the complete VentiVerse model in one diagram, followed through one breath and one night. Part~II describes the numerical methods that let the model simulate a full night in seconds and how they are implemented and verified. Part~III takes the patient apart one link of the loop at a time: the mechanics and muscles that carry the work of \cref{eq:three-3}, the controller that sets ventilation in \cref{eq:three-1}, gas exchange, the carbon dioxide stores and dead space of \cref{eq:three-2}, and sleep. Part~IV does the same for the ventilator, starting from the principles shared by every mode and then describing each family of modes. Part~V puts the patient and the ventilator together: what the clinician monitors, leak, patient--ventilator asynchrony, and a worked example that follows one simulated patient through every part of the model. Only then does Part~VI turn to disease, first explaining how a normal subject is turned into a patient and how the result is validated, and then presenting each disease model as a subplot of the three equations, grouped by the term it changes first. Part~VII appraises the model as a whole.
