@@ -1,32 +1,71 @@
 \part{The Story and the System}
-\include{chapters/ch01}
-\include{chapters/ch02}
+\input{chapters/ch01}
+\input{chapters/ch02}
 \part{Mathematical Methods for High-Speed Computing}
-\include{chapters/ch03}
-\include{chapters/ch04}
-\include{chapters/ch05}
+\input{chapters/ch03}
+\input{chapters/ch04}
+\input{chapters/ch05}
 \part{The Patient: Respiratory Physiology}
-\include{chapters/ch06}
-\include{chapters/ch07}
-\include{chapters/ch08}
-\include{chapters/ch09}
-\include{chapters/ch10}
-\include{chapters/ch11}
+\input{chapters/ch06}
+\input{chapters/ch07}
+\input{chapters/ch08}
+\input{chapters/ch09}
+\input{chapters/ch10}
+\input{chapters/ch11}
 \part{The Ventilator: Modes of Mechanical Ventilation}
-\include{chapters/ch13}
-\include{chapters/ch13p}
-\include{chapters/ch13n}
-\include{chapters/ch13a}
-\include{chapters/ch13x}
+\input{chapters/ch13}
+\input{chapters/ch13p}
+\input{chapters/ch13n}
+\input{chapters/ch13a}
+\input{chapters/ch13x}
 \part{Patient Meets Ventilator: Monitoring, Leak and Asynchrony}
-\include{chapters/ch13i}
-\include{chapters/ch13b}
-\include{chapters/ch13c}
-\include{chapters/ch13w}
+\input{chapters/ch13i}
+\input{chapters/ch13b}
+\input{chapters/ch13c}
+\input{chapters/ch13w}
+\clearpage
+\renewcommand{\bibsection}{\chapter*{References for Parts I--V}\addcontentsline{toc}{chapter}{References for Parts I--V}\markboth{References for Parts I--V}{References for Parts I--V}}
+\bibliographystyle{unsrtnat}
+\bibliography{references,refs_article,refs_modes}
 \part{Disease Models Validated Against Published Case Studies}
 \include{chapters/ch12}
 \include{chapters/ch14}
-\include{chapters/ch15}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
+\include{chapters/dz/normal}
+\include{chapters/dz/cchs}
+\include{chapters/dz/ach}
+\include{chapters/dz/ohs}
+\include{chapters/dz/copdosaoverlap}
+\include{chapters/dz/als}
+\include{chapters/dz/dmd}
+\include{chapters/dz/sma}
+\include{chapters/dz/mgcrisis}
+\include{chapters/dz/gbs}
+\include{chapters/dz/sci}
+\include{chapters/dz/ks}
+\include{chapters/dz/ipf}
+\include{chapters/dz/ards}
+\include{chapters/dz/lp}
+\include{chapters/dz/poa}
+\include{chapters/dz/statusasthmaticus}
+\include{chapters/dz/copd}
+\include{chapters/dz/copdae}
+\include{chapters/dz/chronicbronchitis}
+\include{chapters/dz/bronchiectasis}
+\include{chapters/dz/cf}
+\include{chapters/dz/bpd}
+\include{chapters/dz/rsv}
+\include{chapters/dz/rds}
+\include{chapters/dz/bos}
+\include{chapters/dz/dp}
+\include{chapters/dz/cap}
+\include{chapters/dz/neuro}
+\include{chapters/dz/efl}
+\include{chapters/dz/ts}
+\include{chapters/dz/tbm}
+\include{chapters/dz/complexcases}
+\include{chapters/dz/notmodelled}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
 \part{Synthesis}
 \include{chapters/ch16}
 \include{chapters/ch17}
@@ -35,4 +74,3 @@
 \include{backmatter/appB}
 \include{backmatter/appClin}
 \include{backmatter/appC}
-\include{backmatter/appGloss}
