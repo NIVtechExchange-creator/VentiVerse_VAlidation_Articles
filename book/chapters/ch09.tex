@@ -39,7 +39,33 @@ with content in \si{\milli\liter} per \si{\deci\liter} and hemoglobin in \si{\gr
 P_{50} = 26.8\,\frac{26.8 - 25.535\,\Delta + 10.646\,\Delta^2 - 1.764\,\Delta^3}{26.8}\cdot\frac{26.8 + 0.1273\,\delta + 1.083\times10^{-4}\,\delta^2}{26.8} + \Delta P_{50,\mathrm{DPG}},
 \label{eq:gx-p50}
 \end{equation}
-where $\Delta = 0.795(\mathrm{pH} - 7.40)$ is the red-cell pH deviation, $\delta = \mathrm{PCO_2} - 40$, and $\Delta P_{50,\mathrm{DPG}}$ is the slow 2,3-DPG shift at altitude calibrated to Lenfant and colleagues~\citep{lenfant1968}. This reproduces the Bohr effect (\cref{fig:gx-curves}, left).
+where $\Delta = 0.795(\mathrm{pH} - 7.40)$ is the red-cell pH deviation, $\delta = \mathrm{PCO_2} - 40$, and $\Delta P_{50,\mathrm{DPG}}$ is the slow 2,3-DPG shift at altitude calibrated to Lenfant and colleagues~\citep{lenfant1968}. This reproduces the Bohr effect (\cref{fig:gx-curves}, left). \Cref{fig:gx-odc} shows what the equations do. Content depends on hemoglobin more than on PO\textsubscript{2}: at a PO\textsubscript{2} of \SI{100}{\mmHg} arterial blood carries \SI{20.0}{\milli\liter\per\deci\liter} with a hemoglobin of \SI{15}{\gram\per\deci\liter} and \SI{9.5}{\milli\liter\per\deci\liter} with \SI{7}{\gram\per\deci\liter}, while raising PO\textsubscript{2} from 100 to \SI{600}{\mmHg} adds only \SI{2.0}{\milli\liter\per\deci\liter}, most of it dissolved. In acute respiratory acidosis with bicarbonate held at \SI{24}{\milli\mole\per\liter}, raising PCO\textsubscript{2} from 40 to \SI{80}{\mmHg} lowers pH to 7.09 and raises P\textsubscript{50} from 27.0 to \SI{40.4}{\mmHg}; the pH and CO\textsubscript{2} terms of \cref{eq:gx-p50} multiply, and each alone would give 33.8 and \SI{32.1}{\mmHg}. The 2,3-DPG shift builds over about two days at altitude, with a time constant of \SI{18}{\hour}, to \SI{4.4}{\mmHg} at an inspired PO\textsubscript{2} of \SI{84}{\mmHg}, the condition studied by \citet{lenfant1968}, and to half that at \SI{117}{\mmHg}.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1,horizontal sep=1.5cm},width=0.38\linewidth,height=5.2cm,grid=major,grid style={gray!20},legend style={font=\tiny,draw=none,fill=white,fill opacity=0.8,text opacity=1},title style={font=\small}]
+\nextgroupplot[title={Oxygen content},xlabel={PO\textsubscript{2} (mmHg)},ylabel={C\textsubscript{O\textsubscript{2}} (mL/dL)},xmin=0,xmax=150,ymin=0,ymax=22,legend pos=south east]
+\addplot[bkblue,thick] table[x=p,y=c15]{figures/ch09/odc_content.dat};\addlegendentry{Hb 15}
+\addplot[bkteal,thick] table[x=p,y=c10]{figures/ch09/odc_content.dat};\addlegendentry{Hb 10}
+\addplot[bkorange,thick] table[x=p,y=c7]{figures/ch09/odc_content.dat};\addlegendentry{Hb 7}
+\addplot[gray,dashed,thick] table[x=p,y=diss]{figures/ch09/odc_content.dat};\addlegendentry{dissolved}
+\addplot[only marks,mark=*,mark size=1.6pt,black] coordinates {(100,19.96) (40,15.19)};
+\node[font=\tiny,anchor=south] at (axis cs:100,20.1) {$a$};
+\node[font=\tiny,anchor=north west] at (axis cs:41,15.0) {$\bar v$};
+\nextgroupplot[title={P\textsubscript{50} and PCO\textsubscript{2}},xlabel={PCO\textsubscript{2} (mmHg)},ylabel={P\textsubscript{50} (mmHg)},xmin=20,xmax=90,ymin=18,ymax=46,legend pos=north west]
+\addplot[red!70!black,thick] table[x=pco2,y=resp]{figures/ch09/odc_p50.dat};\addlegendentry{pH and CO\textsubscript{2}}
+\addplot[bkblue,thick,dashed] table[x=pco2,y=ph]{figures/ch09/odc_p50.dat};\addlegendentry{pH alone}
+\addplot[bkteal,thick,dotted] table[x=pco2,y=co2]{figures/ch09/odc_p50.dat};\addlegendentry{CO\textsubscript{2} alone}
+\nextgroupplot[title={2,3-DPG at altitude},xlabel={Time at altitude (h)},ylabel={$\Delta P_{50,\mathrm{DPG}}$ (mmHg)},xmin=0,xmax=96,ymin=0,ymax=5,legend pos=south east]
+\addplot[bkorange,thick] table[x=h,y=s84]{figures/ch09/odc_dpg.dat};\addlegendentry{P\textsubscript{IO\textsubscript{2}} 84}
+\addplot[bkblue,thick] table[x=h,y=s117]{figures/ch09/odc_dpg.dat};\addlegendentry{P\textsubscript{IO\textsubscript{2}} 117}
+\end{groupplot}
+\end{tikzpicture}}
+\caption{Oxygen transport in the model, computed from \cref{eq:gx-odc,eq:gx-p50}. Left: oxygen content at three hemoglobin concentrations, standard P\textsubscript{50}; the dashed line is dissolved oxygen, and the points mark arterial ($a$, \SI{100}{\mmHg}) and mixed-venous ($\bar v$, \SI{40}{\mmHg}) blood at Hb \SI{15}{\gram\per\deci\liter}. Center: in vivo P\textsubscript{50} in acute respiratory acid--base change with bicarbonate at \SI{24}{\milli\mole\per\liter}, with the pH and CO\textsubscript{2} factors shown separately. Right: the 2,3-DPG shift after arrival at two inspired PO\textsubscript{2} values (mmHg).}
+\label{fig:gx-odc}
+\end{figure}
 
 \section{Hypoxic pulmonary vasoconstriction}
 \label{sec:gx-hpv}

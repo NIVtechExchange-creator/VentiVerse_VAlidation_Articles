@@ -1,0 +1,1174 @@
+\chapter{Amyotrophic Lateral Sclerosis}\label{ch:ALS}
+
+\begin{keypoints}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Pump failure:} respiratory failure in ALS is a failure of the respiratory pump [1, 31]. The lungs are initially normal, but muscle pressure capacity falls.
+\item \textbf{MIP sets the capacity:} MIP measured at residual volume overstates the pressure available during a normal breath. Length–tension and force–velocity reduce it by roughly half at the end of a normal-sized breath [38, 39].
+\item \textbf{The effort ratio summarizes the patient:} the ratio of requested muscle pressure to capacity at FRC drives rapid shallow breathing, blunting of the CO₂ response, and fatigue.
+\item \textbf{FVC depends on two factors:} strength and lung distensibility. MIP or SNIP is needed to separate them, and MIP falls first.
+\item \textbf{CO₂ retention:} small breaths waste a larger fraction on dead space, and hypermetabolism raises the CO₂ load. Weak patients therefore retain CO₂ well before they fatigue.
+\item \textbf{Sleep comes first:} sleep, especially REM, unmasks the deficit first. Renal bicarbonate retention then moves the CO₂ setpoint and turns nocturnal hypoventilation into daytime hypercapnia.
+\item \textbf{Reading discrepancies:} when the model and a published case disagree, look first for what the case does not report (mechanics, metabolism, drive, leak, comorbidities) before concluding that the physiology is wrong.
+\item Ventilation is needed first and most during sleep: loss of wakefulness drive, lower CO₂ gain, REM atonia, and worsening rapid shallow breathing add up. Titrate in sleep, start with small pressures (\(\Delta V_T\approx C_{rs}PS\)), keep the backup rate below the sleeping spontaneous rate, and watch the percentage of triggered breaths for capture (Section~\ref{sec:ALS:5}).
+\item \textbf{Follow-up versus VAPS:} a fixed pressure stays right only while the patient loses a limited amount of FVC, about 24 points early and under 8 late in the simulations. When the expected loss before the next review is larger, VAPS with a low minimum pressure keeps ventilation adequate without over-ventilating the earlier state (Section~\ref{sec:ALS:5.9}).
+\end{itemize}
+\end{keypoints}
+
+\setcounter{section}{0}\section{Introduction: ALS Pathology and How It Determines the Patient Settings in the Simulator}\label{sec:ALS:1}
+
+\setcounter{subsection}{0}\subsection{The disease}\label{sec:ALS:1.1}
+
+Amyotrophic lateral sclerosis (ALS) is a progressive neurodegenerative disease of the upper and lower motor neurons [1]. Loss of lower motor neurons denervates skeletal muscle, including the diaphragm, intercostal, accessory, abdominal, and bulbar (oropharyngeal and laryngeal) muscles. Most patients die of respiratory failure, on average 2–4 years after symptom onset [1], and noninvasive ventilation (NIV) is the principal intervention that prolongs survival and improves quality of life [3–5]. Respiratory failure in ALS is a \emph{pump} failure: the gas-exchanging lung is initially normal, but the muscles that move it lose force, and the brain must decide how to distribute a shrinking capacity between ventilation, effort, and comfort. A simulator of ALS must therefore represent (i) the loss of muscle force, (ii) secondary changes in the mechanics of the lung and chest wall, (iii) the patient's adaptive breathing pattern and chemical drive, (iv) metabolism, and (v) the interaction with the ventilator and its interface.
+
+\begin{wrapfigure}{r}{.44\linewidth}\vspace{-10pt}\centering\includegraphics[width=\linewidth]{dz/fig__als_ai_mechanism.jpg}\par\smallskip{\footnotesize\itshape \par}\vspace{-8pt}\end{wrapfigure}
+
+\emph{Illustration 1. Disease mechanism in ALS: degeneration of upper motor neurons (corticospinal tract) and lower motor neurons (anterior horn of the spinal cord). A normal motor unit (top right) and a degenerating motor unit with denervation atrophy of its muscle fibers (bottom right).}
+
+\textbf{How motor neurons are lost.} ALS affects both the upper motor neurons of the motor cortex and the lower motor neurons of the brainstem and spinal cord. Upper motor neuron loss causes spasticity, hyperreflexia, and slowed voluntary movement; lower motor neuron loss causes weakness, wasting, and fasciculations [6]. In about 97\% of patients the surviving motor neurons contain cytoplasmic aggregates of the RNA-binding protein TDP-43, which has left the nucleus [6, 7]. About 10\% of cases are familial. The commonest genetic causes are a hexanucleotide repeat expansion in \emph{C9orf72}, which also links ALS to frontotemporal dementia [8], and mutations in \emph{SOD1} [9]. Whatever the trigger, the final common pathway is death of motor neurons and denervation of their muscle fibers. Early in the disease, surviving motor neurons sprout and reinnervate orphaned fibers, so strength is maintained until much of the motor pool has been lost [1]. Measured strength therefore falls later than the underlying neuron loss, and once it starts to fall it declines steadily.
+
+\textbf{How the respiratory muscles fail.} The diaphragm is supplied by the phrenic motor neurons in the C3–C5 segments of the spinal cord. Loss of these neurons weakens the diaphragm, which normally produces most of the inspiratory pressure. Diaphragm weakness causes dyspnea and orthopnea [10] and is linked to nocturnal hypoventilation and loss of REM sleep [11]. Inspiratory strength measured by sniff nasal pressure, MIP, or transdiaphragmatic pressure predicts ventilatory failure and survival [12, 13]. When the intercostal and accessory muscles also weaken, the rib cage can no longer take over during sleep or effort. Weak abdominal muscles reduce expiratory pressure and cough flow, and bulbar weakness impairs glottic closure, swallowing, and upper-airway patency [1].
+
+\begin{wrapfigure}{r}{.44\linewidth}\vspace{-10pt}\centering\includegraphics[width=\linewidth]{dz/fig__als_ai_respmuscles.jpg}\par\smallskip{\footnotesize\itshape \par}\vspace{-8pt}\end{wrapfigure}
+
+\emph{Illustration 2. Respiratory muscles affected in ALS: bulbar muscles (swallowing and airway protection), accessory neck muscles (recruited as weakness progresses), intercostals, and the diaphragm, whose progressive weakness dominates inspiratory failure.}
+
+\textbf{A weak pump cannot be driven harder.} The respiratory center in ALS is intact, and its drive is often increased. What is missing is the capacity of the muscles to turn that drive into pressure. In a randomized trial, diaphragm pacing, which electrically drives the remaining phrenic motor units harder, \emph{shortened} survival compared with NIV alone [14]. The weak muscles in ALS cannot be made to do more work, but they can be unloaded. For this reason VentiVerse represents ALS as a reduction in the maximal pressure the muscles can produce, not as a reduction in drive. The patient's controller then chooses a breathing pattern within that reduced capacity, and the ventilator supplies the missing pressure.
+
+\setcounter{subsection}{1}\subsection{Clinical phenotypes by site of onset}\label{sec:ALS:1.2}
+
+ALS is classified by the region in which weakness first appears:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Bulbar onset} (approximately 25–30\% of cases) begins with dysarthria and dysphagia from weakness of the tongue, pharynx, larynx, and face [1]. It is more frequent in older women. Bulbar patients reach abnormal maximal inspiratory pressure (MIP) and forced vital capacity (FVC) earlier in the disease than spinal-onset patients [15] (n = 476), have weak glottic closure and cough, aspirate more often, and have more difficulty with mask seal and NIV tolerance.
+\item \textbf{Limb (spinal) onset} (approximately 65–70\%) begins in an arm or leg [1]. Respiratory muscle involvement usually lags limb weakness.
+\item \textbf{Respiratory onset} (approximately 3–5\%) presents with ventilatory failure, orthopnea, or nocturnal hypoventilation before significant limb or bulbar disability [16].
+\end{itemize}
+
+Importantly, the published evidence separates bulbar from limb onset mainly by \textbf{timing, demographics, and airway protection}, not by fundamentally different respiratory mechanics [15, 17, 18]. Sniff nasal pressure does not differ between bulbar and spinal patients [19]; diaphragmatic dysfunction and loss of REM sleep occur independently of onset type [11]; and the sleep apnea that is common in ALS is predominantly obstructive but is associated with \emph{better}, not worse, bulbar function [20] (n = 250). VentiVerse therefore represents the two onset types with the same physiological model and different default demographics and strength.
+
+\setcounter{subsection}{2}\subsection{Why patients with ALS need ventilatory support}\label{sec:ALS:1.3}
+
+Respiratory failure is the usual cause of death in ALS. As motor neurons supplying the diaphragm, intercostal, and accessory muscles are lost, the strength available for each breath falls while the load imposed by the lungs and chest wall rises, because lung and chest-wall compliance decrease in chronic weakness. The patient first compensates with a rapid, shallow breathing pattern that keeps the effort of each breath within the reduced capacity [25–27]. That pattern increases the dead-space fraction of each breath. The compensation fails first during sleep, particularly REM sleep, when accessory muscles are inhibited and the diaphragm must work alone, and nocturnal hypoventilation appears [11, 20, 28]. Renal retention of bicarbonate then resets the chemoreflex so that daytime hypercapnia is tolerated at near-normal pH, and ventilatory failure becomes chronic [29, 30]. Weak expiratory muscles and bulbar dysfunction add ineffective cough, aspiration, and atelectasis, which precipitate acute decompensation [5, 31]. Ventilatory support replaces the missing muscle pressure. It unloads the muscles, restores alveolar ventilation during sleep, and reverses the bicarbonate-mediated reset of the CO₂ setpoint [29, 32].
+
+Noninvasive ventilation (NIV) prolongs survival and improves quality of life in ALS [3, 4]. In the randomized trial of Bourke et al. (2006) [3], NIV improved survival and quality of life in patients without severe bulbar dysfunction. A large retrospective cohort from the Emory University ALS clinic [2] (474 deceased patients with complete records) found the following:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Survival with bilevel use:} median survival from onset was 21.0 months in bilevel users vs 13.8 months in non-users.
+\item \textbf{Earlier initiation:} survival increased significantly when bilevel support was started at higher FVC \% predicted. Starting at FVC ≥ 80\% was associated with 25\% longer survival than the conventional threshold of FVC < 50\%, which is largely set by insurance coverage in the United States.
+\item \textbf{Hours of use:} use for more than 8 hours/day was associated with longer survival.
+\item \textbf{Cough assistance:} daily mechanical cough assistance added further benefit (25.7 vs 15.0 months).
+\item \textbf{Combined protocol:} the "optimized" protocol (initiation at FVC ≥ 80\%, >8 h/day, daily cough assist) had a median survival of 30.8 months, double that of the "standard" protocol. The associative benefit of bilevel support (+7.4 months) was several times that of riluzole (+1.5 months) in the same cohort.
+\item \textbf{Bulbar onset:} bulbar-onset patients also benefited.
+\item \textbf{Measures of strength:} in that clinic, MIP (NIF) was used to obtain earlier access to NIV, consistent with MIP falling before FVC [33].
+\end{itemize}
+
+These are associations from a retrospective cohort, not randomized comparisons.
+
+When NIV is needed for most of the day, daytime \textbf{mouthpiece ventilation (MPV)} can be added to nocturnal mask NIV. The patient takes volume-preset breaths on demand from a mouthpiece, which leaves the face free for speech and eating. Bach (2002) [34] reported prolongation of life in ALS with noninvasive respiratory aids including mouthpiece ventilation and assisted cough. Nicolini et al. (2020) [35] found no difference in survival between diurnal MPV with nocturnal NIV and tracheostomy ventilation, with better health-related quality of life on MPV/NIV. Best-practice guidance for MPV in neuromuscular disease has been published [36], and current CHEST guidelines address initiation of ventilatory support in neuromuscular weakness [31].
+
+This evidence motivates the simulator's purpose. If ventilatory support is to be started early and titrated across awake and asleep states, clinicians and engineers need a way to see how strength, lung stiffness, metabolism, sleep, and ventilator settings interact before respiratory failure is clinically obvious.
+
+\textbf{How fast the measurements fall.} Figure~\thechapter.1 shows the published rates of decline of inspiratory strength, vital capacity and cough in a multicenter cohort, for its slowest- and fastest-declining subgroups [78].
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__als_progression.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. Decline of sniff nasal inspiratory pressure (SNIP), forced vital capacity (FVC) and peak cough flow (PCF) over 12 months in the REVEALS cohort (280 people with ALS, King's stage 2–3, six European centers) [78], for its slowest-declining (A, men with spinal onset) and fastest-declining (B, women with bulbar onset) subgroups. Lines are the published Bayesian linear model (Table~2 of [78]), plotted as percent of the modeled value at enrollment; shaded bands are the 95\% credible intervals of the slopes. Modeled values at enrollment and 12 months: men, spinal onset, SNIP 71.5 → 64.7 cmH₂O, FVC 79.3 → 74.3\% predicted, PCF 398 → 366 L/min; women, bulbar onset, SNIP 44.7 → 20.1 cmH₂O, FVC 69.4 → 38.6\% predicted, PCF 240 → 165 L/min. In both groups SNIP falls proportionally faster than FVC, consistent with the relative preservation of vital capacity as strength falls [41]. In a later-stage cohort, PCF fell 124.8 L/min, SNIP 18.7 cmH₂O and slow vital capacity 17.5\% predicted per year [79].\par}\end{figure}
+
+\setcounter{section}{1}\section{The Model at a Glance}\label{sec:ALS:2}
+
+The equations are the same for every disease and are derived in Parts II–IV of the book. The shared sub-models draw on published sources for predicted strength and lung volumes, breathing pattern, sleep architecture, oxygen delivery and blood-gas chemistry [37, 40, 42, 43, 45, 46, 52–56, 58, 59, 65, 75–77]. This section lists what makes the two ALS examples, and where each piece is explained. \textbf{MIP is the primary marker}: it falls before FVC, and FVC follows from strength and lung distensibility. Both examples have normal airways (resistance 100\%), tonic drive 5 cmH₂O and CO₂ gain 0.5 cmH₂O/mmHg.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.638\hsize}L>{\hsize=1.076\hsize}L>{\hsize=0.894\hsize}L>{\hsize=0.540\hsize}L>{\hsize=1.409\hsize}L>{\hsize=0.443\hsize}L@{}}
+\toprule
+\textbf{Pathophysiological feature} & \textbf{Model setting} & \textbf{Default: ALS bulbar onset} & \textbf{Default: ALS limb onset} & \textbf{Basis} & \textbf{Explained in}\\
+\midrule\endhead
+Demographics of onset type & Sex, age, height, weight & Female, 66 y, 156 cm, 57 kg & Male, 58 y, 175 cm, 75 kg & Epidemiology of onset; Case 1 & §21.1\\
+Motor neuron loss → inspiratory weakness & MIP (\% predicted) & 40\% & 50\% & Predicted values [21]; earlier MIP decline in bulbar onset & §7.2\\
+Expiratory/abdominal weakness, poor glottic closure & MEP (\% predicted) & 45\% & 60\% & [21] & §7.2\\
+Reduced lung distensibility with chronic weakness & Lung compliance & 95\% predicted & 95\% predicted & De Troyer 1980; Estenne 1993; Gibson 1977 & §6.1\\
+Chest-wall stiffening & Chest-wall compliance & 90\% predicted & 90\% predicted & De Troyer 1980 & §6.1\\
+Hypermetabolism & Resting energy expenditure & +20\% above Harris–Benedict & +20\% & Bouteloup 2009; Steyn 2018; Jésus 2018 & §21.1\\
+Chronic rapid shallow breathing & Effort-driven neural rate & On & On & Vitacca 1997; Misuri 2000; ALS RR study 2012 & §8.6\\
+Blunted ventilatory CO₂ response with weakness & Effort-dependent HCVR & On & On & Curarization study 1984; Resp Care 2013 & §8.3\\
+Bicarbonate retention after nocturnal hypoventilation & Isohydric CO₂ setpoint & HCO₃⁻ 24 at baseline; rises with chronic hypercapnia & Same & Norman 2006; Berger 2000; Boentert 2018 & §21.5\\
+Normal gas-exchanging lung & Alveolar dead space, shunt & 0.15 mL/kg, 2\% & Same & [22–24] & §10.4\\
+\bottomrule
+\end{xltabular}}
+
+\begin{dzquote}
+\textbf{Essentials: strength in the clinic and during a breath} (§7.2). For the 66-year-old woman of the bulbar example, predicted MIP is 67.7 cmH₂O; at 40\% she generates 27 cmH₂O. Capacity at FRC and zero flow is \(27\times0.77=20.8\) cmH₂O, and it falls further as volume and flow rise during inspiration.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: vital capacity falls later than MIP} (§7.2). With MIP 27 and MEP 33 cmH₂O and a chest wall at 90\%, the strength-limited vital capacity is 65\% of predicted; lung distensibility of 95\% lowers it to 61\%. MIP at 40\% with FVC still 61\% is the typical ALS pattern.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: rapid shallow breathing and a blunted CO₂ response} (§8.6, §8.3). At an awake effort ratio of 0.40 the neural rate rises by about 2 breaths/min and the CO₂ response falls to about 90\% of normal. At MIP 15 cmH₂O (Case 1, fourth visit) the effort ratio is about 0.6 and the rate is raised by about 7 breaths/min.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: weak patients become hypercapnic, not exhausted} (§7.3). The awake tension–time index is about 0.04, far below the fatigue threshold of 0.15. The rapid shallow pattern and the blunted CO₂ response keep the muscles out of the fatiguing range; the price is a rising PaCO₂.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: the bicarbonate setpoint} (§21.5). HCO₃⁻ 31 mmol/L defends PaCO₂ near \(40\times31/24\approx52\) mmHg. Ventilation that lowers PaCO₂ quickly in an adapted patient can push it below the shifted apneic threshold.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: sleep} (Chapter 11). In the bulbar example, unsupported sleep raised mean PaCO₂ from 44 mmHg awake to 48 mmHg in N2 and 52 mmHg in REM, where the rate rose to 19 breaths/min and VT fell to 234 mL (Table~\thechapter.3.3). Sleep staging is random, so every simulated night differs.
+\end{dzquote}
+
+\setcounter{subsection}{0}\subsection{Which mechanisms are modeled, and which are left as limitations}\label{sec:ALS:2.1}
+
+A mechanism was included only if it is measured, can be calibrated, is bounded, and matters for validation (§2.7).
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.032\hsize}L>{\hsize=0.953\hsize}L>{\hsize=0.436\hsize}L>{\hsize=1.580\hsize}L@{}}
+\toprule
+\textbf{Mechanism} & \textbf{Physiological effect} & \textbf{In the model?} & \textbf{Reason}\\
+\midrule\endhead
+Loss of inspiratory muscle capacity & Less pressure for the same drive & Yes & MIP and sniff pressure are measured in every cohort [12, 13]\\
+Length–tension and force–velocity of the muscles & Less pressure at high volume and high flow & Yes & Bounded relations from muscle physiology, shared by all chapters\\
+Expiratory muscle weakness & Lower expiratory pressure & Yes & Set from MEP\\
+Reduced lung and chest-wall compliance & Higher elastic load per breath & Yes & Measured in chronic weakness (§6.1)\\
+Rapid shallow breathing chosen by the controller & Higher dead-space fraction & Yes & Measured breathing patterns [25–27]\\
+Blunted CO₂ response with weakness & Smaller ventilatory rise for a CO₂ rise & Yes & Effort-limited, so it is bounded by muscle capacity\\
+Inspiratory muscle fatigue (tension–time) & Gradual loss of pressure with sustained high effort & Yes & Bounded: it recovers when the load falls\\
+Hypermetabolism & Higher CO₂ production & Yes & Measured by calorimetry\\
+REM loss of accessory-muscle tone & Diaphragm-only breathing, nocturnal hypoventilation & Yes & Measured in the sleep studies [11, 20, 28]\\
+Renal bicarbonate retention & Raised CO₂ setpoint, daytime hypercapnia & Yes & Measured in every blood gas [29, 30]\\
+Upper-airway collapse in sleep (obstructive events) & Obstructive apneas and hypopneas & No; limitation & Common in ALS [20], but not calibrated per patient, and associated with better rather than worse bulbar function\\
+Bulbar dysfunction: aspiration, sialorrhea, poor mask seal & Infection, NIV intolerance, leak & No; limitation & Affects adherence and acute events, which the validation cases do not report\\
+Secretion retention, cough failure, atelectasis & Acute decompensation & No; limitation & Represented only as step changes in the cough-assist teaching cases; no law links cough to clearance over time\\
+Progression over months & Falling MIP, MEP and compliance between visits & Yes, as a population norm & The \emph{months since onset} input moves the patient along an average trajectory (FVC −2.7 percentage points of predicted per month) up to 120 months, with chest-wall and lung compliance falling further after month 30; measured values at a visit override it for an individual patient\\
+Upper motor neuron signs, spasticity of respiratory muscles & Altered muscle coordination & No; limitation & Not measured in the respiratory studies\\
+Frontotemporal cognitive impairment & Lower NIV tolerance and adherence & No; limitation & Changes use of the ventilator, not its physiology\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{How progression is represented.} Motor neuron loss continues throughout the disease, but its rate differs greatly between patients and even between regions of one patient. VentiVerse therefore offers two ways to place a patient in time. For teaching and planning, the \emph{months since onset} input moves the limb-onset and bulbar-onset phenotypes along a population-average trajectory: MIP, MEP, lung and chest-wall compliance and the starting bicarbonate change together so that the model's FVC falls about 2.7 percentage points of predicted per month, the mean decline in 893 placebo-treated trial participants [80], close to the 2.6 points per month of women with bulbar onset in REVEALS [78]. The late part of the trajectory takes its strength, PaCO₂ and bicarbonate from the serial visits of Case 1 (MIP 15 cmH₂O, PaCO₂ 53 mmHg and HCO₃⁻ 27 mmol/L at FVC 36\%) [66]. Beyond month 30 the trajectory represents patients who survive on ventilation. Sniff pressure keeps falling by 18.7 cmH₂O per year in later-stage ALS [79], so muscle pressure reaches a residual 3\% of normal by month 48 (model FVC 6\%). Chest-wall compliance falls to 65\% of normal by month 48, the mean in chronic respiratory muscle weakness (0.162 against 0.248 L/cmH₂O in healthy subjects, lowest 0.117) [82], and lung compliance falls to 50\%, below the 69\% measured in ALS [83] and consistent with the low compliance in severe weakness [23]. No longitudinal data cover months 60–120, so the further fall to 55\% (chest wall) and 45\% (lung) by month 120 is an assumption. The starting blood gases are held at the month-30 values. The existing simulated examples sit exactly on these trajectories, the limb-onset example at month 11 (FVC 70\%) and the bulbar-onset example at month 14 (FVC 61\%), so their results in this chapter are unchanged. For an individual patient, the values measured at the visit (MIP, MEP, vital capacity and blood gases) are entered instead, and the published cases in Section~\ref{sec:ALS:4} are modeled that way. The trajectory is not a forecast for a patient: a slow progressor may take years to cover what an average patient covers in a few months.
+
+\textbf{What the clock changes.} The \emph{months since onset} input sets five settings and the starting blood gases. The app interpolates linearly between the points below; the anchor row is the validated example itself.
+
+\emph{Limb onset (anchor month 11, model FVC 70\% of predicted):}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.632\hsize}L>{\hsize=0.858\hsize}L>{\hsize=0.957\hsize}L>{\hsize=1.450\hsize}L>{\hsize=0.577\hsize}L>{\hsize=0.596\hsize}L>{\hsize=1.930\hsize}L@{}}
+\toprule
+\textbf{Month} & \textbf{Lung compliance (\% normal)} & \textbf{Chest-wall compliance (\% normal)} & \textbf{Available inspiratory pressure (fraction of normal)} & \textbf{MIP (\% pred.)} & \textbf{MEP (\% pred.)} & \textbf{Starting PaCO₂ / SaO₂ / HCO₃⁻}\\
+\midrule\endhead
+0 & 100 & 100 & 1.00 & 100 & 100 & 40 / 97 / 24\\
+\textbf{11 (anchor)} & \textbf{95} & \textbf{90} & \textbf{0.50} & \textbf{50} & \textbf{60} & \textbf{40 / 96 / 24}\\
+24 & 74 & 88 & 0.22 & 22 & 30 & 53 / 92 / 27\\
+30 & 57 & 85 & 0.12 & 12 & 20 & 62 / 88 / 31\\
+36 & 54 & 75 & 0.06 & 6 & 12 & 62 / 88 / 31\\
+48 & 50 & 65 & 0.03 & 3 & 6 & 62 / 88 / 31\\
+120 & 45 & 55 & 0.03 & 3 & 5 & 62 / 88 / 31\\
+\bottomrule
+\end{xltabular}}
+
+\emph{Bulbar onset (anchor month 14, model FVC 61\% of predicted):}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.632\hsize}L>{\hsize=0.858\hsize}L>{\hsize=0.957\hsize}L>{\hsize=1.450\hsize}L>{\hsize=0.577\hsize}L>{\hsize=0.596\hsize}L>{\hsize=1.930\hsize}L@{}}
+\toprule
+\textbf{Month} & \textbf{Lung compliance (\% normal)} & \textbf{Chest-wall compliance (\% normal)} & \textbf{Available inspiratory pressure (fraction of normal)} & \textbf{MIP (\% pred.)} & \textbf{MEP (\% pred.)} & \textbf{Starting PaCO₂ / SaO₂ / HCO₃⁻}\\
+\midrule\endhead
+0 & 100 & 100 & 1.00 & 100 & 100 & 40 / 97 / 24\\
+\textbf{14 (anchor)} & \textbf{95} & \textbf{90} & \textbf{0.40} & \textbf{40} & \textbf{45} & \textbf{40 / 96 / 24}\\
+24 & 74 & 88 & 0.22 & 22 & 30 & 53 / 92 / 27\\
+30 & 57 & 85 & 0.12 & 12 & 20 & 62 / 88 / 31\\
+36 & 54 & 75 & 0.06 & 6 & 12 & 62 / 88 / 31\\
+48 & 50 & 65 & 0.03 & 3 & 6 & 62 / 88 / 31\\
+120 & 45 & 55 & 0.03 & 3 & 5 & 62 / 88 / 31\\
+\bottomrule
+\end{xltabular}}
+
+Before the anchor the settings rise back toward normal at onset; after it both onset types follow the same path. Available inspiratory pressure tracks MIP. Not on the clock: airway resistance, alveolar dead space and shunt, tonic drive, CO₂ gain and the effort-driven rate and CO₂-response functions, metabolic rate, and demographics. Values after month 48, and all values after month 60, are assumptions without longitudinal data.
+
+\setcounter{section}{2}\section{The Simulator in the Preset ALS Phenotypes}\label{sec:ALS:3}
+
+Before comparing the model with individual patients, we show how the two default phenotypes behave when they are loaded without modification, with the CO₂ drive gain at the normal 0.5 cmH₂O/mmHg (§8.3) and HCO₃⁻ 24 mmol/L, as the application loads them. Each phenotype was simulated for 40 minutes (averaging the last 20 minutes) in three conditions: awake without ventilatory support (CPAP 3 cmH₂O, the lowest pressure available, no mask dead space), asleep without support, and asleep on bilevel S/T 12/5 cmH₂O with a backup rate of 12/min and an oro-nasal mask.
+
+\textbf{Table~\thechapter.3.1. Preset phenotypes.}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.731\hsize}L>{\hsize=1.129\hsize}L>{\hsize=1.140\hsize}L@{}}
+\toprule
+\textbf{} & \textbf{ALS: bulbar onset} & \textbf{ALS: limb onset}\\
+\midrule\endhead
+Patient & F, 66 y, 156 cm, 57 kg & M, 58 y, 175 cm, 75 kg\\
+MIP / MEP & 27 / 33 cmH₂O (40\% / 45\% predicted) & 48 / 76 cmH₂O (50\% / 60\% predicted)\\
+Model FVC & 1.73 L (61\% predicted) & 3.26 L (70\% predicted)\\
+Strength limit × lung distensibility & 65\% × 95\% & 74\% × 95\%\\
+VO₂ (Harris–Benedict +20\%) & 205 mL/min & 275 mL/min\\
+\textbf{Awake, unsupported} & PaCO₂ 44.3, RR 15.1, VT 358 mL, VE 5.4 L/min, effort ratio 0.39 & PaCO₂ 45.6, RR 14.3, VT 502 mL, VE 7.2 L/min, effort ratio 0.26\\
+\textbf{Asleep, unsupported} & PaCO₂ 48.7, SaO₂ 95.0\%, RR 17.5, VT 307 mL & PaCO₂ 52.8, SaO₂ 93.2\%, RR 17.9, VT 399 mL\\
+\textbf{Asleep, S/T 12/5, backup 12} & PaCO₂ 32.0, VT 480 mL, RR 12 (all timed) & PaCO₂ 40.7, VT 534 mL, RR 12.4, 21\% triggered\\
+\bottomrule
+\end{xltabular}}
+
+The phenotypes reproduce the qualitative picture of ALS respiratory involvement:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item a restrictive defect, with FVC reduced disproportionately to MIP;
+\item rapid shallow breathing that worsens with sleep;
+\item nocturnal hypoventilation exceeding the awake value by 4–7 mmHg;
+\item correction of hypoventilation by bilevel ventilation.
+\end{itemize}
+
+While awake, both presets are at the upper limit of normal (PaCO₂ 44–46 mmHg). That fits early ALS, in which daytime gases are usually normal while sleep is already abnormal [20, 28]. With these defaults, bilevel support of 7 cmH₂O over-ventilates the sleeping bulbar patient into central apnea (PaCO₂ 32, all breaths timed). In practice pressure support is titrated, and this behavior is examined against published downloads in Section~\ref{sec:ALS:4}.
+
+\setcounter{subsection}{0}\subsection{Eight-hour awake–asleep simulations of the presets}\label{sec:ALS:3.1}
+
+To show each phenotype across wakefulness and sleep, each preset was run with the blind-simulation engine for 8 hours: awake from 0 to 2 h and asleep from 2 to 8 h, with the sleep model generating N1, N2, N3, and REM cycles. Breath-by-breath values were exported and analyzed. Two runs were made per phenotype: unsupported (CPAP 3 cmH₂O, no mask dead space) and bilevel S/T 12/5 cmH₂O with backup rate 12/min and an oro-nasal mask, both starting at HCO₃⁻ 24 mmol/L.
+
+\textbf{Table~\thechapter.3.2. Preset phenotypes over 8 hours.}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=2.486\hsize}L>{\hsize=1.105\hsize}L>{\hsize=1.717\hsize}L>{\hsize=0.825\hsize}L>{\hsize=1.701\hsize}L>{\hsize=0.686\hsize}L>{\hsize=0.766\hsize}L>{\hsize=0.686\hsize}L>{\hsize=0.825\hsize}L>{\hsize=0.766\hsize}L>{\hsize=0.825\hsize}L>{\hsize=0.825\hsize}L>{\hsize=0.686\hsize}L>{\hsize=0.726\hsize}L>{\hsize=0.686\hsize}L>{\hsize=0.686\hsize}L@{}}
+\toprule
+\textbf{Run} & \textbf{State} & \textbf{PaCO₂} & \textbf{pH} & \textbf{SaO₂} & \textbf{Min SaO₂} & \textbf{T90 (\%)} & \textbf{ODI (/h)} & \textbf{RR} & \textbf{VT (mL)} & \textbf{VE (L/min)} & \textbf{VA (L/min)} & \textbf{VD/VT (\%)} & \textbf{Pmus} & \textbf{Effort (\%)} & \textbf{Trig. (\%)}\\
+\midrule\endhead
+Bulbar, unsupported & Awake & 43.9 ± 0.8 & 7.35 & 96.4 ± 0.2 & 96 & 0.0 & 0 & 14.8 & 353 & 5.2 & 3.2 & 38 & 8.0 & 39 & 100\\
+Bulbar, unsupported & Asleep & 49.1 ± 1.7 & 7.31 & 95.0 ± 0.6 & 92 & 0.0 & 0 & 16.9 & 291 & 4.9 & 2.6 & 47 & 8.9 & 43 & 100\\
+Bulbar, S/T 12/5 & Awake & 34.6 ± 0.7 & 7.45 & 98.0 ± 0.1 & 98 & 0.0 & 0 & 12.0 & 497 & 6.0 & 4.3 & 29 & 0.0 & 0 & 0\\
+Bulbar, S/T 12/5 & Asleep & 35.7 ± 1.0 & 7.44 & 97.9 ± 0.1 & 97 & 0.0 & 0 & 12.0 & 437 & 5.2 & 3.5 & 32 & 0.0 & 0 & 0\\
+Limb, unsupported & Awake & 44.9 ± 1.0 & 7.34 & 96.0 ± 0.3 & 95 & 0.0 & 0 & 13.9 & 479 & 6.7 & 4.2 & 37 & 9.0 & 25 & 100\\
+Limb, unsupported & Asleep & 51.2 ± 2.1 & 7.29 & 94.1 ± 0.9 & 88 & 0.8 & 2 & 16.3 & 389 & 6.3 & 3.4 & 47 & 10.4 & 28 & 100\\
+Limb, S/T 12/5 & Awake & 37.5 ± 0.4 & 7.42 & 97.4 ± 0.1 & 97 & 0.0 & 0 & 12.0 & 617 & 7.4 & 5.2 & 30 & 0.0 & 0 & 0\\
+Limb, S/T 12/5 & Asleep & 42.0 ± 1.3 & 7.37 & 96.6 ± 0.3 & 96 & 0.0 & 0 & 12.1 & 518 & 6.3 & 4.0 & 36 & 0.6 & 2 & 14\\
+\bottomrule
+\end{xltabular}}
+
+\emph{Mean ± SD over the last 1.5 h of wake and the last 4 h of sleep (duration-weighted). Pmus in cmH₂O (peak inspiratory). T90: time with SaO₂ < 90\%. ODI: ≥3\% desaturations per hour against a 60-breath running median. Trig.: patient-triggered breaths.}
+
+\textbf{Table~\thechapter.3.3. Bulbar preset, unsupported: values by sleep stage.}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.867\hsize}L>{\hsize=0.867\hsize}L>{\hsize=1.127\hsize}L>{\hsize=1.091\hsize}L>{\hsize=1.018\hsize}L>{\hsize=0.867\hsize}L>{\hsize=1.163\hsize}L@{}}
+\toprule
+\textbf{Stage} & \textbf{Minutes} & \textbf{PaCO₂} & \textbf{SaO₂} & \textbf{RR} & \textbf{VT} & \textbf{Triggered \%}\\
+\midrule\endhead
+Wake & 19 & 44.4 & 96.3 & 16.6 & 377 & 100\\
+N1 & 29 & 46.5 & 95.8 & 15.9 & 327 & 100\\
+N2 & 215 & 48.3 & 95.3 & 16.2 & 299 & 100\\
+N3 & 51 & 50.1 & 94.7 & 17.0 & 277 & 100\\
+REM & 45 & 52.0 & 93.9 & 19.4 & 234 & 100\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{Table~\thechapter.3.4. Limb preset, unsupported: values by sleep stage.}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.867\hsize}L>{\hsize=0.867\hsize}L>{\hsize=1.127\hsize}L>{\hsize=1.091\hsize}L>{\hsize=1.018\hsize}L>{\hsize=0.867\hsize}L>{\hsize=1.163\hsize}L@{}}
+\toprule
+\textbf{Stage} & \textbf{Minutes} & \textbf{PaCO₂} & \textbf{SaO₂} & \textbf{RR} & \textbf{VT} & \textbf{Triggered \%}\\
+\midrule\endhead
+Wake & 9 & 45.3 & 95.9 & 14.9 & 549 & 100\\
+N1 & 15 & 47.8 & 95.3 & 14.9 & 462 & 100\\
+N2 & 202 & 50.3 & 94.5 & 15.7 & 409 & 100\\
+N3 & 90 & 51.5 & 94.0 & 16.1 & 365 & 100\\
+REM & 44 & 55.5 & 92.1 & 20.0 & 288 & 100\\
+\bottomrule
+\end{xltabular}}
+
+Without support, both phenotypes progress from wake through NREM to REM:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Bulbar preset:} mean PaCO₂ rose from 43.9 mmHg awake to 48.3 in N2, 50.1 in N3, and 52.0 in REM. Respiratory rate rose (14.8/min awake to 19.4/min in REM), tidal volume fell (353 to 234 mL), and the dead-space fraction increased from 38\% to 47\%.
+\item \textbf{Limb preset:} PaCO₂ rose from 44.9 mmHg awake to 55.5 in REM, with SaO₂ 92.1\% in REM, SaO₂ below 90\% for 0.8\% of sleep, and 1.5 desaturations ≥3\% per hour.
+\end{itemize}
+
+Sleep withdraws the wakefulness drive and lowers the chemosensitivity that compensates for weakness, so effective ventilation falls in both phenotypes. The muscle effort ratio rose in sleep (39 → 43\% in bulbar, 25 → 28\% in limb). The tension–time index stayed below the fatigue threshold (TTmus ≤ 0.06), so no fatigue developed in 8 hours.
+
+With S/T 12/5 the patient was almost fully unloaded:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Bulbar preset:} the pressure support of 7 cmH₂O delivered 497 mL awake and 437 mL asleep, well above the patient's spontaneous 353 mL. PaCO₂ fell to 34.6 mmHg awake and 35.7 mmHg asleep, below the apneic threshold, so every breath was a timed backup breath.
+\item \textbf{Limb preset:} PaCO₂ was 37.5 mmHg awake and 42.0 mmHg asleep, and the patient triggered 14\% of breaths asleep.
+\end{itemize}
+
+Clinically, settings like these would be titrated down after the first download or blood gas. The bar chart and the trends (Figures~\thechapter.2–\thechapter.6) show the change between states and how quickly hypocapnic central apnea develops on support.
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.694\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__bars_P.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. Simulated values, awake (orange) and asleep (purple), mean ± SD over the analysis windows of Table~\thechapter.3.2.\par}\end{minipage}\hfill\begin{minipage}[t]{0.276\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__P_bulbar_unsup_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. Preset ALS: bulbar onset — unsupported (CPAP 3), awake 0–2 h, asleep 2–8 h. Eight-hour trends (awake 0–2 h, asleep 2–8 h, shaded). Lines are 15-breath moving averages; the dashed line is the percentage of patient-triggered breaths; REM sleep is shown in red on the hypnogram (top panel).\par}\end{minipage}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__P_bulbar_ST_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.4. Preset ALS: bulbar onset — S/T 12/5, backup 12, oro-nasal mask. Eight-hour trends (awake 0–2 h, asleep 2–8 h, shaded). Lines are 15-breath moving averages; the dashed line is the percentage of patient-triggered breaths; REM sleep is shown in red on the hypnogram (top panel).\par}\end{minipage}\hfill\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__P_limb_unsup_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.5. Preset ALS: limb onset — unsupported (CPAP 3). Eight-hour trends (awake 0–2 h, asleep 2–8 h, shaded). Lines are 15-breath moving averages; the dashed line is the percentage of patient-triggered breaths; REM sleep is shown in red on the hypnogram (top panel).\par}\end{minipage}
+\end{figure}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__P_limb_ST_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.6. Preset ALS: limb onset — S/T 12/5, backup 12, oro-nasal mask. Eight-hour trends (awake 0–2 h, asleep 2–8 h, shaded). Lines are 15-breath moving averages; the dashed line is the percentage of patient-triggered breaths; REM sleep is shown in red on the hypnogram (top panel).\par}\end{figure}
+
+\setcounter{section}{3}\section{Validation Against Published Case Studies}\label{sec:ALS:4}
+
+\setcounter{subsection}{0}\subsection{How to translate a published patient into model inputs}\label{sec:ALS:4.1}
+
+A case report is written for clinicians, not for modelers. It rarely lists every quantity a model needs. Before a published patient can be simulated, each model input must be filled in from the report, from a physiological relationship, or from an explicit assumption. In every case below we used the same six steps, and we recommend them to readers who want to simulate their own patients:
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item \textbf{Choose the phenotype that matches the onset type.} This loads sensible defaults for everything that the report does not mention.
+\item \textbf{Enter the demographics.} Sex, age, height, and weight determine the predicted MIP, MEP, and FVC (§7.2) and the resting metabolic rate (§21.1). When height was not reported we estimated it, for example from the BMI or from the predicted-value percentages, and say so.
+\item \textbf{Fix strength and lung distensibility from the spirometry.} If both MIP and FVC are reported, enter MIP and let the model fit lung compliance to the FVC (§7.2). If only FVC is reported, the model cannot tell weakness from stiffness. We then assume a MIP consistent with the clinical picture, fit compliance, and test more than one assumption (Case 3).
+\item \textbf{Set the starting bicarbonate from the blood gas.} Use the reported HCO₃⁻, or calculate it from pH and PaCO₂ with the Henderson–Hasselbalch equation. If only PaCO₂ is given, assume chronic compensation (ΔHCO₃⁻ ≈ 0.35 × ΔPaCO₂). The bicarbonate sets the CO₂ setpoint (§21.5), so this step matters more than any other for daytime PaCO₂.
+\item \textbf{Enter the ventilator settings as delivered, not as prescribed.} Because unintentional mask leak is not modeled, a volume target is set to the tidal volume the download reports as delivered.
+\item \textbf{Add lung disease only when the report documents it.} Examples are pneumonia, collapse, or aspiration, entered as alveolar dead space and shunt.
+\end{enumerate}
+
+Each condition was then simulated in two ways: - \textbf{40–60-minute runs:} the last 20 minutes were averaged, for the first comparison tables (Tables~\thechapter.4.1–\thechapter.4.7). - \textbf{8-hour runs with the blind-simulation engine:} awake from 0 to 2 h, then asleep from 2 to 8 h with the sleep-stage model. These provide the statistics tables (Tables~\thechapter.4.1b–4.7b), the bar charts, the trend figures, and the published-versus-simulated comparison charts. Statistics are calculated over the last 1.5 h of wakefulness and the last 4 h of sleep.
+
+\textbf{How to read the comparisons.} A case report is a narrow window on a patient. Lung and chest-wall compliance, airway resistance, MEP, measured energy expenditure, neural drive, posture, the exact timing of each measurement, the actual mask and its leak, and comorbidities are usually unknown, and every one of them changes the numbers. When the simulation and the report disagree, the first question is therefore what the report does not tell us. A discrepancy is attributed to the model only when no plausible patient detail could explain it, and in those cases we say so explicitly. Each case ends with a discussion organized around this question.
+
+\setcounter{subsection}{1}\subsection{\texorpdfstring{Case 1: bulbar-then-limb onset, serial FVC/MIP, volume-targeted NIV (Diaz-Abad \& Brown, PMC4201176) [66]}{Case 1: bulbar-then-limb onset, serial FVC/MIP, volume-targeted NIV (Diaz-Abad \& Brown, PMC4201176)}}\label{sec:ALS:4.2}
+
+\textbf{Patient.} A 66-year-old woman (BMI 23.4 kg/m²) with mild bulbar symptoms followed by right foot drop. Serial measurements: FVC 2.22 L (79\%), MIP −28 cmH₂O; FVC 1.58 L (57\%), MIP −25; FVC 1.05 L (38\%), MIP −19; FVC 1.01 L (36\%), MIP −15. PaCO₂ was approximately 53–55 mmHg at the later visits. She was treated with AVAPS: initially target VT 320 mL, IPAP 8–15, EPAP 6, Ti 1.5 s, backup rate 12–14; later target VT 370 mL, IPAP 10–17, EPAP 6, Ti 1.2 s, backup rate 18. Ventilator downloads reported delivered VT 259–354 mL, VE 4.3–7.1 L/min, RR 19–25/min, and 43–82\% patient-triggered breaths.
+
+\textbf{Model inputs.} ALS phenotype; female, 66 y, 57 kg; height 156 cm (assumed: the height at which 2.22 L equals the reported 79\% predicted); MEP 70 cmH₂O (assumed; not reported); VO₂ 205 mL/min (Harris–Benedict +20\%). MIP and FVC fitting gave lung compliance of 103\%, 76\%, 55\%, and 56\% predicted at the four visits: strength fell steadily while lung distensibility fell early and then stabilized, as described by De Troyer and Estenne. HCO₃⁻ was set from chronic compensation (26.7–27.3 mmol/L). AVAPS targets were set to the delivered volumes (266 mL for weeks 1–9 and 337 mL for weeks 10–15). Full-face mask; EPAP 6.
+
+\textbf{Table~\thechapter.4.1. Case 1: published vs simulated.}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.827\hsize}L>{\hsize=0.993\hsize}L>{\hsize=1.180\hsize}L@{}}
+\toprule
+\textbf{Condition} & \textbf{Published} & \textbf{VentiVerse}\\
+\midrule\endhead
+FVC, visits 1–4 (from fitted compliance) & 79\%, 57\%, 38\%, 36\% & 79\%, 57\%, 38\%, 36\% (by construction)\\
+Awake, visits 1–4 & PaCO₂ 53–55 at visits 3–4; RR 24 on sleep study & PaCO₂ 48.0, 48.8, 50.0, 49.9; RR 14.3, 15.3, 19.2, 22.5; VT 327, 308, 263, 240 mL\\
+Asleep, no NIV (visit 3) & Nocturnal hypoventilation; RR 24; mean SpO₂ 95\% & PaCO₂ 54.7, RR 22.9, VT 224 mL, SaO₂ 93.3\%\\
+AVAPS, delivered VT 266, weeks 1–6 (visit 3) & VT 259–271, VE 4.3–4.5, RR 19–20, 76–82\% triggered & 8-h sleep: VT 274, VE 5.0, RR 18.4, 100\% triggered, PaCO₂ 52.8\\
+AVAPS, delivered VT 266, weeks 7–9 (visit 4) & VT 252–295, VE 5.4–5.8, RR 22–25, 78–90\% triggered & 8-h sleep: VT 266, VE 5.3, RR 19.8, 100\% triggered, PaCO₂ 51.8\\
+AVAPS, delivered VT 337, backup 18, weeks 10–15 & VT 310–354, VE 5.9–7.1, RR 20–24, 43–63\% triggered; PaCO₂ ≈ 55 & 8-h sleep: VT 337, VE 6.1, RR 18, 0\% triggered, PaCO₂ 36.7\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{Discussion.} The model reproduced the main features of this patient's course. FVC was matched at every visit with a physiologically plausible combination of declining strength and early loss of lung distensibility. As MIP fell, the simulated patient adopted a progressively rapid and shallow pattern (RR 14 → 23/min, VT 327 → 240 mL) without any case-specific tuning, approaching the 24/min recorded on her sleep study. Unsupported sleep produced hypoventilation (PaCO₂ 54.7) about 5 mmHg above the awake value. On the early AVAPS settings, delivered VT and VE were within or close to the published download ranges, and the patient triggered almost all breaths, more than the 76–90\% recorded on the device.
+
+The simulated awake PaCO₂ (48–50 mmHg) was 3–5 mmHg below the published 53–55. Several unknowns could account for this: her measured resting energy expenditure (hypermetabolism in ALS ranges widely around the +20\% mean), her actual bicarbonate (the report gives PaCO₂ but the model's bicarbonate was estimated from compensation), MEP and chest-wall compliance (both assumed), and the posture and time of day of sampling. The simulated respiratory rate on AVAPS in sleep (18.1–19.7/min) was at the lower end of the recorded 19–25/min, and triggering was higher (99–100\% vs 76–90\%). Unrecorded factors that raise device-counted rate and reduce triggering include mask leak, which the report documents after weight loss, arousals, and auto-triggering or missed triggers with leak, none of which are represented in the simulation.
+
+The largest discrepancy occurred on the final settings (backup rate 18, delivered VT 337 mL). At her reported ventilation the model clears CO₂ faster than she did, PaCO₂ falls to 37 mmHg in sleep, and her spontaneous breathing stops below the apneic threshold, so all breaths are timed. The published patient kept PaCO₂ near 55 mmHg and triggered about half of her breaths. For both to be true, her effective alveolar ventilation must have been substantially smaller than the device-reported VE implies. Two explanations are consistent with the report: the device's estimate of delivered VT is computed after leak compensation and may overestimate the volume that reached the lungs when leak is large and variable; and some delivered volume may have been lost to upper-airway or glottic closure during sleep in a patient with bulbar involvement. Neither leak nor glottic closure is modeled. We therefore regard this condition as outside the current validity of the model rather than as evidence against its physiology.
+
+\textbf{Eight-hour awake–asleep simulations.} Each Case 1 condition was also run for 8 hours (awake 0–2 h, asleep 2–8 h) to show variability, sleep-stage effects, and oxygenation statistics.
+
+\textbf{Table~\thechapter.4.1b. Case 1, 8-hour simulations.}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=2.198\hsize}L>{\hsize=1.137\hsize}L>{\hsize=1.793\hsize}L>{\hsize=0.862\hsize}L>{\hsize=1.783\hsize}L>{\hsize=0.703\hsize}L>{\hsize=0.765\hsize}L>{\hsize=0.703\hsize}L>{\hsize=0.862\hsize}L>{\hsize=0.753\hsize}L>{\hsize=0.789\hsize}L>{\hsize=0.789\hsize}L>{\hsize=0.703\hsize}L>{\hsize=0.728\hsize}L>{\hsize=0.703\hsize}L>{\hsize=0.728\hsize}L@{}}
+\toprule
+\textbf{Run} & \textbf{State} & \textbf{PaCO₂} & \textbf{pH} & \textbf{SaO₂} & \textbf{Min SaO₂} & \textbf{T90 (\%)} & \textbf{ODI (/h)} & \textbf{RR} & \textbf{VT (mL)} & \textbf{VE (L/min)} & \textbf{VA (L/min)} & \textbf{VD/VT (\%)} & \textbf{Pmus} & \textbf{Effort (\%)} & \textbf{Trig. (\%)}\\
+\midrule\endhead
+V1 unsupported & Awake & 48.3 ± 0.9 & 7.35 & 95.6 ± 0.3 & 95 & 0.0 & 0 & 14.6 & 334 & 4.9 & 2.9 & 41 & 7.2 & 34 & 100\\
+V1 unsupported & Asleep & 53.6 ± 1.6 & 7.32 & 93.9 ± 0.7 & 91 & 0.0 & 0 & 17.2 & 276 & 4.7 & 2.4 & 50 & 8.1 & 38 & 100\\
+V2 unsupported & Awake & 49.3 ± 0.8 & 7.35 & 95.4 ± 0.3 & 94 & 0.0 & 0 & 16.0 & 312 & 5.0 & 2.9 & 43 & 7.5 & 39 & 100\\
+V2 unsupported & Asleep & 55.2 ± 1.9 & 7.31 & 93.2 ± 0.9 & 89 & 0.6 & 0 & 19.9 & 254 & 5.0 & 2.3 & 54 & 8.4 & 44 & 100\\
+V3 unsupported & Awake & 50.6 ± 0.7 & 7.34 & 95.0 ± 0.2 & 94 & 0.0 & 0 & 20.4 & 271 & 5.5 & 2.8 & 50 & 7.7 & 53 & 100\\
+V3 unsupported & Asleep & 56.8 ± 2.0 & 7.30 & 92.5 ± 1.1 & 88 & 4.0 & 1 & 25.9 & 223 & 5.7 & 2.3 & 61 & 8.6 & 59 & 100\\
+V4 unsupported & Awake & 50.8 ± 0.6 & 7.34 & 94.9 ± 0.2 & 94 & 0.0 & 0 & 24.3 & 248 & 6.0 & 2.8 & 54 & 7.5 & 66 & 100\\
+V4 unsupported & Asleep & 61.4 ± 4.0 & 7.27 & 89.3 ± 3.4 & 76 & 45.3 & 4 & 34.7 & 191 & 6.6 & 2.0 & 71 & 10.4 & 104 & 100\\
+V3 AVAPS 266 & Awake & 48.0 ± 0.7 & 7.37 & 95.7 ± 0.2 & 95 & 0.0 & 0 & 16.4 & 323 & 5.3 & 3.0 & 44 & 6.5 & 45 & 100\\
+V3 AVAPS 266 & Asleep & 52.8 ± 1.1 & 7.33 & 94.2 ± 0.4 & 93 & 0.0 & 0 & 18.4 & 274 & 5.0 & 2.4 & 52 & 7.0 & 48 & 100\\
+V4 AVAPS 266 & Awake & 47.4 ± 0.6 & 7.37 & 95.9 ± 0.2 & 95 & 0.0 & 0 & 18.6 & 302 & 5.6 & 3.0 & 47 & 6.1 & 53 & 100\\
+V4 AVAPS 266 & Asleep & 51.8 ± 1.0 & 7.34 & 94.6 ± 0.4 & 93 & 0.0 & 0 & 19.8 & 266 & 5.3 & 2.5 & 53 & 6.4 & 56 & 100\\
+V4 AVAPS 337 & Awake & 41.8 ± 0.5 & 7.43 & 97.1 ± 0.1 & 97 & 0.0 & 0 & 18.0 & 337 & 6.1 & 3.5 & 42 & 0.0 & 0 & 0\\
+V4 AVAPS 337 & Asleep & 36.7 ± 0.3 & 7.48 & 97.9 ± 0.1 & 98 & 0.0 & 0 & 18.0 & 337 & 6.1 & 3.5 & 43 & 0.0 & 0 & 0\\
+\bottomrule
+\end{xltabular}}
+
+\emph{Mean ± SD over the last 1.5 h of wake and the last 4 h of sleep (duration-weighted). Pmus in cmH₂O (peak inspiratory). T90: time with SaO₂ < 90\%. ODI: ≥3\% desaturations per hour against a 60-breath running median. Trig.: patient-triggered breaths.}
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.368\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__bars_C1.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.7. Simulated values, awake (orange) and asleep (purple), mean ± SD over the analysis windows of Table~\thechapter.4.1b.\par}\end{minipage}\hfill\begin{minipage}[t]{0.602\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__cmp_Case1.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.8. Case 1: published values (gray) and VentiVerse (blue) for each documented condition.\par}\end{minipage}
+\end{figure}
+
+\textbf{Table~\thechapter.4.1c. Case 1, visit 4, unsupported: values by sleep stage.}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.867\hsize}L>{\hsize=0.867\hsize}L>{\hsize=1.127\hsize}L>{\hsize=1.091\hsize}L>{\hsize=1.018\hsize}L>{\hsize=0.867\hsize}L>{\hsize=1.163\hsize}L@{}}
+\toprule
+\textbf{Stage} & \textbf{Minutes} & \textbf{PaCO₂} & \textbf{SaO₂} & \textbf{RR} & \textbf{VT} & \textbf{Triggered \%}\\
+\midrule\endhead
+Wake & 136 & 79.2 & 58.3 & 34.9 & 174 & 100\\
+N1 & 9 & 57.5 & 92.1 & 32.3 & 210 & 100\\
+N2 & 185 & 58.1 & 91.7 & 31.9 & 202 & 100\\
+N3 & 2 & 65.5 & 86.5 & 37.3 & 179 & 100\\
+REM & 27 & 66.6 & 84.9 & 34.4 & 163 & 100\\
+\bottomrule
+\end{xltabular}}
+
+The 8-hour runs show the following:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Unsupported, by visit:} sleep-related deterioration increased with each visit. At visit 4 the patient breathed at 34.7/min with a tidal volume of 191 mL and a dead-space fraction of 71\% during sleep. In REM, PaCO₂ reached 66.6 mmHg and mean SaO₂ 84.9\%; SaO₂ was below 90\% for 45\% of the sleep window, and the effort ratio averaged 104\% of capacity. From about 6.5 hours, effort far exceeded capacity, fatigue rose above 50\% and the patient stayed aroused: PaCO₂ climbed above 100 mmHg and SaO₂ fell below 10\% by the end of the night. The simulated night therefore ended in ventilatory failure. Those breaths are scored as wake, so they are excluded from the asleep means of Table~\thechapter.4.1b but included in the Wake row of Table~\thechapter.4.1c. This pattern is the REM-related hypoventilation typical of diaphragm weakness, and it is the condition in which NIV was started.
+\item \textbf{AVAPS with the delivered VT of 266 mL:} sleep PaCO₂ fell to 52.8 and 51.8 mmHg. Desaturation below 90\% was abolished (T90 0\%), and the patient triggered 100\% of breaths, more than the 76–90\% in her downloads.
+\item \textbf{AVAPS 337 mL with backup rate 18:} the simulated patient was apneic throughout. PaCO₂ was 41.8 mmHg awake and 36.7 mmHg asleep, with no triggered breaths. The published patient remained hypercapnic and triggered about half of her breaths.
+\end{itemize}
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__C1_V1_unsup_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.9. Case 1, visit 1 (MIP 28, FVC 79\%) — unsupported. Eight-hour trends (awake 0–2 h, asleep 2–8 h, shaded). Lines are 15-breath moving averages; the dashed line is the percentage of patient-triggered breaths; REM sleep is shown in red on the hypnogram (top panel).\par}\end{minipage}\hfill\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__C1_V4_unsup_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.10. Case 1, visit 4 (MIP 15, FVC 36\%) — unsupported. Eight-hour trends (awake 0–2 h, asleep 2–8 h, shaded). Lines are 15-breath moving averages; the dashed line is the percentage of patient-triggered breaths; REM sleep is shown in red on the hypnogram (top panel).\par}\end{minipage}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__C1_V3_AVAPS266_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.11. Case 1, visit 3 — AVAPS delivered VT 266 mL, backup 14. Eight-hour trends (awake 0–2 h, asleep 2–8 h, shaded). Lines are 15-breath moving averages; the dashed line is the percentage of patient-triggered breaths; REM sleep is shown in red on the hypnogram (top panel).\par}\end{minipage}\hfill\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__C1_V4_AVAPS266_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.12. Case 1, visit 4 — AVAPS delivered VT 266 mL, backup 14. Eight-hour trends (awake 0–2 h, asleep 2–8 h, shaded). Lines are 15-breath moving averages; the dashed line is the percentage of patient-triggered breaths; REM sleep is shown in red on the hypnogram (top panel).\par}\end{minipage}
+\end{figure}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__C1_V4_AVAPS337_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.13. Case 1, visit 4 — AVAPS delivered VT 337 mL, backup 18. Eight-hour trends (awake 0–2 h, asleep 2–8 h, shaded). Lines are 15-breath moving averages; the dashed line is the percentage of patient-triggered breaths; REM sleep is shown in red on the hypnogram (top panel).\par}\end{figure}
+
+\emph{Figures for visits 2 and 3 unsupported are provided in the supplementary data (C1\_V2\_unsup, C1\_V3\_unsup).}
+
+\setcounter{subsection}{2}\subsection{Case 2: bulbar onset, post-extubation continuous NIV (Diaz-Abad et al., Neurol Int 2019, PMC6589641) [67]}\label{sec:ALS:4.3}
+
+\textbf{Patient.} A 44-year-old man (BMI 27.1 kg/m²) whose ALS began with fasciculations followed by dysarthria and dysphagia; he had orthopnea and an approximately 100-lb weight loss. He was intubated for hypercapnic respiratory failure and aspiration pneumonia, with CT showing post-obstructive consolidation and collapse of most of the right lung, and was extubated to NIV used 16 hours per day and later almost continuously. FVC fell from 1.50 L (31\%) to 1.15 L (24\%) and 0.84 L (17\%). On AVAPS-AE (Trilogy; target VT 500 mL, backup rate 15, EPAP 4–6), the download showed exhaled VT 500 mL, VE 9.5 L/min, spontaneous RR 18/min, and 60\% triggered breaths, with ABG pH 7.38, PaCO₂ 61, PaO₂ 54 mmHg. Later, with backup rate 16, pressure support 10–20, and target VT 540, ABG was pH 7.33, PaCO₂ 65, PaO₂ 71; at the last visit, with backup rate 18 and pressure support 12–22, PaCO₂ was 58.
+
+\textbf{Model inputs.} ALS: bulbar onset phenotype; male, 44 y, 84 kg; height 176 cm (estimated from the 7 mL/kg ideal-body-weight target); MEP 70 cmH₂O (assumed); VO₂ 313 mL/min. MIP was not reported, so FVC alone cannot separate weakness from stiffness; MIP was assumed to follow Case 1's trajectory (20\%, 15\%, 10\% predicted), and compliance was fitted to FVC (58\%, 49\%, 41\% predicted). Starting bicarbonate was calculated from each published blood gas (35 and 33 mmol/L). Because of the documented right-lung collapse and aspiration, alveolar dead space of 150 mL and shunt of 15\% were entered as case-specific lung disease; these were chosen from the clinical description, not fitted. Full-face mask; EPAP 5.
+
+\textbf{Table~\thechapter.4.2. Case 2: published vs simulated (awake).}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.962\hsize}L>{\hsize=0.864\hsize}L>{\hsize=1.174\hsize}L@{}}
+\toprule
+\textbf{Condition} & \textbf{Published} & \textbf{VentiVerse}\\
+\midrule\endhead
+AVAPS 500 mL, PS 5–15, backup 15 (FVC 31\%) & pH 7.38, PaCO₂ 61, PaO₂ 54; VE 9.5; spontaneous RR 18; 60\% triggered & 8-h sleep: pH 7.38, PaCO₂ 58.4, SaO₂ 85\%; VE 9.3; RR 18.3; 86\% triggered; VT 506\\
+AVAPS 540 mL, PS 10–20, backup 16 (FVC 17\%) & pH 7.33, PaCO₂ 65, PaO₂ 71 & pH 7.44, PaCO₂ 48.2; VT 650; 0\% triggered\\
+AVAPS 540 mL, PS 12–22, backup 18 & PaCO₂ 58 & PaCO₂ 37.3; VT 778; 0\% triggered\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{Discussion.} At the first documented visit, the model reproduced this patient's blood gas during sleep (PaCO₂ 58 vs 61 mmHg; pH 7.38 vs 7.38), oxygenation consistent with PaO₂ 54 (SaO₂ 85\%) and respiratory rate (18 vs 18/min); the simulated patient triggered more of the breaths (86\% vs 60\%). This agreement required two pieces of physiology that this case made explicit. First, the isohydric CO₂ setpoint: with bicarbonate of 35 mmol/L the patient defends a PaCO₂ near 60 at near-normal pH, as the published blood gas shows; with a fixed setpoint the model held PaCO₂ near 42 regardless of dead space. Second, the documented lung disease: without the added alveolar dead space and shunt the model over-ventilated him into apnea. Simulated VE (9.3 L/min in sleep) was close to the reported 9.5 L/min, and VT slightly exceeded the 500 mL target (506 mL asleep, 546 mL awake), because the simulated patient's own effort added volume above the minimum pressure support; actual compliance and resistance were not reported, and the assumed MIP determines how much the patient contributes.
+
+At the later visits the model diverged sharply: the prescribed minimum pressure support of 10–12 cmH₂O delivered 650–780 mL to the simulated lungs and every breath was timed. PaCO₂ was 48 mmHg on pressure support 10 (published 65) and 37 mmHg on pressure support 12 (published 58), whereas the patient remained hypercapnic. Here the unknowns dominate. The MIP and compliance at FVC 17\% are assumptions, and a stiffer respiratory system than assumed would reduce the volume delivered by a given pressure; the patient's lung disease after aspiration may have progressed; and with a full-face mask on near-continuous NIV, leak would reduce the pressure and volume actually reaching the lungs, while the device continues to report its leak-compensated estimate. Skin abrasions and rhinitis noted in the report are consistent with high mask pressures and leak. These conditions require a leak model and better-documented mechanics before they can be used for validation.
+
+\textbf{Eight-hour awake–asleep simulations.} The corrected 8-hour runs used the same case inputs (lung compliance refitted with MEP 70 cmH₂O: 136 and 95 mL/cmH₂O).
+
+\textbf{Table~\thechapter.4.2b. Case 2, 8-hour simulations.}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=3.478\hsize}L>{\hsize=0.998\hsize}L>{\hsize=1.533\hsize}L>{\hsize=0.736\hsize}L>{\hsize=1.514\hsize}L>{\hsize=0.621\hsize}L>{\hsize=0.913\hsize}L>{\hsize=0.621\hsize}L>{\hsize=0.736\hsize}L>{\hsize=0.714\hsize}L>{\hsize=0.848\hsize}L>{\hsize=0.781\hsize}L>{\hsize=0.621\hsize}L>{\hsize=0.644\hsize}L>{\hsize=0.621\hsize}L>{\hsize=0.621\hsize}L@{}}
+\toprule
+\textbf{Run} & \textbf{State} & \textbf{PaCO₂} & \textbf{pH} & \textbf{SaO₂} & \textbf{Min SaO₂} & \textbf{T90 (\%)} & \textbf{ODI (/h)} & \textbf{RR} & \textbf{VT (mL)} & \textbf{VE (L/min)} & \textbf{VA (L/min)} & \textbf{VD/VT (\%)} & \textbf{Pmus} & \textbf{Effort (\%)} & \textbf{Trig. (\%)}\\
+\midrule\endhead
+AVAPS 500, PS 5–15, backup 15 & Awake & 55.8 ± 2.9 & 7.40 & 85.0 ± 1.6 & 81 & 100.0 & 19 & 15.9 & 546 & 8.8 & 3.7 & 60 & 2.4 & 16 & 33\\
+AVAPS 500, PS 5–15, backup 15 & Asleep & 58.4 ± 1.6 & 7.38 & 84.5 ± 1.0 & 80 & 100.0 & 3 & 18.3 & 506 & 9.3 & 3.4 & 64 & 6.6 & 43 & 86\\
+AVAPS 540, PS 10–20, backup 16 & Awake & 47.5 ± 0.9 & 7.44 & 87.8 ± 0.5 & 86 & 100.0 & 0 & 16.0 & 634 & 10.1 & 4.8 & 53 & 0.0 & 0 & 0\\
+AVAPS 540, PS 10–20, backup 16 & Asleep & 52.6 ± 1.1 & 7.40 & 86.7 ± 0.6 & 85 & 100.0 & 0 & 16.0 & 567 & 9.1 & 3.7 & 60 & 0.1 & 2 & 2\\
+AVAPS 540, PS 12–22, backup 18 & Awake & 33.7 ± 2.1 & 7.59 & 90.5 ± 0.5 & 89 & 12.4 & 0 & 18.0 & 759 & 13.7 & 7.4 & 46 & 0.0 & 0 & 0\\
+AVAPS 540, PS 12–22, backup 18 & Asleep & 35.1 ± 1.6 & 7.56 & 91.2 ± 0.4 & 89 & 0.4 & 0 & 18.0 & 662 & 11.9 & 5.5 & 54 & 0.0 & 0 & 0\\
+\bottomrule
+\end{xltabular}}
+
+\emph{Mean ± SD over the last 1.5 h of wake and the last 4 h of sleep (duration-weighted). Pmus in cmH₂O (peak inspiratory). T90: time with SaO₂ < 90\%. ODI: ≥3\% desaturations per hour against a 60-breath running median. Trig.: patient-triggered breaths.}
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.368\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__bars_C2.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.14. Simulated values, awake (orange) and asleep (purple), mean ± SD over the analysis windows of Table~\thechapter.4.2b.\par}\end{minipage}\hfill\begin{minipage}[t]{0.602\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__cmp_Case2.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.15. Case 2: published values (gray) and VentiVerse (blue) for each documented condition.\par}\end{minipage}
+\end{figure}
+
+On the first settings, the sleeping simulated patient matched the published download and blood gas closely:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item PaCO₂ 58.4 vs 61 mmHg.
+\item VE 9.3 vs 9.5 L/min.
+\item Respiratory rate 18.3 vs 18/min.
+\item Patient-triggered breaths 86\% vs 60\%.
+\end{itemize}
+
+He spent almost the entire night below 90\% saturation (mean SaO₂ 85\%, minimum 80\%), consistent with the published PaO₂ of 54 mmHg. That is the effect of the 15\% shunt entered for his right-lung collapse. Awake on the same settings, triggering fell to 33\%, because wakefulness lowered his PaCO₂ to 56 mmHg and the backup rate of 15 took over more breaths.
+
+On the later settings, the minimum pressure support of 10–12 cmH₂O, applied to his simulated respiratory system, delivered 567–759 mL with complete ventilator capture. PaCO₂ was 47.5 mmHg awake and 52.6 mmHg asleep on pressure support 10, and 33.7 and 35.1 mmHg on pressure support 12, against published values of 65 and 58 mmHg. As discussed above, this condition depends on unreported mechanics and on leak.
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__C2_V1_AVAPS500_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.16. Case 2, visit 1 (FVC 31\%) — AVAPS 500 mL, PS 5–15, backup 15. Eight-hour trends (awake 0–2 h, asleep 2–8 h, shaded). Lines are 15-breath moving averages; the dashed line is the percentage of patient-triggered breaths; REM sleep is shown in red on the hypnogram (top panel).\par}\end{minipage}\hfill\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__C2_V3_AVAPS540_PS10_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.17. Case 2, FVC 17\% — AVAPS 540 mL, PS 10–20, backup 16. Eight-hour trends (awake 0–2 h, asleep 2–8 h, shaded). Lines are 15-breath moving averages; the dashed line is the percentage of patient-triggered breaths; REM sleep is shown in red on the hypnogram (top panel).\par}\end{minipage}
+\end{figure}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__C2_V3_AVAPS540_PS12_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.18. Case 2, FVC 17\% — AVAPS 540 mL, PS 12–22, backup 18. Eight-hour trends (awake 0–2 h, asleep 2–8 h, shaded). Lines are 15-breath moving averages; the dashed line is the percentage of patient-triggered breaths; REM sleep is shown in red on the hypnogram (top panel).\par}\end{figure}
+
+\setcounter{subsection}{3}\subsection{Case 3: respiratory onset with bilateral phrenic palsy (Tateno et al., Case Rep Neurol 2014, PMC4164067) [68]}\label{sec:ALS:4.4}
+
+\textbf{Patient.} A 72-year-old man with mild chronic obstructive pulmonary disease and 13 months of exertional dyspnea, with 10 kg weight loss, no bulbar signs, and mild pre-existing right leg weakness. FEV₁ was 81.3\% (reported normal >71\%) and vital capacity 41.3\% predicted. Room-air blood gas: PaO₂ 75.8, PaCO₂ 54.4 mmHg (pH not reported). Chest radiograph showed bilateral phrenic nerve palsy, and electromyography showed denervation in the diaphragm, tongue, limbs, and paraspinal muscles. Three days after admission he became drowsy with hypoxemia and CO₂ narcosis, required ventilation, and was discharged on NIV.
+
+\textbf{Model inputs.} ALS: limb onset phenotype (respiratory onset is a spinal-onset variant with early cervical anterior-horn involvement); male, 72 y; height 165 cm and weight 60 kg (assumed; not reported); MEP 60\% predicted (69 cmH₂O, assumed); VO₂ 214 mL/min. Bicarbonate 29 mmol/L from chronic compensation of the reported PaCO₂. MIP was not reported, so three interpretations of the VC of 41.3\% were simulated: (a) VC entirely due to weakness with near-normal lung compliance (fit FVC → MIP); (b) MIP 30\% predicted with compliance fitted to VC; (c) MIP 20\% predicted with compliance fitted. Awake, room air, no support.
+
+\textbf{Table~\thechapter.4.3. Case 3: published vs simulated (awake, room air).}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.737\hsize}L>{\hsize=1.091\hsize}L>{\hsize=1.630\hsize}L>{\hsize=0.543\hsize}L@{}}
+\toprule
+\textbf{Interpretation} & \textbf{Fitted values} & \textbf{VentiVerse} & \textbf{Published}\\
+\midrule\endhead
+(a) Weakness only & MIP 9 cmH₂O (9\% pred), lung compliance 95\% & PaCO₂ 60.2, SaO₂ 90.8\%, RR 36, VT 213 mL, effort ratio 1.5 & PaCO₂ 54.4, PaO₂ 75.8 (SaO₂ ≈ 95\%)\\
+(b) MIP 30\% pred & Lung compliance 66\% pred & PaCO₂ 51.9, pH 7.36, SaO₂ 94.8\%, RR 16.1, VT 335 mL & \\
+(c) MIP 20\% pred & Lung compliance 76\% pred & PaCO₂ 51.3, pH 7.36, SaO₂ 95.0\%, RR 19.3, VT 301 mL & \\
+\bottomrule
+\end{xltabular}}
+
+\textbf{Discussion.} With the combination of weakness and reduced lung distensibility that is typical of chronic neuromuscular disease (interpretations b and c), the model reproduced the reported room-air blood gas within 2.5–3 mmHg for PaCO₂ and with oxygen saturation consistent with the reported PaO₂ of 75.8 mmHg. Attributing the entire VC loss to weakness (interpretation a) required an MIP of 9 cmH₂O and produced decompensated hypercapnia, hypoxemia, and a respiratory rate of 36/min, inconsistent with a patient who was ambulatory with exertional dyspnea. The case therefore illustrates why VC alone does not determine the respiratory state: the same VC corresponds to very different effort ratios depending on how much of the restriction is due to stiffness, and MIP or SNIP is needed to make the distinction. The subsequent acute deterioration with CO₂ narcosis was not simulated; its trigger was not described, and acute events such as sedation, aspiration, or atelectasis, as well as the co-existing COPD (airway obstruction and gas-exchange abnormality not represented in the ALS phenotype), are outside the information available. Height, weight, MIP, and MEP were all assumed, and the agreement should be regarded as a demonstration of consistency rather than a strong test.
+
+\textbf{Eight-hour awake–asleep simulations.}
+
+\textbf{Table~\thechapter.4.3b. Case 3, 8-hour simulations (upright, room air, unsupported).}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.835\hsize}L>{\hsize=1.103\hsize}L>{\hsize=1.660\hsize}L>{\hsize=0.798\hsize}L>{\hsize=1.630\hsize}L>{\hsize=0.726\hsize}L>{\hsize=0.868\hsize}L>{\hsize=0.689\hsize}L>{\hsize=0.798\hsize}L>{\hsize=0.833\hsize}L>{\hsize=0.936\hsize}L>{\hsize=0.936\hsize}L>{\hsize=0.762\hsize}L>{\hsize=0.726\hsize}L>{\hsize=0.798\hsize}L>{\hsize=0.902\hsize}L@{}}
+\toprule
+\textbf{Run} & \textbf{State} & \textbf{PaCO₂} & \textbf{pH} & \textbf{SaO₂} & \textbf{Min SaO₂} & \textbf{T90 (\%)} & \textbf{ODI (/h)} & \textbf{RR} & \textbf{VT (mL)} & \textbf{VE (L/min)} & \textbf{VA (L/min)} & \textbf{VD/VT (\%)} & \textbf{Pmus} & \textbf{Effort (\%)} & \textbf{Trig. (\%)}\\
+\midrule\endhead
+MIP 30\% pred & Awake & 50.9 ± 0.9 & 7.37 & 95.1 ± 0.3 & 94 & 0.0 & 0 & 14.9 & 336 & 5.0 & 2.9 & 43 & 7.4 & 36 & 100\\
+MIP 30\% pred & Asleep & 55.8 ± 2.1 & 7.33 & 93.2 ± 1.1 & 86 & 2.7 & 3 & 17.7 & 279 & 4.9 & 2.4 & 52 & 8.3 & 40 & 100\\
+MIP 20\% pred & Awake & 50.3 ± 0.8 & 7.37 & 95.3 ± 0.2 & 94 & 0.0 & 0 & 17.8 & 307 & 5.5 & 2.9 & 46 & 6.8 & 49 & 100\\
+MIP 20\% pred & Asleep & 57.4 ± 3.6 & 7.32 & 92.3 ± 2.1 & 84 & 16.1 & 8 & 23.9 & 237 & 5.6 & 2.2 & 62 & 8.0 & 58 & 100\\
+\bottomrule
+\end{xltabular}}
+
+\emph{Mean ± SD over the last 1.5 h of wake and the last 4 h of sleep (duration-weighted). Pmus in cmH₂O (peak inspiratory). T90: time with SaO₂ < 90\%. ODI: ≥3\% desaturations per hour against a 60-breath running median. Trig.: patient-triggered breaths.}
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.547\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__bars_C3.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.19. Simulated values, awake (orange) and asleep (purple), mean ± SD over the analysis windows of Table~\thechapter.4.3b.\par}\end{minipage}\hfill\begin{minipage}[t]{0.423\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__cmp_Case3.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.20. Case 3: published values (gray) and VentiVerse (blue) for each documented condition.\par}\end{minipage}
+\end{figure}
+
+Both interpretations gave an awake PaCO₂ of 50–51 mmHg and progressed in sleep to 55.8–57.4 mmHg, with SaO₂ below 90\% for 3–16\% of the night and 3–8 desaturations per hour. The weaker interpretation (MIP 20\%) breathed faster and shallower: 23.9/min and 237 mL during sleep, with REM PaCO₂ 62 mmHg. This nocturnal hypoventilation preceded his acute presentation with CO₂ narcosis and is consistent with the authors' recognition that he needed NIV.
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__C3_b_MIP30_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.21. Case 3 — MIP 30\% pred, compliance fitted, upright, unsupported. Eight-hour trends (awake 0–2 h, asleep 2–8 h, shaded). Lines are 15-breath moving averages; the dashed line is the percentage of patient-triggered breaths; REM sleep is shown in red on the hypnogram (top panel).\par}\end{minipage}\hfill\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__C3_c_MIP20_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.22. Case 3 — MIP 20\% pred, compliance fitted, upright, unsupported. Eight-hour trends (awake 0–2 h, asleep 2–8 h, shaded). Lines are 15-breath moving averages; the dashed line is the percentage of patient-triggered breaths; REM sleep is shown in red on the hypnogram (top panel).\par}\end{minipage}
+\end{figure}
+
+\setcounter{subsection}{4}\subsection{Case 4: limb (spinal) onset with positional nocturnal desaturation (Sanna et al., Multidiscip Respir Med 2026, PMC13722451) [69]}\label{sec:ALS:4.5}
+
+\textbf{Patient.} A 62-year-old man with spinal-onset ALS, BMI 25 kg/m², 45 pack-years of smoking, emphysema without COPD, hypertension, Wolff–Parkinson–White syndrome, and GERD. He had snoring, fragmented sleep, orthopnea, and severe daytime sleepiness (Epworth 16/24). Room-air blood gas sitting: pH 7.41, PaCO₂ 45, PaO₂ 79 mmHg, SaO₂ 97\%, HCO₃⁻ 27 mmol/L. Home sleep testing showed no apneas or hypopneas, but a progressive desaturation with complete thoraco-abdominal paradox when he turned supine, resolving in the lateral position. Spirometry and MIP were not reported. NIV was started in S/T mode, IPAP 8, EPAP 4 cmH₂O, backup rate 15, oro-nasal mask; at the adaptation session there was no leak, VT 500 mL, RR 14/min, and SpO₂ 96\%.
+
+\textbf{Model inputs.} ALS: limb onset phenotype defaults for strength (MIP 47, MEP 74 cmH₂O; 50\%/60\% predicted), as no strength measurements were reported; male, 62 y; height 175 cm (assumed) and 77 kg (BMI 25); VO₂ 275 mL/min; HCO₃⁻ 27 mmol/L from the reported gas. Conditions: awake upright on room air; asleep right lateral and supine without support; awake on the reported S/T settings.
+
+\textbf{Table~\thechapter.4.4. Case 4: published vs simulated.}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.778\hsize}L>{\hsize=0.987\hsize}L>{\hsize=1.234\hsize}L@{}}
+\toprule
+\textbf{Condition} & \textbf{Published} & \textbf{VentiVerse}\\
+\midrule\endhead
+Awake, upright, room air & pH 7.41, PaCO₂ 45, PaO₂ 79, SaO₂ 97\% & pH 7.35, PaCO₂ 49.2, SaO₂ 95.2\%, RR 14.5, VT 492 mL\\
+Asleep, right lateral & AHI 0, SpO₂ low-normal & PaCO₂ 53.7, SaO₂ 93.5\%, RR 16.6, VT 417 mL\\
+Asleep, supine & Progressive desaturation, full paradox & PaCO₂ 53.4, SaO₂ 93.6\%, RR 16.5, VT 423 mL\\
+Awake, S/T 8/4, backup 15, oro-nasal & VT 500 mL, RR 14, SpO₂ 96\%, no leak & VT 428 mL, RR 15, SaO₂ 95.6\%, PaCO₂ 47.3\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{Discussion.} On the reported NIV settings the model reproduced the respiratory rate (15 vs 14/min) and saturation (95.6 vs 96\%) closely and the delivered tidal volume within 15\% (428 vs 500 mL), in the absence of leak, which the authors explicitly documented. Without support, however, the simulated patient was 4 mmHg more hypercapnic than the published blood gas and desaturated modestly in both lateral and supine sleep, whereas the patient desaturated only when supine. Two unknowns are central. First, his strength was not measured; the phenotype default of MIP 50\% predicted may underestimate a patient who was normocapnic, and the systematic tendency of the limb-onset default toward mild awake hypercapnia is discussed in Section~\ref{sec:ALS:5}. Second, the positional desaturation with paradox is the signature of diaphragm-predominant weakness: in the supine position the abdominal contents push the weak diaphragm cranially and accessory muscles cannot compensate. VentiVerse adjusts lung volume and mechanics with body position but does not distinguish diaphragmatic from rib-cage muscle strength, so it shows almost no difference between positions (0.3 mmHg). A diaphragm/accessory-muscle partition of MIP would be needed to reproduce this finding. Emphysema and smoking history may also have influenced gas exchange and are not represented.
+
+\textbf{Eight-hour awake–asleep simulations.}
+
+\textbf{Table~\thechapter.4.4b. Case 4, 8-hour simulations.}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=2.829\hsize}L>{\hsize=1.064\hsize}L>{\hsize=1.635\hsize}L>{\hsize=0.785\hsize}L>{\hsize=1.615\hsize}L>{\hsize=0.662\hsize}L>{\hsize=0.761\hsize}L>{\hsize=0.662\hsize}L>{\hsize=0.785\hsize}L>{\hsize=0.761\hsize}L>{\hsize=0.833\hsize}L>{\hsize=0.833\hsize}L>{\hsize=0.662\hsize}L>{\hsize=0.687\hsize}L>{\hsize=0.662\hsize}L>{\hsize=0.761\hsize}L@{}}
+\toprule
+\textbf{Run} & \textbf{State} & \textbf{PaCO₂} & \textbf{pH} & \textbf{SaO₂} & \textbf{Min SaO₂} & \textbf{T90 (\%)} & \textbf{ODI (/h)} & \textbf{RR} & \textbf{VT (mL)} & \textbf{VE (L/min)} & \textbf{VA (L/min)} & \textbf{VD/VT (\%)} & \textbf{Pmus} & \textbf{Effort (\%)} & \textbf{Trig. (\%)}\\
+\midrule\endhead
+Unsupported, right lateral & Awake & 48.9 ± 1.0 & 7.35 & 95.3 ± 0.3 & 94 & 0.0 & 0 & 14.3 & 453 & 6.5 & 3.9 & 41 & 8.4 & 23 & 100\\
+Unsupported, right lateral & Asleep & 55.5 ± 2.5 & 7.31 & 92.8 ± 1.3 & 86 & 4.2 & 4 & 17.8 & 361 & 6.3 & 3.1 & 52 & 9.9 & 27 & 100\\
+Unsupported, supine & Awake & 48.8 ± 1.0 & 7.35 & 95.3 ± 0.3 & 94 & 0.0 & 0 & 14.2 & 455 & 6.5 & 3.9 & 40 & 8.3 & 23 & 100\\
+Unsupported, supine & Asleep & 54.8 ± 2.5 & 7.31 & 93.1 ± 1.3 & 86 & 3.5 & 4 & 17.1 & 368 & 6.2 & 3.1 & 51 & 9.6 & 27 & 100\\
+S/T 8/4, backup 15 & Awake & 48.1 ± 2.5 & 7.36 & 95.4 ± 0.7 & 93 & 0.0 & 0 & 15.1 & 417 & 6.3 & 3.5 & 48 & 1.4 & 4 & 17\\
+S/T 8/4, backup 15 & Asleep & 52.9 ± 2.2 & 7.33 & 93.9 ± 0.9 & 90 & 0.1 & 1 & 15.8 & 392 & 6.2 & 3.2 & 52 & 4.0 & 11 & 49\\
+\bottomrule
+\end{xltabular}}
+
+\emph{Mean ± SD over the last 1.5 h of wake and the last 4 h of sleep (duration-weighted). Pmus in cmH₂O (peak inspiratory). T90: time with SaO₂ < 90\%. ODI: ≥3\% desaturations per hour against a 60-breath running median. Trig.: patient-triggered breaths.}
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.368\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__bars_C4.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.23. Simulated values, awake (orange) and asleep (purple), mean ± SD over the analysis windows of Table~\thechapter.4.4b.\par}\end{minipage}\hfill\begin{minipage}[t]{0.602\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__cmp_Case4.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.24. Case 4: published values (gray) and VentiVerse (blue) for each documented condition.\par}\end{minipage}
+\end{figure}
+
+Over 8 hours the unsupported patient showed nocturnal hypoventilation (sleep PaCO₂ 55 mmHg, REM 59 mmHg, T90 3.5–4.2\%, ODI 4/h) with almost identical values in the lateral and supine positions. This confirms that the model does not reproduce his position-specific desaturation, which reflects diaphragm-predominant weakness. On S/T 8/4 the simulated patient triggered 17\% of breaths awake and 49\% asleep, VT was 417 mL awake (published 500 mL), and nocturnal T90 fell to 0.1\%. Sleep PaCO₂ fell by only 2–3 mmHg, consistent with the modest pressure support of 4 cmH₂O, the highest he tolerated.
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__C4_unsup_supine_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.25. Case 4 — unsupported, supine. Eight-hour trends (awake 0–2 h, asleep 2–8 h, shaded). Lines are 15-breath moving averages; the dashed line is the percentage of patient-triggered breaths; REM sleep is shown in red on the hypnogram (top panel).\par}\end{minipage}\hfill\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__C4_ST8_4_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.26. Case 4 — S/T 8/4, backup 15, oro-nasal. Eight-hour trends (awake 0–2 h, asleep 2–8 h, shaded). Lines are 15-breath moving averages; the dashed line is the percentage of patient-triggered breaths; REM sleep is shown in red on the hypnogram (top panel).\par}\end{minipage}
+\end{figure}
+
+\setcounter{subsection}{5}\subsection{Case 5: early, rapidly progressive respiratory failure with preserved FVC [70]}\label{sec:ALS:4.6}
+
+This case (a 67-year-old man with neck and upper-limb onset and FVC of approximately 80\% predicted despite rapidly progressing respiratory failure) was published as a short letter without an abstract, and the full text was not accessible to us. Because the published physiological data could not be verified, the case was not simulated. Its message, that FVC can be misleadingly preserved, is consistent with the model's behavior in §7.2 and 4.4: VC remains near normal until inspiratory strength falls below roughly half of predicted, and MIP or SNIP is the more sensitive marker.
+
+\setcounter{subsection}{6}\subsection{Case 6: limb onset, late respiratory alkalosis on home NIV (García et al., Respir Med Case Rep 2023, PMC10020091) [71]}\label{sec:ALS:4.7}
+
+\textbf{Patient.} A 42-year-old woman with lower-limb-onset ALS started home NIV 14 months after onset for symptoms and severe pulmonary function abnormalities (values not reported), using a Stellar 150 in S/T mode with a full-face mask: IPAP 9, EPAP 4, backup rate 16 (reduced to 10 at month 8), Ti min 0.5 s, Ti max 1.5 s. Built-in software data at months 4, 7, and 8: use 20, 24, 24 h/day; spontaneous cycles 63\%, 22\%, 11\%; median RR 21, 16, 10/min; inspiratory time 0.80, 0.95, 1.0 s; VE 5.5, 6.9, 5.0 L/min. PaCO₂ was 37 at month 4, 19.8 mmHg at month 7 (ABG on NIV: pH 7.58, HCO₃⁻ 18.9), and 35 after the backup rate was reduced to 10.
+
+\textbf{Model inputs.} ALS: limb onset phenotype; female, 42 y; height 162 cm and weight 60 kg (assumed); MIP 25\% predicted at month 4 and 15\% at months 7–8 (assumed, consistent with "severe" abnormalities); MEP 50\%; lung compliance 70\% predicted, giving model FVC 40\% and 33\% predicted; full-face mask; S/T 9/4 with the reported backup rates and timed inspiratory times; HCO₃⁻ 24 (22 at month 8). Each condition was simulated awake and asleep.
+
+\textbf{Table~\thechapter.4.6. Case 6: published vs simulated (8-hour runs).}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.701\hsize}L>{\hsize=0.969\hsize}L>{\hsize=1.162\hsize}L>{\hsize=1.168\hsize}L@{}}
+\toprule
+\textbf{Month / settings} & \textbf{Published} & \textbf{VentiVerse awake} & \textbf{VentiVerse asleep}\\
+\midrule\endhead
+4: backup 16, Ti 0.8 & Spontaneous 63\%, RR 21, VE 5.5, PaCO₂ 37 & Triggered 31\%, RR 16.2, VE 5.9, PaCO₂ 42.7 & Triggered 59\%, RR 16.8, VE 5.5, PaCO₂ 47.7\\
+7: backup 16, Ti 1.0 & Spontaneous 22\%, RR 16, VE 6.9, PaCO₂ 19.8 & Triggered 60\%, RR 16.8, VE 6.5, PaCO₂ 39.7 & Triggered 92\%, RR 17.7, VE 5.9, PaCO₂ 43.6\\
+8: backup 10, Ti 1.0 & RR 10, VE 5.0, PaCO₂ 35 & Triggered 100\%, RR 15.4, VE 6.8, PaCO₂ 36.2 & Triggered 100\%, RR 18.6, VE 6.3, PaCO₂ 41.4\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{Discussion.} At month 4 the simulated patient during sleep matched the device's spontaneous-cycle fraction (59\% vs 63\%) and minute ventilation (5.5 vs 5.5 L/min) with no tuning, and after the backup rate was lowered to 10 the simulated PaCO₂ awake (36.2) was close to the reported 35 mmHg. The model did not reproduce the central event of this report, the progressive loss of spontaneous triggering with "capture" by the backup rate, prolonged inspiratory time, and severe hypocapnia (PaCO₂ 19.8). The authors attribute this to a change in the patient's own breathing pattern combined with cycling settings that prolonged controlled breaths. In the model, falling strength raises rather than lowers the spontaneous rate (rapid shallow breathing), and the patient continues to trigger. The fall in spontaneous rate from 21 to 10/min therefore implies a change in central drive or in patient–ventilator interaction (for example, ineffective efforts not detected by the device, sleep-state effects during 24-hour use, or entrainment) that is not determined by the information available and is not represented in VentiVerse. Lung mechanics, strength, height, and weight were all unreported. This case is best viewed as identifying a phenomenon, ventilator capture with progressive hypocapnia during continuous NIV, that a future version should be able to reproduce.
+
+\textbf{Eight-hour awake–asleep simulations.}
+
+\textbf{Table~\thechapter.4.6b. Case 6, 8-hour simulations.}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.357\hsize}L>{\hsize=1.185\hsize}L>{\hsize=1.821\hsize}L>{\hsize=0.875\hsize}L>{\hsize=1.799\hsize}L>{\hsize=0.737\hsize}L>{\hsize=0.848\hsize}L>{\hsize=0.737\hsize}L>{\hsize=0.875\hsize}L>{\hsize=0.848\hsize}L>{\hsize=0.928\hsize}L>{\hsize=0.928\hsize}L>{\hsize=0.737\hsize}L>{\hsize=0.765\hsize}L>{\hsize=0.765\hsize}L>{\hsize=0.793\hsize}L@{}}
+\toprule
+\textbf{Run} & \textbf{State} & \textbf{PaCO₂} & \textbf{pH} & \textbf{SaO₂} & \textbf{Min SaO₂} & \textbf{T90 (\%)} & \textbf{ODI (/h)} & \textbf{RR} & \textbf{VT (mL)} & \textbf{VE (L/min)} & \textbf{VA (L/min)} & \textbf{VD/VT (\%)} & \textbf{Pmus} & \textbf{Effort (\%)} & \textbf{Trig. (\%)}\\
+\midrule\endhead
+Month 4 & Awake & 42.7 ± 1.7 & 7.36 & 96.6 ± 0.4 & 95 & 0.0 & 0 & 16.2 & 366 & 5.9 & 3.5 & 44 & 2.2 & 14 & 31\\
+Month 4 & Asleep & 47.7 ± 2.5 & 7.32 & 95.3 ± 0.8 & 92 & 0.0 & 1 & 16.8 & 328 & 5.5 & 3.0 & 49 & 4.2 & 26 & 59\\
+Month 7 & Awake & 39.7 ± 1.4 & 7.39 & 97.2 ± 0.3 & 96 & 0.0 & 0 & 16.8 & 388 & 6.5 & 4.0 & 40 & 2.9 & 32 & 60\\
+Month 7 & Asleep & 43.6 ± 2.5 & 7.35 & 96.4 ± 0.6 & 94 & 0.0 & 0 & 17.7 & 336 & 5.9 & 3.3 & 45 & 4.7 & 51 & 92\\
+Month 8 & Awake & 36.2 ± 0.7 & 7.39 & 97.6 ± 0.1 & 97 & 0.0 & 0 & 15.4 & 440 & 6.8 & 4.5 & 34 & 4.9 & 53 & 100\\
+Month 8 & Asleep & 41.4 ± 2.7 & 7.34 & 96.7 ± 0.6 & 95 & 0.0 & 0 & 18.6 & 340 & 6.3 & 3.5 & 45 & 5.4 & 59 & 100\\
+\bottomrule
+\end{xltabular}}
+
+\emph{Mean ± SD over the last 1.5 h of wake and the last 4 h of sleep (duration-weighted). Pmus in cmH₂O (peak inspiratory). T90: time with SaO₂ < 90\%. ODI: ≥3\% desaturations per hour against a 60-breath running median. Trig.: patient-triggered breaths.}
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.381\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__bars_C6.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.27. Simulated values, awake (orange) and asleep (purple), mean ± SD over the analysis windows of Table~\thechapter.4.6b.\par}\end{minipage}\hfill\begin{minipage}[t]{0.589\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__cmp_Case6.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.28. Case 6: published values (gray) and VentiVerse (blue) for each documented condition.\par}\end{minipage}
+\end{figure}
+
+In the 8-hour runs on backup rate 16, the patient triggered 31\% and 60\% of breaths awake at months 4 and 7 (PaCO₂ 42.7 and 39.7 mmHg) and 59\% and 92\% asleep. At month 4 this is close to the device-reported 63\% spontaneous cycles; at month 7 the model triggered more, not less (device 22\%). The model therefore does not reproduce the capture by the backup rate that the authors describe, nor the hypocapnia of 19.8 mmHg at month 7. After the backup rate was lowered to 10, the patient triggered every breath and PaCO₂ was 36.2 mmHg awake, close to the published 35 mmHg.
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__C6_M4_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.29. Case 6, month 4 — S/T 9/4, backup 16, Ti 0.8 s. Eight-hour trends (awake 0–2 h, asleep 2–8 h, shaded). Lines are 15-breath moving averages; the dashed line is the percentage of patient-triggered breaths; REM sleep is shown in red on the hypnogram (top panel).\par}\end{minipage}\hfill\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__C6_M7_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.30. Case 6, month 7 — S/T 9/4, backup 16, Ti 1.0 s. Eight-hour trends (awake 0–2 h, asleep 2–8 h, shaded). Lines are 15-breath moving averages; the dashed line is the percentage of patient-triggered breaths; REM sleep is shown in red on the hypnogram (top panel).\par}\end{minipage}
+\end{figure}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__C6_M8_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.31. Case 6, month 8 — S/T 9/4, backup 10, Ti 1.0 s. Eight-hour trends (awake 0–2 h, asleep 2–8 h, shaded). Lines are 15-breath moving averages; the dashed line is the percentage of patient-triggered breaths; REM sleep is shown in red on the hypnogram (top panel).\par}\end{figure}
+
+\setcounter{subsection}{7}\subsection{Case 7: respiratory-onset MND misattributed to obstructive disease (Kordi et al., Cureus 2026, PMC13634495) [72]}\label{sec:ALS:4.8}
+
+\textbf{Patient.} A 78-year-old woman with small-airways disease and rheumatoid arthritis, two years of progressive exertional dyspnea, and weight loss from 75 to 45 kg (BMI ≈ 18). Earlier spirometry was obstructive (FVC 1.70 L, FEV₁/FVC 62\%, TLC 4.86 L, RV 3.15 L, RV/TLC 65\%) and improved with bronchodilator (FVC 2.56 L, 82\%). On admission: SpO₂ 97\% on room air, venous pH 7.457, PCO₂ 56 mmHg, HCO₃⁻ 39.4 mmol/L; FVC approximately 0.73 L. She then developed acute hypercapnic failure (arterial pH 7.154, PaCO₂ 124 mmHg, HCO₃⁻ 43.3), improved within 24–48 hours on NIV (settings not reported), and at follow-up on nocturnal NIV had arterial pH 7.42, PaCO₂ 40.6 mmHg, HCO₃⁻ 26.3.
+
+\textbf{Model inputs.} ALS: limb onset phenotype; female, 78 y, 45 kg; height 160 cm (assumed); MIP 15\% predicted (9 cmH₂O) and MEP 40\% (assumed); lung compliance fitted to FVC 0.73 L (63\% predicted); VO₂ 176 mL/min. Bicarbonate from the reported gases (39.4 at admission, 26.3 at follow-up). NIV was simulated as S/T 14/5, backup 12, oro-nasal mask (assumed).
+
+\textbf{Table~\thechapter.4.7. Case 7: published vs simulated.}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.819\hsize}L>{\hsize=0.819\hsize}L>{\hsize=1.362\hsize}L@{}}
+\toprule
+\textbf{Condition} & \textbf{Published} & \textbf{VentiVerse}\\
+\midrule\endhead
+Admission, awake, room air & Venous pH 7.457, PCO₂ 56, HCO₃⁻ 39.4; SpO₂ 97\% & PaCO₂ 66.5, pH 7.38, SaO₂ 89.1\%, RR 28, VT 173 mL, effort ratio 1.16\\
+Admission, asleep, unsupported & Acute failure: pH 7.154, PaCO₂ 124 & On FiO₂ 0.28 (8-hour run): PaCO₂ 83, SaO₂ 94\%, RR 30; not sustainable on room air (see text)\\
+Nocturnal NIV (settings assumed) & Rapid improvement & 8-h sleep: PaCO₂ 31.5, all breaths timed\\
+Follow-up, awake, HCO₃⁻ 26.3 & pH 7.42, PaCO₂ 40.6 & PaCO₂ 58.1, pH 7.27, RR 35\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{Discussion.} The model reproduced the qualitative course of this patient, compensated daytime hypercapnia with a very high bicarbonate, progression to severe acute hypercapnic failure without support, and correction with NIV, but it overestimated her severity. The most likely reason lies in the inputs rather than the physiology: her FVC of 0.73 L reflects both neuromuscular weakness and air trapping from obstructive disease (RV/TLC 65\%), whereas the model, which does not represent air trapping, attributed the entire loss to weakness and reduced lung distensibility. With MIP unmeasured and assumed at 15\% predicted, the simulated patient was weaker than she actually was, with an effort ratio above 1 and a respiratory rate of 28–35/min that the report does not describe. Her measured blood gas at admission was venous, which overestimates arterial PCO₂ by several mmHg. The follow-up gas was obtained after a period of nocturnal NIV, which resets bicarbonate and drive and may improve strength by resting fatigued muscles; the simulation represented only the bicarbonate change. NIV settings and the actual strength were not reported, so the over-ventilation on the assumed settings is not informative. The case highlights two extensions needed for patients with mixed disease: air trapping in obstructive disease, and use of MIP or SNIP to separate the neuromuscular from the obstructive contribution to a low FVC.
+
+\textbf{Eight-hour awake–asleep simulations.}
+
+\textbf{Table~\thechapter.4.7b. Case 7, 8-hour simulations.}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=3.003\hsize}L>{\hsize=1.040\hsize}L>{\hsize=1.598\hsize}L>{\hsize=0.768\hsize}L>{\hsize=1.579\hsize}L>{\hsize=0.647\hsize}L>{\hsize=0.768\hsize}L>{\hsize=0.647\hsize}L>{\hsize=0.768\hsize}L>{\hsize=0.744\hsize}L>{\hsize=0.815\hsize}L>{\hsize=0.815\hsize}L>{\hsize=0.647\hsize}L>{\hsize=0.744\hsize}L>{\hsize=0.720\hsize}L>{\hsize=0.696\hsize}L@{}}
+\toprule
+\textbf{Run} & \textbf{State} & \textbf{PaCO₂} & \textbf{pH} & \textbf{SaO₂} & \textbf{Min SaO₂} & \textbf{T90 (\%)} & \textbf{ODI (/h)} & \textbf{RR} & \textbf{VT (mL)} & \textbf{VE (L/min)} & \textbf{VA (L/min)} & \textbf{VD/VT (\%)} & \textbf{Pmus} & \textbf{Effort (\%)} & \textbf{Trig. (\%)}\\
+\midrule\endhead
+Admission, FiO₂ 0.28 & Awake & 71.4 ± 0.8 & 7.35 & 96.8 ± 0.1 & 96 & 0.0 & 0 & 25.3 & 172 & 4.4 & 1.7 & 62 & 7.1 & 104 & 100\\
+Admission, FiO₂ 0.28 & Asleep & 82.6 ± 2.6 & 7.30 & 94.1 ± 0.9 & 92 & 0.0 & 0 & 29.9 & 142 & 4.2 & 1.1 & 75 & 10.0 & 164 & 100\\
+S/T 14/5 (assumed), HCO₃⁻ 26.3 & Awake & 34.4 ± 1.0 & 7.49 & 98.2 ± 0.1 & 98 & 0.0 & 0 & 12.0 & 427 & 5.1 & 3.8 & 26 & 0.0 & 0 & 0\\
+S/T 14/5 (assumed), HCO₃⁻ 26.3 & Asleep & 31.5 ± 0.6 & 7.53 & 98.6 ± 0.1 & 98 & 0.0 & 0 & 12.0 & 401 & 4.8 & 3.5 & 28 & 0.0 & 0 & 0\\
+Follow-up, FiO₂ 0.28 & Awake & 60.1 ± 2.6 & 7.26 & 97.4 ± 0.3 & 97 & 0.0 & 0 & 26.8 & 172 & 4.6 & 1.8 & 62 & 11.5 & 167 & 100\\
+Follow-up, FiO₂ 0.28 & Asleep & 79.2 ± 5.4 & 7.16 & 93.0 ± 2.0 & 89 & 11.3 & 3 & 28.3 & 133 & 3.8 & 0.8 & 82 & 13.6 & 201 & 100\\
+\bottomrule
+\end{xltabular}}
+
+\emph{Mean ± SD over the last 1.5 h of wake and the last 4 h of sleep (duration-weighted). Pmus in cmH₂O (peak inspiratory). T90: time with SaO₂ < 90\%. ODI: ≥3\% desaturations per hour against a 60-breath running median. Trig.: patient-triggered breaths.}
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.547\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__bars_C7.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.32. Simulated values, awake (orange) and asleep (purple), mean ± SD over the analysis windows of Table~\thechapter.4.7b.\par}\end{minipage}\hfill\begin{minipage}[t]{0.423\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__cmp_Case7.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.33. Case 7: published values (gray) and VentiVerse (blue) for each documented condition.\par}\end{minipage}
+\end{figure}
+
+Because the acute PaCO₂ of 124 mmHg could not have been measured on room air (by the alveolar gas equation, alveolar PO₂ ≈ 150 − PaCO₂/0.8 ≈ 0 at that PaCO₂), the report almost certainly reflects a patient already on supplemental oxygen, although the FiO₂ is not stated. The 8-hour unsupported runs are therefore shown on FiO₂ 0.28, as would be given in hospital. Run on room air with the assumed MIP of 9 cmH₂O, the simulated patient could not sustain ventilation in sleep: PaCO₂ rose above 100 mmHg and saturation collapsed, which is the physical consequence of room-air breathing at that PaCO₂ rather than a typical ALS state. Those runs are kept in the supplementary data (C7\_adm\_unsup, C7\_fu\_unsup) but not shown here.
+
+With FiO₂ 0.28, as would be given in hospital, the same patient remained hypercapnic without hypoxemia:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Awake:} PaCO₂ 71 mmHg with SaO₂ 96.8\%, matching the recorded SpO₂ of 97\%.
+\item \textbf{Asleep:} PaCO₂ 83 mmHg with mean SaO₂ 94\%.
+\end{itemize}
+
+Nocturnal NIV on the assumed settings corrected gas exchange fully, with apnea from over-ventilation. The follow-up blood gas (PaCO₂ 40.6 mmHg after a period of nocturnal NIV) and the admission SpO₂ of 97\% on room air both suggest that her strength, mechanics, or drive were better than assumed. Her low FVC partly reflected air trapping rather than weakness.
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__C7_adm_unsup_O2_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.34. Case 7, admission (HCO₃⁻ 39.4) — unsupported, FiO₂ 0.28. Eight-hour trends (awake 0–2 h, asleep 2–8 h, shaded). Lines are 15-breath moving averages; the dashed line is the percentage of patient-triggered breaths; REM sleep is shown in red on the hypnogram (top panel).\par}\end{minipage}\hfill\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__C7_NIV_ST14_5_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.35. Case 7 — S/T 14/5, backup 12 (settings assumed), HCO₃⁻ 26.3. Eight-hour trends (awake 0–2 h, asleep 2–8 h, shaded). Lines are 15-breath moving averages; the dashed line is the percentage of patient-triggered breaths; REM sleep is shown in red on the hypnogram (top panel).\par}\end{minipage}
+\end{figure}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__C7_fu_unsup_O2_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.36. Case 7, follow-up (HCO₃⁻ 26.3) — unsupported, FiO₂ 0.28. Eight-hour trends (awake 0–2 h, asleep 2–8 h, shaded). Lines are 15-breath moving averages; the dashed line is the percentage of patient-triggered breaths; REM sleep is shown in red on the hypnogram (top panel).\par}\end{figure}
+
+\setcounter{section}{4}\section{Ventilation Strategies in ALS: What the Published Cases Show and What the Simulator Confirms}\label{sec:ALS:5}
+
+The previous section asked whether the simulator can reproduce individual patients. This section uses the same cases and simulations to ask a practical question: what do they teach about \emph{how} to ventilate a patient with ALS? Each subsection starts with the physiology, then summarizes what the published cases show, then what the simulator confirms. The aim is to show how the tool can be used to reason about titration before or alongside the bedside, not to replace clinical guidelines [3, 31].
+
+\setcounter{subsection}{0}\subsection{Why support matters most during sleep}\label{sec:ALS:5.1}
+
+A patient with ALS usually needs ventilatory support first at night, and needs more support at night than during the day. Four physiological changes add up during sleep:
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item \textbf{Loss of the wakefulness drive.} Awake, the brainstem adds a tonic drive (\(P_0\) in §8.3) that does not depend on CO₂. Sleep removes most of it. In healthy adults, ventilation falls by about 10–15\% and PaCO₂ rises by 3–5 mmHg [57]. A weak patient starts from a smaller reserve, so the same fall in drive produces a larger rise in PaCO₂.
+\item \textbf{Lower chemosensitivity and a higher setpoint.} The CO₂ gain falls (multiplier \(\sigma_G<1\)) and the setpoint rises (\(\Delta_{sleep}>0\)). The controller therefore tolerates more CO₂ before it asks for more pressure.
+\item \textbf{REM atonia.} In REM sleep the accessory inspiratory muscles (scalenes, sternocleidomastoids, intercostals) lose their tone and the diaphragm works alone. In ALS the diaphragm is often the weakest muscle, so REM exposes its weakness [11]; Arnulf et al. found that patients with diaphragm dysfunction had shortened or absent REM sleep and the worst REM-related hypoventilation [11]. In bulbar disease, loss of upper-airway tone adds obstruction [20, 28].
+\item \textbf{Rapid shallow breathing gets worse.} As effort rises relative to capacity, the controller shifts toward faster, smaller breaths (\(\Delta f_{RSB}\)). Because the anatomic dead space is fixed, a smaller tidal volume wastes a larger fraction of each breath: \(\dot V_A=f(V_T-V_D)\) falls even if minute ventilation is unchanged.
+\end{enumerate}
+
+\textbf{What the cases show.} In Case 1, sleep oxygenation improved on AVAPS (mean SpO₂ 95\% → 97\%, minimum 93\% → 94\%) [66]. Case 4 was normocapnic sitting (PaCO₂ 45 mmHg) but desaturated with paradoxical breathing when supine, and NIV was started on the basis of the night-time findings [69]. Case 3 presented with hypercapnic respiratory failure (room-air PaCO₂ 54.4 mmHg) and bilateral phrenic palsy [68]. In each, the problem was worse when the patient was lying down or asleep than when the patient was sitting up and awake.
+
+\textbf{What the simulator confirms.} Without support, both presets became hypercapnic in sleep while remaining near-normocapnic awake (Table~\thechapter.3.2):
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Bulbar preset:} PaCO₂ 43.9 mmHg awake, 49.1 asleep, and 52.0 in REM. Tidal volume fell from 353 to 234 mL, and the dead-space fraction rose from 38\% to 47\%.
+\item \textbf{Limb preset:} PaCO₂ 44.9 mmHg awake, 51.2 asleep, and 55.5 in REM.
+\end{itemize}
+
+The muscles were working at 40–45\% of their capacity in the bulbar preset, so sleep did not exhaust them; the rise in PaCO₂ came from the controller asking for less, and from each breath becoming less efficient. Repeated nights of this pattern raise plasma bicarbonate, and the bicarbonate-dependent setpoint (§21.5) then carries the hypercapnia into the day. The practical consequences are:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Treat the night first.} Titrating NIV to a daytime blood gas can leave REM hypoventilation untreated.
+\item \textbf{Judge the settings in sleep.} A useful titration target is sleep PaCO₂ (or transcutaneous CO₂) near the patient's awake value without hypocapnia, rather than an awake PaCO₂ of 40 mmHg.
+\item \textbf{Expect daytime values to improve.} Correcting nocturnal hypoventilation should lower bicarbonate and, over days, the daytime PaCO₂. That is consistent with the normal follow-up blood gas in Case 7 after nocturnal NIV [72].
+\end{itemize}
+
+\setcounter{subsection}{1}\subsection{Pressure-targeted versus volume-assured modes}\label{sec:ALS:5.2}
+
+\textbf{Physiology.} In pressure support (spontaneous or S/T mode), the ventilator adds a fixed inspiratory pressure \(PS = IPAP - EPAP\) to the patient's own effort. For a passive breath that lasts long enough to reach equilibrium, the extra tidal volume is approximately
+
+\[
+\Delta V_T \approx C_{rs}\, PS,
+\]
+
+where \(C_{rs}\) is the respiratory-system compliance (the volume change per unit pressure of lungs and chest wall together). In ALS the lungs are only mildly stiff (compliance 90–95\% of predicted in the presets), so \(C_{rs}\) is close to normal, about 50–80 mL/cmH₂O. A pressure support of only 6–8 cmH₂O can therefore add several hundred milliliters to each breath, much more than the weak muscles were achieving.
+
+In volume-assured pressure support (Philips AVAPS and similar modes), the device changes the pressure support from breath to breath, within a set minimum and maximum, to reach a target tidal volume. When the patient's own contribution falls (in REM, or as the disease progresses), the device raises the pressure. When the patient contributes more, it lowers the pressure.
+
+\textbf{What the cases show.}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Fixed pressure support, small and effective:} Case 4 tolerated only 4 cmH₂O of pressure support (S/T 8/4) and still received 500 mL [69]. Case 6 was ventilated for months on S/T 9/4 [71].
+\item \textbf{Volume-assured, adapting to need:} Cases 1 and 2 used AVAPS [66, 67]. In Case 1 the device-reported tidal volume early on (about 266 mL) was well below the set target [66]. In Case 2 the later settings had minimum pressure supports of 10–12 cmH₂O.
+\end{itemize}
+
+\textbf{What the simulator confirms.}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Small pressures are enough.} On S/T 8/4, Case 4 received 417 mL awake with the patient still triggering 17\% of breaths awake and 49\% asleep. In the presets, S/T 12/5 (pressure support 7 cmH₂O) gave 437–617 mL and PaCO₂ of 35–42 mmHg; the bulbar preset fell below its apneic threshold.
+\item \textbf{A minimum pressure support can be the dominant setting.} In Case 2, minimum pressure supports of 10–12 cmH₂O on his simulated respiratory system delivered 567–759 mL. A minimum pressure that is generous for a stiff obese chest can over-ventilate a patient with near-normal compliance.
+\item \textbf{Volume assurance adapts to sleep.} In Case 1 at visit 4, volume assurance at the delivered 266 mL kept sleep PaCO₂ at 51.8 mmHg compared with 61.4 mmHg unsupported, removed time below 90\% saturation and prevented the overnight ventilatory failure of the unsupported night. A higher target with a high backup rate (337 mL, rate 18) captured her completely and made her hypocapnic.
+\end{itemize}
+
+The practical lesson is to start low and titrate in small steps. Because \(\Delta V_T \approx C_{rs}\,PS\), each 1 cmH₂O of pressure support is worth roughly 50–80 mL in an ALS patient. A volume-assured mode is attractive because it raises support automatically in REM, when the patient needs it most (Section~\ref{sec:ALS:5.1}). Its minimum pressure and target should be chosen from what the patient actually needs to reach a normal sleeping PaCO₂, not from a standard weight-based target.
+
+\setcounter{subsection}{2}\subsection{Triggering and the backup rate}\label{sec:ALS:5.3}
+
+\textbf{Physiology.} A patient-triggered breath is started by the patient's own inspiratory effort; a timed breath is started by the ventilator's backup rate when the patient has not triggered within the backup interval. In ALS the inspiratory effort is small (peak muscle pressure about 8–11 cmH₂O in the presets), so the inspiratory trigger must be sensitive. The bigger issue, however, is CO₂. If the ventilator lowers PaCO₂ below the apneic threshold (about 3 mmHg below the setpoint, §21.5), the brainstem stops sending breaths and every breath becomes a timed breath. This is \emph{ventilator capture}. Once captured, the patient receives the backup rate, the set inspiratory time, and the pressure support, and has no way to adjust ventilation.
+
+\textbf{What the cases show.} Case 6 is the clearest example [71]. On a backup rate of 16, spontaneous cycles fell from 63\% to 22\% over three months [71], and a severe respiratory alkalosis developed (PaCO₂ 19.8 mmHg, pH 7.58). Lowering the backup rate to 10 returned PaCO₂ to 35 mmHg. Case 2 triggered about 60\% of breaths on a backup rate of 15 [67].
+
+\textbf{What the simulator confirms.}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Case 6:} on backup rate 16, the simulated patient still triggered 31\% and 60\% of breaths awake at months 4 and 7, and 59\% and 92\% asleep, so the model did not reproduce the capture. With the backup rate lowered to 10, every breath was patient-triggered, awake and asleep (Table~\thechapter.4.6b).
+\item \textbf{Case 2:} on backup rate 15, the patient triggered 33\% of breaths awake (PaCO₂ 56 mmHg) and 86\% asleep (PaCO₂ 58 mmHg; published 60\% triggered). Wakefulness lowered his PaCO₂ and handed more breaths to the backup rate.
+\item \textbf{Presets:} with S/T 12/5 and backup 12, the bulbar preset was captured (no triggered breaths); the limb preset triggered none awake and 14\% asleep.
+\end{itemize}
+
+These results suggest the following settings:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Backup rate:} set it as a safety net a few breaths below the patient's sleeping spontaneous rate. It can then take over during REM pauses and central apneas, but it does not take over breathing for the whole night.
+\item \textbf{When triggering disappears from the downloads:} a falling percentage of triggered breaths alongside stable or falling PaCO₂ points to over-ventilation and capture rather than to disease progression. Lowering the pressure support or the backup rate is then the first step.
+\end{itemize}
+
+\setcounter{subsection}{3}\subsection{Inspiratory time and cycling}\label{sec:ALS:5.4}
+
+\textbf{Physiology.} During a pressure-supported breath, lung volume approaches its equilibrium value exponentially, with time constant \(\tau = R\,C_{rs}\), where \(R\) is the resistance of the airways and interface. The delivered volume after an inspiratory time \(T_i\) is
+
+\[
+\Delta V_T(T_i)=C_{rs}\,PS\,\bigl(1-e^{-T_i/\tau}\bigr).
+\]
+
+With \(R \approx 6\) cmH₂O/L/s (airways plus mask) and \(C_{rs}\approx 0.07\) L/cmH₂O, \(\tau \approx 0.4\) s. An inspiratory time of 0.6 s then delivers 78\% of the equilibrium volume, 1.0 s delivers 92\%, and 1.5 s delivers 98\%. For patient-triggered breaths, the ventilator usually ends inspiration when flow falls to a fraction of its peak (flow cycling). A weak patient stops pushing early, flow falls early, and the breath may end before the volume has been delivered. Rapid shallow breathing (§8.3) shortens the neural inspiratory time further.
+
+\textbf{What the cases and simulator show.} In Case 6 the timed breaths had a fixed inspiratory time, so capture also fixed the breath duration [71]. In the simulator, timed breaths use the set inspiratory time, so once a patient is captured the delivered volume is set by the pressure support, \(C_{rs}\), and \(T_i\) through the equation above, not by the patient.
+
+Two settings follow from this:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Minimum inspiratory time:} where the device allows it, a minimum inspiratory time of about 0.8–1.0 s (roughly \(2\tau\)) keeps a weak patient's breath from ending before most of the volume has entered the lungs.
+\item \textbf{Maximum inspiratory time:} set it to prevent very long breaths when leak delays flow cycling.
+\end{itemize}
+
+\setcounter{subsection}{4}\subsection{EPAP, the interface, and rebreathing}\label{sec:ALS:5.5}
+
+\textbf{Physiology.} Most home bilevel devices use a single-limb circuit with a fixed leak port. Exhaled gas is cleared through the port only while there is enough expiratory pressure and flow. At low EPAP and high respiratory rate, part of the exhaled CO₂ stays in the tubing and mask and is inhaled at the next breath (rebreathing) [62–64, 73]. An oro-nasal mask adds 100–200 mL of interface volume, part of which acts as extra dead space [60, 61].
+
+\textbf{What the cases and simulator show.} The published cases used EPAP 4–6 cmH₂O [66, 67, 69, 71]. In the simulator, the rebreathing model (§10.4) increases inspired CO₂ as EPAP falls and respiratory rate rises. The rapid shallow breathing of ALS makes rebreathing and mask dead space relatively more important, because each breath is small.
+
+This suggests two settings:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{EPAP:} an EPAP of at least 4–5 cmH₂O helps wash out the circuit.
+\item \textbf{Interface:} where it is tolerated, a nasal interface or a mask with low dead space reduces wasted ventilation.
+\end{itemize}
+
+In bulbar disease, a higher EPAP may also be needed to keep the upper airway open, which the present model does not represent.
+
+\setcounter{subsection}{5}\subsection{Beyond the night: daytime support and mouthpiece ventilation}\label{sec:ALS:5.6}
+
+As weakness progresses, daytime PaCO₂ rises and patients use NIV for longer each day. The Emory cohort found longer survival with use for more than 8 hours a day and with an optimized protocol that combined early bilevel use, more than 8 hours of daily use, and cough assistance [2]. For daytime support, mouthpiece ventilation lets the patient take assisted breaths on demand while speaking and eating, and it can extend noninvasive support for many hours a day [34–36]. In the simulator, a daytime condition can be represented by running the awake phase with support and comparing awake PaCO₂, effort ratio, and \(TT_{mus}\) with and without it. The effort ratio and tension–time index give a quantitative measure of how much load the ventilator removes from the muscles.
+
+\setcounter{subsection}{6}\subsection{A simulation-based titration workflow}\label{sec:ALS:5.7}
+
+Together, the preceding subsections suggest a structured way to use VentiVerse when planning or reviewing ventilation for a patient with ALS:
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item \textbf{Enter the patient.} Load the closest ALS preset, then enter age, sex, height, weight, MIP, MEP, FVC, and HCO₃⁻ from the clinic visit. Let the app fit lung compliance to the measured FVC (Section~\ref{sec:ALS:4.1}).
+\item \textbf{Run unsupported for 8 hours.} Look at awake and sleep PaCO₂, REM values, time below 90\% saturation, the effort ratio, and the dead-space fraction. This shows whether nocturnal hypoventilation is present and how severe it is.
+\item \textbf{Choose a mode and start low.} For pressure support, start with a small pressure support (for example 4–6 cmH₂O), EPAP 4–5 cmH₂O, and a backup rate a few breaths below the sleeping spontaneous rate. For volume-assured modes, choose a target close to the volume needed to normalize sleep PaCO₂, with a modest minimum pressure.
+\item \textbf{Titrate on the sleep results.} Increase support until sleep PaCO₂ approaches the awake value and REM desaturation is removed. Stop before PaCO₂ falls below the apneic threshold, which shows as the percentage of triggered breaths dropping toward zero.
+\item \textbf{Compare with the device download.} Compare tidal volume, minute ventilation, rate, and percentage of triggered breaths with the download. A large gap usually points to leak, an interface problem, or mechanics different from those assumed.
+\item \textbf{Repeat at each visit.} As MIP and FVC fall, re-enter them and repeat the titration. The model predicts that support needs will grow, first in REM and then across the whole night and into the day.
+\end{enumerate}
+
+The workflow is limited by what the model leaves out, mainly leak, upper-airway collapse, and diaphragm-specific weakness (Section~\ref{sec:ALS:6.5}). Within those limits, it makes the reasoning behind each setting explicit and testable, which is the main value of a physiological simulator in developing care strategies for patients in, or approaching, respiratory failure.
+
+\textbf{Table~\thechapter.5.1. Ventilator settings in ALS: physiological rationale, case evidence, and simulator findings.}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.450\hsize}L>{\hsize=1.310\hsize}L>{\hsize=1.003\hsize}L>{\hsize=1.237\hsize}L@{}}
+\toprule
+\textbf{Setting} & \textbf{Physiological rationale} & \textbf{Published cases} & \textbf{Simulator}\\
+\midrule\endhead
+Timing of support & Sleep removes wakefulness drive, lowers CO₂ gain, and REM leaves the weak diaphragm alone & Worse lying down or asleep than sitting awake (Cases 1, 3, 4) & Sleep PaCO₂ 5–6 mmHg above awake; REM worst\\
+Pressure support level & \(\Delta V_T\approx C_{rs}PS\) with near-normal \(C_{rs}\) & 4 cmH₂O delivered 500 mL (Case 4) & PS 7 → hypocapnia and capture (presets); PS 10–12 → 567–759 mL (Case 2)\\
+Volume-assured mode & Raises pressure automatically when patient contribution falls (REM, progression) & AVAPS in Cases 1 and 2 & Sleep PaCO₂ 51.8 vs 61.4 unsupported (Case 1, visit 4)\\
+Backup rate & Safety net for REM pauses; too high → capture once PaCO₂ is below the apneic threshold & Capture and alkalosis on backup 16, resolved at 10 (Case 6) & Still 31–60\% triggered awake on backup 16 (capture not reproduced); 100\% triggered on backup 10 (Case 6)\\
+Inspiratory time & \(\Delta V_T\) grows as \(1-e^{-T_i/\tau}\); weak patients cycle early & Fixed inspiratory time in captured breaths (Case 6) & Captured breaths take the set \(T_i\); volume follows \(C_{rs}PS(1-e^{-T_i/\tau})\)\\
+EPAP and interface & Washout of single-limb leak port; mask dead space & EPAP 4–6 in all reported settings & Rebreathing rises as EPAP falls and rate rises (§10.4)\\
+Daytime support & Daytime hypercapnia follows nocturnal hypoventilation via bicarbonate & >8 h/day use associated with longer survival (Emory) [2]; MPV [34–36] & Effort ratio and \(TT_{mus}\) quantify the load removed\\
+\bottomrule
+\end{xltabular}}
+
+\setcounter{subsection}{7}\subsection{Disease duration and spaced follow-up: why volume assurance helps between visits}\label{sec:ALS:5.8}
+
+Clinic visits in ALS are usually months apart, and the patient keeps weakening in between. The \emph{months since onset} input (Section~\ref{sec:ALS:2.1}) lets the same simulated patient be moved forward in time with the ventilator settings unchanged. Figure~\thechapter.37 shows how the model's FVC and MIP change along the average trajectory, and Figure~\thechapter.38 shows the limb-onset simulated example at months 11, 17, 23 and 29 (model FVC 70\%, 54\%, 38\% and 22\% predicted). Each run was 8 hours with sleep, on four strategies: no support, two fixed S/T settings chosen at month 11, and VAPS.
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.443\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__als_months_trajectory.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.37. Disease-duration input in VentiVerse. (A) Model FVC and (B) MIP of the limb-onset and bulbar-onset simulated examples from onset to 120 months; dashed line, published mean FVC decline of 2.7 percentage points of predicted per month in 893 placebo-treated trial participants [80]. Shading marks commonly used thresholds for starting NIV (FVC below 50\% predicted, MIP below 60 cmH₂O); the gray region beyond month 30 represents ventilated survivors. Panel B also shows chest-wall (dotted) and lung (dash-dot) compliance of the limb-onset example as a percentage of month 0 (right axis), with the mean chest-wall compliance in chronic respiratory muscle weakness (Estenne 1983 [82]). (C) The adult DMD example from 18 to 30 years with the published FVC at the start of home ventilation (Benning, mean ± SD). Circles mark the existing simulated examples, which sit at their anchor months. Curves are model output along piecewise-linear population trajectories of the inputs, not fitted patient data.\par}\end{minipage}\hfill\begin{minipage}[t]{0.527\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__als_months_vaps.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.38. VentiVerse simulations of the limb-onset ALS example moved along the disease-duration input with unchanged ventilator settings (EPAP 5 cmH₂O, oronasal mask). Values are time-weighted means over sleep. Gray: no support, breathing without a mask or circuit (at month 29 the unsupported patient developed acute hypercapnic failure while awake, PaCO₂ above 100 mmHg, and never slept, so no sleep values are shown). Orange: fixed S/T with pressure support 4 cmH₂O and backup rate 10, the setting that normalized sleep at month 11. Red: fixed S/T with pressure support 7 and backup rate 12. Blue: VAPS with target 450 mL, pressure support 4–15 cmH₂O and backup rate 12. All values are model output; the trajectory of strength and compliance is a population average (Section~\ref{sec:ALS:2.1}), not a patient forecast.\par}\end{minipage}
+\end{figure}
+
+\textbf{What the simulator shows.}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{The unsupported patient follows the published course.} Sleep PaCO₂ rose from 52.2 to 55.0 to 58.1 mmHg between months 11 and 23, and time below 90\% saturation from 7\% to 21\%. At month 29 the patient could not sustain ventilation even awake.
+\item \textbf{A fixed low pressure that is right at the first visit falls behind.} Pressure support 4 cmH₂O kept sleep PaCO₂ at 46.9 mmHg at month 11, with the patient triggering almost every breath. With the same setting, sleep PaCO₂ was 50.9 at month 23 and 59.3 mmHg at month 29, with 37\% of the night below 90\% saturation.
+\item \textbf{A fixed generous pressure with a high backup rate avoids the decline by over-ventilating early.} Pressure support 7 with backup rate 12 captured the patient while awake (3–4\% of breaths triggered awake, 15–18\% asleep) and gave awake PaCO₂ of 38–43 mmHg at months 11–23, the loss of triggering seen in Case 6 [71].
+\item \textbf{VAPS adapts.} With the same 4 cmH₂O minimum, VAPS behaved like the low fixed setting while the patient reached the target alone, keeping 74–86\% of breaths patient-triggered. As strength fell, it raised sleep pressure support from 4.4 to 6.7 cmH₂O. At month 29, sleep PaCO₂ was 51.3 mmHg with no time below 90\%, compared with 59.3 mmHg and 37\% on the fixed setting; by then only 30\% of sleep breaths were patient-triggered, so the backup rate had become an essential setting.
+\end{itemize}
+
+\textbf{Beyond 30 months.} The unsupported patient cannot survive past month 30: in a 1.5-hour run at month 36, awake PaCO₂ exceeded 100 mmHg. The limb-onset example was therefore run for 8 hours with sleep on two strategies from month 29 to month 120, fixed S/T with pressure support 7 and backup rate 12, and VAPS with target 450 mL, pressure support 4–15 and backup rate 12 (sleep means):
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.667\hsize}L>{\hsize=0.697\hsize}L>{\hsize=1.057\hsize}L>{\hsize=0.812\hsize}L>{\hsize=1.161\hsize}L>{\hsize=1.187\hsize}L>{\hsize=1.031\hsize}L>{\hsize=1.388\hsize}L@{}}
+\toprule
+\textbf{Month} & \textbf{Model FVC, \%} & \textbf{Fixed S/T: VT, mL} & \textbf{Fixed S/T: RR} & \textbf{Fixed S/T: PaCO₂} & \textbf{VAPS: pressure support} & \textbf{VAPS: PaCO₂} & \textbf{VAPS: patient-triggered breaths}\\
+\midrule\endhead
+29 & 22 & 462 & 12 & 49.2 & 6.7 & 51.4 & 38\%\\
+36 & 12 & 415 & 14 & 51.8 & 7.5 & 51.6 & 36\%\\
+48 & 6 & 349 & 20 & 53.0 & 8.1 & 51.5 & 26\%\\
+72 & 6 & 339 & 20 & 53.0 & 8.5 & 51.6 & 16\%\\
+120 & 5 & 311 & 24 & 54.0 & 8.8 & 51.2 & 7\%\\
+\bottomrule
+\end{xltabular}}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{On a fixed pressure, the stiffening chest wall and lungs shrink each breath.} Tidal volume fell by a third between months 29 and 120. The patient compensated by doubling the breathing rate, so PaCO₂ rose by only 5 mmHg, but breaths of about 310 mL at 24 per minute waste more ventilation on dead space.
+\item \textbf{VAPS absorbs the stiffening.} It held tidal volume at 450 mL by raising pressure support from 6.7 to 8.8 cmH₂O, and PaCO₂ stayed at 51–52 mmHg. By month 120 only 7\% of sleep breaths were patient-triggered, so the backup rate set the pattern. Raising the maximum to 25 cmH₂O changed nothing, because pressure support never exceeded 9.
+\item \textbf{Limits.} The compliance values after month 60 are assumed, and the model does not include the chest infections reported in 30\% of patients per year in later-stage ALS [79], which would add shunt and secretions to the stiffening.
+\end{itemize}
+
+\textbf{Teaching point.} The setting that is right at one visit is chosen for the patient as they are that day. When the next visit is three to six months away, a fixed pressure must either be generous now, risking over-ventilation and loss of triggering, or will be insufficient later. Volume assurance with a low minimum pressure and a sensible target adapts across that interval. The simulator cannot say how fast an individual will progress, so the downloads (tidal volume, triggered breaths, and pressure delivered) remain the check between visits (Section~\ref{sec:ALS:5.3}).
+
+\textbf{Successive visits in Case 1 against the population trajectory.} Case 1's FVC values of 79\%, 57\%, 38\% and 36\% correspond to months 8, 16, 23 and 24 on the average trajectory. At the first three visits her strength (MIP 28, 25 and 19 cmH₂O) was lower than the trajectory's at the same FVC; by the fourth visit (MIP 15 cmH₂O) it matched. The report does not give the intervals between visits, so her rate cannot be compared with the norm, and she is modeled with her measured values (Section~\ref{sec:ALS:4.2}). Her course is still consistent with the norm in its shape: strength falling first, lung compliance falling and then stabilizing, and PaCO₂ near 53–55 mmHg once FVC was below 40\%.
+
+\setcounter{subsection}{8}\subsection{Weighing follow-up against volume assurance: when VAPS is the better choice}\label{sec:ALS:5.9}
+
+Section~\ref{sec:ALS:5.8} showed that a fixed setting falls behind as the patient weakens. The practical question is how long a fixed setting stays right, and whether the next visit will come before it stops being right. NICE recommends respiratory function tests every 2–3 months in motor neuron disease, more or less often depending on symptoms, the rate of progression and the person's circumstances [81]. Monitoring after NIV has started is often less frequent, and some patients cannot travel to clinic.
+
+\textbf{Simulations.} The limb-onset simulated example was run for 8 hours with sleep at months 11, 14, 17, 20, 23, 26 and 29 of the average trajectory (model FVC 70\% falling to 22\% predicted), on fixed S/T pressure support of 4, 5, 6, 7 and 8 cmH₂O (EPAP 5, backup rate 10, oronasal mask) and on VAPS (target 450 mL, pressure support 4–15, backup rate 12). A setting was counted as \emph{adequate} when mean sleep PaCO₂ was 50 mmHg or less, under 5\% of sleep was below 90\% saturation, awake PaCO₂ was at least 38 mmHg, and at least half of awake breaths were patient-triggered. The first two conditions test for under-ventilation; the last two test for over-ventilation and loss of triggering (Section~\ref{sec:ALS:5.3}).
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__als_followup_vaps.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.39. VentiVerse simulations of the limb-onset ALS example along the average disease-duration trajectory. (A) Each cell is one 8-hour run; numbers are mean sleep PaCO₂ (mmHg) and colors give the adequacy class defined in the text. (B) For each month at which a fixed setting could be chosen, the lowest adequate pressure support and how long it stayed adequate on the simulation grid (3-month steps, so values are lower bounds; hatched bars failed by the next step). Trajectory months were converted to calendar months by the ratio of FVC decline rates: the trial mean of 2.7 percentage points of predicted per month [80] and the slowest REVEALS subgroup, men with spinal onset, 0.42 points per month [78]. Shaded band: the NICE review interval of 2–3 months [81]. All values are model output on population-average trajectories, not patient forecasts.\par}\end{figure}
+
+\textbf{What the simulator shows.}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Fixed pressure has a window, and the window shrinks.} Chosen at month 11 (model FVC 70\%), the lowest adequate setting, pressure support 4, stayed adequate through month 20, a fall in FVC of about 24 percentage points. Chosen at month 17, the same setting lasted only to month 20. Settings chosen at months 20 and 23 (pressure support 4 and 5) failed by the next 3-month step. Late in the disease, the window of the lowest adequate fixed setting is shorter than the NICE review interval for an average progressor.
+\item \textbf{Setting a fixed pressure higher buys time at a cost.} Pressure support 6 was adequate from month 11 to month 23, with 70–78\% of awake breaths patient-triggered. With pressure support 7 only 38–44\% of awake breaths were patient-triggered, below the criterion, and pressure support 8 captured the patient while awake at every month (0–10\% of breaths triggered), the over-ventilation pattern of Case 6 [71].
+\item \textbf{VAPS keeps the long window without the early cost.} VAPS was adequate from month 11 to month 26, longer than pressure support 6, while delivering only 4.4–6.0 cmH₂O during sleep and keeping 74–86\% of sleep breaths patient-triggered. At month 29 sleep PaCO₂ was 51.3 mmHg, just above the criterion, with pressure support 6.7 cmH₂O and 30\% of breaths triggered: by then the 450 mL target itself needed review.
+\item \textbf{The progression rate decides how much a visit interval matters.} The same trajectory window lasts about 6.4 times longer in calendar time for the slowest REVEALS subgroup than for the trial mean. A setting window of 6 trajectory months is 6 calendar months for an average progressor but more than 3 years for a slow one.
+\end{itemize}
+
+\textbf{A rule for choosing.} Multiply the patient's measured rate of FVC decline by the expected interval to the next review. This is the FVC the patient is expected to lose before the settings are next checked. In these simulations, the lowest adequate fixed setting tolerated a loss of about 24 percentage points early in the disease (FVC above 50\%) and less than 8 points late (FVC below 50\%).
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.430\hsize}L>{\hsize=1.249\hsize}L>{\hsize=1.321\hsize}L@{}}
+\toprule
+\textbf{Disease phase (FVC)} & \textbf{Expected FVC loss before next review} & \textbf{Suggested approach (simulation-based, not a guideline)}\\
+\midrule\endhead
+Above 50\% & Less than about 15 points (for example, a slow progressor, or 2.7 points/month with 3-month visits) & Fixed pressure at the lowest adequate setting is enough; recheck at each visit\\
+Above 50\% & More than about 15 points (for example, 2.7 points/month with visits 6 or more months apart) & VAPS with a low minimum pressure, or more frequent review\\
+Below 50\% & More than a few points (any average progressor) & VAPS with a low minimum pressure and a reviewed target; device downloads between visits\\
+Below 50\% & Only a few points (slow progressor with regular visits) & Fixed pressure remains reasonable; review the backup rate as triggering falls\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{Limits of this rule.} The thresholds come from one simulated patient on population-average trajectories of strength and compliance, with an adequacy criterion chosen for teaching. Individual rates of decline differ several-fold (Section~\ref{sec:ALS:2.1}), and the patient's own measured rate should replace the averages as soon as two or more measurements are available. VAPS lengthens the safe interval but does not replace review: its target, minimum pressure and backup rate still need adjusting as triggering falls, and the simulator does not model the bulbar and upper-airway problems that often limit NIV in ALS. Device downloads of tidal volume, delivered pressure and triggered breaths are the check between visits.
+
+\setcounter{section}{5}\section{General Discussion}\label{sec:ALS:6}
+
+\setcounter{subsection}{0}\subsection{What the model predicts well}\label{sec:ALS:6.1}
+
+Figure~\thechapter.40 summarizes all quantitative comparisons between the simulator and the published values. Table~\thechapter.6.1 gives the corresponding agreement statistics.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__cmp_all_scatter.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.40. Simulated vs published values across all cases. Solid line: identity; dotted lines: ±10\%. Each point is one documented condition (Section~\ref{sec:ALS:4}).\par}\end{figure}
+
+Figure~\thechapter.41 plots PaCO₂ against the line of identity and gives every other quantitative comparison as VentiVerse ÷ published.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__als_identity3.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.41. Published versus VentiVerse values. Left: PaCO₂ on a 45° identity chart (mmHg; error bars, published SD where reported). Right: VentiVerse ÷ published for the other quantitative comparisons; changes are compared as the ratio of the changes, and points beyond the axis are labeled with their ratio. Dashed lines, identity; dotted lines, ±10\%. Filled, independent check; open, calibration target or input.\par}\end{figure}
+
+\textbf{Table~\thechapter.6.1. Agreement between simulated and published values.}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.008\hsize}L>{\hsize=0.614\hsize}L>{\hsize=1.171\hsize}L>{\hsize=0.946\hsize}L>{\hsize=1.151\hsize}L>{\hsize=1.110\hsize}L@{}}
+\toprule
+\textbf{Variable} & \textbf{n} & \textbf{Mean bias (sim − pub)} & \textbf{SD of difference} & \textbf{Median absolute difference} & \textbf{Within ±10\% of published}\\
+\midrule\endhead
+PaCO₂ & 13 & −4.2 & 17.1 & 5.8 & 38\%\\
+SaO₂/SpO₂ & 7 & −2.3 & 2.7 & 1.7 & 100\%\\
+RR & 9 & −0.8 & 3.6 & 1.8 & 56\%\\
+VT & 5 & +10.0 & 9.2 & 10.9 & 100\%\\
+VE & 7 & +0.1 & 0.7 & 0.5 & 57\%\\
+Triggered \% & 7 & +12.8 & 45.4 & 23.8 & 14\%\\
+\bottomrule
+\end{xltabular}}
+
+Without the conditions dominated by suspected leak and device capture (Case 1 AVAPS 337; Case 2 later settings; Case 6 month 7), agreement is closer for PaCO₂, rate, and triggering. These outliers are the comparisons discussed under each case.
+
+Across the cases with sufficient data, VentiVerse reproduced, without case-specific tuning of its physiology:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item the restrictive defect of ALS, with FVC disproportionately reduced relative to MIP, by combining weakness with reduced lung distensibility (De Troyer, Estenne, Case 1);
+\item the progressive rapid shallow breathing pattern as strength declines (Case 1);
+\item nocturnal hypoventilation exceeding daytime values (Cases 1, 4, 7);
+\item compensated chronic hypercapnia at near-normal pH through the isohydric CO₂ setpoint (Cases 2, 3);
+\item delivered tidal volume, rate, and triggering on modest NIV settings when leak was absent or the delivered volume was used (Cases 1, 2, 4, 6).
+\end{itemize}
+
+\setcounter{subsection}{1}\subsection{Why predictions differ from published values}\label{sec:ALS:6.2}
+
+The main sources of disagreement were information that case reports do not contain:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Mechanics and strength.} Lung and chest-wall compliance, airway resistance, MEP, and often MIP or height were not reported and had to be assumed. Case 3 shows that the same VC can correspond to very different states depending on how weakness and stiffness are partitioned.
+\item \textbf{Metabolism.} Hypermetabolism in ALS ranges widely [47–49]; the +20\% default is a population mean.
+\item \textbf{Neural drive and patient–ventilator interaction.} Changes in central drive, sleep state, ineffective efforts, and entrainment (Case 6) are not described in sufficient detail to reproduce.
+\item \textbf{Lung and NIV conditions.} Pneumonia, collapse, and aspiration (Case 2), and obstructive air trapping (Cases 3 and 7), alter gas exchange and lung volumes.
+\end{itemize}
+
+Other factors are not yet considered in the simulation:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Unintentional mask leak.} This is the most important. Ventilator downloads report leak-compensated estimates of tidal volume, and the over-ventilation predicted on higher pressures and backup rates (Cases 1 and 2) is consistent with leak reducing the pressure and volume that reach the lungs.
+\item \textbf{Glottic closure and upper-airway behavior} in bulbar patients.
+\item \textbf{Diaphragm-specific weakness} with positional effects (Case 4).
+\item \textbf{Comorbidities:} COPD, emphysema, cervical spondylosis, cachexia.
+\item \textbf{Acute events} such as sedation, aspiration, or infection.
+\end{itemize}
+
+\setcounter{subsection}{2}\subsection{Calibration of daytime PaCO₂ and an optional metabolic feed-forward}\label{sec:ALS:6.3}
+
+Hypercapnia in neuromuscular disease is usually associated with strength below about 30\% of normal [74], so the limb-onset preset (MIP 50\% predicted) should be close to normocapnic while awake. Controlled 20-minute awake runs with a fixed random seed show which settings set its awake PaCO₂ relative to a normal adult (42.6 mmHg):
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Bicarbonate (about 3 mmHg):} the presets start at HCO₃⁻ 24 mmol/L, as the application loads them. Setting the starting bicarbonate from chronic compensation of the patient's own PaCO₂ is self-reinforcing, because a higher PaCO₂ gives a higher HCO₃⁻, which raises the isohydric setpoint; it would raise the limb preset from 46.8 to 49.8 mmHg.
+\item \textbf{CO₂ drive gain (about 1.3 mmHg):} the ALS phenotypes use the normal neural CO₂ drive gain of 0.5 cmH₂O/mmHg, because the model already blunts the CO₂ response as the effort ratio rises (§8.3). Halving the gain to 0.25 would add about 1.3 mmHg. All preset and Case 2–7 results in this chapter use 0.5.
+\item \textbf{Hypermetabolism (about +1 mmHg):} in a proportional chemoreflex, higher CO₂ production raises PaCO₂ slightly.
+\end{itemize}
+
+Strength and lung distensibility contribute little at MIP 50\%. With HCO₃⁻ 24 and drive gain 0.5, the limb preset is 44.9 mmHg awake and Case 4 is 48.9 mmHg (published 45).
+
+In humans, ventilation rises with metabolic rate while PaCO₂ stays nearly constant; this is established in exercise, though less so at rest. VentiVerse therefore includes an optional \textbf{metabolic feed-forward}, off by default: chemoreflex drive amplitude and basal neural rate are each scaled by the square root of current VO₂ relative to resting VO₂ without hypermetabolism, so that their product, minute ventilation, scales with metabolic rate. With the option off, simulations are bit-identical to the version without it.
+
+\textbf{Table~\thechapter.6.2. Effect of the optional metabolic feed-forward (8-hour runs, mean PaCO₂ in mmHg).}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=2.342\hsize}L>{\hsize=0.665\hsize}L>{\hsize=0.654\hsize}L>{\hsize=0.675\hsize}L>{\hsize=0.665\hsize}L@{}}
+\toprule
+\textbf{Condition} & \textbf{PaCO₂ awake, off} & \textbf{PaCO₂ awake, on} & \textbf{PaCO₂ asleep, off} & \textbf{PaCO₂ asleep, on}\\
+\midrule\endhead
+Bulbar preset, unsupported & 43.9 & 43.2 & 49.1 & 49.7\\
+Limb preset, unsupported & 44.9 & 44.4 & 51.2 & 53.6\\
+Limb preset, S/T 12/5 & 37.5 & 37.5 & 42.0 & 42.4\\
+Case 1 V1, unsupported (legacy gain 0.25) & 48.2 & 47.8 & 53.8 & 54.6\\
+Case 1 V4, unsupported (legacy gain 0.25) & 50.8 & 48.0 & 65.6 & 57.5\\
+Case 1 V4, AVAPS 266 (legacy gain 0.25) & 47.4 & 46.3 & 51.5 & 51.0\\
+Case 3 (MIP 30\%) & 50.9 & 50.3 & 55.8 & 56.6\\
+Case 4, unsupported & 48.9 & 48.6 & 55.5 & 56.6\\
+Case 4, S/T 8/4 & 48.1 & 46.7 & 52.9 & 53.0\\
+\bottomrule
+\end{xltabular}}
+
+The feed-forward lowered awake PaCO₂ only modestly, because the chemoreflex offsets most of the added drive. Metabolism is therefore not the main cause of the daytime offset; the larger contributions were the inherited halving of the CO₂ drive gain, now corrected, and the assumed bicarbonate.
+
+\setcounter{subsection}{3}\subsection{Notes for advanced users: CO₂ drive gain in ALS}\label{sec:ALS:6.4}
+
+The ALS presets are starting points. Every parameter, including the CO₂ drive gain, can be changed in the application. The presets assume preserved neural chemosensitivity, which is the typical finding in neuromuscular weakness. Some patients with ALS may have truly reduced central chemosensitivity [44]:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Brainstem involvement.} Degeneration can extend to medullary respiratory neurons.
+\item \textbf{Long-standing nocturnal hypoventilation and bicarbonate retention.} These can lower CO₂ sensitivity over time.
+\item \textbf{Sedating medication.} Opioids or benzodiazepines used for dyspnea or sialorrhea reduce the response.
+\end{itemize}
+
+For such patients an advanced user can lower the "CO₂ drive gain" setting, for example to 0.25 cmH₂O/mmHg. This simulates a central component in addition to the mechanical limitation; the effect is a higher daytime PaCO₂ for the same strength and a greater rise in PaCO₂ during sleep. Clues to central blunting include:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item a low P0.1 response to CO₂ when measured;
+\item hypercapnia that is disproportionate to MIP/SNIP and FVC;
+\item persistent hypercapnia despite adequate NIV-delivered volumes.
+\end{itemize}
+
+The same approach applies to the optional metabolic feed-forward (Section~\ref{sec:ALS:6.3}), which advanced users may enable to study the effect of hypermetabolism on ventilatory demand.
+
+\setcounter{subsection}{4}\subsection{Limitations}\label{sec:ALS:6.5}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Unintentional leak is not modeled; delivered tidal volumes were used as targets.
+\item Obstructive air trapping is not modeled.
+\item Diaphragm and accessory muscles are not separated.
+\item Glottic closure and aspiration are not represented.
+\item Predicted values use adult reference equations derived mainly from white populations.
+\item Many patient characteristics had to be assumed and are stated for each case.
+\item Arousal from sleep is a simple threshold rule (PaCO₂ a set margin above the sleep setpoint, low SaO₂, or a 20-s pause); arousal does not restore strength, so very weak simulated patients can still deteriorate during unsupported sleep (Case 7).
+\item The validation uses individual case reports, not cohorts with full physiological measurements.
+\end{itemize}
+
+\setcounter{section}{6}\section{Conclusions}\label{sec:ALS:7}
+
+VentiVerse links the measurements clinicians make in ALS (FVC, MIP, MEP, blood gases, demographics) to a mechanistic simulation of breathing across wake and sleep and on NIV. Its main elements are:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item muscle capacity from MIP and MEP;
+\item lung distensibility from FVC;
+\item metabolism from body size and hypermetabolism;
+\item a pH-based CO₂ setpoint from bicarbonate.
+\end{itemize}
+
+Without patient-specific tuning of its physiology, it reproduced the qualitative course of ALS respiratory failure and several published quantitative observations.
+
+The comparisons also define where the simulator should be used with care and what to add next:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item unintentional leak and device-estimated volumes;
+\item obstructive air trapping;
+\item separate diaphragm and accessory muscles for positional effects;
+\item graded arousal responses;
+\item patient-specific estimation of central chemosensitivity (CO₂ drive gain) when P0.1 data are available.
+\end{itemize}
+
+Case reports seldom document lung mechanics, measured energy expenditure, or leak. Prospective data sets that record these variables alongside ventilator downloads would allow a stronger quantitative validation. Given evidence that early NIV prolongs survival in ALS [2, 3], a simulator that shows nocturnal hypoventilation and the response to ventilator settings before daytime failure appears can support teaching, titration planning, and device engineering.
+
+\clearpage\section*{References}
+
+{\footnotesize\raggedright
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item Hardiman O, Al-Chalabi A, Chio A, et al. Amyotrophic lateral sclerosis. Nat Rev Dis Primers 2017;3:17071. PMID 28980624.
+\item Khamankar N, Coan G, Weaver B, Mitchell CS. Associative increases in amyotrophic lateral sclerosis survival duration with non-invasive ventilation initiation and usage protocols. Front Neurol 2018;9:578 (PMC6052254). Emory cohort.
+\item Bourke SC, Tomlinson M, Williams TL, Bullock RE, Shaw PJ, Gibson GJ. Effects of non-invasive ventilation on survival and quality of life in patients with amyotrophic lateral sclerosis: a randomised controlled trial. Lancet Neurol 2006;5:140-7.
+\item Radunovic A, Annane D, Rafiq MK, Brassington R, Mustfa N. Mechanical ventilation for amyotrophic lateral sclerosis/motor neuron disease. Cochrane Database Syst Rev 2017;10:CD004427. PMID 28982219.
+\item Miller RG, Jackson CE, Kasarskis EJ, et al. Practice parameter update: the care of the patient with amyotrophic lateral sclerosis: drug, nutritional, and respiratory therapies (an evidence-based review). Neurology 2009;73:1218-26. PMID 19822872.
+\item Brown RH, Al-Chalabi A. Amyotrophic lateral sclerosis. N Engl J Med 2017;377:162-72. PMID 28700839.
+\item Neumann M, Sampathu DM, Kwong LK, et al. Ubiquitinated TDP-43 in frontotemporal lobar degeneration and amyotrophic lateral sclerosis. Science 2006;314:130-3. PMID 17023659.
+\item Renton AE, Majounie E, Waite A, et al. A hexanucleotide repeat expansion in C9ORF72 is the cause of chromosome 9p21-linked ALS-FTD. Neuron 2011;72:257-68. PMID 21944779.
+\item Rosen DR, Siddique T, Patterson D, et al. Mutations in Cu/Zn superoxide dismutase gene are associated with familial amyotrophic lateral sclerosis. Nature 1993;362:59-62. PMID 8446170.
+\item Similowski T, Attali V, Bensimon G, et al. Diaphragmatic dysfunction and dyspnoea in amyotrophic lateral sclerosis. Eur Respir J 2000;15:332-7. PMID 10706501.
+\item Arnulf I, et al. Sleep disorders and diaphragmatic function in patients with ALS. AJRCCM 2000;161:849-56.
+\item Lyall RA, Donaldson N, Polkey MI, Leigh PN, Moxham J. Respiratory muscle strength and ventilatory failure in amyotrophic lateral sclerosis. Brain 2001;124:2000-13. PMID 11571218.
+\item Polkey MI, Lyall RA, Yang K, Johnson E, Leigh PN, Moxham J. Respiratory muscle strength as a predictive biomarker for survival in amyotrophic lateral sclerosis. Am J Respir Crit Care Med 2017;195:86-95. PMID 27494149.
+\item Gonzalez-Bermejo J, Morélot-Panzini C, Tanguy ML, et al. Early diaphragm pacing in patients with amyotrophic lateral sclerosis (RespiStimALS): a randomised controlled triple-blind trial. Lancet Neurol 2016;15:1217-27. PMID 27751553.
+\item Comparative performance of respiratory tests for early respiratory insufficiency in ALS. Neurology 2022 (doi 10.1212/WNL.0000000000200758). (bulbar earlier MIP/FVC abnormality)
+\item Shoesmith CL, Findlater K, Rowe A, Strong MJ. Prognosis of amyotrophic lateral sclerosis with respiratory onset. J Neurol Neurosurg Psychiatry 2007;78:629-31. PMID 17088331.
+\item Brazil ALS cohort 2017, Arq Neuropsiquiatr (PImax/PEmax/SNIP vs FVC).
+\item Korean ALS SNIP study 2007 (SNIP, MIP \%pred vs FVC).
+\item Measuring vital capacity in ALS: effects of interfaces and reproducibility. Respir Med 2020 (doi 10.1016/j.rmed.2020.106277). (SNIP similar bulbar vs spinal; VC falls abruptly below SNIP 40\%)
+\item Boentert M, et al. Prevalence of sleep apnoea and capnographic detection of nocturnal hypoventilation in ALS. JNNP 2018;89:418-24.
+\item Evans JA, Whitelaw WA. The assessment of maximal respiratory mouth pressures in adults. Respir Care 2009;54:1348-59. (MIP/MEP predicted equations)
+\item Estenne M, et al. Lung volume restriction in patients with chronic respiratory muscle weakness: role of microatelectasis. Thorax 1993;48:698-701.
+\item Gibson GJ, Pride NB, Newsom Davis J, Loh LC. Pulmonary mechanics in patients with respiratory muscle weakness. Am Rev Respir Dis 1977;115:389-95 (PubMed 842952).
+\item Comparison of ventilator-integrated ETCO2 and TcCO2 in home-ventilated neuromuscular patients. Respir Med 2016 (S0954611116301093).
+\item Vitacca M, et al. Breathing pattern and respiratory mechanics in ALS. Eur Respir J 1997;10:1614-21. (fR, fR/VT rise with normal ABG)
+\item Respiratory rate and thoracic movement in ALS, 2012 (PMC3544688). (RR 21 vs 16)
+\item Misuri G, et al. Mechanism of CO2 retention in patients with neuromuscular disease. Chest 2000;117:447-53.
+\item Sleep disordered breathing in motor neurone disease (review), PMC5803040.
+\item Norman RG, Goldring RM, Clain JM, Oppenheimer BW, Charney AN, Rapoport DM. Transition from acute to chronic hypercapnia in patients with periodic breathing: predictions from a computer model. J Appl Physiol 2006;100:1733-41 (PubMed 16384839).
+\item Berger KI, Ayappa I, Sorkin IB, Norman RG, Rapoport DM, Goldring RM. CO2 homeostasis during periodic breathing in obstructive sleep apnea. J Appl Physiol 2000;88:257-64 (PubMed 10642388).
+\item Khan A, Frazer-Green L, Amin R, et al. Respiratory management of patients with neuromuscular weakness: an American College of Chest Physicians clinical practice guideline and expert panel report. Chest 2023;164:394-413.
+\item Ward S, Chatwin M, Heather S, Simonds AK. Randomised controlled trial of non-invasive ventilation (NIV) for nocturnal hypoventilation in neuromuscular and chest wall disease patients with daytime normocapnia. Thorax 2005;60:1019-24. PMID 16299118.
+\item Jackson CE, et al. Respiratory muscle weakness in ALS: MIP precedes FVC (WALS). PubMed 17453639.
+\item Bach JR. Amyotrophic lateral sclerosis: prolongation of life by noninvasive respiratory aids. Chest 2002;122:92-8.
+\item Nicolini A, Parrinello L, Grecchi B, et al. Diurnal mouthpiece ventilation and nocturnal non-invasive ventilation versus tracheostomy invasive ventilation in patients with ALS. Panminerva Med 2020;62:19-25.
+\item Chatwin M, Gonçalves M, Gonzalez-Bermejo J, Toussaint M; ENMC Respiratory Therapy Consortium. 252nd ENMC international workshop: developing best practice guidelines for management of mouthpiece ventilation in neuromuscular disorders. Neuromuscul Disord 2020;30:772-81.
+\item Caruso P, et al. Diagnostic methods to assess inspiratory and expiratory muscle strength. J Bras Pneumol 2015 (PMC4428848). (MIP at RV \textasciitilde{}30\% > FRC)
+\item Agostoni E, Fenn WO. Velocity of muscle shortening as a limiting factor in respiratory air flow. J Appl Physiol 1960;15:349-53.
+\item Younes M, Riddle W. A model for the relation between respiratory neural and mechanical outputs. J Appl Physiol 1981;51:963-78. (Hill force-velocity)
+\item Rahn H, Otis AB, Chadwick LE, Fenn WO. The pressure-volume diagram of the thorax and lung. Am J Physiol 1946;146:161-78. PMID 20982947.
+\item De Troyer A, Borenstein S, Cordier R. Analysis of lung volume restriction in patients with respiratory muscle weakness. Thorax 1980;35:603-10.
+\item Hankinson JL, Odencrantz JR, Fedan KB. Spirometric reference values from NHANES III. AJRCCM 1999;159:179-87. (predicted FVC)
+\item Holle RH, et al. Effect of respiratory muscle weakness on P0.1 induced by partial curarization. J Appl Physiol 1984 (PubMed 6438029). (HCVR 39\% at 23\% strength)
+\item Central respiratory drive in neuromuscular disease. Respir Care 2013 (doi 10.4187/respcare.01873). (HCVR 0.21 vs 0.44)
+\item Bellemare F, Grassino A. Effect of pressure and timing of contraction on human diaphragm fatigue. J Appl Physiol 1982;53:1190-5. (TTdi 0.15)
+\item Laghi F, et al. Respiratory muscle fatigue recovery. J Appl Physiol 1995;79:539-46.
+\item Bouteloup C, et al. Hypermetabolism in ALS patients: an early and persistent phenomenon. J Neurol 2009 (PubMed 19306035). (+19.7\%, 47.5\%)
+\item Steyn FJ, et al. Hypermetabolism in ALS is associated with greater functional decline and shorter survival. JNNP 2018;89:1016-23.
+\item Jésus P, et al. Hypermetabolism in ALS vs healthy controls. Clin Nutr 2018. (HM >+10\%)
+\item Harris JA, Benedict FG. A biometric study of human basal metabolism. PNAS 1918;4:370-3.
+\item White DP, et al. Metabolic rate and breathing during sleep. J Appl Physiol 1985;59:384-91 (PubMed 3928586). (VO2 -8.5\%, VCO2 -12.3\%, stage independent)
+\item Weir JB. New methods for calculating metabolic rate. J Physiol 1949;109:1-9.
+\item Nakayama H, Smith CA, Rodman JR, Skatrud JB, Dempsey JA. Effect of ventilatory drive on carbon dioxide sensitivity below eupnea during sleep. AJRCCM 2002;165:1251-60 (PubMed 11991874).
+\item Martinu T, Menzies D, Dial S. Re-evaluation of acid-base prediction rules in patients with chronic respiratory acidosis. Can Respir J 2003;10:311-5. PMID 14530822.
+\item Sharma S, Kavuru M. Sleep and metabolism: an overview. Int J Endocrinol 2010 (PMC2929498).
+\item Jung CM, et al. Energy expenditure during sleep, sleep deprivation and recovery. J Physiol 2011 (PMC3039272).
+\item Douglas NJ, White DP, Pickett CK, Weil JV, Zwillich CW. Respiration during sleep in normal man. Thorax 1982;37:840-4. PMID 7164002.
+\item Ohayon MM, Carskadon MA, Guilleminault C, Vitiello MV. Meta-analysis of quantitative sleep parameters from childhood to old age in healthy individuals: developing normative sleep values across the human lifespan. Sleep 2004;27:1255-73. PMID 15586779.
+\item Berthon-Jones M, Sullivan CE. Ventilatory and arousal responses to hypoxia in sleeping humans. Am Rev Respir Dis 1982;125:632-9. PMID 6807150.
+\item Fodil R, et al. Comparison of patient-ventilator interfaces based on computerized effective dead space. Intensive Care Med 2011;37:257-62.
+\item Saatci E, et al. Dynamic dead space in face masks used with noninvasive ventilators. Eur Respir J 2004;23:129-35.
+\item Ferguson GT, Gilmartin M. CO2 rebreathing during BiPAP ventilatory assistance. AJRCCM 1995;151:1126-35.
+\item Lofaso F, et al. Evaluation of CO2 rebreathing during PSV with BiPAP devices. Chest 1995;108:772-8.
+\item Szkulmowski Z, et al. Bilevel PAP ventilation: factors influencing CO2 rebreathing. Intensive Care Med 2010;36:688-91.
+\item Effects of different exhalation valves on CO2 rebreathing during NIV. 2025 (PMC12325359).
+\item Diaz-Abad M, Brown JE. Use of volume-targeted NIV bilevel in ALS. J Bras Pneumol 2014;40:443-7 (PMC4201176). Case 1.
+\item Diaz-Abad M, Chauhan C, Epps D, Russell JW, Kwan J. Use of non-invasive ventilation to facilitate extubation in a patient with ALS with hypercapnic respiratory failure. Neurol Int 2019;11:8102 (PMC6589641). Case 2.
+\item Tateno F, Sakakibara R, Kawashima K, Kishi M, Tsuyusaki Y, Aiba Y. Amyotrophic lateral sclerosis presenting respiratory failure as the sole initial manifestation. Case Rep Neurol 2014;6:213-6 (PMC4164067). Case 3.
+\item Sanna C, Sanna M, Borghero G, et al. Noninvasive ventilation in patients with ALS: is home sleep apnea testing a useful tool for initiating NIV? Multidiscip Respir Med 2026 (doi 10.5826/mrm.2026.1088; PMC13722451). Case 4.
+\item Crescimanno G, Romano M, Spataro R, La Bella V, Marrone O. Early and rapidly progressing respiratory failure in a patient with ALS: when FVC\% is misleading. Neurol Sci 2019;40:421-2 (PubMed 30284657). Case 5.
+\item García MM, Díaz JM, Antón A. Late respiratory alkalosis during home mechanical ventilation in amyotrophic lateral sclerosis. Respir Med Case Rep 2023;42:101828 (PMC10020091). Case 6.
+\item Kordi Y, Ismail M, Estabrook E. When hypercapnia misleads: a case of respiratory-onset motor neuron disease. Cureus 2026 (doi 10.7759/cureus.117375; PMC13634495). Case 7.
+\item Schettino GP, et al. Position of exhalation port and mask design affect CO2 rebreathing during NIPPV. Crit Care Med 2003;31:2178-82.
+\item Braun NM, Arora NS, Rochester DF. Respiratory muscle and pulmonary function in polymyositis and other proximal myopathies. Thorax 1983;38:616-23. (hypercapnia <30\% strength, VC <55\%)
+\item Kemp B, Zwinderman AH, Tuk B, Kamphuisen HA, Oberyé JJ. Analysis of a sleep-dependent neuronal feedback loop: the slow-wave microcontinuity of the EEG. IEEE Trans Biomed Eng. 2000;47(9):1185-94. PMID 11008419.
+\item Goldberger AL, Amaral LA, Glass L, Hausdorff JM, Ivanov PC, Mark RG, et al. PhysioBank, PhysioToolkit, and PhysioNet: components of a new research resource for complex physiologic signals. Circulation. 2000;101(23):e215-20. PMID 10851218.
+\item Bianchi MT, Cash SS, Mietus J, Peng CK, Thomas R. Obstructive sleep apnea alters sleep stage transition dynamics. PLoS One. 2010;5(6):e11356. PMID 20596541.
+\item Rooney J, Murray D, Meldrum D, et al. REVEALS: a longitudinal cohort study of multifaceted respiratory assessment in ALS. Amyotroph Lateral Scler Frontotemporal Degener. 2024;25(7-8):661-671. PMID 38845371.
+\item Tattersall R, Murray D, Heverin M, et al. Respiratory measurements and airway clearance device prescription over one year in amyotrophic lateral sclerosis. Amyotroph Lateral Scler Frontotemporal Degener. 2020;21(1-2):70-77. PMID 31823661.
+\item Andrews JA, Meng L, Kulke SF, Rudnicki SA, Wolff AA, Bozik ME, Malik FI, Shefner JM. Association between decline in slow vital capacity and respiratory insufficiency, use of assisted ventilation, tracheostomy, or death in patients with amyotrophic lateral sclerosis. JAMA Neurol. 2018;75(1):58-64. doi:10.1001/jamaneurol.2017.3339.
+\item National Institute for Health and Care Excellence. Motor neurone disease: assessment and management. NICE guideline NG42. London: NICE; 2016 (updated 2019). Recommendations 1.5.2 and 1.15.10.
+\item Estenne M, Heilporn A, Delhez L, Yernault JC, De Troyer A. Chest wall stiffness in patients with chronic respiratory muscle weakness. Am Rev Respir Dis. 1983;128(6):1002-7 (PubMed 6228174).
+\item Lechtzin N, Shade D, Clawson L, Wiener CM. Supramaximal inflation improves lung compliance in subjects with amyotrophic lateral sclerosis. Chest. 2006;129(5):1322-9 (PubMed 16685025).
+\end{enumerate}
+\par}

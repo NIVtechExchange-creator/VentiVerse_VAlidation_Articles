@@ -1,0 +1,509 @@
+\chapter{Duchenne Muscular Dystrophy}\label{ch:DMD}
+
+\begin{keypoints}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Adults with DMD are small, weak and stiff: the preset (160 cm, 45 kg; MIP 20\% and MEP 10\% of predicted; lung and chest-wall compliance 70\% and 65\% of normal) breathes about 230 mL at 17–18 breaths/min awake.
+\item Nocturnal hypoventilation precedes daytime hypercapnia; in the model sleep raised PaCO₂ by about 5 mmHg, most in REM.
+\item With measured bicarbonate, daytime PaCO₂ came within 4–5 mmHg of published values (Fanfulla 49.0 vs 44.3 mmHg; Kim 47.0 vs 43 mmHg).
+\item Bilevel ventilation with a backup rate just below the patient's own rate abolished REM desaturation; pressure support without a backup rate produced apneas.
+\item Pressure support of 8–9 cmH₂O over-ventilated 39–45-kg patients: size the pressure to the patient.
+\item The age clock (18–30 years) moves MIP, MEP, compliance and the starting blood gases along a population-average path.
+\end{itemize}
+\end{keypoints}
+
+\setcounter{section}{0}\section{Introduction: DMD Pathology and How It Determines the Patient Settings in the Simulator}\label{sec:DMD:1}
+
+\setcounter{subsection}{0}\subsection{The disease}\label{sec:DMD:1.1}
+
+Duchenne muscular dystrophy is an X-linked disease, affecting mainly boys and men but not exclusively (some female carriers are affected), caused by the absence of dystrophin, a protein that anchors the muscle fiber's internal skeleton to its membrane. Without it, skeletal and cardiac muscle fibers are damaged by contraction and progressively replaced by fat and fibrous tissue. Walking is lost in childhood or adolescence, and the respiratory muscles weaken steadily afterward. Without ventilatory support, respiratory failure was the usual cause of death near the end of the second decade; with nocturnal and then continuous ventilation, survival into adulthood is now common [1, 2]. Most adults have scoliosis, and many are treated with glucocorticoids [3]. Cardiomyopathy is common and increasingly determines prognosis [4].
+
+\textbf{The gene and the protein.} The \emph{DMD} gene on the X chromosome (Xp21) is the largest human gene. Most patients have deletions or duplications that shift the reading frame, so no functional dystrophin is made [5]. Newborn screening found \emph{DMD} mutations in 6 of 37,649 boys, about 1 in 6,000 male births [6]. Becker muscular dystrophy, caused by in-frame mutations that leave a shortened, partly functional dystrophin, is milder; it is not modeled in this chapter.
+
+\textbf{Why the muscle fibers die.} Dystrophin links the actin cytoskeleton inside the fiber, through the dystroglycan complex, to the extracellular matrix outside it. It acts as a shock absorber for the membrane. Without it, the membrane tears during contraction, and the damage is proportional to the mechanical stress on the membrane rather than to the number of contractions [7]. Calcium enters through the tears, activates proteases, and kills the fiber. Inflammation follows. Satellite cells regenerate the fiber at first, but repeated cycles of injury exhaust that capacity, and the muscle is progressively replaced by fibrous tissue and fat. Muscle strength therefore declines continuously, and the muscles become stiffer as well as weaker.
+
+\begin{wrapfigure}{r}{.44\linewidth}\vspace{-10pt}\centering\includegraphics[width=\linewidth]{dz/fig__dmd_ai_mechanism.jpg}\par\smallskip{\footnotesize\itshape \par}\vspace{-8pt}\end{wrapfigure}
+
+\emph{Illustration 1. Disease mechanism in DMD: in a normal fiber, dystrophin links the cytoskeleton to the cell membrane; without dystrophin the membrane is fragile and injured by contraction, and damaged muscle is progressively replaced by fat and fibrous tissue.}
+
+\textbf{Why the respiratory muscles matter most.} The diaphragm contracts all day and night and never rests. In the dystrophin-deficient mdx mouse, whose limb muscles regenerate well, it is the diaphragm that reproduces the progressive degeneration and fibrosis of the human disease [8]. In boys with DMD, FVC rises with growth, peaks around 13–14 years, and then declines by several percent of predicted per year, together with sniff nasal pressure [9]. Once walking is lost, scoliosis progresses. Each 10° of thoracic scoliosis lowers FVC by about 4\% of predicted [10], because the curved spine deforms the rib cage and stiffens it. Expiratory muscle weakness reduces cough, so secretions are retained during respiratory infections.
+
+\begin{wrapfigure}{r}{.44\linewidth}\vspace{-10pt}\centering\includegraphics[width=\linewidth]{dz/fig__dmd_ai_respmuscles.jpg}\par\smallskip{\footnotesize\itshape \par}\vspace{-8pt}\end{wrapfigure}
+
+\emph{Illustration 2. Respiratory muscle involvement in adult DMD: progressive diaphragm weakness, the main determinant of ventilatory failure; intercostal weakness with reduced chest-wall expansion; increasing use of accessory muscles; and late involvement of bulbar and upper-airway muscles.}
+
+\textbf{How ventilation changed the disease.} Respiratory failure was once almost universal by the end of the second decade. In a Newcastle cohort, the chance of surviving to age 25 rose from 0\% in the 1960s to 12\% in the 1980s, and to 53\% for patients ventilated at night since 1990 [11]. Current care guidelines therefore monitor FVC, MIP, MEP, and cough peak flow, look for nocturnal hypoventilation, and start nocturnal NIV and then daytime ventilation as the disease progresses [12]. Glucocorticoids delay loss of strength but add weight and bone fragility [3]. As ventilation has prolonged survival, cardiomyopathy has become a larger cause of death [4].
+
+\setcounter{subsection}{1}\subsection{The adult DMD patient: body size, nutrition, and metabolism}\label{sec:DMD:1.2}
+
+Adults with DMD are short and light. In a French cohort of 90 adults (median age 27.5 years), median body mass index was 17 kg/m² and median body surface area 1.4 m²; 99\% used wheelchairs [4]. In 117 adults, median BMI was 15.6, 62\% were malnourished, and BMI and albumin were associated with MIP, MEP, and VC [13]. Resting energy expenditure in ventilated adults is lower than in controls, mainly because of lost muscle mass [14]. The adult preset therefore uses a man 160 cm tall weighing 45 kg (BMI about 17.6), with metabolism 15\% below predicted (hypermetabolism fraction \(h=-0.15\)). Users can raise the weight for a steroid-treated, heavier patient.
+
+\setcounter{subsection}{2}\subsection{Respiratory mechanics: weak muscles, a stiff chest wall, and less distensible lungs}\label{sec:DMD:1.3}
+
+\textbf{Strength.} Respiratory muscle strength declines as the disease progresses. In adults and older adolescents, MIP is about 30\% of normal and MEP about 30–48\% of normal, depending on age. Daytime PaCO₂ correlates best with MIP, and hypercapnia appears when MIP falls below about 30 cmH₂O [15]. In the patients studied by Kang et al. (vital capacity 1474 ± 632 mL), MIP was 34 ± 13 cmH₂O, MEP 27 ± 10 cmH₂O, and unassisted peak cough flow 212 ± 52 L/min [16].
+
+\textbf{Chest wall.} In 16 patients with chronic respiratory-muscle weakness, chest-wall compliance was 0.162 ± 0.012 L/cmH₂O against 0.248 ± 0.013 L/cmH₂O in controls, about 65\% of normal [17]. Scoliosis, present in about 62\% of adults [3], and contractures add to the stiffness.
+
+\textbf{Lungs.} Static lung compliance is also reduced. It averaged 69\% of predicted, low in 12 of 14 patients, and CT showed no substantial microatelectasis in most of them [18]. Earlier studies found that vital capacity fell more than weakness alone predicts (50\% of predicted against an expected 78\%), because the lungs became less distensible and the chest wall pulled outward less [19, 20].
+
+\textbf{Why the load matters more than either number alone.} In 20 patients with neuromuscular disease, including DMD, PaCO₂ correlated with breathing frequency, the frequency-to-tidal-volume ratio, and dynamic elastance. The strongest independent predictor was dynamic elastance relative to inspiratory muscle strength (\(r^2=0.62\)) [21]. In words: hypercapnia depends on how stiff the respiratory system is compared with how strong the muscles are.
+
+\textbf{Preset values.} The adult DMD preset uses lung compliance 70\% and chest-wall compliance 65\% of normal for its size, MIP 20\% and MEP 10\% of predicted, normal airway resistance, and a chronic bicarbonate of 32 mmol/L.
+
+\setcounter{subsection}{3}\subsection{Why patients with DMD need ventilatory support}\label{sec:DMD:1.4}
+
+\textbf{Sleep comes first.} In 14 young men with DMD (mean age 18.3 years, mean VC 1.24 L) who had normal daytime blood gases and no sleep symptoms, overnight polysomnography found hypopneas or apneas in every patient, on average 9.6 per hour and 23 s long. Nine patients desaturated, from a baseline SaO₂ of 95.4\% to a mean nadir of 74.2\% (range 58–90\%). In those patients, events occupied 37.7\% of REM sleep, against 15.1\% in the others. Hypopneas came with reduced chest-wall movement [23]. In ten patients aged about 18 with VC 750 mL and normal daytime PaCO₂ (44.3 mmHg), SaO₂ was below 90\% for 22.8\% of total sleep time, and nocturnal bilevel ventilation normalized it [24].
+
+\textbf{Then the day.} Nocturnal hypercapnia precedes daytime hypercapnia [1]. In 114 patients classified by transcutaneous CO₂, vital capacity ≤ 680 mL, MIP ≤ 22 cmH₂O, and a tidal-volume-to-VC ratio above 0.33 discriminated patients with daytime hypercapnia from those with nocturnal hypercapnia only [26]. Similarly, rate-to-vital-capacity and rate-to-tidal-volume ratios and a vital capacity of 770 mL or less marked the need for nocturnal ventilation, and 370 mL or less the need for continuous ventilation [22]. In the natural history of the disease, the abdominal (diaphragmatic) contribution to tidal volume falls first, then tidal volume and minute ventilation, and respiratory rate rises in the early twenties [27]. Nocturnal NIV is the first step; when daytime CO₂ rises despite it, daytime mouthpiece ventilation lowered transcutaneous CO₂ from about 61 to 43 mmHg and was associated with stable vital capacity for about five years [28].
+
+\textbf{Why this sequence?} During REM sleep the rib-cage and accessory muscles lose tone and breathing depends on the diaphragm. A weak diaphragm cannot hold tidal volume, so REM brings hypopneas and desaturation first. Repeated nocturnal hypercapnia is followed by renal bicarbonate retention, which raises the CO₂ level the controller defends during the day. §6.1 explains how the model represents each of these steps.
+
+\textbf{How fast the measurements fall.} Figure~\thechapter.1 combines published natural-history data on vital capacity and respiratory muscle strength with age [15, 45–47].
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__dmd_progression.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. Respiratory decline with age in DMD, from published cohorts. FVC (orange line): annual changes of −0.3 points at 7–10 years and −8.5 points at 10–20 years in 162 patients followed for 10 years by McDonald et al. [45]; the line is drawn from 100\% predicted at age 10, a drawing convention rather than a published value. The shaded band extends to the slower, near-linear decline of about 5 points per year reported by Mayer et al. in 60 patients [46]. Diamond: FVC 21 ± 13\% predicted at the start of nocturnal home ventilation, at 19.8 ± 4.8 years (mean ± SD, 80 patients, Benning et al. [47]). MIP (blue) and MEP (green): mean ± SD in percent of normal at 7–14 years and after 14 years, and the regression of MEP on age after 14 years, in 52 patients (Hahn et al. [15]). Expiratory strength falls before FVC, and hypercapnia appeared when MIP fell below 30 cmH₂O [15].\par}\end{figure}
+
+\textbf{Disease duration in the simulator.} The adult DMD phenotype has a \emph{months since onset} input. In DMD the clock starts at birth, so the input is the patient's age in months. Between 216 months (18 years) and 360 months (30 years) it moves MIP, MEP, lung and chest-wall compliance and the starting blood gases along a population-average path. The path is built from the cohorts in Figure~\thechapter.1: MIP near 30\% of normal in older adolescents [15], FVC falling with age within the McDonald–Mayer range [45, 46], and daytime hypercapnia once MIP falls below about 30 cmH₂O [15]. The model's FVC on this path is 41\% at 18 years, 34\% at 21 years, 23\% at 25 years and 13\% at 30 years. The 25-year preset used throughout this chapter is the anchor (300 months), so its results are unchanged. The path describes an average patient for teaching; an individual patient is entered with measured values, as in Section~\ref{sec:DMD:4}.
+
+\textbf{What the clock changes.} The input sets five settings and the starting blood gases; the app interpolates linearly between the points below, and the 25-year anchor is the validated preset.
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.875\hsize}L>{\hsize=0.571\hsize}L>{\hsize=0.947\hsize}L>{\hsize=1.087\hsize}L>{\hsize=1.628\hsize}L>{\hsize=0.624\hsize}L>{\hsize=0.598\hsize}L>{\hsize=1.670\hsize}L@{}}
+\toprule
+\textbf{Month (age)} & \textbf{Age (years)} & \textbf{Lung compliance (\% normal)} & \textbf{Chest-wall compliance (\% normal)} & \textbf{Available inspiratory pressure (fraction of normal)} & \textbf{MIP (\% pred.)} & \textbf{MEP (\% pred.)} & \textbf{Starting PaCO₂ / SaO₂ / HCO₃⁻}\\
+\midrule\endhead
+216 & 18 & 85 & 80 & 0.30 & 30 & 20 & 44 / 94 / 26\\
+\textbf{300 (anchor)} & \textbf{25} & \textbf{70} & \textbf{65} & \textbf{0.20} & \textbf{20} & \textbf{10} & \textbf{55 / 88 / 32}\\
+360 & 30 & 55 & 55 & 0.12 & 12 & 8 & 65 / 84 / 36\\
+\bottomrule
+\end{xltabular}}
+
+Available inspiratory pressure tracks MIP. The clock is defined only from 18 to 30 years; outside that range the end values are held. Not on the clock: body size, airway resistance, alveolar dead space, tonic drive, CO₂ gain, the effort-driven rate and CO₂-response functions, and metabolic rate.
+
+\setcounter{section}{1}\section{The Model at a Glance}\label{sec:DMD:2}
+
+The equations are the same for every disease and are derived in Parts II–IV of the book. The shared sub-models draw on published sources for predicted strength and lung volumes, breathing pattern, sleep architecture, oxygen delivery and blood-gas chemistry [33–35, 42–44]. This section lists what makes the adult DMD patient, and where each piece is explained. \textbf{MIP is the primary marker}: daytime PaCO₂ correlates best with MIP, and hypercapnia appears when it falls below about 30 cmH₂O [15].
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.584\hsize}L>{\hsize=0.980\hsize}L>{\hsize=0.989\hsize}L>{\hsize=0.446\hsize}L@{}}
+\toprule
+\textbf{Setting} & \textbf{Adult DMD preset} & \textbf{Evidence} & \textbf{Explained in}\\
+\midrule\endhead
+Patient & Man, 25 y, 160 cm, 45 kg & Adult cohorts & §21.1\\
+MIP; MEP (\% of predicted) & 20 (22 cmH₂O); 10 (15 cmH₂O) & MIP about 30\% of normal in older adolescents [15] & §7.2\\
+Chest-wall compliance (\% of normal) & 65 & 0.162 vs 0.248 L/cmH₂O [17] & §6.1\\
+Lung compliance (\% of normal) & 70 & 69\% of predicted [18] & §6.1\\
+Airway resistance; slow compartment & Normal; 10\% (time-constant ratio 1.3) & — & §6.1\\
+Alveolar dead space (mL/kg) & 0.15 & Normal lungs & §10.4\\
+Tonic drive \(P_0\) (cmH₂O); CO₂ gain (cmH₂O/mmHg) & 5; 0.5 & — & §8.3\\
+Effort-driven rate and CO₂ response & On & — & §8.6\\
+Metabolic rate & Harris–Benedict, 15\% below predicted & Wasted patient & §21.1\\
+HCO₃⁻ (mmol/L) → CO₂ setpoint (mmHg) & 32 → 53 & Chronic hypercapnia & §21.5\\
+\bottomrule
+\end{xltabular}}
+
+\begin{dzquote}
+\textbf{Essentials: strength and effort} (§7.2). Predicted MIP for the 25-year-old man is 109.8 cmH₂O; at 20\% he generates 22. Capacity at FRC is about 16.9 cmH₂O, and awake he requests 7.4 cmH₂O of peak muscle pressure, an effort ratio of 0.44, more than four times that of a healthy man.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: a small, stiff respiratory system} (§6.1). At 45 kg and 70\% and 65\% of normal, \(C_L\approx90\) and \(C_{cw}\approx84\) mL/cmH₂O, so \(C_{rs}\approx43\) mL/cmH₂O. With 5–6 cmH₂O of end-inspiratory muscle pressure, VT can only be about 230 mL. The model's vital capacity is 1.04 L, 23\% of predicted.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: rapid shallow breathing} (§8.6, §8.3). At effort ratio 0.44 the neural rate rises by about 3 breaths/min and the CO₂ response falls to about 86\% of normal. Awake he breathes 17.5/min with VT 233 mL; in REM 32/min with VT 163 mL.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: dead space, CO₂ load and the setpoint} (§10.4, §21.5). \(\dot V_{CO_2}\) is about 130 mL/min; dead space is 46\% of each breath, leaving alveolar ventilation 2.27 L/min and PaCO₂ 55.7 mmHg. HCO₃⁻ 32 mmol/L gives a setpoint of 53 mmHg.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: sleep and fatigue} (Chapter 11, §7.3). Unsupported, PaCO₂ rose from 55.7 mmHg awake to 59.0 in N2 and 67.1 in REM. The tension–time index is about 0.05 awake and 0.10 in REM, below the fatigue threshold of 0.15: the patient becomes hypercapnic rather than exhausted. Sleep staging is random, so every simulated night differs.
+\end{dzquote}
+
+\setcounter{subsection}{0}\subsection{Which mechanisms are modeled, and which are left as limitations}\label{sec:DMD:2.1}
+
+A mechanism was included only if it is measured, can be calibrated, is bounded, and matters for validation (§2.7).
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.085\hsize}L>{\hsize=0.974\hsize}L>{\hsize=0.446\hsize}L>{\hsize=1.495\hsize}L@{}}
+\toprule
+\textbf{Mechanism} & \textbf{Physiological effect} & \textbf{In the model?} & \textbf{Reason}\\
+\midrule\endhead
+Loss of inspiratory muscle capacity & Less pressure for the same drive & Yes & MIP is measured in every cohort [15, 16]\\
+Expiratory muscle weakness & Lower expiratory pressure & Yes & Set from MEP [15, 16]\\
+Length–tension and force–velocity of the muscles & Less pressure at high volume and flow & Yes & Bounded relations shared by all chapters\\
+Stiff chest wall (scoliosis, contractures, fibrosis) & Higher elastic load & Yes, as one lumped compliance & Measured chest-wall compliance [17]\\
+Less distensible lungs & Higher elastic load & Yes & Measured static lung compliance [18]\\
+Small body size and low metabolism & Lower CO₂ production and ventilatory need & Yes & Measured body size [4, 13] and energy expenditure [14]\\
+Rapid shallow breathing chosen by the controller & Higher dead-space fraction & Yes & Measured breathing pattern [21, 22]\\
+REM loss of rib-cage muscle tone & Diaphragm-only breathing, REM hypopneas & Yes & Measured in the sleep studies [23, 24]\\
+Renal bicarbonate retention & Raised CO₂ setpoint, daytime hypercapnia & Yes & Measured in every blood gas\\
+Inspiratory muscle fatigue (tension–time) & Gradual loss of pressure with sustained effort & Yes & Bounded: it recovers when the load falls\\
+Fiber necrosis, regeneration, and fibro-fatty replacement & Continuous loss of strength & No; strength is entered & No validation study reports a rate law that applies to an individual patient\\
+Progression over years & Falling MIP, VC, and compliance & Yes, as a population norm & The \emph{months since onset} input (months of age, because dystrophin is absent from birth) moves the adult preset along an average trajectory from 18 to 30 years; published cases enter their measured values\\
+Asymmetric rib-cage geometry from scoliosis & Uneven regional ventilation & No; limitation & Only total chest-wall compliance is measured\\
+Weak cough and secretion retention & Atelectasis and infection & No; limitation & Peak cough flow is measured [16], but no law links cough to clearance over time\\
+Swallowing disorders and malnutrition & Aspiration, further weakness & No; limitation & Entered only through body weight [13]\\
+Cardiomyopathy and heart failure & Pulmonary congestion, lower cardiac output & No; limitation & No validation case reports hemodynamics; ventilator settings may affect cardiac function [25]\\
+Glucocorticoid effects & Weight gain, delayed weakness & Partly & Entered as body weight and strength\\
+Upper-airway obstruction in sleep & Obstructive apneas & No; limitation & Not calibrated in the cohorts used here\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{Why strength is entered, not simulated.} Fiber death in DMD is continuous, but its rate depends on mutation, age, steroid treatment, and activity. A model that made MIP fall at a fixed rate would give smooth trajectories that no individual patient follows, and its rate parameter could be tuned to fit any case. For published cases VentiVerse therefore treats each patient as a steady state, defined by measured strength, compliance, and blood gases, and predicts the breathing pattern and response to ventilation that follow from them; the age clock (Section~\ref{sec:DMD:1.4}) is a population-average teaching path, not a rate law fitted to individuals.
+
+\setcounter{section}{2}\section{The Simulator in the Adult DMD Preset}\label{sec:DMD:3}
+
+The preset (man, 25 years, 160 cm, 45 kg; MIP 20\% and MEP 10\% of predicted; lung compliance 70\% and chest-wall compliance 65\% of normal; HCO₃⁻ 32 mmol/L; metabolism 15\% below predicted) represents an adult with advanced DMD and compensated chronic hypercapnia. Each scenario was simulated for 2 hours awake and 6 hours asleep.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.412\hsize}L>{\hsize=0.581\hsize}L>{\hsize=0.596\hsize}L>{\hsize=1.303\hsize}L>{\hsize=0.520\hsize}L>{\hsize=1.128\hsize}L>{\hsize=1.460\hsize}L@{}}
+\toprule
+\textbf{Scenario} & \textbf{Awake PaCO₂} & \textbf{Asleep PaCO₂} & \textbf{Asleep SpO₂ mean (lowest)} & \textbf{Time below 90\%} & \textbf{Triggered (awake / asleep)} & \textbf{Asleep RR, VT}\\
+\midrule\endhead
+Unsupported & 55.3 & 60.4 & 91.5\% (83.5) & 14.1\% & 100\% / 100\% & 20.8 /min, 190 mL\\
+S/T 10/4, backup 8 & 52.3 & 54.7 & 94.3\% (91.6) & 0\% & 64\% / 86\% & 10.3 /min, 290 mL\\
+S/T 10/4, backup 10 & 52.2 & 54.7 & 94.3\% (91.3) & 0\% & 35\% / 58\% & 11.1 /min, 274 mL\\
+S/T 10/4, backup 12 & 51.9 & 54.5 & 94.4\% (92.4) & 0\% & 18\% / 24\% & 12.3 /min, 260 mL\\
+S/T 12/4, backup 14 & 38.2 & 33.0 & 98.7\% (98.5) & 0\% & 0\% / 0\% & 14.0 /min, 328 mL\\
+\bottomrule
+\end{xltabular}}
+
+Unsupported, the preset breathes rapidly and shallowly and spends about an eighth of the night below 90\%, mostly in REM sleep. With the night shown (about 98 minutes of REM), these values are typical of advanced DMD before nocturnal ventilation [23, 28]. Bilevel ventilation at 10/4 removes the desaturation at a backup rate of 8, 10 or 12 (no time below 90\%). The backup rate decides who breathes: at 12 per minute the ventilator delivers most breaths (18\% triggered awake, 24\% asleep), at 10 he triggers more than half of the breaths asleep, and at 8 most of them, with almost no change in CO₂. S/T 12/4 with backup 14 over-ventilates this small patient to a PaCO₂ of 33–38 mmHg.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__D_preset_unsup_trend.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\textbf{Figure~\thechapter.2.} Adult DMD preset, unsupported, 2 hours awake then 6 hours asleep. Top: hypnogram, with REM sleep marked by red bars. Below: 15-breath moving averages of PaCO₂, SaO₂, respiratory rate (with percentage of patient-triggered breaths, dashed), tidal volume, minute ventilation, and effort (muscle pressure as a percentage of available capacity). The gray band marks the sleep period. Each REM period brings hypopneas: tidal volume falls, rate rises, PaCO₂ climbs, and SaO₂ drops.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__D_preset_ST10_4_bur10_trend.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\textbf{Figure~\thechapter.3.} The same patient on S/T 10/4 cmH₂O with a backup rate of 10 per minute and a nasal mask. The REM desaturations are gone, and the patient triggers about half of the breaths during sleep.
+
+\setcounter{section}{3}\section{Validation Against Published Cases}\label{sec:DMD:4}
+
+\setcounter{subsection}{0}\subsection{How published DMD patients were translated into model inputs}\label{sec:DMD:4.1}
+
+Each published patient was entered as follows:
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item \textbf{Demographics.} Sex, age, height, and weight, when reported. When height or weight was missing, the adult preset values (160 cm, 45 kg) were used.
+\item \textbf{Strength.} MIP and MEP in cmH₂O when reported; otherwise percent of predicted from cohort data (Section~\ref{sec:DMD:1.3}).
+\item \textbf{Vital capacity.} When FVC was reported, lung compliance was fitted so that the model's emergent vital capacity matched it.
+\item \textbf{Bicarbonate.} The measured HCO₃⁻. When only chronic CO₂ was reported, HCO₃⁻ was estimated from the expected renal compensation for chronic respiratory acidosis, about 0.35 mmol/L per mmHg of PaCO₂ above 40 (stated in each case).
+\item \textbf{Ventilation.} Mode, pressures, backup rate, interface, and FiO₂ as reported. When settings were not reported, the assumed settings are stated in the case.
+\item \textbf{Simulation.} Each scenario was simulated for 8 hours: 2 hours awake, then 6 hours of sleep with stochastic sleep staging. Awake and asleep breath-by-breath statistics were compared with the published values.
+\end{enumerate}
+
+\textbf{Night-to-night variability.} Sleep staging and REM hypopneas are stochastic, so the amount of REM sleep differs from one simulated night to the next (in repeated runs of the same patient, REM ranged from about 40 to 145 minutes of a 6-hour night). Sleep statistics, particularly the lowest SpO₂ and the time below 90\%, vary accordingly. Each result reported here is a single night, as a patient's single polysomnography or oximetry night would be.
+
+\setcounter{subsection}{1}\subsection{Fanfulla et al. 1998: nocturnal desaturation with normal daytime gases, corrected by bilevel ventilation}\label{sec:DMD:4.2}
+
+\textbf{Published patients.} Ten young men with DMD, mean age 18.3 years, mean VC 752.5 mL. Daytime PaCO₂ was 44.3 mmHg (range 36–48.5) and PaO₂ about 78 mmHg. SaO₂ was below 90\% for 22.8\% of total sleep time. Nocturnal bilevel ventilation normalized nocturnal SaO₂ [24].
+
+\textbf{Model inputs.} Man, 18 years, 150 cm, 40 kg; MIP 30\% and MEP 20\% of predicted; FVC 0.75 L (lung compliance fitted); HCO₃⁻ 26 mmol/L. The abstract does not give the bilevel settings, so two plausible settings were tested.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.563\hsize}L>{\hsize=0.662\hsize}L>{\hsize=0.622\hsize}L>{\hsize=1.287\hsize}L>{\hsize=0.662\hsize}L>{\hsize=1.204\hsize}L@{}}
+\toprule
+\textbf{Scenario} & \textbf{Awake PaCO₂} & \textbf{Asleep PaCO₂} & \textbf{Asleep SpO₂ mean (lowest)} & \textbf{Time below 90\%} & \textbf{Triggered (awake / asleep)}\\
+\midrule\endhead
+Published & 44.3 & — & — & 22.8\% & —\\
+Unsupported & 49.0 & 55.6 & 92.9\% (86.5) & 5.1\% & 100\% / 100\%\\
+S/T 10/4, backup 10, nasal & 44.0 & 48.1 & 95.7\% (93.4) & 0\% & 100\% / 99\%\\
+S/T 8/4, backup 12, nasal & 46.1 & 50.5 & 95.0\% (91.6) & 0\% & 94\% / 96\%\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{Where the model agrees.} Daytime PaCO₂ is within the published range. Sleep raises PaCO₂ by about 5 mmHg, and the desaturations occur in REM sleep. Bilevel ventilation with a backup rate abolishes the desaturation and lowers nocturnal PaCO₂, while the patient continues to trigger most breaths.
+
+\textbf{Where it differs, and why.} The model desaturates less than these patients (time below 90\%: 4–10\% across nights against 22.8\%) and its daytime oxygenation is better than the reported PaO₂ of 78 mmHg. The model does not represent the small resting lung volume, supine posture with scoliosis, or uneven ventilation of the lung bases that lower oxygen stores and widen the alveolar–arterial gradient in these patients. Desaturation also varies with the amount of REM sleep in a given night.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__cmp_Fanfulla1998.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\textbf{Figure~\thechapter.4.} Fanfulla et al. 1998: published (gray) and VentiVerse (blue) values.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__F_unsup_trend.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\textbf{Figure~\thechapter.5.} Fanfulla patient, unsupported. Daytime PaCO₂ is near normal; REM periods bring hypopneas and desaturation.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__F_ST_bur10_trend.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\textbf{Figure~\thechapter.6.} Fanfulla patient on S/T 10/4 cmH₂O, backup 10 per minute, nasal mask. Nocturnal PaCO₂ falls and the REM desaturations are abolished while the patient continues to trigger most breaths.
+
+\setcounter{subsection}{2}\subsection{Smith et al. 1988: REM hypopneas and desaturation}\label{sec:DMD:4.3}
+
+\textbf{Published patients.} Fourteen young men (mean age 18.3 years, VC 1.24 L) with normal daytime gases: hypopneas or apneas 9.6 per hour lasting 23 s; in desaturators, SaO₂ fell from 95.4\% to a mean nadir of 74.2\%, and events occupied 37.7\% of REM [23].
+
+\textbf{Model.} This study was used to calibrate the REM hypopnea episodes (Chapter 11), so it is a calibration target, not an independent test. In the Fanfulla patient held in REM, the lowest SpO₂ was 72.8\% with about 94\% between episodes; over full nights the lowest values were 82–84\% and the oxygen desaturation index 9–14 per hour, overlapping the published range of 0.5–12.3 desaturations per hour.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__cmp_Smith1988.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\textbf{Figure~\thechapter.7.} Smith et al. 1988: published (gray) and VentiVerse (blue) values. The published event rate counts hypopneas and apneas; the simulated rate counts desaturations of 3\% or more.
+
+\setcounter{subsection}{3}\subsection{Kim et al. 2021: extubation of a 39-kg adult with DMD after LVAD surgery}\label{sec:DMD:4.4}
+
+\textbf{Published patient.} A 20-year-old man, 138 cm, 39 kg, FVC 0.75 L (26\% of predicted), with severe scoliosis and dilated cardiomyopathy. Before extubation he was on pressure support 9 cmH₂O, PEEP 5, FiO₂ 0.5. After extubation onto nasal oxygen, PaCO₂ was 52–54 mmHg, and 43 mmHg the next day; SpO₂ was 99\% [36].
+
+\textbf{Model inputs.} As reported; HCO₃⁻ 25.7 mmol/L; MIP not reported (20\% of predicted assumed).
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.709\hsize}L>{\hsize=1.348\hsize}L>{\hsize=0.490\hsize}L>{\hsize=0.454\hsize}L@{}}
+\toprule
+\textbf{Scenario} & \textbf{Awake PaCO₂} & \textbf{SpO₂} & \textbf{Triggered}\\
+\midrule\endhead
+Published, after extubation & 52–54, then 43 & 99\% & —\\
+Unsupported, FiO₂ 0.28 & 47.0 & 98.7\% & 100\%\\
+PS 9 / PEEP 5, no backup & 41.5 (periodic, central apneas) & 99.9\% & 100\%\\
+PS 9 / PEEP 5, backup 12 & 36.9 (34.1 asleep) & 99.9\% & 0\%\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{Interpretation.} Unsupported breathing lies between the immediate post-operative value, which includes the effects of anesthesia and opioids that the model does not represent, and the next-day value. On pressure support 9 cmH₂O, this small patient is either unstable (no backup rate: over-ventilated breaths drive PaCO₂ toward the apneic threshold, and central apneas follow, with mean PaCO₂ near normal) or over-ventilated and captured by the ventilator (backup 12). No blood gas on pressure support was published, so these runs are predictions rather than a validation.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__cmp_Kim2021.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\textbf{Figure~\thechapter.8.} Kim et al. 2021: published (gray) and VentiVerse (blue) values.
+
+\setcounter{subsection}{4}\subsection{Segall 1988: chronic hypercapnic failure corrected by nasal NIV}\label{sec:DMD:4.5}
+
+\textbf{Published patient.} A patient with DMD and chronic respiratory failure: mean transcutaneous PCO₂ 72 mmHg and PO₂ 38 mmHg on room air, which fell to 43 and rose to 62 mmHg with nocturnal nasal NIV; improvement was sustained over 18 months [37].
+
+\textbf{Model inputs.} Adult preset (man, 22 years, 160 cm, 45 kg); MEP 10\% of predicted; MIP 10\% or 15\% of predicted; HCO₃⁻ estimated at 35 mmol/L from the chronic CO₂; NIV settings not reported (S/T 10/4, backup 12, nasal mask assumed).
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.152\hsize}L>{\hsize=0.717\hsize}L>{\hsize=1.029\hsize}L>{\hsize=1.103\hsize}L@{}}
+\toprule
+\textbf{Scenario} & \textbf{Awake PaCO₂} & \textbf{Asleep PaCO₂} & \textbf{Asleep SpO₂ mean (lowest)}\\
+\midrule\endhead
+Published & 72 (transcutaneous) & — & PO₂ 38 mmHg\\
+Unsupported, MIP 15\% & 59.0 & 63.5 & 90.2\% (81.7)\\
+Unsupported, MIP 10\% & 59.0 & 91.9 (only 2.1 h of sleep; repeated arousals) & 81.9\% (69.8)\\
+S/T 10/4, backup 12 & 55.9 & 58.6 & 93.1\% (91.0)\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{Interpretation.} The model reproduces severe nocturnal failure that NIV corrects, but with less CO₂ retention and better oxygenation than published. With MIP 10\%, sleep is broken by repeated arousals from hypercapnia and hypoxemia, as in an untreated end-stage patient. NIV brings PaCO₂ to 56 rather than 43 because the model holds bicarbonate at its pretreatment value, whereas the published improvement occurred over months, during which bicarbonate would have normalized (Section~\ref{sec:DMD:6}).
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__cmp_Segall1988.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\textbf{Figure~\thechapter.9.} Segall 1988: published (gray, transcutaneous) and VentiVerse (blue) values.
+
+\setcounter{subsection}{5}\subsection{Matsumura et al. 1998: overfeeding and hypercapnia on NIV}\label{sec:DMD:4.6}
+
+\textbf{Published patient.} A man with DMD on NIV developed hypercapnia during total parenteral nutrition; PaCO₂ correlated with caloric intake, attributed to excess carbohydrate (raised CO₂ production) and to leak and aerophagia [31].
+
+\textbf{Model.} Adult preset, MIP 15\% of predicted, HCO₃⁻ 30 mmol/L, S/T 10/4 with backup 12 (assumed). Raising the respiratory quotient from 0.80 to 1.00 raised PaCO₂ from 48.8 to 49.5 mmHg awake and from 51.4 to 52.6 mmHg asleep. The patient compensated by triggering more breaths (28\% to 54\% awake). The model reproduces the direction and shows why a patient who still triggers can partly compensate; the severe published hypercapnia likely also reflects the greater caloric load and leak, which were not quantified.
+
+\setcounter{subsection}{6}\subsection{Toussaint et al. 2007: lung function thresholds for daytime hypercapnia (qualitative)}\label{sec:DMD:4.7}
+
+Toussaint et al. found that VC ≤ 680 mL and MIP ≤ 22 cmH₂O discriminated daytime hypercapnia [26]. With bicarbonate held at 24 mmol/L, the model kept daytime PaCO₂ near 45 mmHg from VC 1.5 L / MIP 40 cmH₂O down to VC 0.45 L / MIP 15 cmH₂O, increasing breathing rate from 14 to 23 per minute, while sleep PaCO₂ stayed at 51–52 mmHg with REM desaturations. The model therefore reproduces nocturnal hypoventilation before daytime failure, but in the model daytime hypercapnia appears through bicarbonate (§21.5), not through a strength threshold alone.
+
+\setcounter{subsection}{7}\subsection{Beck et al. 2006: breathing pattern and diaphragm activation in advanced adult DMD}\label{sec:DMD:4.8}
+
+\textbf{Published patients.} Eight men with advanced DMD (25 ± 2 years), six on home ventilation, studied awake during unsupported tidal breathing: tidal volume 198 ± 83 mL, rate 25 ± 7 breaths/min; diaphragm electrical activation was 45 ± 19\% of its maximum, and mean inspiratory transdiaphragmatic pressure only 1.5 cmH₂O [29].
+
+\textbf{Model.} The unsupported adult preset, awake.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__cmp_Beck2006.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\textbf{Figure~\thechapter.10.} Beck et al. 2006: published (gray) and VentiVerse (blue) values. The model's effort (requested pressure as a percentage of capacity) is compared with the published diaphragm activation as a percentage of maximum.
+
+\textbf{Interpretation.} The model's effort of 42\% of capacity matches the published 45\% diaphragm activation, and its tidal volume (228 mL) and minute ventilation (3.8 L/min) lie within one standard deviation of the published values. The model breathes more slowly (17 vs 25 breaths/min). The published patients were measured during a study with an esophageal catheter in place, which may raise the rate, and their individual strength, compliance, and bicarbonate were not reported.
+
+\setcounter{subsection}{8}\subsection{Smith et al. 1989: ventilation by sleep stage}\label{sec:DMD:4.9}
+
+\textbf{Published patients.} Six young men with advanced DMD (16–22 years) studied by polysomnography: minute ventilation 6.9 ± 0.7 L/min awake, 4.9 ± 0.3 L/min in slow-wave sleep, and 4.5 ± 0.6 L/min in REM sleep, with falls in both tidal volume and rate during sleep [32].
+
+\textbf{Model.} The Fanfulla patient (Section~\ref{sec:DMD:4.2}), unsupported, ventilation by stage.
+
+\begin{wrapfigure}{r}{.5\linewidth}\vspace{-10pt}\centering\includegraphics[width=\linewidth]{dz/fig__cmp_Smith1989.png}\par\smallskip{\footnotesize\itshape \par}\vspace{-8pt}\end{wrapfigure}
+
+\textbf{Figure~\thechapter.11.} Smith et al. 1989: published (gray) and VentiVerse (blue) minute ventilation by state.
+
+\textbf{Interpretation.} The model's ventilation is lower than published awake (3.6 vs 6.9 L/min), in slow-wave sleep (3.5 vs 4.9 L/min) and in REM (3.2 vs 4.5 L/min). The fall from wake to slow-wave sleep is reproduced in direction but is smaller. In REM sleep the model's rate rises (22 per minute) while tidal volume falls, whereas the published patients reduced both. The published awake ventilation of 6.9 L/min is normal for an adult and high for patients with VC near 1 L; differences in body size, metabolism, and the arousing effect of the recording equipment may contribute, and the model's REM breathing pattern (rapid and shallow rather than slow and shallow) is a limitation discussed in Section~\ref{sec:DMD:6}.
+
+\setcounter{subsection}{9}\subsection{All comparisons against the line of identity}\label{sec:DMD:4.10}
+
+Figure~\thechapter.12 places all 19 quantitative comparisons from Sections~\ref{sec:DMD:4.2}–\ref{sec:DMD:4.9} on one chart. Each point is a published value plotted against the VentiVerse value for the same variable and condition. Points on the solid line agree exactly, and the dotted lines mark ±10\%. The qualitative comparisons (Matsumura 1998, Toussaint 2007) are not plotted.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__dmd_identity3.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.12. Published versus VentiVerse values. Left: PaCO₂ on a 45° identity chart (mmHg; error bars, published SD where reported). Right: VentiVerse ÷ published for the other quantitative comparisons; changes are compared as the ratio of the changes, and points beyond the axis are labeled with their ratio. Dashed lines, identity; dotted lines, ±10\%. Filled, independent check; open, calibration target or input.\par}\end{figure}
+
+\textbf{Interpretation.} Nine of the 19 values lie within 10\% (or 2 units) of the published value.
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{PaCO₂} shows a small mean bias (+2.2 mmHg, median absolute difference 8.8 mmHg). The model is slightly high when daytime gases are near normal (Fanfulla, Kim) and lower than published in Segall's untreated patient (59.0 vs 72 mmHg).
+\item \textbf{PaO₂} is overestimated (bias +25 mmHg), mostly because of Segall's patient (38 vs 73 mmHg untreated). The model's lung has normal gas exchange apart from a small shunt, so it does not reproduce the poorly ventilated regions created by small lung volume, supine posture, and scoliosis (Section~\ref{sec:DMD:6.2}).
+\item \textbf{Saturation and T90} agree on bilevel support and awake, but the unsupported night desaturates less than published (T90 5\% vs 23\%, lowest SpO₂ 86.5\% vs 74\%).
+\item \textbf{Ventilation} is underestimated, mainly awake in Smith 1989 (3.6 vs 6.9 L/min). The fall in ventilation from wake to sleep is reproduced in direction but is smaller than published.
+\item \textbf{Breathing pattern and effort} are close for event rate and diaphragm activation. Breathing rate is lower than in Beck 2006 (17 vs 25 per min), and tidal volume is larger (228 vs 198 mL).
+\end{itemize}
+
+\setcounter{subsection}{10}\subsection{Children: Simonds 2000 and Zambon 2022}\label{sec:DMD:4.11}
+
+This chapter is built around the adult preset. The Pediatric category also has a "DMD/chronic NMD" preset, a 10-year-old boy of 30 kg with weak muscles (maximal pressure 0.38 × normal) and a stiff lung and chest wall.
+
+Simonds and colleagues followed 40 children aged 9 months to 16 years with neuromuscular or skeletal disease (7 with DMD, 8 with SMA, 8 with congenital muscular dystrophy, the rest with other myopathies and scoliosis) on home mask ventilation [48]. Daytime PaCO₂ fell from 7.0 ± 1.6 to 5.9 ± 0.8 kPa (52.5 to 44.3 mmHg) and PaO₂ rose from 8.5 to 10.9 kPa. The paper reports group means, not settings per child, so the simulated S/T 14/4 with backup rate 16/min is an assumed setting. The runs lasted 3 hours: awake values are means of minutes 10–60, sleep values of hours 1–3.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.137\hsize}L>{\hsize=0.951\hsize}L>{\hsize=0.844\hsize}L>{\hsize=0.951\hsize}L>{\hsize=1.117\hsize}L@{}}
+\toprule
+\textbf{Measure} & \textbf{Simonds 2000, before NIV} & \textbf{Simonds 2000, on NIV} & \textbf{Model DMD child, unsupported} & \textbf{Model DMD child, S/T 14/4, backup 16}\\
+\midrule\endhead
+Daytime PaCO₂ (mmHg) & 52.5 ± 12.0 & 44.3 ± 6.0 & 53.9 & 50.3\\
+Sleep PaCO₂ (mmHg) & — & — & 61.4 & 53.2\\
+\bottomrule
+\end{xltabular}}
+
+{\small\itshape Table~\thechapter.4.11. Children with neuromuscular and skeletal disease before and on home NIV [48], and the Pediatric DMD preset.\par}\nopagebreak
+
+On S/T, daytime PaCO₂ falls by 3.6 mmHg, against 8.2 mmHg in Simonds' group; this smaller effect is reported as a mismatch. The awake child breathes at 28/min, well above the backup rate of 16/min, so the S/T setting acts mainly as pressure support. The preset's unsupported daytime PaCO₂ is 1.4 mmHg above the group mean, so it represents a boy with established daytime hypercapnia. Asleep without support its PaCO₂ is 61.4 mmHg and SaO₂ 90\%. Most boys with DMD do not reach that point in childhood: in Zambon's 134 boys (284 sleep studies, mean age 12.9 years at the first study), 14 had nocturnal hypoventilation (transcutaneous CO₂ above 50 mmHg for more than 25\% of sleep), all non-ambulant, and an FVC below 50\% predicted detected it with 73\% sensitivity and 86\% specificity [49]. The pediatric preset therefore represents the late, non-ambulant end of the pediatric course.
+
+\setcounter{section}{4}\section{Ventilation Strategies in Adult DMD: What the Published Cases Show and What the Simulator Confirms}\label{sec:DMD:5}
+
+\setcounter{subsection}{0}\subsection{Treat the night first}\label{sec:DMD:5.1}
+
+Desaturation and hypoventilation appear first in REM sleep, while daytime gases are still normal [23, 24]. In the model, nocturnal bilevel ventilation with a backup rate removed the REM desaturation in every patient tested (Fanfulla, Segall, preset). Screening with overnight oximetry and CO₂ monitoring is therefore the trigger for starting NIV [1, 38].
+
+\setcounter{subsection}{1}\subsection{Always use a backup rate}\label{sec:DMD:5.2}
+
+Without a backup rate, pressure support in a weak patient over-ventilates some breaths, CO₂ falls below the apneic threshold, and breathing becomes periodic with central apneas (Kim, 745 pauses of 15 s or more in 8 h, mean PaCO₂ 42 mmHg). A backup rate stabilizes breathing.
+
+\setcounter{subsection}{2}\subsection{Set the backup rate just below the patient's own rate}\label{sec:DMD:5.3}
+
+A backup rate at or above the patient's spontaneous rate on NIV captures the patient (preset, backup 12: 18\% triggered awake). A backup 2–4 breaths per minute lower preserves triggering (backup 8–10: 35–86\% triggered) with less than 1 mmHg change in CO₂. Capture is not dangerous in itself, but a triggering patient keeps control of rate and can compensate for a higher CO₂ load (Matsumura).
+
+\setcounter{subsection}{3}\subsection{Size the pressure support to the patient}\label{sec:DMD:5.4}
+
+Adults with DMD are small (often 40–45 kg) and have a stiff respiratory system. Pressure support of 8–9 cmH₂O, ordinary for a larger adult, over-ventilated 39–45-kg patients to a PaCO₂ of 33–38 mmHg (Kim, preset). Pressure support of 6 cmH₂O (10/4) normalized nocturnal gases in the Fanfulla patient while he triggered most breaths, and 4 cmH₂O was not enough (oxygen desaturation index about 45 per hour).
+
+\setcounter{subsection}{4}\subsection{Mode and inspiratory time: S/T or pressure control?}\label{sec:DMD:5.5}
+
+In S/T mode, a patient-triggered breath ends when inspiratory flow falls (flow cycling), and only backup breaths last the set inspiratory time. In pressure control, every breath, triggered or timed, lasts the set inspiratory time. Pressure control is often chosen for weak patients so that a feeble effort or mask leak cannot end the breath prematurely. Guidelines recommend an inspiratory time of 30–40\% of the breath cycle and a backup rate equal to or slightly below the spontaneous sleeping rate (minimum 10 per minute), with a timed mode if S/T fails [39].
+
+The simulator was run with both modes at 10/4 cmH₂O and backup 10 per minute, with set inspiratory times of 0.6, 1.2, and 1.6 s:
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=2.278\hsize}L>{\hsize=0.610\hsize}L>{\hsize=0.739\hsize}L>{\hsize=0.751\hsize}L>{\hsize=0.934\hsize}L>{\hsize=0.688\hsize}L@{}}
+\toprule
+\textbf{Patient and mode} & \textbf{Set Ti (s)} & \textbf{Awake PaCO₂} & \textbf{Asleep PaCO₂} & \textbf{Asleep lowest SpO₂} & \textbf{Triggered asleep}\\
+\midrule\endhead
+Fanfulla, S/T & 0.6 & 44.0 & 47.7 & 93.2\% & 99\%\\
+Fanfulla, pressure control & 0.6 & 43.8 & 47.6 & 93.4\% & 98\%\\
+Fanfulla, S/T & 1.2 & 44.0 & 48.1 & 93.4\% & 99\%\\
+Fanfulla, pressure control & 1.2 & 43.8 & 48.2 & 93.3\% & 98\%\\
+Fanfulla, S/T & 1.6 & 44.1 & 47.5 & 93.5\% & 99\%\\
+Fanfulla, pressure control & 1.6 & 43.8 & 47.6 & 93.0\% & 98\%\\
+Preset, S/T & 1.6 & 52.2 & 54.7 & 91.4\% & 59\%\\
+Preset, pressure control & 1.2 & 52.1 & 54.6 & 91.1\% & 52\%\\
+Preset, pressure control & 1.6 & 52.1 & 54.6 & 91.6\% & 52\%\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{What the simulator shows.} In these patients the choice between S/T and pressure control, and the set inspiratory time between 1.2 and 1.6 s, made almost no difference; even 0.6 s changed PaCO₂ by less than 1 mmHg. The reason is the short time constant of a small, stiff respiratory system: with a compliance near 40 mL/cmH₂O, the lungs fill within a few tenths of a second, and the patient's own muscle pressure continues after the ventilator cycles. Flow cycling therefore does not end these breaths prematurely in the simulation. What mattered was the size of the pressure support and the backup rate (Sections~\ref{sec:DMD:5.3}–\ref{sec:DMD:5.4}).
+
+\textbf{Practical recommendation.} Set the inspiratory time to 30–40\% of the cycle at the backup rate (about 1.2–1.5 s at 12–15 breaths per minute) [39]. Use pressure control, or S/T with a minimum inspiratory time, when very weak efforts or mask leak (which the simulator does not model) cause premature cycling.
+
+\setcounter{subsection}{5}\subsection{When daytime CO₂ rises: extend support into the day}\label{sec:DMD:5.6}
+
+When daytime CO₂ rises despite nocturnal NIV, daytime mouthpiece ventilation lowered end-of-day transcutaneous CO₂ from about 61 to 43 mmHg and was associated with stable vital capacity [28], and continuous NIV is a safe alternative to tracheostomy in many patients [2, 40]. In the model, daytime hypercapnia is represented through raised bicarbonate; nocturnal ventilation lowers nocturnal CO₂ immediately, and the expected fall in bicarbonate over weeks would lower the daytime setpoint further (Section~\ref{sec:DMD:6.3}).
+
+\setcounter{subsection}{6}\subsection{Watch the CO₂ load: nutrition and metabolism}\label{sec:DMD:5.7}
+
+Adults with DMD are often malnourished [13], but carbohydrate-rich feeding raises CO₂ production and can precipitate hypercapnia on NIV [31]. In the model, raising the respiratory quotient from 0.8 to 1.0 raised PaCO₂ by about 1 mmHg in a patient who could still trigger; a captured patient would have no such reserve.
+
+\setcounter{section}{5}\section{General Discussion}\label{sec:DMD:6}
+
+\setcounter{subsection}{0}\subsection{What the model predicts well}\label{sec:DMD:6.1}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Daytime PaCO₂ when measured bicarbonate is supplied (Fanfulla 49.0 vs 44.3 mmHg; Kim 47.0 vs 43 mmHg the next day).
+\item Nocturnal hypoventilation that is worst in REM sleep, with desaturation episodes in the published range of frequency (Smith 1988).
+\item Correction of nocturnal desaturation and CO₂ by bilevel ventilation with a backup rate (Fanfulla 1998; Segall 1988).
+\item Instability and apneas on pressure support without a backup rate, and over-ventilation with ventilator capture when pressure support is high for a small patient (Kim 2021).
+\item The direction of the effect of carbohydrate overfeeding on CO₂ (Matsumura 1998).
+\end{itemize}
+
+\setcounter{subsection}{1}\subsection{Why predictions differ from published values}\label{sec:DMD:6.2}
+
+Most differences trace to information that case reports do not contain, rather than to the model structure:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Lung volume and posture.} Small resting lung volume, supine posture, and scoliosis lower oxygen stores and create poorly ventilated regions. The model's oxygenation is therefore better than published (Fanfulla PaO₂; Segall PO₂).
+\item \textbf{Ventilation inhomogeneity.} In DMD, the lung clearance index rises as lung volume falls, and correlates with dead-space ventilation and FRC [41]. The model ventilates a homogeneous lung, which is a likely reason for its better oxygenation.
+\item \textbf{Bicarbonate history.} Long-term NIV lowers bicarbonate over weeks to months. Over an 8-hour run bicarbonate stays near the value supplied, so the model cannot show the full improvement after months of therapy (Segall).
+\item \textbf{Unreported settings, leak, and interface.} Several papers did not report NIV settings; mouth leak and aerophagia were not quantified.
+\item \textbf{Drugs and acute illness.} Anesthesia, opioids, and cardiac surgery (Kim) are not modeled.
+\item \textbf{Night-to-night variability.} REM time varies between simulated nights, as it does between real nights, and desaturation varies with it.
+\end{itemize}
+
+\setcounter{subsection}{2}\subsection{Limitations}\label{sec:DMD:6.3}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Renal adaptation of bicarbonate to nocturnal hypoventilation takes days to weeks, longer than these 8-hour runs, so each case starts from its measured or estimated bicarbonate.
+\item Cardiomyopathy, which is common in adults with DMD, is not represented beyond its effect on oxygen delivery through cardiac output.
+\item Cough and secretion clearance are not part of these simulations.
+\item The model allows hypoxemia to persist without modeling its consequences (cardiac arrhythmia, death).
+\item REM hypopnea parameters were calibrated to one study (Smith 1988).
+\item In REM sleep the model breathes rapidly and shallowly, while published patients reduced both tidal volume and rate [32]. Awake ventilation is lower than published in one cohort (3.6 vs 6.9 L/min).
+\item Mask leak is not modeled, so the protective effect of pressure control against premature cycling cannot be shown.
+\end{itemize}
+
+\setcounter{section}{6}\section{Conclusions}\label{sec:DMD:7}
+
+A simulator parameterized from body size, strength, vital capacity, chest-wall and lung compliance, and measured bicarbonate reproduces the main respiratory features of adult DMD: rapid shallow breathing, nocturnal hypoventilation that is worst in REM sleep, and its correction by bilevel ventilation. The simulations support a strategy of treating the night first, always using a backup rate set a few breaths below the patient's own rate, sizing pressure support to the small, stiff DMD patient, and extending support into the day when daytime CO₂ rises. Differences from published values trace mainly to information case reports do not contain (lung volume, posture, settings, leak, bicarbonate history, drugs) and to bicarbonate adaptation that is slower than the simulated nights.
+
+\clearpage\section*{References}
+
+{\footnotesize\raggedright
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item Toussaint M, Chatwin M, Soudon P. Mechanical ventilation in Duchenne patients with chronic respiratory insufficiency: clinical implications of 20 years published experience. Chron Respir Dis. 2007;4(3):167-77. PMID 17711917.
+\item Bach JR, Martinez D. Duchenne muscular dystrophy: continuous noninvasive ventilatory support prolongs survival. Respir Care. 2011;56(6):744-50. PMID 21333078.
+\item Schiava M, Lofra RM, Bourke JP et al. Disease-associated comorbidities, medication records and anthropometric measures in adults with Duchenne muscular dystrophy. Neuromuscul Disord. 2024;41():8-19. PMID 38865917.
+\item Fayssoil A, Mansencal N, Nguyen LS, Nardi O et al. Prognosis of right ventricular systolic dysfunction in patients with Duchenne muscular dystrophy. J Am Heart Assoc. 2023;12(16):e027231. PMID 37581390.
+\item Hoffman EP, Brown RH, Kunkel LM. Dystrophin: the protein product of the Duchenne muscular dystrophy locus. Cell. 1987;51(6):919-28. PMID 3319190.
+\item Mendell JR, Shilling C, Leslie ND et al. Evidence-based path to newborn screening for Duchenne muscular dystrophy. Ann Neurol. 2012;71(3):304-13. PMID 22451200.
+\item Petrof BJ, Shrager JB, Stedman HH, Kelly AM, Sweeney HL. Dystrophin protects the sarcolemma from stresses developed during muscle contraction. Proc Natl Acad Sci U S A. 1993;90(8):3710-4. PMID 8475120.
+\item Stedman HH, Sweeney HL, Shrager JB et al. The mdx mouse diaphragm reproduces the degenerative changes of Duchenne muscular dystrophy. Nature. 1991;352(6335):536-9. PMID 1865908.
+\item Khirani S, Ramirez A, Aubertin G et al. Respiratory muscle decline in Duchenne muscular dystrophy. Pediatr Pulmonol. 2014;49(5):473-81. PMID 23836708.
+\item Kurz LT, Mubarak SJ, Schultz P, Park SM, Leach J. Correlation of scoliosis and pulmonary function in Duchenne muscular dystrophy. J Pediatr Orthop. 1983;3(3):347-53. PMID 6874933.
+\item Eagle M, Baudouin SV, Chandler C, Giddings DR, Bullock R, Bushby K. Survival in Duchenne muscular dystrophy: improvements in life expectancy since 1967 and the impact of home nocturnal ventilation. Neuromuscul Disord. 2002;12(10):926-9. PMID 12467747.
+\item Birnkrant DJ, Bushby K, Bann CM et al. Diagnosis and management of Duchenne muscular dystrophy, part 2: respiratory, cardiac, bone health, and orthopaedic management. Lancet Neurol. 2018;17(4):347-61. PMID 29395990.
+\item Fayssoil A, Chaffaut C, Prigent H et al. Nutritional status, swallowing disorders, and respiratory prognosis in adult Duchenne muscular dystrophy patients. Pediatr Pulmonol. 2021;56(7):2146-2154. PMID 33939888.
+\item Gonzalez-Bermejo J, Lofaso F, Falaize L et al. Resting energy expenditure in Duchenne patients using home mechanical ventilation. Eur Respir J. 2005;25(4):682-7. PMID 15802343.
+\item Hahn A, Bach JR, Delaubier A et al. Clinical implications of maximal respiratory pressure determinations for individuals with Duchenne muscular dystrophy. Arch Phys Med Rehabil. 1997;78(1):1-6. PMID 9014949.
+\item Kang SW, Kang YS, Sohn HS et al. Respiratory muscle strength and cough capacity in patients with Duchenne muscular dystrophy. Yonsei Med J. 2006;47(2):184-90. PMID 16642546.
+\item Estenne M, Heilporn A, Delhez L et al. Chest wall stiffness in patients with chronic respiratory muscle weakness. Am Rev Respir Dis. 1983;128(6):1002-7. PMID 6228174.
+\item Estenne M, Gevenois PA, Kinnear W et al. Lung volume restriction in patients with chronic respiratory muscle weakness: the role of microatelectasis. Thorax. 1993;48(7):698-701. PMID 8153916.
+\item De Troyer A, Borenstein S, Cordier R. Analysis of lung volume restriction in patients with respiratory muscle weakness. Thorax. 1980;35(8):603-10. PMID 7444828.
+\item Gibson GJ, Pride NB, Davis JN et al. Pulmonary mechanics in patients with respiratory muscle weakness. Am Rev Respir Dis. 1977;115(3):389-95. PMID 842952.
+\item Misuri G, Lanini B, Gigliotti F et al. Mechanism of CO(2) retention in patients with neuromuscular disease. Chest. 2000;117(2):447-53. PMID 10669689.
+\item Hamada S, Ishikawa Y, Aoyagi T et al. Indicators for ventilator use in Duchenne muscular dystrophy. Respir Med. 2011;105(4):625-9. PMID 21194916.
+\item Smith PE, Calverley PM, Edwards RH. Hypoxemia during sleep in Duchenne muscular dystrophy. Am Rev Respir Dis. 1988;137(4):884-8. PMID 3354996.
+\item Fanfulla F, Berardinelli A, Gualtieri G et al. The efficacy of noninvasive mechanical ventilation on nocturnal hypoxaemia in Duchenne's muscular dystrophy. Monaldi Arch Chest Dis. 1998;53(1):9-13. PMID 9632901.
+\item Fayssoil A, Ogna A, Chaffaut C et al. Natural history of cardiac function in Duchenne and Becker muscular dystrophies on home mechanical ventilation. Medicine (Baltimore). 2018;97(27):e11381. PMID 29979426.
+\item Toussaint M, Steens M, Soudon P. Lung function accurately predicts hypercapnia in patients with Duchenne muscular dystrophy. Chest. 2007;131(2):368-75. PMID 17296635.
+\item LoMauro A, Romei M, Gandossini S et al. Evolution of respiratory function in Duchenne muscular dystrophy from childhood to adulthood. Eur Respir J. 2018;51(2):. PMID 29437939.
+\item Toussaint M, Steens M, Wasteels G et al. Diurnal ventilation via mouthpiece: survival in end-stage Duchenne patients. Eur Respir J. 2006;28(3):549-55. PMID 16870671.
+\item Beck J, Weinberg J, Hamnegård CH et al. Diaphragmatic function in advanced Duchenne muscular dystrophy. Neuromuscul Disord. 2006;16(3):161-7. PMID 16488607.
+\item Toussaint M, Soudon P, Kinnear W. Effect of non-invasive ventilation on respiratory muscle loading and endurance in patients with Duchenne muscular dystrophy. Thorax. 2008;63(5):430-4. PMID 18057095.
+\item Matsumura T, Saito T, Miyai I et al. [Excess caloric intake induced severe hypercapnia in a patient with Duchenne muscular dystrophy on noninvansive positive pressure ventilation]. Rinsho Shinkeigaku. 1998;38(9):822-5. PMID 10078034.
+\item Smith PE, Edwards RH, Calverley PM. Ventilation and breathing pattern during sleep in Duchenne muscular dystrophy. Chest. 1989;96(6):1346-51. PMID 2582842.
+\item Ohayon MM, Carskadon MA, Guilleminault C et al. Meta-analysis of quantitative sleep parameters from childhood to old age in healthy individuals: developing normative sleep values across the human lifespan. Sleep. 2004;27(7):1255-73. PMID 15586779.
+\item Carskadon MA, Dement WC. Normal human sleep: an overview. In: Kryger MH, Roth T, Dement WC, eds. Principles and Practice of Sleep Medicine. 4th ed. Philadelphia: Elsevier Saunders; 2005:13-23.
+\item Berthon-Jones M, Sullivan CE. Ventilatory and arousal responses to hypoxia in sleeping humans. Am Rev Respir Dis. 1982;125(6):632-9. PMID 6807150.
+\item Kim HJ, Kim SY, Ju MH et al. Early extubation after left ventricular assist device implantation in a patient with Duchenne muscular dystrophy: a case report. J Anesth. 2021;35(3):455-458. PMID 33782774.
+\item Segall D. Noninvasive nasal mask-assisted ventilation in respiratory failure of Duchenne muscular dystrophy. Chest. 1988;93(6):1298-300. PMID 3286148.
+\item Carroll N, Bain RJ, Smith PE et al. Domiciliary investigation of sleep-related hypoxaemia in Duchenne muscular dystrophy. Eur Respir J. 1991;4(4):434-40. PMID 1855572.
+\item Berry RB, Chediak A, Brown LK et al. Best clinical practices for the sleep center adjustment of noninvasive positive pressure ventilation (NPPV) in stable chronic alveolar hypoventilation syndromes. J Clin Sleep Med. 2010;6(5):491-509. PMID 20957853.
+\item McKim DA, Griller N, LeBlanc C et al. Twenty-four hour noninvasive ventilation in Duchenne muscular dystrophy: a safe alternative to tracheostomy. Can Respir J. 2013;20(1):e5-9. PMID 23457679.
+\item Stehling F, Dohna-Schwake C, Mellies U et al. Decline in Lung Volume With Duchenne Muscular Dystrophy Is Associated With Ventilation Inhomogeneity. Respir Care. 2015;60(9):1257-63. PMID 25944942.
+\item Kemp B, Zwinderman AH, Tuk B, Kamphuisen HA, Oberyé JJ. Analysis of a sleep-dependent neuronal feedback loop: the slow-wave microcontinuity of the EEG. IEEE Trans Biomed Eng. 2000;47(9):1185-94. PMID 11008419.
+\item Goldberger AL, Amaral LA, Glass L, Hausdorff JM, Ivanov PC, Mark RG, et al. PhysioBank, PhysioToolkit, and PhysioNet: components of a new research resource for complex physiologic signals. Circulation. 2000;101(23):e215-20. PMID 10851218.
+\item Bianchi MT, Cash SS, Mietus J, Peng CK, Thomas R. Obstructive sleep apnea alters sleep stage transition dynamics. PLoS One. 2010;5(6):e11356. PMID 20596541.
+\item McDonald CM, Abresch RT, Carter GT, et al. Profiles of neuromuscular diseases. Duchenne muscular dystrophy. Am J Phys Med Rehabil. 1995;74(5 Suppl):S70-92. PMID 7576424.
+\item Mayer OH, Finkel RS, Rummey C, et al. Characterization of pulmonary function in Duchenne muscular dystrophy. Pediatr Pulmonol. 2015;50(5):487-94. PMID 25755201.
+\item Benning L, Brunner TS, Mollet M, et al. Long-term outcomes of home mechanical ventilation in Duchenne muscular dystrophy: an observational study. Respir Med. 2026;261:109016. PMID 42386012.
+\item Simonds AK, Ward S, Heather S, et al. Outcome of paediatric domiciliary mask ventilation in neuromuscular and skeletal disease. Eur Respir J. 2000;16(3):476-81. PMID 11028663.
+\item Zambon AA, Trucco F, Laverty A, et al. Respiratory function and sleep disordered breathing in pediatric Duchenne muscular dystrophy. Neurology. 2022;99(12):e1216-e1226. PMID 35953292.
+\end{enumerate}
+\par}

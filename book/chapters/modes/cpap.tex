@@ -4,30 +4,30 @@
 
 \begin{plate}[!htbp]
 \centering
-\includegraphics[width=.42\textwidth]{figures/plate_M3.png}
-\caption{CPAP as a pneumatic splint. Top: the collapsed pharynx in obstructive sleep apnea, and the same airway held open by CPAP. Bottom: the pharyngeal dilator muscles (genioglossus, tensor and levator veli palatini) and the hypoglossal nerve.}
+\includegraphics[width=.56\textwidth]{figures/plate_M3.png}
+\caption{CPAP as a pneumatic splint. Top: axial sections of the oropharynx, between the tongue base, the palatine tonsils and the posterior pharyngeal wall. In obstructive sleep apnea, during sleep, the negative intraluminal pressure of inspiration narrows a pharynx with reduced dilator-muscle tone to a slit; CPAP holds the same airway open. Bottom: the pharyngeal dilator muscles (genioglossus, tensor and levator veli palatini) and the hypoglossal nerve.}
 \label{plate:modes-M3}
 \end{plate}
 
-\paragraph{Controlled variable.} Pressure, held at one level through the breath; the device supplies whatever flow is needed. CPAP gives no inspiratory assistance, so tidal volume and rate are entirely the patient's.
+\paragraph{Controlled variable.} Pressure, held at one level through the breath; the device supplies whatever flow the patient draws. CPAP gives no inspiratory assistance, so tidal volume and rate are determined by the patient's own effort and respiratory mechanics.
 
-\paragraph{VentiVerse algorithm.} \Cref{eq:modes-cmd} with PS $= 0$ (\cref{sec:modes-pressure}). The pressure acts by raising $\Paw$ above the pharyngeal closing pressure and above the lower-airway pressures at which flow becomes limited.
+\paragraph{VentiVerse algorithm.} \Cref{eq:modes-cmd} with PS $= 0$ (\cref{sec:modes-pressure}). In the model the pressure acts in two ways: it raises $\Paw$ above the pharyngeal closing pressure, and it opposes expiratory flow limitation in the lower airways, which lowers intrinsic PEEP. Every breath is spontaneous. There is no backup rate, so a pause in breathing is recorded as an apnea, not as a breath.
 
-\paragraph{Where it fits.} Obstructive sleep apnea (the main use), cardiogenic pulmonary edema, neonatal respiratory distress, and in COPD with flow limitation, where it offsets intrinsic PEEP (\cref{ch:ch06}). CPAP does not treat hypoventilation from weakness or a low drive, as in neuromuscular disease and obesity hypoventilation with a high PaCO\textsubscript{2}, because it adds no tidal volume.
+\paragraph{Where it fits.} Obstructive sleep apnea (the main use), cardiogenic pulmonary edema, neonatal respiratory distress, COPD with expiratory flow limitation, where it offsets intrinsic PEEP (\cref{ch:ch06}), and tracheobronchomalacia, where it splints the central airways open in expiration. CPAP does not correct hypoventilation caused by respiratory muscle weakness or a low respiratory drive, as in neuromuscular disease, because it gives no inspiratory pressure support. In obesity hypoventilation with severe obstructive sleep apnea, CPAP and noninvasive ventilation gave similar long-term outcomes in a randomized trial~\citep{masa2019}.
 
-\paragraph{Evidence.} Sullivan's five patients were followed by decades of trials showing that CPAP abolishes apneas and reduces sleepiness. Auto-CPAP improves nightly use by only about 11 minutes compared with fixed CPAP, and fixed CPAP may lower blood pressure more~\citep{messineo2024}.
+\paragraph{Evidence.} Since Sullivan's report, randomized trials have shown that CPAP reduces the apnea--hypopnea index and daytime sleepiness. Auto-CPAP improves nightly use by only about 11 minutes compared with fixed CPAP, and fixed CPAP may lower blood pressure more~\citep{messineo2024}.
 
-\paragraph{Innovation: KPAP.} Kairos positive airway pressure (\emph{kairos}, the right moment), delivered by the Kricket device (SleepRes), is based on the observation that the pharynx narrows and closes mainly in mid-to-late expiration. Bilevel devices and expiratory pressure relief assume the opposite: that inspiratory pressure keeps the airway open and that high expiratory pressure only causes discomfort. KPAP holds the therapeutic pressure only around late expiration. It lowers the pressure in two steps during inspiration, keeps the lower pressure through the change from inspiration to expiration, and returns to the therapeutic level before the vulnerable part of expiration. The earlier V-Com resistor study had shown that reducing inspiratory pressure below expiratory pressure kept therapy effective and reduced leak. White and colleagues then ran two randomized trials~\citep{white2024kpap}:
+\paragraph{Innovation: KPAP.} Kairos positive airway pressure (\emph{kairos}, the right moment), delivered by the Kricket device (SleepRes), is based on the proposal that the pharynx is most likely to narrow and close in mid-to-late expiration. Bilevel devices and expiratory pressure relief do the opposite: bilevel applies its higher pressure in inspiration, and expiratory pressure relief lowers the pressure in early expiration for comfort. KPAP applies the full therapeutic pressure in late expiration. It lowers the pressure in two steps during inspiration, keeps the lower pressure through the change from inspiration to expiration, and returns to the therapeutic level after peak expiratory flow, before late expiration. An earlier device, the V-Com expiratory resistor, had also made inspiratory pressure lower than expiratory pressure without loss of efficacy. White and colleagues then ran two randomized trials~\citep{white2024kpap}:
 \begin{itemize}[leftmargin=*,nosep]
-\item \emph{Efficacy:} in a split-night trial of 48 treated patients, the AHI was 0.5 events/h lower on KPAP than on CPAP, and unintentional leak was 2.5 L/min lower, more than halved.
-\item \emph{Comfort:} 69\% of 150 PAP-naive patients preferred KPAP at \SI{9}{\cmH}, and 84\% at \SI{13}{\cmH}.
+\item \emph{Efficacy:} in a split-night trial of 48 treated patients, the AHI was 0.5 events/h lower on KPAP than on CPAP, and unintentional leak was 2.5 L/min lower, a reduction of more than half.
+\item \emph{Comfort:} 69\% of 150 patients preferred KPAP at \SI{9}{\cmH}, and 84\% at \SI{13}{\cmH}.
 \end{itemize}
-The Kricket device received FDA 510(k) clearance in December 2025, for patients over 66~lb. KPAP is a CPAP variant with the controlled variable unchanged (pressure). What changes is the timing of the pressure within the breath, so it is not bilevel ventilation.
+The Kricket device received FDA 510(k) clearance in December 2025, for patients over 66~lb. KPAP is a variant of CPAP: the controlled variable is still pressure, and only its timing within the breath changes. Its inspiratory pressure is lower than its expiratory pressure, so, unlike bilevel ventilation, it gives no inspiratory assistance.
 
 \begin{plate}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/plate_M4.png}
-\caption{Where in the breath the pressure is applied: CPAP, CPAP with expiratory relief, bilevel and KPAP, with schematic patient flow and late expiration shaded. KPAP lowers the pressure at inspiration onset and again at peak inspiratory flow, and restores it after peak expiratory flow~\citep{white2024kpap}. Illustrative waveforms, not device recordings; \cref{fig:modes-vv-kpap} shows the VentiVerse trace.}
+\caption{Where in the breath the pressure is applied: CPAP, CPAP with expiratory relief, bilevel and KPAP, with the patient's flow (gray, inspiration upward). The shaded bands mark late expiration, the last part of expiration before the next inspiration, when KPAP is back at full therapeutic pressure. KPAP lowers the pressure at inspiration onset and again at peak inspiratory flow, and restores it after peak expiratory flow~\citep{white2024kpap}. Illustrative waveforms, not device recordings; \cref{fig:modes-vv-kpap} shows the VentiVerse trace.}
 \label{plate:modes-M4}
 \end{plate}
 
@@ -39,8 +39,8 @@ P_{\mathrm{cmd}}(t)=P_K-\Delta P(t),
 where $\Delta P(t)$ follows the phase of the patient's flow, as in the published algorithm~\citep{white2024kpap}:
 \begin{itemize}[leftmargin=*,nosep]
 \item \emph{Late expiration:} $\Delta P=0$, full therapeutic pressure.
-\item \emph{Inspiration onset} (the start of the patient's breath, the same event that triggers a breath in the other modes): $\Delta P=\Delta P_1$.
-\item \emph{Peak inspiratory flow} (flow \SI{5}{\percent} below its peak): $\Delta P=\Delta P_1+\Delta P_2$, held through the start of expiration.
+\item \emph{Inspiration onset} (the start of a breath with patient effort, the same event that triggers a breath in the other modes): $\Delta P=\Delta P_1$. No reduction is applied during an apnea.
+\item \emph{Peak inspiratory flow} (detected when flow has fallen \SI{5}{\percent} below its maximum in the breath): $\Delta P=\Delta P_1+\Delta P_2$, held through the start of expiration.
 \item \emph{After peak expiratory flow:} $\Delta P$ falls linearly to zero over \SI{0.8}{\second}.
 \end{itemize}
 As in the trial protocol, the total reduction is limited to \SI{5}{\cmH} and the pressure never falls below \SI{5}{\cmH}. If peak inspiratory or expiratory flow is not found within \SI{3}{\second}, as in an apnea, the recovery starts anyway, so the patient is never left at the reduced pressure. The \SI{0.8}{\second} recovery and the \SI{3}{\second} limit are VentiVerse assumptions: the published descriptions give the order of the steps but not their timing. The command passes through the same rise and fall filter as the other pressure modes. Every breath is spontaneous, and there is no backup rate.
@@ -49,11 +49,11 @@ As in the trial protocol, the total reduction is limited to \SI{5}{\cmH} and the
 \centering
 \includegraphics[width=\textwidth]{figures/vv_mode_CPAP.png}\\[2pt]
 \includegraphics[width=\textwidth]{figures/vv_mode_KPAP.png}
-\caption{CPAP and KPAP in VentiVerse, COPD--OSA overlap preset, awake. Top: CPAP 13~cmH$_2$O; the pressure is flat and the patient's own effort makes the flow. Bottom: KPAP 13~cmH$_2$O with reductions of 2 and 3~cmH$_2$O (KPAP 2/3). At each breath onset (yellow) the pressure falls by 2~cmH$_2$O, falls by another 3~cmH$_2$O, to 8~cmH$_2$O, after peak inspiratory flow, stays low through early expiration and returns to 13~cmH$_2$O after peak expiratory flow. The first breath (red) is the timed breath that starts every run; no flow peak follows it, so after 3~s the pressure returns to 13~cmH$_2$O. The pressure drop pulls some gas out of the lungs during inspiration, and the recovery refills them in late expiration, which makes the extra expiratory and inspiratory deflections in the flow trace. Rows: airway pressure, flow (inspiration positive) and volume.}
+\caption{CPAP and KPAP in VentiVerse, COPD--OSA overlap preset, awake. Top: CPAP 13~cmH$_2$O; the pressure is constant and the patient's own effort generates the flow. Bottom: KPAP 13~cmH$_2$O with reductions of 2 and 3~cmH$_2$O (KPAP 2/3). At the onset of each breath the pressure falls by 2~cmH$_2$O; after peak inspiratory flow it falls by another 3~cmH$_2$O, to 8~cmH$_2$O; it stays at 8~cmH$_2$O through early expiration and returns to 13~cmH$_2$O after peak expiratory flow. Every breath is initiated by the patient; green marks the first second of each spontaneous breath. The traces start when the run starts, and the patient's first breath begins about 7~s later. The pressure fall lets the lungs empty below their end-expiratory volume on CPAP, so the volume trace dips below its starting value after each breath; the pressure recovery re-inflates them in late expiration. Rows: airway pressure, flow (inspiration positive) and volume (reset to zero at the start of each breath).}
 \label{fig:modes-vv-kpap}
 \end{figure}
 
-The upper-airway model in VentiVerse is a Starling resistor that limits inspiratory flow to $(\Paw-P_{\mathrm{crit}})/R_{\mathrm{us}}$ during sleep (\cref{sec:mech-ua}); it is used in the COPD--OSA overlap presets. It has no expiratory collapse. The model therefore cannot test the KPAP hypothesis that the airway is lost in late expiration. It shows only what lowering the inspiratory pressure does to an airway that is kept above its closing pressure. Simulated 8-hour nights (2 h awake, 6 h asleep) in the COPD--OSA overlap preset gave:
+The upper-airway model in VentiVerse is a Starling resistor (\cref{sec:mech-ua}) used in the COPD--OSA overlap presets. During sleep it limits inspiratory flow to $(\Paw-P_{\mathrm{crit}})/R_{\mathrm{us}}$. In expiration its closing pressure rises by 2~cmH$_2$O by end-expiration, and an airway that closes reopens only when $\Paw$ is 4~cmH$_2$O above $P_{\mathrm{crit}}$ or the patient arouses. The late-expiratory pressure therefore decides whether the next breath starts with an open airway. With a fixed inspiratory $P_{\mathrm{crit}}$ of +3~cmH$_2$O, CPAP 4 and bilevel 6/4 closed the airway at end-expiration, while KPAP 6, which falls to 4~cmH$_2$O during inspiration, kept it open. In the overlap preset the expiratory closing pressure stays below 5~cmH$_2$O, so at the pressures below the airway was never lost in late expiration, and the results were the same with and without the expiratory mechanism. They show what lowering the inspiratory pressure does to an open airway. Simulated 8-hour nights (2 h awake, 6 h asleep) in the COPD--OSA overlap preset, each repeated with three random-number seeds, gave (means of the three nights):
 
 \begin{center}
 \small
@@ -62,12 +62,12 @@ The upper-airway model in VentiVerse is a Starling resistor that limits inspirat
  & CPAP 9 & KPAP 9 (2/2) & CPAP 13 & KPAP 13 (2/3)\\
 \midrule
 Lowest pressure (\si{\cmH}) & 9 & 5 & 13 & 8\\
-AHI (events/h) & 1.0 & 0.9 & 0.9 & 0.7\\
-Awake tidal volume (mL) & 482 & 456 & 484 & 456\\
+AHI (events/h) & 1.0 & 0.8 & 0.9 & 1.3\\
+Awake tidal volume (mL) & 483 & 458 & 486 & 457\\
 Awake PaCO\textsubscript{2} (mmHg) & 44.8 & 46.4 & 44.7 & 46.5\\
-Sleep PaCO\textsubscript{2} (mmHg) & 52.6 & 53.3 & 51.2 & 53.5\\
-T90 (\% of sleep) & 48 & 63 & 39 & 79\\
+Sleep PaCO\textsubscript{2} (mmHg) & 51.0 & 54.4 & 51.0 & 53.3\\
+T90 (\% of sleep) & 26 & 72 & 35 & 72\\
 \bottomrule
 \end{tabular}
 \end{center}
-KPAP controlled the airway at least as well as CPAP, which agrees with the trial (AHI within 0.5 events/h). However, the falling pressure during inspiration works against the patient's effort, so tidal volume was about 25~mL smaller and PaCO\textsubscript{2} about 2~mmHg higher. In this overlap patient, whose lungs already cause hypoxemia, the time spent below 90\% saturation increased. The KPAP trials enrolled patients with OSA, not COPD, so this result is a model prediction to be tested, not a published finding.
+The AHI was low on both devices (0.8--1.3 events/h), in line with the trial, in which the AHI on KPAP was within 0.5 events/h of that on CPAP. On KPAP the tidal volume was 25--29~mL smaller and PaCO\textsubscript{2} was 1.6--1.8~mmHg higher awake and 2.3--3.4~mmHg higher asleep. The pressure falls while the patient inhales, which reduces the pressure difference that drives inspiratory flow. Because this patient's sleep saturation is close to 90\%, the small fall in saturation more than doubled T90. Part of the PaCO\textsubscript{2} difference comes from the model: when KPAP restores its pressure in late expiration the lungs re-inflate, and the gas-exchange calculation does not count this volume as ventilation, so the difference is an upper estimate. The KPAP trials enrolled patients with OSA, not COPD, so this result is a model prediction to be tested, not a published finding.

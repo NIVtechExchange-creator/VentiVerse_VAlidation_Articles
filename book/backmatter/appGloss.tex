@@ -1,4 +1,134 @@
 \chapter{Glossary}
 \label{app:glossary}
 
-\emph{Reserved for the author.}
+Abbreviations and terms used across the book. Disease chapters define their own specialized terms where they first appear.
+
+\begingroup\small
+\begin{description}\setlength{\itemsep}{1pt}
+\item[A–a gradient] Alveolar–arterial PO\textsubscript{2} difference, PAO\textsubscript{2} $-$ PaO\textsubscript{2}; widened by shunt, low $\dot{V}$/$\dot{Q}$ and diffusion limitation.
+\item[ABG] Arterial blood gas: pH, PaCO\textsubscript{2}, PaO\textsubscript{2}, bicarbonate and SaO\textsubscript{2} measured on an arterial sample.
+\item[Achondroplasia (ACH)] Genetic skeletal dysplasia (FGFR3) causing a small chest, foramen magnum stenosis and upper-airway obstruction in infancy.
+\item[Adaptive servoventilation (ASV)] Bilevel mode that varies pressure support breath by breath to stabilize ventilation in central and periodic breathing.
+\item[AHI] Apnea–hypopnea index: apneas plus hypopneas per hour of sleep. The simulator has no discrete events and cannot report it.
+\item[ALS] Amyotrophic lateral sclerosis: progressive degeneration of upper and lower motor neurons, including the phrenic motor neurons.
+\item[Alveolar dead space] Ventilated alveoli with little or no perfusion; adds to anatomical dead space to give physiological dead space.
+\item[Alveolar ventilation ($\dot{V}$A)] Ventilation reaching gas-exchanging alveoli, (VT $-$ VD) $\times$ RR. Sets PaCO\textsubscript{2} through PaCO\textsubscript{2} = 0.863 $\dot{V}$CO\textsubscript{2}/$\dot{V}$A.
+\item[Angelman syndrome] Neurogenetic disorder from loss of maternal UBE3A, with severe intellectual disability, epilepsy and sleep-disordered breathing.
+\item[Apnea] Cessation of airflow for at least two breaths (children) or 10 s (adults); central when effort is absent, obstructive when effort continues.
+\item[ARDS] Acute respiratory distress syndrome: acute bilateral infiltrates and hypoxemia (P/F $\le$ 300 on PEEP $\ge$ 5) not explained by heart failure (Berlin definition).
+\item[Asynchrony] Mismatch between patient effort and ventilator delivery: ineffective efforts, double or auto-triggering, premature or delayed cycling. Kept separate from leak in VentiVerse.
+\item[Atelectasis] Collapse of airless but unflooded alveoli; recruitable by positive pressure, unlike consolidated (flooded) units.
+\item[Auto-PEEP] See intrinsic PEEP.
+\item[AVAPS] Average volume-assured pressure support: bilevel mode that adjusts IPAP slowly to reach a target tidal volume.
+\item[Backup rate] Minimum machine rate in S/T or timed modes; a timed breath is delivered when no spontaneous trigger occurs within the backup interval.
+\item[Bilevel S/T] Spontaneous/timed bilevel mode: patient-triggered breaths with a backup rate of timed breaths.
+\item[BiPAP] Bilevel positive airway pressure (trade name, used generically): separate inspiratory (IPAP) and expiratory (EPAP) pressures.
+\item[BMI] Body mass index, weight (kg) divided by height (m) squared.
+\item[BO, BOS] Bronchiolitis obliterans: fibrotic small-airway obliteration. In children usually post-infectious (PIBO); after lung or stem-cell transplantation called bronchiolitis obliterans syndrome.
+\item[BPD] Bronchopulmonary dysplasia: chronic lung disease of prematurity, defined by oxygen or respiratory support need at 36 weeks postmenstrual age.
+\item[Breath-to-breath variability] Random variation of tidal volume and timing; set per phenotype in VentiVerse and larger in REM sleep and in disordered breathing.
+\item[BTPS] Body temperature (37 $^\circ$C), ambient pressure, saturated with water vapor; the condition for reporting lung volumes and tidal volume.
+\item[Calibration] Setting model parameters so that outputs match chosen published targets; calibration targets are not independent checks.
+\item[CAP] Community-acquired pneumonia: pneumonia acquired outside hospital; in VentiVerse a pediatric consolidation phenotype with recruitable shunt.
+\item[Category] VentiVerse age group (Preterm, Neonate, Infant, Pediatric, Adult) that sets baseline weight, rate, timing, chemoreflex gains and muscle effort.
+\item[CCHS] Congenital central hypoventilation syndrome: PHOX2B mutation causing absent or blunted CO\textsubscript{2} response, worst in sleep.
+\item[CF] Cystic fibrosis: CFTR disease with thick secretions, bronchiectasis, air trapping and progressive obstruction.
+\item[Chemoreflex] Ventilatory response to CO\textsubscript{2} and O\textsubscript{2} through central (medullary) and peripheral (carotid body) chemoreceptors.
+\item[Chiari II malformation] Hindbrain displacement through the foramen magnum, almost always with myelomeningocele; causes central apnea and vocal cord paralysis.
+\item[Compliance (C)] Volume change per unit pressure change (mL/cmH\textsubscript{2}O). Respiratory system compliance combines lung and chest wall in series.
+\item[Consolidation] Alveoli filled with exudate or fluid; produces shunt that does not respond to positive pressure.
+\item[COPD] Chronic obstructive pulmonary disease: persistent airflow limitation (FEV\textsubscript{1}/FVC < 0.70 after bronchodilator) from emphysema and chronic bronchitis.
+\item[CO\textsubscript{2} response (HCVR)] Hypercapnic ventilatory response: rise in minute ventilation per mmHg rise in PaCO\textsubscript{2} (L/min/mmHg).
+\item[CPAP] Continuous positive airway pressure: one pressure throughout the breath; splints the upper airway and raises end-expiratory volume but adds no inspiratory support.
+\item[Cycling] Switch from inspiration to expiration, usually when flow falls to a set percentage of peak (flow cycling) or after a set time.
+\item[Dead space (VD)] Ventilation that does not take part in gas exchange: anatomical (conducting airways) plus alveolar dead space.
+\item[Diaphragm paralysis (DP)] Loss of phrenic nerve function on one or both sides; the paralyzed dome moves paradoxically up on inspiration.
+\item[DMD] Duchenne muscular dystrophy: X-linked dystrophin deficiency causing progressive weakness, with nocturnal hypoventilation in the teenage years.
+\item[Drive] Neural output to the respiratory muscles, set by chemoreflexes, sleep state and behavior; measured clinically by P0.1 or diaphragm EMG.
+\item[Dynamic hyperinflation] Rise in end-expiratory lung volume when expiration is too short for the lung to empty; generates intrinsic PEEP.
+\item[EAdi] Electrical activity of the diaphragm, recorded with an esophageal electrode; the trigger signal for NAVA.
+\item[ECMO] Extracorporeal membrane oxygenation.
+\item[EFL] Expiratory flow limitation: flow that cannot rise despite more expiratory effort, because airways collapse downstream of the choke point.
+\item[Elastance (E)] Pressure change per unit volume change, the reciprocal of compliance (cmH\textsubscript{2}O/L).
+\item[EPAP] Expiratory positive airway pressure in bilevel ventilation; equivalent to PEEP.
+\item[Euler integration] Explicit first-order numerical method: the state at t + Δt is the state at t plus Δt times its derivative. VentiVerse uses a fixed 2-ms step.
+\item[Explicit method] Numerical scheme that computes the next state only from known current values; stable when the step is small compared with the fastest time constant.
+\item[FEV\textsubscript{1}] Forced expiratory volume in one second.
+\item[FiO\textsubscript{2}] Fraction of inspired oxygen.
+\item[Flow trigger] Start of a supported breath when patient inspiratory flow exceeds a threshold above the bias flow.
+\item[FRC] Functional residual capacity: lung volume at the end of a relaxed expiration, where lung and chest wall recoil balance.
+\item[FVC] Forced vital capacity.
+\item[GBS] Guillain–Barré syndrome: acute immune polyradiculoneuropathy; respiratory failure in about a quarter of patients.
+\item[Glottic closure] Closure of the vocal cords, which limits NIV delivery during sleep and hyperventilation.
+\item[HCO₃\textsuperscript{$-$}] Bicarbonate; metabolic compensation for chronic hypercapnia raises it over days.
+\item[HFNC] High-flow nasal cannula: heated, humidified gas at flows near or above inspiratory demand. Not simulated by VentiVerse.
+\item[Hypercapnia] PaCO\textsubscript{2} above 45 mmHg.
+\item[Hypopnea] Fall in airflow of at least 30\% for two breaths or 10 s with desaturation or arousal (AASM).
+\item[Hypoventilation] Alveolar ventilation too low for CO\textsubscript{2} production, giving a raised PaCO\textsubscript{2}; in sleep, PaCO\textsubscript{2} or PtcCO\textsubscript{2} above 50 mmHg for more than 25\% of total sleep time in children (AASM).
+\item[IBW, PBW] Ideal or predicted body weight from height and sex; used to scale tidal volume (mL/kg). Pediatric presets below 152 cm use actual weight.
+\item[Identity chart] Scatter of model against published values around the line of identity, with a ratio chart (model $\div$ published) for the other measures.
+\item[Ineffective effort] Patient inspiratory effort that fails to trigger the ventilator, usually because of intrinsic PEEP.
+\item[Intrinsic PEEP (PEEPi)] Alveolar pressure above set PEEP at end-expiration, from incomplete emptying; must be overcome by the muscles before a breath can be triggered.
+\item[IPAP] Inspiratory positive airway pressure in bilevel ventilation. Pressure support equals IPAP $-$ EPAP.
+\item[IPF] Idiopathic pulmonary fibrosis: progressive interstitial fibrosis with a usual interstitial pneumonia pattern; low compliance and diffusion impairment.
+\item[Joubert syndrome] Ciliopathy with the molar tooth sign on MRI, hypotonia and neonatal episodic tachypnea and apnea.
+\item[Kyphoscoliosis (KS)] Spinal curvature that stiffens the chest wall and causes restrictive hypoventilation, first in REM sleep.
+\item[Leak] Unintended flow out of the mask or circuit; modeled separately from asynchrony.
+\item[Leigh syndrome] Mitochondrial disease with symmetric basal ganglia and brainstem lesions; central respiratory failure is a common cause of death.
+\item[Low $\dot{V}$/$\dot{Q}$] Units with ventilation low relative to perfusion; their hypoxemia responds to added oxygen, unlike shunt.
+\item[MEP] Maximal expiratory pressure measured at the mouth (cmH\textsubscript{2}O).
+\item[MG] Myasthenia gravis: autoimmune neuromuscular junction disease; myasthenic crisis is respiratory failure needing ventilation.
+\item[Minute ventilation ($\dot{V}$E)] Total ventilation per minute, VT $\times$ RR.
+\item[MIP] Maximal inspiratory pressure measured at the mouth; in VentiVerse sets the ceiling on muscle pressure (Pmus).
+\item[Mode] Ventilator control pattern: what sets pressure or volume, what triggers and what cycles each breath.
+\item[Molar tooth sign] MRI appearance of thick, elongated superior cerebellar peduncles with a deep interpeduncular fossa; diagnostic of Joubert syndrome.
+\item[NAVA] Neurally adjusted ventilatory assist: support proportional to diaphragm electrical activity.
+\item[Neural respiratory controller] The VentiVerse model of drive: chemoreflex gains, sleep-state modulation and breath timing that set Pmus each breath.
+\item[NIV] Noninvasive ventilation: positive-pressure support through a mask without an artificial airway.
+\item[NREM, REM] Non-rapid-eye-movement and rapid-eye-movement sleep. REM brings postural muscle atonia, lower chemosensitivity and the largest falls in ventilation.
+\item[ODE] Ordinary differential equation.
+\item[OHS] Obesity hypoventilation syndrome: BMI $\ge$ 30 with awake PaCO\textsubscript{2} $\ge$ 45 mmHg not explained by another cause.
+\item[OSA] Obstructive sleep apnea: repeated upper-airway collapse in sleep with continuing effort.
+\item[P0.1] Airway occlusion pressure 100 ms after the start of inspiration; an index of drive.
+\item[PaCO\textsubscript{2}, PaO\textsubscript{2}] Arterial partial pressures of carbon dioxide and oxygen (mmHg; $\times$ 0.1333 for kPa).
+\item[PAV] Proportional assist ventilation: support proportional to patient flow and volume.
+\item[PEEP] Positive end-expiratory pressure set on the ventilator.
+\item[P/F ratio] PaO\textsubscript{2} divided by FiO\textsubscript{2} (mmHg).
+\item[Phenotype] In VentiVerse, a named preset of patient parameters (age, weight, resistance, compliances, dead space, MIP, drive, shunt) representing a disease.
+\item[Pitt-Hopkins syndrome] TCF4 haploinsufficiency with intellectual disability and awake hyperventilation–apnea episodes.
+\item[Plication] Surgical folding of a paralyzed hemidiaphragm to stop paradoxical motion.
+\item[Pmus] Pressure generated by the inspiratory muscles, the driving pressure of spontaneous breathing.
+\item[POA] Postoperative atelectasis after upper abdominal surgery.
+\item[Preset] See phenotype.
+\item[Pressure support (PS)] Patient-triggered, flow-cycled breaths at a set inspiratory pressure above PEEP.
+\item[PtcCO\textsubscript{2}] Transcutaneous CO\textsubscript{2}, a continuous noninvasive estimate of PaCO\textsubscript{2} used in sleep studies.
+\item[RDS] Neonatal respiratory distress syndrome: surfactant deficiency in preterm infants causing low compliance and atelectasis.
+\item[Recruitment] Reopening of collapsed alveoli by positive pressure, which lowers shunt and raises compliance.
+\item[Resistance (R)] Pressure drop per unit flow along the airways (cmH\textsubscript{2}O/L/s).
+\item[Rett syndrome] MECP2 disorder in girls with regression, hand stereotypies and awake hyperventilation and breath-holding.
+\item[Reverse triggering] Diaphragm contraction triggered by a passive ventilator breath (entrainment). Off by default in VentiVerse.
+\item[RK4] Fourth-order Runge–Kutta method, a more accurate but more costly alternative to Euler integration.
+\item[RR] Respiratory rate (breaths/min).
+\item[RSV] Respiratory syncytial virus, the main cause of bronchiolitis in infants.
+\item[SaO\textsubscript{2}, SpO\textsubscript{2}] Arterial oxygen saturation measured on blood gas (SaO\textsubscript{2}) or by pulse oximetry (SpO\textsubscript{2}).
+\item[SCI] Spinal cord injury; high cervical injury removes diaphragm innervation.
+\item[Shunt] Blood passing unventilated alveoli (consolidated or collapsed); hypoxemia that responds poorly to raised FiO\textsubscript{2}.
+\item[Simulink] MATLAB block-diagram environment with variable-step ODE solvers; compared with fixed-step Euler integration in Part 1.
+\item[Skill-practice case] App scenario that sets a goal (for example PaCO\textsubscript{2} or SaO\textsubscript{2} range) for the user to reach by adjusting settings.
+\item[SMA] Spinal muscular atrophy: SMN1 deletion causing anterior horn cell loss, types 0–4 by age at onset and best motor function.
+\item[Status asthmaticus] Severe asthma attack not responding to initial bronchodilator treatment.
+\item[Stiff equation] ODE system with widely separated time constants, which forces small steps in explicit methods.
+\item[TBM] Tracheobronchomalacia: excessive collapsibility of the trachea and main bronchi.
+\item[Teaching case] App scenario that loads a phenotype and settings and explains the response.
+\item[Ti] Inspiratory time (s).
+\item[Time constant ($\tau$)] Product of resistance and compliance; the time for passive volume to fall to 37\% of its starting value.
+\item[Trigger] Signal that starts a supported breath: flow, pressure, EAdi or a timed backup.
+\item[TS] Tracheal stenosis.
+\item[Validation] Comparison of model outputs with published measurements not used to set the parameters (independent check), as distinct from calibration.
+\item[VAPS] Volume-assured pressure support (generic for AVAPS, iVAPS): pressure adjusted to reach a target tidal or alveolar volume.
+\item[VC] Vital capacity.
+\item[$\dot{V}$CO\textsubscript{2}, $\dot{V}$O\textsubscript{2}] Carbon dioxide production and oxygen uptake (mL/min).
+\item[VT] Tidal volume (mL or mL/kg).
+\item[Work of breathing] Muscle work per breath or per minute, partitioned in VentiVerse into resistive, elastic and threshold (intrinsic PEEP) parts.
+\end{description}
+\endgroup

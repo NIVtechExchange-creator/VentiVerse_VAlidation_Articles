@@ -1,0 +1,328 @@
+\chapter{Tracheal Stenosis}\label{ch:TS}
+
+\begin{keypoints}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Tracheal stenosis is modeled by its narrowest diameter (4–18 mm) and length; lungs, lower airways, muscles and drive stay normal.
+\item The pressure loss is a Poiseuille term plus an orifice term that rises with the square of flow, applied every 2 ms in inspiration and expiration.
+\item At 30 L/min the model loses 5, 46 and 205 Pa at 50\%, 80\% and 90\% area reduction (CFD: 7, 46, 235 Pa).
+\item Awake PaCO₂ rose from 42.6 mmHg at 18 mm to 59.3 mmHg at 4 mm, with sleep worse at every diameter.
+\item Widening the lumen from 5.5 to 13 mm lowered PaCO₂ by 3.7 mmHg (3.4 after balloon dilation in 26 patients); peak expiratory flow at about 6 mm was 39\% of predicted (published about 40\%).
+\end{itemize}
+\end{keypoints}
+
+\setcounter{section}{0}\section{Introduction}\label{sec:TS:1}
+
+\setcounter{subsection}{0}\subsection{What tracheal stenosis is}\label{sec:TS:1.1}
+
+Tracheal stenosis is narrowing of the tracheal lumen by scar, inflammation, external compression, tumor or a congenital abnormality. The most common benign causes are injury from an endotracheal tube cuff or tracheostomy and idiopathic subglottic stenosis, which was the most common cause (38\%) in a physiological series of adult laryngotracheal stenosis [1, 8]. Classification systems record the type of lesion (structural or dynamic), its location, length and the percentage of lumen lost [2, 3]. The normal adult trachea measures 13–25 mm across in men and 10–21 mm in women [4], so a 6 mm lesion removes about 90\% of the cross-sectional area.
+
+\setcounter{subsection}{1}\subsection{Why a narrowing loads breathing}\label{sec:TS:1.2}
+
+Flow through a short narrow segment is turbulent. Most of the pressure is lost accelerating gas through the orifice, so the pressure drop rises with the square of flow. At low flows the loss is small, and at high flows it rises steeply. Computational studies of tracheal stenosis show little rise in pressure drop until well over 70\% of the lumen is lost, then a sharp rise [11, 12]. This is why patients may have normal resting blood gases but limited exercise, and why spirometry can stay near normal until obstruction is substantial [3, 9].
+
+A fixed lesion limits both inspiration and expiration, which flattens both limbs of the flow–volume loop [5]. Peak expiratory flow falls more than FEV₁, which is the basis of the Empey index (FEV₁ in mL divided by peak flow in L/min) and of the expiratory disproportion index (EDI) [6, 7]. In one series, peak flow was about 40\% of predicted and airway resistance about six times normal when FEV₁ was still 75\% of predicted, which corresponded to a lesion of about 6 mm [9].
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.419\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_ts__ts_concept1.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. A focal tracheal stenosis in the upper trachea.\par}\end{minipage}\hfill\begin{minipage}[t]{0.551\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_ts__ts_concept2.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. Normal trachea and fibrotic stenosis in axial view, showing the C-shaped cartilage and the posterior trachealis muscle.\par}\end{minipage}
+\end{figure}
+
+\setcounter{subsection}{2}\subsection{What this chapter adds}\label{sec:TS:1.3}
+
+The VentiVerse library had one tracheal stenosis example that raised airway resistance to 3.5 times normal. Its resistance did not depend on flow, so it could not show the defining behavior of a narrowing. This chapter replaces it with an orifice model set by the narrowest diameter, calibrates the pressure loss to published fluid-dynamics results, and compares the simulations with published blood gases, peak flow and exercise data.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ct__ct_ts.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\emph{CT Plate~\thechapter.1. Tracheal stenosis: narrowed lumen on axial CT and fixed narrowing on sagittal CT, with a normal distal trachea.}
+
+\setcounter{section}{1}\section{The Model at a Glance}\label{sec:TS:2}
+
+The equations are the same for every disease and are derived in Parts II–IV of the book. Only the stenosis differs from normal; this section lists the inputs, the evidence for each, and where it is explained.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.530\hsize}L>{\hsize=0.721\hsize}L>{\hsize=1.303\hsize}L>{\hsize=0.447\hsize}L@{}}
+\toprule
+\textbf{Input} & \textbf{Value} & \textbf{Basis} & \textbf{Explained in}\\
+\midrule\endhead
+Lower-airway resistance, lung and chest-wall compliance & Normal & Fixed stenosis without lung disease & §6.1\\
+Respiratory muscles and breathing drive & Normal & Fixed stenosis without neuromuscular disease & §8.3\\
+Normal tracheal diameter, D₀ & 18 mm & Breatnach 1984 [4] & §6.5\\
+Narrowest diameter, Dₛ & 4–18 mm (default 6) & Clinical input & §6.5\\
+Stenosis length, L & 2 cm & Typical short web or scar & §6.5\\
+Starting blood gases & PaCO₂ 40–45 mmHg by diameter & Interpolated & §21.5\\
+\bottomrule
+\end{xltabular}}
+
+\begin{dzquote}
+\textbf{Essentials: a fixed orifice loses pressure with the square of flow} (§6.5). Flow through a narrow orifice is turbulent, so the pressure lost rises with the square of flow. A lesion that is silent at rest limits exercise, and a severe one causes hypercapnia.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: inspiration and expiration are limited alike} (§6.5). The flow at each step is solved with the stenosis in series with the normal resistance, so a fixed lesion limits both phases equally, unlike tracheomalacia, which collapses in expiration.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: where support acts} (§16.2). An invasive tube is assumed to pass the lesion and removes the stenosis term. Noninvasive support is applied above the lesion and acts through it.
+\end{dzquote}
+
+\setcounter{subsection}{0}\subsection{Which mechanisms are modeled, and which are left as limitations}\label{sec:TS:2.1}
+
+A mechanism was included only if it is measured, can be calibrated, is bounded, and matters for validation (§2.7).
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.397\hsize}L>{\hsize=0.964\hsize}L>{\hsize=0.538\hsize}L>{\hsize=1.101\hsize}L@{}}
+\toprule
+\textbf{Mechanism} & \textbf{Physiological effect} & \textbf{In the model?} & \textbf{Reason}\\
+\midrule\endhead
+Orifice and Poiseuille pressure loss across the stenosis & Flow-dependent resistance & Yes & The physics of flow through a narrowing\\
+Flow solved with the stenosis in series at every 2-ms step & Correct inspiratory and expiratory flow & Yes & The stenosis adds to lower-airway resistance\\
+Chemoreflex response to the rising PaCO₂ & More effort as the lumen narrows & Yes & Shared controller of Part III\\
+Bypass of the lesion by an invasive tube & Load removed once intubated past the lesion & Yes & Needed for the invasive comparisons\\
+Dynamic collapse, mucosal edema, secretions, bleeding & Varying lumen & No; limitation & The lumen is fixed\\
+Irregular, eccentric, long-segment or multiple lesions & Different pressure loss & No; single symmetric orifice & The simplest geometry that matches CFD\\
+Calibration against patient pressure measurements & Accuracy of the pressure loss & No; calibrated to CFD & No patient pressure data were found\\
+Forced spirometry & Peak expiratory flow & No; peak flow is derived & The model breathes tidally\\
+Tube ending above a subglottic stenosis & Load not bypassed & No; limitation & The tube is assumed to pass the lesion\\
+\bottomrule
+\end{xltabular}}
+
+\setcounter{section}{2}\section{The Simulator in the Tracheal Stenosis Preset}\label{sec:TS:3}
+
+\setcounter{subsection}{0}\subsection{The simulated example}\label{sec:TS:3.1}
+
+The simulated example, "Tracheal stenosis (fixed)", is a 50-year-old, 70 kg man with normal lungs, lower airways, respiratory muscles and breathing drive. Only the stenosis differs from normal. The default diameter is 6 mm, the length 2 cm, and the normal trachea 18 mm, close to the middle of the published adult male range [4].
+
+The model inputs are listed in Section~\ref{sec:TS:2}.
+
+\setcounter{subsection}{1}\subsection{The orifice equation}\label{sec:TS:3.2}
+
+The pressure drop across the stenosis is
+
+\[ \Delta P_{sten} = K_1 Q + K_2 Q\,|Q| \]
+
+where \(Q\) is flow (positive in inspiration, negative in expiration). The linear term is Poiseuille flow through the narrowed segment,
+
+\[ K_1 = \frac{8 \mu L}{\pi r^4}, \]
+
+and the quadratic term is the orifice loss,
+
+\[ K_2 = \frac{\rho}{2 A_s^2}\left(1 - \frac{A_s}{A_0}\right), \]
+
+with gas viscosity \(\mu = 1.9 \times 10^{-5}\) Pa·s, density \(\rho = 1.14\) kg/m³, stenosis area \(A_s = \pi D_s^2/4\) and normal area \(A_0 = \pi D_0^2/4\). At 6 mm, \(K_1 = 0.12\) cmH₂O/(L/s) and \(K_2 = 6.5\) cmH₂O/(L/s)²; at 4 mm they are 0.62 and 35. The factor \(1 - A_s/A_0\) was chosen so that the pressure drops at 30 L/min match the computational fluid dynamics results of Brouns et al. [11] (Section~\ref{sec:TS:4.1}). We did not use a fourth-power diameter law alone, because it ignores the orifice loss that dominates in short lesions.
+
+\setcounter{subsection}{2}\subsection{Solving the flow at each step}\label{sec:TS:3.3}
+
+VentiVerse integrates a two-compartment lung every 2 ms. At each step, the flow \(Q_{lin}\) is first computed with the normal linear resistance \(R\). The flow that satisfies the same driving pressure with the stenosis in series is
+
+\[ Q = \frac{-(R + K_1) + \sqrt{(R+K_1)^2 + 4K_2 R\,|Q_{lin}|}}{2K_2}\,\mathrm{sign}(Q_{lin}), \]
+
+and both compartment flows are scaled by \(Q/Q_{lin}\). The stenosis therefore limits inspiratory and expiratory flow in the same way. The patient responds through the existing chemoreflex, which raises breathing effort as PaCO₂ rises.
+
+\setcounter{subsection}{3}\subsection{Diameter input and airway bypass}\label{sec:TS:3.4}
+
+In place of a time clock, the example has a stenosis diameter input (4–18 mm, in 0.5 mm steps). When the airway is set to invasive, the model assumes the tube is placed past the lesion and removes the stenosis term. Noninvasive support is applied above the lesion, so it acts through the stenosis.
+
+\textbf{What the diameter input changes.} The diameter is the example's severity scale. It changes only the narrowest diameter, and with it the two coefficients of the orifice equation, plus the starting blood gases, interpolated linearly between the points below; 6 mm is the validated default.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.769\hsize}L>{\hsize=0.786\hsize}L>{\hsize=1.445\hsize}L@{}}
+\toprule
+\textbf{Diameter setting (mm)} & \textbf{Narrowest diameter (mm)} & \textbf{Starting PaCO₂ / SaO₂ / HCO₃⁻}\\
+\midrule\endhead
+4 & 4.0 & 45 / 95 / 26\\
+\textbf{6 (anchor)} & \textbf{6.0} & \textbf{42 / 96 / 25}\\
+8 & 8.0 & 41 / 97 / 24\\
+18 & 18.0 & 40 / 97 / 24\\
+\bottomrule
+\end{xltabular}}
+
+At 6 mm \(K_1=0.12\) cmH₂O/(L/s) and \(K_2=6.5\) cmH₂O/(L/s)²; at 4 mm they are 0.62 and 35, because the orifice term rises steeply as the area falls. Everything else is fixed: lungs, lower airways, muscles, drive, stenosis length (2 cm) and normal tracheal diameter (18 mm). In 8-hour runs awake PaCO₂ was 42.6 mmHg at 18 mm, 43.1 at 8 mm, 45.5 at 6 mm, 49.6 at 4.5 mm and 59.3 at 4 mm. Below 4 mm the input is not defined.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ts__ts_concept4.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. Flow through a normal and a narrowed trachea. The graphs are illustrative, not data.\par}\end{figure}
+
+\setcounter{subsection}{4}\subsection{Simulated examples}\label{sec:TS:3.5}
+
+Each run is a blind run (the simulator advances in simulated time without the display). Sleep runs last 8 hours: 2 hours awake, then 6 hours of sleep, with sleep stages advancing by probability every 30 s, so each result is a single night. All runs completed with no page errors.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.427\hsize}L>{\hsize=0.639\hsize}L>{\hsize=1.783\hsize}L>{\hsize=1.152\hsize}L@{}}
+\toprule
+\textbf{Group} & \textbf{Diameter} & \textbf{Support} & \textbf{Purpose}\\
+\midrule\endhead
+A & 18, 8, 6, 5, 4.5, 4 mm & None (room air), 8 h & Unsupported breathing across diameters\\
+B & 4 mm & CPAP 5 by full-face mask; S/T 15/5 backup 12 by mask; tube past lesion with PC 8/5, rate 12; 8 h & Support for severe stenosis\\
+C & 18, 8, 6, 4.5 mm & None, 45 min awake with metabolic rate doubled & Mild exercise (Al-Bazzaz)\\
+D & 4–8 mm & Derived from the orifice equation & Peak expiratory flow\\
+\bottomrule
+\end{xltabular}}
+
+{\small\itshape Table~\thechapter.1. Simulated examples.\par}\nopagebreak
+
+\setcounter{section}{3}\section{Validation Against Published Studies}\label{sec:TS:4}
+
+\setcounter{subsection}{0}\subsection{Pressure drop and calibration}\label{sec:TS:4.1}
+
+Figure~\thechapter.4A shows the pressure drop against flow. At 8 mm the loss is under 2 cmH₂O at resting flows, but at 4 mm it reaches 10 cmH₂O at 32 L/min. At 30 L/min, the model gives 5, 46 and 205 Pa at 50\%, 80\% and 90\% area reduction, against 7, 46 and 235 Pa from Brouns et al. (Figure~\thechapter.4B) [11]. Because the orifice factor was chosen to match these values, this is a calibration, not an independent validation.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ts__ts_dp.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.4. A, VentiVerse pressure drop across the stenosis against flow for 8, 6, 5 and 4 mm, with a normal trachea for reference. B, pressure drop at 30 L/min, published (Brouns 2007, computational fluid dynamics) and VentiVerse.\par}\end{figure}
+
+\setcounter{subsection}{1}\subsection{Unsupported breathing across diameters}\label{sec:TS:4.2}
+
+Down to 6 mm, awake ventilation was nearly normal: PaCO₂ rose from 42.6 to 45.5 mmHg, and the patient breathed faster and shallower with slightly more effort (Table~\thechapter.2, Figure~\thechapter.5). At 4.5 mm, awake PaCO₂ was 49.6 mmHg, and 12\% of the night was below 90\% saturation. At 4 mm, the load exceeded what normal drive corrects. Awake rate rose to 37/min with tidal volume 247 mL, PaCO₂ was 59.3 mmHg, and 81\% of the night was below 90\%. Sleep was worse than wakefulness at every diameter, because the CO₂ response falls in sleep while the load stays the same.
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.100\hsize}L>{\hsize=0.999\hsize}L>{\hsize=0.831\hsize}L>{\hsize=1.060\hsize}L>{\hsize=0.978\hsize}L>{\hsize=1.100\hsize}L>{\hsize=1.060\hsize}L>{\hsize=0.978\hsize}L>{\hsize=0.895\hsize}L@{}}
+\toprule
+\textbf{Diameter} & \textbf{Awake RR (/min)} & \textbf{Awake VT (mL)} & \textbf{Awake PaCO₂ (mmHg)} & \textbf{Awake SaO₂ (\%)} & \textbf{Awake Pmus (cmH₂O)} & \textbf{Sleep PaCO₂ (mmHg)} & \textbf{Sleep SaO₂ (\%)} & \textbf{Sleep time below 90\%}\\
+\midrule\endhead
+18 mm (normal) & 14.8 & 445 & 42.6 & 96.7 & −6.9 & 47.5 & 95.4 & 0\%\\
+8 mm & 15.4 & 424 & 43.1 & 96.6 & −7.3 & 48.0 & 95.3 & 0\%\\
+6 mm & 16.7 & 390 & 45.5 & 96.1 & −7.9 & 50.6 & 94.6 & 0\%\\
+5 mm & 18.7 & 355 & 47.6 & 95.6 & −9.0 & 54.0 & 93.2 & 4\%\\
+4.5 mm & 21.2 & 328 & 49.6 & 95.1 & −10.2 & 55.9 & 92.5 & 12\%\\
+4 mm & 36.9 & 247 & 59.3 & 90.6 & −18.0 & 62.7 & 88.4 & 81\%\\
+\bottomrule
+\end{xltabular}}
+
+{\small\itshape Table~\thechapter.2. Unsupported 8-hour runs on room air.\par}\nopagebreak
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ts__ts_trend_diam.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.5. Unsupported 8-hour runs at 18 (normal), 6, 4.5 and 4 mm. Top, hypnogram; REM sleep is the red bar, and the gray band is the sleep period. Lines are 15-breath moving averages.\par}\end{figure}
+
+\setcounter{subsection}{2}\subsection{Support for severe stenosis}\label{sec:TS:4.3}
+
+At 4 mm, CPAP 5 did not help: awake PaCO₂ was 60.2 mmHg and 92\% of the night was below 90\% (Table~\thechapter.3, Figure~\thechapter.6). CPAP raises pressure on both sides of the breath but adds no pressure during inspiration, so it does not offset a flow-dependent loss. Bilevel S/T 15/5 adds 10 cmH₂O during inspiration. It lowered rate to 13/min, raised tidal volume to 500 mL, and normalized PaCO₂ awake (42.9 mmHg) and asleep (44.6 mmHg). With a tube placed past the lesion on pressure control 8 above PEEP 5, the stenosis was bypassed and PaCO₂ was 36.9 mmHg awake.
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=2.263\hsize}L>{\hsize=0.759\hsize}L>{\hsize=0.784\hsize}L>{\hsize=0.834\hsize}L>{\hsize=0.809\hsize}L>{\hsize=0.834\hsize}L>{\hsize=0.809\hsize}L>{\hsize=0.907\hsize}L@{}}
+\toprule
+\textbf{4 mm stenosis} & \textbf{Awake RR} & \textbf{Awake VT (mL)} & \textbf{Awake PaCO₂} & \textbf{Awake SaO₂} & \textbf{Sleep PaCO₂} & \textbf{Sleep SaO₂} & \textbf{Sleep time below 90\%}\\
+\midrule\endhead
+Unsupported & 36.9 & 247 & 59.3 & 90.6 & 62.7 & 88.4 & 81\%\\
+CPAP 5, mask & 37.4 & 251 & 60.2 & 90.0 & 63.5 & 87.8 & 92\%\\
+S/T 15/5, backup 12, mask & 12.7 & 500 & 42.9 & 96.8 & 44.6 & 96.5 & 0\%\\
+Tube past lesion, PC 8/5, rate 12 & 12.0 & 513 & 36.9 & 97.9 & 43.8 & 96.7 & 0\%\\
+\bottomrule
+\end{xltabular}}
+
+{\small\itshape Table~\thechapter.3. Support at 4 mm (8-hour runs, PaCO₂ in mmHg, SaO₂ in \%).\par}\nopagebreak
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ts__ts_trend_support.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.6. The 4 mm stenosis unsupported, on CPAP 5, on S/T 15/5 and with a tube placed past the lesion.\par}\end{figure}
+
+\setcounter{subsection}{3}\subsection{Blood gases before and after dilation}\label{sec:TS:4.4}
+
+In Liang et al., dilation widened the lumen from 5.5 to 13.0 mm, and PaCO₂ fell from 43.5 to 40.1 mmHg, a fall of 3.4 mmHg [13]. Interpolating the model runs gives PaCO₂ 46.6 mmHg at 5.5 mm and 42.9 mmHg at 13 mm, a fall of 3.7 mmHg. The change matches, but both model values are about 3 mmHg higher than published. The model's normal trachea gives an awake PaCO₂ of 42.6 mmHg, so the offset comes from the normal baseline rather than from the stenosis. The published patients breathed 3–5 L/min of oxygen during the procedure, and the authors noted that lumens of 3–6 mm kept saturation above 90\% on 3 L/min at rest [13]. On room air the model kept saturation at 95\% or more down to 4.5 mm.
+
+\setcounter{subsection}{4}\subsection{Mild exercise}\label{sec:TS:4.5}
+
+Al-Bazzaz et al. found that mild exercise lowered PaO₂ by a mean of 11 mmHg in seven patients with upper airway obstruction and no lung disease [10]. With metabolic rate doubled for 45 minutes, model PaO₂ fell by 4.4 mmHg with a normal trachea, 4.7 mmHg at 8 mm, 5.1 mmHg at 6 mm and 14.4 mmHg at 4.5 mm (Table~\thechapter.4). At 4.5 mm exercise PaCO₂ rose to 60.6 mmHg with rate 38/min and saturation 89\%. The fall in PaO₂ with a normal trachea is larger than expected in healthy adults, so the stenosis-related part of the fall is the difference from normal: 0.7 mmHg at 6 mm and 10 mmHg at 4.5 mm.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.916\hsize}L>{\hsize=0.916\hsize}L>{\hsize=0.944\hsize}L>{\hsize=1.128\hsize}L>{\hsize=0.997\hsize}L>{\hsize=0.970\hsize}L>{\hsize=1.128\hsize}L@{}}
+\toprule
+\textbf{Diameter} & \textbf{Exercise RR} & \textbf{Exercise VT (mL)} & \textbf{Exercise VE (L/min)} & \textbf{Exercise PaCO₂} & \textbf{Exercise PaO₂} & \textbf{Fall in PaO₂ from rest}\\
+\midrule\endhead
+18 mm & 18.2 & 568 & 10.4 & 44.8 & 87.0 & 4.4\\
+8 mm & 19.4 & 537 & 10.4 & 45.6 & 86.3 & 4.7\\
+6 mm & 22.0 & 470 & 10.4 & 48.5 & 83.4 & 5.1\\
+4.5 mm & 37.5 & 315 & 11.8 & 60.6 & 69.8 & 14.4\\
+\bottomrule
+\end{xltabular}}
+
+{\small\itshape Table~\thechapter.4. Mild exercise (metabolic rate doubled, last 20 minutes of 45; pressures in mmHg).\par}\nopagebreak
+
+\setcounter{subsection}{5}\subsection{Peak expiratory flow}\label{sec:TS:4.6}
+
+VentiVerse does not simulate a forced expiration, so peak flow was derived from the orifice equation as the flow at which the stenosis absorbs an assumed alveolar driving pressure of 80 cmH₂O. At 6 mm this gives 3.5 L/s, or 39\% of a predicted 9.0 L/s, against about 40\% of predicted at about 6 mm in Demedts et al. [9]. The result depends on the assumed driving pressure: 60 and 100 cmH₂O give 34\% and 44\%.
+
+\setcounter{subsection}{6}\subsection{Comparison with published values and identity charts}\label{sec:TS:4.7}
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.444\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_ts__ts_bars.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.7. Published (dark gray) and VentiVerse (blue) values for each quantitative comparison.\par}\end{minipage}\hfill\begin{minipage}[t]{0.526\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_ts__ts_identity3.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.8. Published versus VentiVerse values. Left: PaCO₂ on a 45° identity chart (mmHg; error bars, published SD where reported). Right: VentiVerse ÷ published for the other quantitative comparisons; changes are compared as the ratio of the changes, and points beyond the axis are labeled with their ratio. Dashed lines, identity; dotted lines, ±10\%. Filled, independent check; open, calibration target or input.\par}\end{minipage}
+\end{figure}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.662\hsize}L>{\hsize=0.450\hsize}L>{\hsize=1.954\hsize}L>{\hsize=0.468\hsize}L>{\hsize=0.514\hsize}L>{\hsize=0.560\hsize}L>{\hsize=1.392\hsize}L@{}}
+\toprule
+\textbf{Panel} & \textbf{No.} & \textbf{Comparison} & \textbf{Published} & \textbf{VentiVerse} & \textbf{Difference} & \textbf{Type}\\
+\midrule\endhead
+Pressure drop at 30 L/min (Pa) & 1 & 50\% area [11] & 7 & 5 & −29\% & Calibration\\
+ & 2 & 80\% area [11] & 46 & 46 & 0\% & Calibration\\
+ & 3 & 90\% area [11] & 235 & 205 & −13\% & Calibration\\
+Resting PaCO₂ (mmHg) & 1 & 5.5 mm, before dilation [13] & 43.5 & 46.6 & +7\% & Independent\\
+ & 2 & 13 mm, after dilation [13] & 40.1 & 42.9 & +7\% & Independent\\
+PaCO₂ fall with dilation (mmHg) & 1 & 5.5 → 13 mm [13] & 3.4 & 3.7 & +9\% & Independent\\
+PaO₂ fall on mild exercise (mmHg) & 1 & 6 mm vs published mean [10] & 11 & 5.1 & −54\% & Independent\\
+ & 2 & 4.5 mm vs published mean [10] & 11 & 14.4 & +31\% & Independent\\
+Peak flow at about 6 mm (\% predicted) & 1 & Demedts 1995 [9] & 40 & 39 & −3\% & Independent, assumption-dependent\\
+\bottomrule
+\end{xltabular}}
+
+{\small\itshape Table~\thechapter.5. Quantitative comparisons. "Calibration" marks values the orifice equation was set to match; these are not independent validations.\par}\nopagebreak
+
+The published exercise patients had a range of lesions that was not reported per patient [10], so the two model points bracket the published mean rather than test a single diameter.
+
+\setcounter{section}{4}\section{Ventilation Strategies in Tracheal Stenosis: What the Literature Shows and What the Simulator Adds}\label{sec:TS:5}
+
+\setcounter{subsection}{0}\subsection{Presentation}\label{sec:TS:5.1}
+
+Symptoms are exertional dyspnea, stridor and cough, and the wheeze can be mistaken for asthma. Symptoms often appear weeks after extubation, when granulation tissue matures into scar. A narrowing should be suspected when a patient fails extubation or NIV without another cause. In five patients with early post-intubation stenosis, reintubation and prolonged ventilation were needed, and hypercapnia and hypoxemia resolved after dilation and stenting in three [14]. In another patient extubated on day 16, progressive dyspnea four days later with hypercapnic acidosis was treated as pulmonary edema; NIV failed, and bronchoscopy found severe tracheal stenosis [15].
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ts__ts_concept3.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.9. Causes of tracheal narrowing.\par}\end{figure}
+
+\setcounter{subsection}{1}\subsection{Assessment}\label{sec:TS:5.2}
+
+CT with airway reconstruction and bronchoscopy define the location, length and minimum diameter. Flow–volume loops show the pattern of obstruction [5], and the Empey index and EDI flag disproportionate loss of peak flow [6, 7]. Plain radiographs show the stenosis in only about 60\% of cases [9].
+
+\setcounter{subsection}{2}\subsection{Management}\label{sec:TS:5.3}
+
+Treatment depends on cause and anatomy. Bronchoscopic balloon dilation widened benign stenoses from 5.5 ± 1.5 mm to 13.0 ± 1.3 mm in 26 patients [13]. Selected patients receive stents, and resection with reconstruction gives good or satisfactory results in most patients with postintubation stenosis [1]. In a patient with a 3–4 mm upper tracheal stenosis, bronchoscopic treatment was done on ECMO, which has been recommended when the airway is narrower than 5 mm [16]. If intubation is needed, the tube must pass the lesion or be placed above it with a small tube, and the airway team should plan before sedation.
+
+\setcounter{subsection}{3}\subsection{What the simulator adds}\label{sec:TS:5.4}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{The load rises with the square of flow.} A 6 mm lesion costs little at rest but limits exercise and high-flow breathing.
+\item \textbf{Blood gases stay near normal until the lumen is very narrow.} In the model, awake PaCO₂ stayed below 46 mmHg down to 6 mm and rose sharply below 4.5 mm.
+\item \textbf{Sleep fails first.} At every diameter, sleep PaCO₂ was 3–6 mmHg higher than awake.
+\item \textbf{CPAP does not treat a fixed stenosis.} Inspiratory pressure support offsets the flow-dependent loss; CPAP alone does not.
+\item \textbf{NIV failure after extubation should raise the question of stenosis.} In the model, NIV works only if the inspiratory pressure is high enough to overcome the orifice loss.
+\item \textbf{A tube past the lesion removes the load.} This is why intubation is planned around the lesion's location and diameter.
+\end{itemize}
+
+\setcounter{section}{5}\section{General Discussion}\label{sec:TS:6}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Fixed geometry only.} Dynamic collapse (tracheomalacia), mucosal edema, secretions and bleeding are not modeled; each would narrow the lumen further.
+\item \textbf{Single orifice.} The equation treats the lesion as one symmetric orifice. Irregular, eccentric or long-segment stenoses, and multiple lesions, may lose more or less pressure.
+\item \textbf{Calibration source.} The orifice loss was calibrated to computational fluid dynamics, not to pressure measurements in patients.
+\item \textbf{Baseline offset.} The model's normal trachea gives an awake PaCO₂ of 42.6 mmHg, about 2.5 mmHg above the published post-dilation value, and a larger fall in PaO₂ on exercise than healthy adults show.
+\item \textbf{No forced spirometry.} Peak flow is derived, not simulated, and depends on the assumed driving pressure.
+\item \textbf{Invasive airway.} The model assumes the tube passes the lesion. A tube ending above a subglottic stenosis is not modeled.
+\item \textbf{NIV case.} The published patient whose NIV failed [15] had no reported settings or diameter, so the model's NIV result could not be compared directly.
+\item \textbf{Population model.} The example represents a typical adult with an isolated lesion, not an individual forecast.
+\end{itemize}
+
+\setcounter{section}{6}\section{Conclusions}\label{sec:TS:7}
+
+A flow-dependent orifice term, set by the narrowest diameter and calibrated to published pressure drops, lets VentiVerse reproduce the main features of fixed tracheal stenosis: near-normal resting gases down to about 6 mm, a steep rise in PaCO₂ below 4.5 mm, worse breathing in sleep and on exercise, failure of CPAP alone, rescue with inspiratory pressure support, and removal of the load by a tube past the lesion. The model matches the published fall in PaCO₂ after dilation and the published peak flow at about 6 mm, and brackets the published fall in PaO₂ on exercise. Its normal baseline runs slightly hypercapnic, and dynamic collapse is not modeled.
+
+\clearpage\section*{References}
+
+{\footnotesize\raggedright
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item Grillo HC, Donahue DM, Mathisen DJ, et al. Postintubation tracheal stenosis. Treatment and results. J Thorac Cardiovasc Surg. 1995;109(3):486-492.
+\item Freitag L, Ernst A, Unger M, et al. A proposed classification system of central airway stenosis. Eur Respir J. 2007;30(1):7-12.
+\item Ernst A, Feller-Kopman D, Becker HD, et al. Central airway obstruction. Am J Respir Crit Care Med. 2004;169(12):1278-1297.
+\item Breatnach E, Abbott GC, Fraser RG. Dimensions of the normal human trachea. AJR Am J Roentgenol. 1984;142(5):903-906.
+\item Miller RD, Hyatt RE. Evaluation of obstructing lesions of the trachea and larynx by flow-volume loops. Am Rev Respir Dis. 1973;108(3):475-481.
+\item Empey DW. Assessment of upper airways obstruction. Br Med J. 1972;3(5825):503-505.
+\item Nouraei SA, Nouraei SM, Patel A, et al. Diagnosis of laryngotracheal stenosis from routine pulmonary physiology using the expiratory disproportion index. Laryngoscope. 2013;123(12):3099-3104.
+\item Nouraei SM, Franco RA, Dowdall JR, et al. Physiology-based minimum clinically important difference thresholds in adult laryngotracheal stenosis. Laryngoscope. 2014;124(10):2313-2320.
+\item Demedts M, Melissant C, Buyse B, et al. Correlation between functional, radiological and anatomical abnormalities in upper airway obstruction (UAO) due to tracheal stenosis. Acta Otorhinolaryngol Belg. 1995;49(4):331-339.
+\item Al-Bazzaz F, Grillo H, Kazemi H. Response to exercise in upper airway obstruction. Am Rev Respir Dis. 1975;111(5):631-640.
+\item Brouns M, Jayaraju ST, Lacor C, et al. Tracheal stenosis: a flow dynamics study. J Appl Physiol. 2007;102(3):1178-1184.
+\item Ding M, Ning J, Liu X, et al. Stenotic geometry effects on airflow dynamics and respiration for central airway obstruction. Comput Methods Programs Biomed. 2023;241:107760.
+\item Liang YL, Liu GN, Zheng HW, et al. Management of benign tracheal stenosis by small-diameter tube-assisted bronchoscopic balloon dilatation. Chin Med J (Engl). 2015;128(10):1326-1330.
+\item Dalar L, Schuurmans MM, Eryuksel E, et al. Early tracheal stenosis causing extubation failure and prolonged ventilator dependency. Anaesth Intensive Care. 2013;41(1):108-112.
+\item Ergan B, Aydın K, Demirci M, et al. A rare cause of noninvasive ventilation failure: tracheal stenosis. Tuberk Toraks. 2017;65(4):333-336.
+\item Zhou HS, Wan YX, Qin H, et al. ECMO-assisted bronchoscopic therapy for severe tracheal stenosis: a case report and literature review. BMC Pulm Med. 2025;25(1):144.
+\end{enumerate}
+\par}

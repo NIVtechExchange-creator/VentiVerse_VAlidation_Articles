@@ -1,0 +1,184 @@
+\chapter{The Child with a Neurological Breathing Disorder}\label{ch:NEURO}
+
+\begin{keypoints}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item This is a short reference chapter. It collects the pediatric neurological conditions in which breathing control, upper-airway tone or the respiratory pump fails, gives clinical hints and key published numbers for each, and states which parts VentiVerse can and cannot simulate.
+\item In Rett syndrome the characteristic disordered breathing (hyperventilation, breath-holding and central apnea with desaturation) occurs awake; breathing in NREM sleep is close to normal [2, 3]. Home NIV is used in the minority who develop obstructive sleep apnea, scoliosis or hypotonia with nocturnal hypercapnia [1, 5, 6].
+\item The VentiVerse Pediatric Rett preset (6-year-old girl, 20 kg) sleeps with a REM SaO₂ minimum of 92.3\%, against a REM nadir of 94 ± 2\% in Marcus's patients [2].
+\item A 13-year-old, 35-kg girl with scoliosis (chest wall compliance 45\% of normal) and hypotonia (MIP 60\% of predicted) has a mean sleeping PaCO₂ of 52.0 mmHg on room air, against a mean PtcCO₂ of 51 ± 5 mmHg in Peri's patients before NIV [1]. Nasal S/T 10/5 lowers it to 47.6 mmHg (published 46 ± 6 on NIV). Peri did not report the pressures, so 10/5 is an assumption.
+\item Joubert syndrome, Leigh syndrome, cerebral palsy, Down syndrome, Chiari II malformation, Pitt-Hopkins and Angelman syndromes are covered from the literature. The model has no discrete apneas, hypopneas, aspiration or upper-airway collapse, so it cannot reproduce apnea-hypopnea indices, which are the main published outcome for most of these conditions.
+\end{itemize}
+\end{keypoints}
+
+\setcounter{section}{0}\section{Introduction}\label{sec:NEURO:1}
+
+In children with neurological disease, breathing can fail at four levels: the cortex and forebrain that shape breathing awake, the brainstem that generates the rhythm and responds to CO₂, the upper airway whose tone collapses in sleep, and the respiratory pump (muscles and chest wall). One child can have problems at several levels. A girl with Rett syndrome may breathe erratically awake (forebrain), develop obstructive sleep apnea (airway) and later scoliosis with hypotonia (pump). The earlier chapters on neuromuscular disease, congenital central hypoventilation and achondroplasia cover the pump and the brainstem in detail; this chapter adds the conditions that cross those boundaries.
+
+Table~\thechapter.1 lists the conditions, where breathing fails and whether the simulator has a preset.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.797\hsize}L>{\hsize=0.877\hsize}L>{\hsize=1.813\hsize}L>{\hsize=0.513\hsize}L@{}}
+\toprule
+\textbf{Condition} & \textbf{Main level of failure} & \textbf{Typical breathing problem} & \textbf{VentiVerse preset}\\
+\midrule\endhead
+Rett syndrome & Forebrain; later airway and pump & Awake hyperventilation and breath-holding; OSA; nocturnal hypercapnia with scoliosis & Pediatric, 6 y\\
+Joubert syndrome & Brainstem and cerebellum & Episodic hyperpnea and apnea in infancy; obstructive sleep apnea later & Neonate\\
+Leigh syndrome & Brainstem (mitochondrial) & Central hypoventilation, irregular breathing, respiratory failure & Preterm (neonatal onset), Infant\\
+Chiari II with myelomeningocele & Brainstem compression & Central apnea, vocal cord paralysis with stridor & None\\
+Pitt-Hopkins syndrome & Forebrain and brainstem & Awake hyperventilation and apnea & None\\
+Angelman syndrome & Forebrain & Slow breathing in sleep, sleep-disordered breathing & None\\
+Cerebral palsy, severe & Airway and pump & OSA, aspiration, poor cough, scoliosis & None\\
+Down syndrome & Airway & Obstructive sleep apnea & None\\
+\bottomrule
+\end{xltabular}}
+
+{\small\itshape Table~\thechapter.1. Pediatric neurological breathing disorders covered in this chapter.\par}\nopagebreak
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_neuro__neuro_map.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.1. Where breathing control can fail: forebrain and cortex (Rett, Pitt-Hopkins), midbrain–pons and cerebellar vermis (Joubert), ventrolateral medulla with the pre-Bötzinger complex (Leigh, CCHS), hindbrain herniation (Chiari II), upper airway (Down syndrome, cerebral palsy, Angelman) and scoliosis (late Rett, cerebral palsy). The colour key does not match the shading of the brain regions; the labels give the correct level.\par}\end{figure}
+
+\setcounter{section}{1}\section{Rett Syndrome}\label{sec:NEURO:2}
+
+\setcounter{subsection}{0}\subsection{The disease and its breathing}\label{sec:NEURO:2.1}
+
+Rett syndrome is caused in most cases by a new mutation in MECP2 and affects almost only girls. After normal early development, speech and purposeful hand use are lost between about 6 and 18 months, and epilepsy, scoliosis and autonomic dysfunction follow.
+
+Marcus studied 30 patients (median age 7 years) and 30 female controls by polysomnography [2]. Awake, 67\% had the typical pattern of hyperventilation followed by central apnea and desaturation; none occurred during sleep. Sleep architecture, periodic breathing, central and obstructive apneas and end-tidal CO₂ did not differ from controls, and the REM SpO₂ nadir was 94 ± 2\% against 96 ± 2\%. Julu recorded 56 patients aged 2–35 years and found the respiratory rhythm normal in sleep and abnormal awake; forced and apneustic breathing were most common at 5–10 years and inadequate breathing peaked at 10–18 years [3]. Plate~\thechapter.2 contrasts the awake and sleeping patterns.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_neuro__neuro_rett_plate.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.2. Rett syndrome: hyperventilation, breath-hold with central apnea and a delayed SpO₂ dip while awake, against regular breathing in NREM sleep. Inset: an adolescent with scoliosis on nasal NIV, and Peri's mean PtcCO₂ before NIV and on NIV (51 and 46 mmHg) [1]. Traces are illustrative, not recorded data.\par}\end{figure}
+
+Later work found more sleep-disordered breathing than Marcus did. Among 66 girls with apneas (mean age 12.5 years), 69.7\% had an obstructive AHI above 15/h [4]. In 17 girls the mean AHI was 19 ± 37/h, mostly obstructive [7]; in 13 patients 69.2\% had obstructive sleep apnea and none hypoventilated [8]; and in 23 girls 67\% had obstructive sleep apnea and 3 had severe nocturnal hypercapnia that led to noninvasive or invasive ventilation [5].
+
+\setcounter{subsection}{1}\subsection{Home NIV}\label{sec:NEURO:2.2}
+
+Peri reviewed 11 patients (mean age 13 ± 6 years), most with epilepsy and scoliosis [1]. Five had an abnormal sleep study or nocturnal gas exchange: mean obstructive AHI 4 ± 3/h, mean SpO₂ 93 ± 2\%, minimum SpO₂ 83 ± 6\%, and mean and maximum PtcCO₂ 51 ± 5 and 55 ± 8 mmHg. All five started NIV with clinical benefit, and mean PtcCO₂ fell to 46 ± 6 mmHg. An Italian Delphi panel recommended periodic sleep studies in congenital Rett syndrome and in selected other cases, NIV for any sleep breathing disorder or for hypotonia with hypercapnia, and airway clearance for retained secretions [6].
+
+\textbf{Hints.} Breathing that looks alarming awake is usually not a reason for NIV; sleep is where support helps. Order a sleep study with CO₂ monitoring when scoliosis progresses, tone falls, chest infections recur or a girl snores.
+
+\setcounter{subsection}{2}\subsection{The simulator}\label{sec:NEURO:2.3}
+
+The Pediatric Rett preset is a 6-year-old, 20-kg girl with a respiratory variability setting in the disordered-breathing range. On room air her awake PaCO₂ is 40.0 mmHg, NREM PaCO₂ 44.3 and REM PaCO₂ 48.3 mmHg, the same as the normal child within 1 mmHg, and her REM SaO₂ minimum is 92.3\%. This agrees with Marcus's finding of near-normal sleep breathing [2]. The model does not produce the awake breath-holds: its variability changes tidal volume and rate around a stable mean but never stops breathing.
+
+For Peri's older patients the preset was changed by hand to a 13-year-old, 35-kg girl with chest wall compliance at 45\% of normal for scoliosis and MIP at 60\% of predicted for hypotonia. Four combinations of chest wall compliance (45\% or 60\%) and MIP (45\% or 60\%) all gave mean sleeping PaCO₂ of 51–53 mmHg; the 45\%/60\% combination was used. Figure~\thechapter.1 shows the overnight runs, and Table~\thechapter.2 compares them with the published values.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_neuro__neuro_rett.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. Overnight simulations (2 h awake, 6 h asleep). Green: the Pediatric Rett preset on room air. Red: a 13-year-old girl with scoliosis and hypotonia on room air. Blue: the same girl on nasal S/T 10/5, backup rate 12. The shaded band is Peri's mean PtcCO₂ before NIV, 51 ± 5 mmHg [1]. Curves are 60-breath moving averages.\par}\end{figure}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=2.426\hsize}L>{\hsize=0.886\hsize}L>{\hsize=0.515\hsize}L>{\hsize=0.467\hsize}L>{\hsize=0.707\hsize}L@{}}
+\toprule
+\textbf{Measure} & \textbf{Published} & \textbf{Model, room air} & \textbf{Model, S/T 10/5} & \textbf{Role}\\
+\midrule\endhead
+Mean sleep PtcCO₂ / PaCO₂ before NIV (mmHg) & 51 ± 5 [1] & 52.0 &  & Calibration\\
+Mean sleep PtcCO₂ / PaCO₂ on NIV (mmHg) & 46 ± 6 [1] &  & 47.6 & Pressures assumed\\
+Maximum sleep PtcCO₂ / PaCO₂ before NIV (mmHg) & 55 ± 8 [1] & 63.3 & 56.4 & Check\\
+Mean sleep SpO₂ / SaO₂ before NIV (\%) & 93 ± 2 [1] & 94.4 & 95.7 & Check\\
+Minimum sleep SpO₂ / SaO₂ before NIV (\%) & 83 ± 6 [1] & 88.0 & 92.4 & Check\\
+REM SpO₂ nadir, preset girl (\%) & 94 ± 2 [2] & 92.3 &  & Check\\
+\bottomrule
+\end{xltabular}}
+
+{\small\itshape Table~\thechapter.2. Rett syndrome: published values and VentiVerse runs. The model's maximum is a single-breath value, which is more extreme than a transcutaneous maximum.\par}\nopagebreak
+
+S/T 14/5 (backup 16) lowered mean sleeping PaCO₂ further to 44.4 mmHg and S/T 16/6 to 43.6 mmHg, with effort falling from 26\% to 2–6\% of maximum.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_neuro__neuro_identity.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. Identity and ratio charts for the Rett comparisons. Left: sleeping PtcCO₂ before and on NIV (Peri [1]). Right: model ÷ published for the oxygen measures.\par}\end{figure}
+
+The model's minimum sleep SaO₂ is 5 points higher than Peri's, because desaturation in these girls comes mostly from obstructive events, which the model does not have. The pre-NIV comparison is a calibration and the NIV pressures were assumed, so only the oxygen measures and the REM nadir are independent checks.
+
+\setcounter{section}{2}\section{Joubert Syndrome}\label{sec:NEURO:3}
+
+Joubert syndrome is a recessive ciliopathy defined by the "molar tooth sign" on MRI: thick, elongated superior cerebellar peduncles and a hypoplastic cerebellar vermis at the midbrain–hindbrain junction. It combines hypotonia, ataxia, abnormal eye movements and developmental delay; in a genetic study of 440 affected individuals, respiratory control disturbance was one of the core features [12]. The classic neonatal pattern is episodes of rapid breathing alternating with apnea, which usually improve with age.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_neuro__neuro_joubert.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.3. Joubert syndrome: the molar tooth sign on axial MRI at the midbrain level beside a normal outline, and an illustrative infant trace with episodic tachypnea alternating with central apnea.\par}\end{figure}
+
+In 40 deceased patients the mean age at death was 7.2 years, and respiratory failure caused 35\% of deaths, mostly before age 6 [10]. In a cohort of 109 families, polysomnography showed an AHI of 23 ± 15/h that was mainly obstructive (obstructive AHI 18 ± 15/h, central 4 ± 4/h) [9]. An adult with chronic hypercapnic respiratory failure and severe central apnea did not respond to adaptive servoventilation but did to bilevel S/T [11].
+
+\textbf{Hints.} Neonatal tachypnea–apnea spells with hypotonia and abnormal eye movements should prompt an MRI. Apnea monitoring is needed in infancy; a full polysomnography later, because obstructive events dominate in older children. Use a backup rate if central apneas persist.
+
+\textbf{Simulator.} The Neonate preset is a 3-kg newborn with weakened chemoreflex gains and high breathing variability. On room air it is hypercapnic (awake PaCO₂ 52.5 mmHg, REM 61.4 mmHg; REM SaO₂ mean 90.1\%). No published neonatal blood gases were found, so these values are not validated. The model cannot generate the apnea–hyperpnea cycles.
+
+\setcounter{section}{3}\section{Leigh Syndrome}\label{sec:NEURO:4}
+
+Leigh syndrome is the most common mitochondrial disease of childhood: symmetric necrotic lesions in the basal ganglia and brainstem from defects in oxidative phosphorylation. In 130 European patients the median age at onset was 7 months, 80.8\% presented before age 2, 44\% had acute exacerbations needing hospitalization in the previous year, and 39\% had died by age 21, at a median of 2.4 years; onset before 6 months and brainstem lesions predicted worse survival [13]. In 44 children with SURF1 deficiency, central respiratory failure occurred in 78\% at a median age of 31 months [14]. In 166 Japanese patients, nearly 90\% of deaths occurred by age 6, and few of the living patients were free of mechanical ventilation or tube feeding [15].
+
+\begin{wrapfigure}{r}{.5\linewidth}\vspace{-10pt}\centering\includegraphics[width=\linewidth]{dz/fig_neuro__neuro_leigh.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.4. Leigh syndrome: bilateral symmetric basal ganglia and brainstem lesions on schematic MRI, a blocked electron transport chain step (for example complex IV deficiency, as in SURF1 disease) leading to raised lactate and low ATP, and central hypoventilation with metabolic acidosis.\par}\vspace{-8pt}\end{wrapfigure}
+
+\textbf{Hints.} Irregular breathing, apnea or hypoventilation in an infant with regression and raised lactate suggests brainstem involvement. Respiratory decompensation often follows an infection. Discuss goals of care early: ventilation supports breathing but does not treat the underlying disease.
+
+\textbf{Simulator.} The Infant preset (6 months, 7 kg) has a low bicarbonate (16 mmol/L) for lactic acidosis and weakened chemoreflexes. On room air it is normocapnic awake (PaCO₂ 37.8 mmHg) but acidemic (pH 7.25), and REM PaCO₂ rises to 50.7 mmHg with pH 7.14. The neonatal-onset preset in the Preterm category (1.9 kg) is more severe (awake PaCO₂ 44.2, REM 57.9 mmHg). The literature gives clinical course but no blood-gas series, so neither preset is validated.
+
+\setcounter{section}{4}\section{Severe Cerebral Palsy}\label{sec:NEURO:5}
+
+Children with severe cerebral palsy (Gross Motor Function Classification System IV–V) combine upper-airway obstruction, aspiration, poor cough and scoliosis, and sleep-disordered breathing is common [18]. Respiratory disease is a leading cause of death [19]. In 474 children with cerebral palsy and scoliosis, respiratory causes accounted for 76.3\% of deaths without spinal surgery and 37.9\% with surgery [19]. A Cochrane review found too little evidence to guide non-drug respiratory treatment in children with severe developmental delay [31].
+
+NIV is used increasingly but is hard to establish. At Great Ormond Street, 11 of 21 children with cerebral palsy started on NIV failed to establish it, through mask or pressure intolerance or poor adherence, against 8.7\% of all children started on NIV [16]. In 14 children with severe neurological disability, the AHI fell from a median 21.3 to 12.2/h on NIV (not significant), and time with SpO₂ below 95\% fell from 22.2\% to 7.85\% [17].
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_neuro__neuro_cp_down.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.5. Severe cerebral palsy and Down syndrome: (A) upper-airway obstruction in sleep from enlarged adenoids and tonsils, a relatively large tongue and low pharyngeal tone; (B) aspiration with right lower lobe infiltrate and poor cough; (C) thoracic scoliosis compressing the lung. Bottom: support options from positioning and airway clearance to CPAP, bilevel NIV and tracheostomy.\par}\end{figure}
+
+\textbf{Hints.} Treat airway clearance, aspiration, reflux and positioning first. NIV may be offered as much for comfort and fewer chest infections as for gas exchange, so agree the goals with the family [18].
+
+\setcounter{section}{5}\section{Down Syndrome}\label{sec:NEURO:6}
+
+In a meta-analysis of 18 studies (1200 children, mean age 7.7 years), the prevalence of obstructive sleep apnea on polysomnography was 69\% at an AHI above 1/h, 50\% above 5/h and 34\% above 10/h [20]. The American Academy of Pediatrics recommends polysomnography for all children with Down syndrome by age 4 years [21]. Adenotonsillectomy helps but often leaves residual disease: in 48 children the obstructive AHI fell from 17.9 ± 26.7 to 9.1 ± 13.6/h [22]. CPAP adherence is a problem: in 47 patients (mean age 17.7 years) median adherence was 56.7\% of nights at 30 nights and 34.4\% at 90 nights [23].
+
+\textbf{Hints.} Screen early, even without snoring. Expect residual OSA after surgery and repeat the sleep study. Caregivers report that desensitization with a reward system helps mask acceptance [32].
+
+\setcounter{section}{6}\section{Chiari II Malformation and Myelomeningocele}\label{sec:NEURO:7}
+
+In the Chiari II malformation the hindbrain is displaced through the foramen magnum and the brainstem is compressed, usually with hydrocephalus. In 83 children with myelomeningocele who had polysomnography, breathing in sleep was normal in 37\%, mildly abnormal in 42\% and moderately or severely abnormal in 20\%; 12 of those 17 had mainly central apnea [24]. In 16 children with Chiari II (mean age 4.7 years) the mean AHI was 6.3/h, almost all central (central AHI 5.9/h) [25]. Newborns with myelomeningocele had an AHI of 34 ± 22/h against 19 ± 11/h in controls [26]. Inspiratory stridor from vocal cord paralysis is a recognized infant complication [27]; in 19 infants, those with stridor alone did better than those who also had apnea, cyanotic spells and dysphagia [27].
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_neuro__neuro_chiari.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.6. Chiari II malformation with myelomeningocele: hindbrain displacement through the foramen magnum in a small posterior fossa, hydrocephalus with a ventriculoperitoneal shunt, central apnea and blunted CO₂ response, and bilateral vocal cord paralysis (vocal folds near the midline failing to abduct) with stridor.\par}\end{figure}
+
+\textbf{Hints.} New stridor, apnea or swallowing difficulty in an infant with myelomeningocele is a neurosurgical emergency: shunt revision and posterior fossa decompression were the treatments reviewed by Charney [27]. Central apnea may need a backup rate or tracheostomy and ventilation.
+
+\setcounter{section}{7}\section{Pitt-Hopkins and Angelman Syndromes}\label{sec:NEURO:8}
+
+Pitt-Hopkins syndrome (TCF4 haploinsufficiency) causes severe intellectual disability and a Rett-like awake pattern of hyperventilation and apnea; 56\% of 16 genetically confirmed patients had breathing anomalies [28].
+
+Angelman syndrome (loss of maternal UBE3A) mainly disturbs sleep. In 10 children, an AHI above 5/h was found in 30\% [29]. Long-term home monitoring of 40 children aged 1–12 years showed a slower breathing rate in sleep than in controls, with lower oxygen saturation; abnormal breathing was more common with the deletion genotype (55.2\% against 9.1\%), and antiepileptic drugs lowered the rate [30].
+
+\setcounter{section}{8}\section{What the Simulator Can and Cannot Show}\label{sec:NEURO:9}
+
+VentiVerse represents these conditions through drive (chemoreflex gains, breathing variability), the pump (MIP and chest wall compliance) and gas exchange. It reproduces sustained hypoventilation in sleep and its correction by bilevel pressure, as in the Rett comparison. It has no discrete central or obstructive apneas, no hypopneas, no upper-airway collapse, no aspiration and no seizures, so it cannot reproduce apnea–hypopnea indices, oxygen desaturation indices, or the awake breath-holds of Rett and Pitt-Hopkins syndromes. For cerebral palsy, Down syndrome, Chiari II and Angelman syndrome, this chapter is therefore a literature reference only.
+
+\setcounter{section}{9}\section{Conclusions}\label{sec:NEURO:10}
+
+Neurological breathing disorders in children are common in home ventilation programs but have little quantitative outcome data apart from apnea indices. Rett syndrome has one clean before-and-after comparison [1], which the simulator matches when scoliosis and hypotonia are added to the preset. The Joubert and Leigh presets are plausible but not validated against blood gases. For the other conditions, the hints and references in this chapter support clinical teaching rather than simulation.
+
+\clearpage\section*{References}
+
+{\footnotesize\raggedright
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item Peri F, Cherchi C, Chiarini Testa MB, et al. The Efficacy of Noninvasive Ventilation in Patients Affected by Rett Syndrome With Hypoventilation. Pediatr Neurol. 2024;158:81-85. PMID 39002354.
+\item Marcus CL, Carroll JL, McColley SA, et al. Polysomnographic characteristics of patients with Rett syndrome. J Pediatr. 1994;125(2):218-24. PMID 8040765.
+\item Julu PO, Kerr AM, Apartopoulos F, et al. Characterisation of breathing and associated central autonomic dysfunction in the Rett disorder. Arch Dis Child. 2001;85(1):29-37. PMID 11420195.
+\item Leoncini S, Signorini C, Boasiako L, et al. Breathing Abnormalities During Sleep and Wakefulness in Rett Syndrome: Clinical Relevance and Paradoxical Relationship With Circulating Pro-oxidant Markers. Front Neurol. 2022;13:833239. PMID 35422749.
+\item Corcione A, Del Giudice LA, Basilicata S, et al. Managing Complexity in Rett Syndrome with a Focus on Respiratory Involvement: A Tertiary Center Experience. Children (Basel). 2025;12(9):. PMID 41007046.
+\item Cherchi C, Chiappini E, Amaddeo A, et al. Management of respiratory issues in patients with Rett syndrome: Italian experts' consensus using a Delphi approach. Pediatr Pulmonol. 2024;59(7):1970-1978. PMID 38721909.
+\item Amaddeo A, De Sanctis L, Arroyo JO, et al. Polysomnographic findings in Rett syndrome. Eur J Paediatr Neurol. 2019;23(1):214-221. PMID 30262236.
+\item Sarber KM, Howard JJM, Dye TJ, et al. Sleep-Disordered Breathing in Pediatric Patients With Rett Syndrome. J Clin Sleep Med. 2019;15(10):1451-1457. PMID 31596210.
+\item Ju-Wang JD, Dempsey JC, Zhang C, et al. Sleep and breathing in children with Joubert syndrome and a review of other rare congenital hindbrain malformations. Ther Adv Respir Dis. 2025;19:17534666241308405. PMID 39817683.
+\item Dempsey JC, Phelps IG, Bachmann-Gagescu R, et al. Mortality in Joubert syndrome. Am J Med Genet A. 2017;173(5):1237-1242. PMID 28371402.
+\item Wolfe L, Lakadamyali H, Mutlu GM. Joubert syndrome associated with severe central sleep apnea. J Clin Sleep Med. 2010;6(4):384-8. PMID 20726289.
+\item Bachmann-Gagescu R, Dempsey JC, Phelps IG, et al. Joubert syndrome: a model for untangling recessive disorders with extreme genetic heterogeneity. J Med Genet. 2015;52(8):514-22. PMID 26092869.
+\item Sofou K, De Coo IF, Isohanni P, et al. A multicenter study on Leigh syndrome: disease course and predictors of survival. Orphanet J Rare Dis. 2014;9:52. PMID 24731534.
+\item Wedatilake Y, Brown RM, McFarland R, et al. SURF1 deficiency: a multi-centre natural history study. Orphanet J Rare Dis. 2013;8:96. PMID 23829769.
+\item Ogawa E, Fushimi T, Ogawa-Tominaga M, et al. Mortality of Japanese patients with Leigh syndrome: Effects of age at onset and genetic diagnosis. J Inherit Metab Dis. 2020;43(4):819-826. PMID 31967322.
+\item Grychtol R, Chan EY. Use of non-invasive ventilation in cerebral palsy. Arch Dis Child. 2018;103(12):1170-1177. PMID 29886412.
+\item Morrison L, Suresh S, Leclerc MJ, et al. Symptom care approach to noninvasive ventilatory support in children with complex neural disability. J Clin Sleep Med. 2022;18(4):1145-1151. PMID 34928205.
+\item Dhandayuthapani R, McDougall CM, Gahleitner F, et al. Sleep problems and sleep disordered breathing in children with cerebral palsy. Paediatr Respir Rev. 2026;58:32-38. PMID 40320341.
+\item Ahonen M, Helenius I, Gissler M, et al. Mortality and Causes of Death in Children With Cerebral Palsy With Scoliosis Treated With and Without Surgery. Neurology. 2023;101(18):e1787-e1792. PMID 37679048.
+\item Lee CF, Lee CH, Hsueh WY, et al. Prevalence of Obstructive Sleep Apnea in Children With Down Syndrome: A Meta-Analysis. J Clin Sleep Med. 2018;14(5):867-875. PMID 29734982.
+\item Bull MJ, Trotter T, Santoro SL, et al. Health Supervision for Children and Adolescents With Down Syndrome. Pediatrics. 2022;149(5):. PMID 35490285.
+\item Senthilvel E, Jawad K, Gearhart AM, et al. Adenotonsillectomy outcomes in children with down syndrome and obstructive sleep apnea: a single center study. Sleep Breath. 2024;28(5):2213-2221. PMID 38896208.
+\item Bhattacharjee R, Warner M, Nokes B, et al. Adherence to positive airway pressure therapy in patients with Down syndrome: assessing cloud-based monitoring data. J Clin Sleep Med. 2025;21(4):675-681. PMID 39745477.
+\item Waters KA, Forbes P, Morielli A, et al. Sleep-disordered breathing in children with myelomeningocele. J Pediatr. 1998;132(4):672-81. PMID 9580769.
+\item Alsaadi MM, Iqbal SM, Elgamal EA, et al. Sleep-disordered breathing in children with Chiari malformation type II and myelomeningocele. Pediatr Int. 2012;54(5):623-6. PMID 22564146.
+\item Shellhaas RA, Kenia PV, Hassan F, et al. Sleep-Disordered Breathing among Newborns with Myelomeningocele. J Pediatr. 2018;194:244-247.e1. PMID 29221695.
+\item Charney EB, Rorke LB, Sutton LN, et al. Management of Chiari II complications in infants with myelomeningocele. J Pediatr. 1987;111(3):364-71. PMID 3625403.
+\item Zweier C, Sticht H, Bijlsma EK, et al. Further delineation of Pitt-Hopkins syndrome: phenotypic and genotypic description of 16 novel patients. J Med Genet. 2008;45(11):738-44. PMID 18728071.
+\item Miano S, Bruni O, Elia M, et al. Sleep breathing and periodic leg movement pattern in Angelman Syndrome: a polysomnographic study. Clin Neurophysiol. 2005;116(11):2685-92. PMID 16213786.
+\item Gschwind L, Holst SC, Nobbs D, et al. Lower respiratory rate during sleep in children with angelman syndrome compared to age-matched controls. Orphanet J Rare Dis. 2025;20(1):167. PMID 40200228.
+\item Winfield NR, Barker NJ, Turner ER, et al. Non-pharmaceutical management of respiratory morbidity in children with severe global developmental delay. Cochrane Database Syst Rev. 2014;2014(10):CD010382. PMID 25326792.
+\item Xanthopoulos MS, Nelson MN, Eriksen W, et al. Caregiver experiences helping children with Down syndrome use positive airway pressure to treat obstructive sleep apnea. Sleep Med. 2023;107:179-186. PMID 37196396.
+\end{enumerate}
+\par}

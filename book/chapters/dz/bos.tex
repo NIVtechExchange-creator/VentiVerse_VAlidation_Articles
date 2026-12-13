@@ -1,0 +1,485 @@
+\chapter{Bronchiolitis Obliterans: Adult BOS and Pediatric Post-infectious BO}\label{ch:BOS}
+
+\begin{keypoints}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item BOS is the obstructive form of chronic lung allograft dysfunction; a few recipients progress to chronic hypercapnic failure and home NIV.
+\item The adult VentiVerse BOS example is labeled as not calibrated to patient data, and no adult simulations are reported.
+\item Three transplant-specific features are set from published measurements: near-normal lung tissue compliance (low compliance near FRC is air trapping), a reduced CO₂ rate response after denervation, and preserved muscle strength.
+\item Resistance, flow limitation, V/Q mismatch, metabolic rate, bicarbonate and the starting blood gases have no published values in hypercapnic BOS and must be fitted to the user's own patient, in the order given in Section~\ref{sec:BOS:4.2}.
+\item Inhaled bronchodilators have no effect in this example.
+\item Children with post-infectious BO (PIBO) are the second patient in this chapter. Their Pediatric example has an FEV₁ severity scale from 45\% (typical cohort, airway resistance 250\% of predicted) to 25\% (a severe, hypercapnic child), and it is compared with published pediatric cohorts and cases in Section~\ref{sec:BOS:4.4}.
+\end{itemize}
+\end{keypoints}
+
+\setcounter{section}{0}\section{Introduction}\label{sec:BOS:1}
+
+\setcounter{subsection}{0}\subsection{Bronchiolitis obliterans and bronchiolitis obliterans syndrome}\label{sec:BOS:1.1}
+
+Bronchiolitis obliterans (BO), also called constrictive bronchiolitis, is a chronic obstruction of the small airways. The term bronchiolitis obliterans syndrome describes the clinical picture after lung or hematopoietic stem cell transplantation, where the diagnosis rests on lung function rather than on biopsy [1]. An international guideline defines BOS after lung transplantation as delayed allograft dysfunction with a persistent fall in FEV₁ that has no other reversible cause, and notes its association with poor survival [1]. The ISHLT now places BOS within chronic lung allograft dysfunction (CLAD), which also includes a restrictive form [2, 3].
+
+BO has other causes: chronic graft-versus-host disease after hematopoietic stem cell transplantation [5, 6], severe lower respiratory infection in children, most often adenovirus [7, 8], Stevens–Johnson syndrome and toxic epidermal necrolysis [9, 10], and lymphoma [11]. Because the causes differ, BO is not one disease with one course. This chapter covers two patients: the adult after lung transplantation (Sections~\ref{sec:BOS:1}–\ref{sec:BOS:5}) and the child with post-infectious BO (Sections~\ref{sec:BOS:1.8}, \ref{sec:BOS:4.4} and \ref{sec:BOS:5.7}). The adult example cannot yet be validated; the pediatric one can, because pediatric cohorts report lung function, resting and sleep oxygenation, and a few hypercapnic cases report blood gases.
+
+\setcounter{subsection}{1}\subsection{Pathology}\label{sec:BOS:1.2}
+
+BO affects the membranous and respiratory bronchioles. The proposed sequence runs from epithelial injury and inflammation through fibroproliferative remodeling to constrictive bronchiolitis, with narrowing and eventual obliteration of the airway lumen [7]. Biopsies show lymphocytic infiltrates and bronchiolar fibrosis [8]. Because the obliteration is patchy, some airways are closed, some are narrowed and some are nearly normal. This patchiness is the basis of the air trapping, mosaic attenuation and ventilation heterogeneity seen in BOS.
+
+The obstruction is largely fixed. In BOS after lung transplantation the obstructive defect is typically not reversed by inhaled bronchodilators [33], and one reported patient with BO was first treated as having asthma [9]. Barisione et al. found that in BOS after stem cell transplantation, albuterol plus tiotropium met standard reversibility criteria in 7 of 17 patients and lowered residual volume in 8 [32], so some smooth muscle tone may remain; lung transplant recipients were not studied. In this chapter SABA, LABA and ipratropium are treated as not indicated, and they have no effect on the VentiVerse example.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_bos__bos_bronchiole.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. A normal bronchiole (left) and constrictive bronchiolitis (right): epithelial injury, concentric fibroproliferation and a narrowed residual lumen.\par}\end{figure}
+
+\setcounter{subsection}{2}\subsection{Diagnosis and staging}\label{sec:BOS:1.3}
+
+The BOS stage is set by the fall in FEV₁ from the best value after transplantation (the baseline), measured on at least two occasions three weeks apart, after infection, acute rejection, anastomotic problems and other causes have been excluded [12].
+
+{\small\itshape Table~\thechapter.1. BOS stages after lung transplantation (2002 update) [12].\par}\nopagebreak
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.445\hsize}L>{\hsize=1.555\hsize}L@{}}
+\toprule
+\textbf{Stage} & \textbf{Lung function relative to post-transplant baseline}\\
+\midrule\endhead
+BOS 0 & FEV₁ above 90\% and FEF₂₅–₇₅ above 75\%\\
+BOS 0-p & FEV₁ 81–90\% and/or FEF₂₅–₇₅ 75\% or less\\
+BOS 1 & FEV₁ 66–80\%\\
+BOS 2 & FEV₁ 51–65\%\\
+BOS 3 & FEV₁ 50\% or less\\
+\bottomrule
+\end{xltabular}}
+
+Hypercapnic respiratory failure belongs to advanced BOS 3. The FEV₁ at which hypercapnia appears is not known for BOS, because it depends on the size of the graft, the baseline FEV₁ and whether one or both lungs were replaced.
+
+\setcounter{subsection}{3}\subsection{From small-airway obstruction to hypercapnia}\label{sec:BOS:1.4}
+
+Hypercapnia is not an early feature of BOS, and most patients never develop it. In those who do, the route is the same as in other advanced obstructive diseases, with two transplant-specific additions.
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item \textbf{Fixed small-airway obstruction.} Resistance rises and expiratory flow becomes limited. The lung does not empty before the next breath, and intrinsic PEEP appears.
+\item \textbf{Air trapping.} Patchy airway closure traps gas; a raised RV/TLC marks a CLAD phenotype with worse survival [34]. Compliance measured near FRC falls while recoil at high lung volume stays normal, because trapped units no longer take part in the tidal breath [20]. The graft tissue itself is not stiff [29, 30].
+\item \textbf{Ventilation–perfusion mismatch.} Acinar ventilation heterogeneity rises with each BOS stage, and perfusion heterogeneity rises at BOS 3 [14, 15].
+\item \textbf{A denervated lung with a weaker CO₂ response.} After transplantation, the CO₂ response is lower than normal [21, 23], so a rising PaCO₂ produces a smaller increase in ventilation.
+\item \textbf{Ventilatory failure.} When the load exceeds what drive and strength can deliver, PaCO₂ rises, first in sleep and later during the day.
+\end{enumerate}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_bos__bos_air_trapping.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. Patchy small-airway obliteration with regional air trapping beside relatively preserved lung. The inset compares an obliterated bronchiole with a relatively normal one. The inset box is drawn near the hilum, although the disease is in the peripheral bronchioles.\par}\end{figure}
+
+\setcounter{subsection}{4}\subsection{Course and prognosis}\label{sec:BOS:1.5}
+
+In an ISHLT registry analysis, median BOS-free survival was 3.16 years after single-lung and 3.58 years after bilateral-lung transplantation, and almost 90\% of recipients had died or developed BOS within 10 years [4]. Treatment options are limited. Azithromycin improved FEV₁ in 52\% of patients with established BOS in an open-label extension of a randomized trial [25], and the guideline suggests a trial of azithromycin [1]. Retransplantation is offered to selected patients.
+
+\setcounter{subsection}{5}\subsection{Evidence for NIV in BOS}\label{sec:BOS:1.6}
+
+We found no trial and no controlled cohort of NIV in BOS. The evidence is one audit and a few case reports (Table~\thechapter.2).
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_bos__bos_hyperinflation_niv.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. Advanced BOS: dynamic hyperinflation, a flattened diaphragm, intrinsic PEEP and respiratory muscle loading, with NIV as an individualized option in selected patients. The patient drawn is a woman; the VentiVerse example is a 45-year-old man.\par}\end{figure}
+
+{\small\itshape Table~\thechapter.2. Published reports of NIV or extracorporeal CO₂ removal in hypercapnic BO or BOS.\par}\nopagebreak
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.540\hsize}L>{\hsize=1.336\hsize}L>{\hsize=0.446\hsize}L>{\hsize=1.679\hsize}L@{}}
+\toprule
+\textbf{Source} & \textbf{Patients} & \textbf{Design} & \textbf{Finding}\\
+\midrule\endhead
+Kotecha 2018 [16] & 20 of 488 lung recipients on home NIV, mostly for CLAD or diaphragm palsy & Single-center audit & Hypercapnia improved on NIV; 9 died, 4 had redo transplantation, 4 continued NIV, 3 weaned\\
+Moscatelli 2010 [17] & One child, refractory hypercapnia from BO & Case report & NIV plus low-flow extracorporeal CO₂ removal as a bridge to transplantation\\
+Kirkby 2013 [18] & Two post-transplant BOS patients, acute failure & Case report & Heliox with NIV in one and invasive ventilation in the other\\
+Schellongowski 2015 [26] & 20 transplant candidates with life-threatening hypercapnia, BOS the commonest diagnosis & Case series & Extracorporeal CO₂ removal lowered PaCO₂ from 109 to 57 mmHg; 19 were transplanted\\
+Ito 2019 [27] & One adolescent with BOS after stem cell transplantation & Case report & Pneumomediastinum after nasal high flow at low flow rates; the authors warn of fatal barotrauma\\
+Kneidinger 2018 [19] & 296 transplant candidates on NIV, mixed diagnoses & Retrospective & 6-minute walk improved with rehabilitation on NIV; not specific to BOS\\
+\bottomrule
+\end{xltabular}}
+
+This evidence supports NIV as a reasonable, individualized option for BOS with documented chronic hypercapnia or nocturnal hypoventilation, usually as a symptomatic or bridging measure. It does not show that NIV improves survival or slows progression; with no comparison group, the 45\% mortality among Kotecha's NIV users cannot be attributed either way [16].
+
+\setcounter{subsection}{6}\subsection{Why the adult example has no validation}\label{sec:BOS:1.7}
+
+Every other disease chapter tests its example against published blood gases, breathing patterns and treatment responses. For hypercapnic BOS after lung transplantation, we found no published series that reports, in the same patients, the measurements needed for that: resting PaCO₂ and HCO₃⁻, tidal volume and rate, intrinsic PEEP or lung volumes, and the response to NIV settings. The Kotecha audit [16] reports that hypercapnia improved but gives no values in its abstract, and the hypercapnic patients of Liang et al. (PaCO₂ 71 ± 21 mmHg at FEV₁ 17\% predicted) had BO after stem cell transplantation and were measured before, not after, lung transplantation [28].
+
+Rather than tune the example to invented targets, this chapter states which parts of the model rest on data, which are borrowed from related diseases and which the user must set, and gives a method for fitting the example to a patient.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ct__ct_bos.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\emph{CT Plate~\thechapter.1. Bronchiolitis obliterans: mosaic attenuation, with patchy areas of decreased attenuation from air trapping.}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ct__ct_bos_air.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\emph{CT Plate~\thechapter.2. Inspiratory and expiratory CT showing air trapping, with a schematic overlay of lower and higher attenuation.}
+
+\setcounter{subsection}{7}\subsection{Post-infectious bronchiolitis obliterans in children}\label{sec:BOS:1.8}
+
+In children, BO most often follows a severe lower respiratory infection in the first years of life, usually adenovirus. In a case–control study of children with bronchiolitis, adenovirus infection (odds ratio 49) and mechanical ventilation (odds ratio 11) were the main risk factors [47]. The acute injury heals by constrictive bronchiolitis (Plate~\thechapter.1). The child is left with fixed small-airway obstruction and air trapping that change little over years [37]. The chest radiograph may show a hyperlucent lung or lobe, and CT shows mosaic attenuation with expiratory air trapping (Plate~\thechapter.2).
+
+Unlike adult hypercapnic BOS, pediatric PIBO has cohorts with lung function and oxygenation (Table~\thechapter.2a). The typical school-age child has an FEV₁ of 40–48\% of predicted, airway resistance about 2.5 times predicted and a residual volume about three times predicted, yet normal oxygen saturation at rest. A minority desaturate in sleep, and hypercapnia is confined to the severe end, with FEV₁ near 25\% or below.
+
+{\small\itshape Table~\thechapter.2a. Published physiology in pediatric post-infectious BO (mean ± SD unless stated).\par}\nopagebreak
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.780\hsize}L>{\hsize=0.940\hsize}L>{\hsize=1.328\hsize}L>{\hsize=0.952\hsize}L@{}}
+\toprule
+\textbf{Source} & \textbf{Patients} & \textbf{Lung function} & \textbf{Gas exchange}\\
+\midrule\endhead
+Aguerre 2010 [35] & 58, median 8 y & FVC 68 ± 13\%, FEV₁ 40.5 ± 11\%, TLC 136 ± 22\%, FRC 208 ± 50\%, RV 343 ± 102\%, RV/TLC 59 ± 10 & —\\
+Teixeira 2013 [36] & 30, 10.9 ± 2.8 y & FVC 75 ± 15\%, FEV₁ 48 ± 14\%, TLC 120 ± 19\%, RV 281 ± 101\%, RV/TLC 49 ± 13, Raw 250 ± 65\% & —\\
+Mattiello 2010 [44] & Mean 13.5 y & FEV₁ 45.9\%, RV 281\% (means) & —\\
+Colom 2015 [37] & 46, 9 ± 3 y, long-term follow-up & FEV₁ z −4.4 ± 1, TLC 120 ± 26\%, RV 309 ± 108\% & 5 later needed mechanical ventilation\\
+Salazar-Pérez 2025 [38] & 51, 13.2 ± 4.2 y & FEV₁ z −3.55 ± 1.30, Rrs5 166 ± 54\% & Resting SpO₂ 97.8 ± 1.6\%, none below 94\%\\
+Kim 2017 [39] & 20 infants, 9.7 ± 2.4 kg & VT 77.8 ± 35.1 mL, RR 34.5 ± 6.3, FRC 167 ± 52 mL & —\\
+Zheng 2022 [40] & Children ≤ 5 y in remission & VT 9.91 ± 1.56 mL/kg & —\\
+Uyan 2016 [41] & 21, median 8.3 y & — & Mean sleep SpO₂ < 93\% in 19\%\\
+Traunero 2025 [8] & 11, adenovirus outbreak & — & Mean night SpO₂ median 96.5\% (93–98)\\
+Huang 2025 [43] & 6 y, after stem cell transplantation & FEV₁ 25.2\% & PaCO₂ 48 mmHg, HCO₃⁻ 27.7, SpO₂ 96\%, RR 20\\
+Giovannini-Chami 2012 [42] & 28 months, 10 kg, after RSV & Severe & PaCO₂ about 70 mmHg breathing spontaneously, 55 on NIV\\
+\bottomrule
+\end{xltabular}}
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.479\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_bos__bo_ped_progression.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.1. Schematic: post-infectious bronchiolitis obliterans in a child, from adenovirus bronchiolitis through epithelial injury to concentric fibrosis and an obliterated bronchiole.\par}\end{minipage}\hfill\begin{minipage}[t]{0.491\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_bos__bo_ped_imaging.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.2. Schematic: a hyperlucent left lung on the chest radiograph (unilateral hyperlucent lung) and mosaic attenuation with expiratory air trapping on CT.\par}\end{minipage}
+\end{figure}
+
+\setcounter{section}{1}\section{The Model at a Glance}\label{sec:BOS:2}
+
+The equations are the same for every disease and are derived in Parts II–IV of the book. This section lists the settings of the BOS example, which of them rest on transplant measurements and which are borrowed or illustrative, and where each is explained. The example has no disease-duration clock and no severity input; the user fits it to a patient (Section~\ref{sec:BOS:4}).
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.509\hsize}L>{\hsize=0.564\hsize}L>{\hsize=1.490\hsize}L>{\hsize=0.437\hsize}L@{}}
+\toprule
+\textbf{Setting} & \textbf{BOS example} & \textbf{Evidence} & \textbf{Explained in}\\
+\midrule\endhead
+Airway resistance (× normal); flow-limitation gain; stenting pressure & 3.0; 3.0; 7 cmH₂O & Borrowed from the chronic bronchitis example & §6.3\\
+Lung tissue compliance (× size-scaled normal) & 0.85 & Mild reduction after transplantation [29, 30] & §6.1\\
+Low-V/Q perfusion at V/Q 0.30; shunt; alveolar dead space & 25\%; 3\%; 0.20 mL/kg & Between chronic bronchitis and CF; not measured in BOS & §9.2\\
+Neural CO₂ gain; CO₂ rate response & Normal; reduced & Denervated recipients [21–23] & §8.3\\
+MIP (\% of predicted) & 100 & Strength preserved after transplantation [24] & §7.2\\
+Resting oxygen uptake (\% of predicted) & 100 & No BOS measurement found & §21.1\\
+Starting PaCO₂ / SaO₂ / HCO₃⁻ & 55 / 88\% / 31 & Illustrative compensated hypercapnia & §21.5\\
+Inhaled bronchodilators & No effect & Largely irreversible obstruction & §16.3\\
+\bottomrule
+\end{xltabular}}
+
+\begin{dzquote}
+\textbf{Essentials: obstruction without stiff tissue} (§6.3, §6.1). Obliterated bronchioles raise resistance and limit expiratory flow, and the lung breathes from a raised end-expiratory volume. The low compliance near FRC measured in BOS (0.16 against 0.24 L/cmH₂O in stable recipients) is an apparent effect of air trapping, so it emerges from the mechanics instead of being entered as stiff tissue.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: the denervated lung} (§8.3). After transplantation the tidal-volume and drive responses to CO₂ are preserved, but the rate response falls to about 0.2 against 0.65 breaths/min per mmHg in controls. The model keeps the normal neural CO₂ gain and reduces only the rate response.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: EPAP below intrinsic PEEP} (§6.3, §12.3). External PEEP partly stents the obstructed airways; EPAP set near but below intrinsic PEEP lowers the inspiratory threshold load without adding hyperinflation.
+\end{dzquote}
+
+\setcounter{subsection}{0}\subsection{Which mechanisms are modeled, and which are left as limitations}\label{sec:BOS:2.1}
+
+A mechanism was included only if it is measured, can be calibrated, is bounded, and matters for validation (§2.7).
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.317\hsize}L>{\hsize=0.962\hsize}L>{\hsize=0.446\hsize}L>{\hsize=1.274\hsize}L@{}}
+\toprule
+\textbf{Mechanism} & \textbf{Physiological effect} & \textbf{In the model?} & \textbf{Reason}\\
+\midrule\endhead
+Obstruction, expiratory flow limitation and stenting by PEEP & Low FEV₁, intrinsic PEEP & Yes & The defining lesion of BOS; settings borrowed from chronic bronchitis\\
+Air trapping and apparent low compliance near FRC & Hyperinflation, high work of breathing & Yes, emergent & Follows from resistance and flow limitation\\
+Low-V/Q units, shunt and alveolar dead space & Hypoxemia and hypercapnia & Yes & Set between chronic bronchitis and CF; not measured in BOS\\
+Reduced CO₂ rate response after denervation & Less rise in rate with PaCO₂ & Yes & Measured in denervated recipients [21–23]\\
+Preserved muscle strength & Normal MIP & Yes & Strength is preserved after transplantation [24]\\
+Sleep (shared model) & Sleep hypoventilation & Yes & Shared sleep model of Part III\\
+Loss of cough below the anastomosis and impaired mucociliary clearance & Retained secretions & No; limitation & No calibrated secretion model\\
+Infection, acute rejection and aspiration from reflux & Sudden falls in FEV₁ & No; limitation & Episodic events outside an 8-hour simulation\\
+Restrictive allograft syndrome, the restrictive form of CLAD [3] & Restriction instead of obstruction & No; limitation & A different phenotype; the restrictive chapters cover its mechanics\\
+Single-lung transplantation & Native and graft lungs with different mechanics & No; limitation & The model has one lung\\
+Pneumothorax and pneumomediastinum [27] & Barotrauma with positive pressure & No; limitation & The model has no air-leak mechanism\\
+Immunosuppressant side effects & Myopathy and renal effects on bicarbonate & No; limitation & No data to set them\\
+\bottomrule
+\end{xltabular}}
+
+\setcounter{section}{2}\section{The Simulator in the BOS Preset}\label{sec:BOS:3}
+
+The model is the VentiVerse obstructive model used in the chronic bronchitis, cystic fibrosis and expiratory flow limitation chapters. Only the parts that make BOS after transplantation different are described here, in the order in which they matter: the obstructed small airways, air trapping, the uneven gas exchange and the denervated lung. Muscle strength comes last, because in BOS it is usually not the problem.
+
+\setcounter{subsection}{0}\subsection{Small-airway obliteration: resistance and expiratory flow limitation}\label{sec:BOS:3.1}
+
+\textbf{Physiology.} Narrowed and obliterated bronchioles raise airway resistance. During expiration the narrowed airways are compressed by the surrounding pleural pressure, flow becomes limited, and the lung does not return to its relaxed volume before the next breath. The remaining pressure at end expiration, intrinsic PEEP, must be overcome by the inspiratory muscles before inspiratory flow begins.
+
+\textbf{Mathematics.} Each breath is integrated with explicit Euler steps of 10 ms in a two-compartment lung. Pressure at the airway opening plus muscle pressure drives flow against resistance and elastic recoil:
+
+\[ P_{aw}(t) + P_{mus}(t) = R\,\dot V(t) + \frac{V(t)}{C_{rs}} + PEEP_i \]
+
+During expiration a volume-dependent flow-limitation term divides expiratory flow by \(1+G\,f(V)^2\), where \(G\) is the flow-limitation gain and \(f(V)\) rises from 0 at end inspiration to 1 at end expiration. External PEEP partly stents the airways open, with half its effect near the stenting pressure. The full equations are given in the expiratory flow limitation chapter.
+
+\textbf{Example values.} Airway resistance 3.0 times the adult value, flow-limitation gain 3.0 and stenting pressure 7 cmH₂O. These values are borrowed from the chronic bronchitis example (resistance 3.2 times normal, gain 3.0, stenting 7 cmH₂O), which reproduced published hypercapnic COPD. They are not measured in BOS and are the first values a user should change (Section~\ref{sec:BOS:4}).
+
+\setcounter{subsection}{1}\subsection{Air trapping and apparent low compliance near FRC}\label{sec:BOS:3.2}
+
+\textbf{Physiology.} BOS is a disease of the airways; the lung tissue of the graft is not stiff. Arens et al. measured static chord compliance near FRC of 0.16 ± 0.05 L/cmH₂O in four double-lung recipients with BOS, 0.24 ± 0.08 L/cmH₂O in 11 stable recipients and 0.34 ± 0.09 L/cmH₂O in controls, but elastic recoil at 90\% of TLC was normal in 14 of the 15 patients. They concluded that this pattern did not suggest a change in the lung parenchyma and speculated that the small airways were responsible [20]. In recipients without BOS, the elastic behavior of the transplanted lung was near normal (pressure–volume shape constant 91\% of predicted) [30] or only mildly reduced, with RV and FRC raised [29]. In patients with BOS after single-lung transplantation for emphysema, static compliance was raised, because the native emphysematous lung dominates [31]. In bilateral recipients with CLAD, a raised RV/TLC identifies an air-trapping phenotype with worse survival [34].
+
+The low compliance near FRC is therefore best read as an apparent effect of air trapping: closed and trapped units do not take part in the tidal breath, and the lung breathes from a raised end-expiratory volume.
+
+\textbf{In the model.} Lung tissue compliance is 0.85 times the size-scaled adult value, reflecting the mild reduction found after transplantation [29, 30]. The low compliance near FRC reported by Arens et al. is not entered as stiff tissue; in the model it is expected to come from the flow limitation and intrinsic PEEP of Section~\ref{sec:BOS:3.1}, which raise end-expiratory volume. This has not been checked by simulation. Restrictive allograft syndrome, in which the graft tissue does become stiff [3], is a different phenotype and would need a lower compliance.
+
+\setcounter{subsection}{2}\subsection{Uneven ventilation and perfusion}\label{sec:BOS:3.3}
+
+\textbf{Physiology.} Patchy airway obliteration produces regions that are poorly ventilated but still perfused. In 24 lung recipients, acinar ventilation heterogeneity increased from BOS 0 to BOS 3, while perfusion heterogeneity increased only at BOS 3 [14]. In a later cohort, early ventilation heterogeneity predicted later BOS or death [15].
+
+\textbf{In the model.} 25\% of pulmonary blood flow goes to units with a V/Q ratio of 0.30, shunt is 3\%, and alveolar dead space is 0.20 mL/kg. These values sit between the chronic bronchitis and cystic fibrosis examples. They control the awake SaO₂ and the alveolar–arterial gradient, and they should be fitted to the patient's measured values.
+
+\setcounter{subsection}{3}\subsection{The denervated lung: breathing pattern and CO₂ drive}\label{sec:BOS:3.4}
+
+\textbf{Physiology.} Transplantation cuts the vagal afferent nerves of the lung. In nine heart–lung recipients, resting ventilation and tidal volume were normal, inspiratory time was shorter (1.64 versus 2.09 s) and rate tended to be higher (16.3 versus 12.8 breaths/min); the ventilatory response to CO₂ was 0.91 versus 1.5 L/min/mmHg in controls, a reduction of about 40\% [21]. After lung transplantation for hypercapnic obstructive disease, the blunted response recovered within a month [22]. In 46 long-term bilateral recipients, the CO₂ response was 1.44 ± 1.07 L/min/mmHg against 2.09 ± 1.14 in controls, a reduction of about 31\% [23].
+
+\textbf{In the model.} In Sanders' recipients the tidal-volume and inspiratory-drive responses to CO₂ were preserved; only the rate response fell, to about 0.2 versus 0.65 breaths/min per mmHg in controls [21]. The model therefore keeps the normal neural CO₂ gain, lowers the rate response to CO₂ to about 0.3 of normal, and uses a resting rate of 20 breaths/min. These values follow the denervation studies; their size in a patient with hypercapnic BOS is not known, because none of the studied recipients had BOS 3, and the example has not been validated against data from BOS patients.
+
+\setcounter{subsection}{4}\subsection{Respiratory muscle strength}\label{sec:BOS:3.5}
+
+Inspiratory and expiratory muscle strength are often close to normal after single and bilateral lung transplantation, although some patients are markedly weak [24]. The example uses MIP 100\% of predicted. Diaphragm palsy from phrenic nerve injury is a separate cause of hypercapnia after transplantation and was one of the two main reasons for home NIV in the Kotecha audit, where it often recovered [16]. If the patient's MIP is low, or one hemidiaphragm is paralyzed, the user should lower MIP rather than raise the airway load.
+
+\setcounter{subsection}{5}\subsection{Metabolism, bicarbonate and sleep}\label{sec:BOS:3.6}
+
+No measurements of resting oxygen consumption in BOS were found, so the example uses 100\% of predicted. Starting blood gases are PaCO₂ 55 mmHg, SaO₂ 88\% and HCO₃⁻ 31 mmol/L. These are illustrative values for compensated chronic hypercapnia, not published BOS values. The standard VentiVerse sleep model, with reduced drive in NREM and further loss of accessory muscle activity in REM, is used without change.
+
+\setcounter{subsection}{6}\subsection{What is not modeled}\label{sec:BOS:3.7}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Loss of cough below the anastomosis and impaired mucociliary clearance} after transplantation. Secretions are represented only through resistance and the low-V/Q fraction.
+\item \textbf{Infection, acute rejection and gastroesophageal reflux with aspiration}, which can cause sudden falls in FEV₁.
+\item \textbf{Restrictive allograft syndrome}, the restrictive form of CLAD [3].
+\item \textbf{Single-lung transplantation.} The model has one lung with two compartments; it cannot represent a hyperinflated native lung beside the graft.
+\item \textbf{Pneumothorax and pneumomediastinum}, a real risk with positive pressure in BOS [27].
+\item \textbf{Immunosuppressant side effects} such as myopathy and renal effects on bicarbonate.
+\end{itemize}
+
+\setcounter{subsection}{7}\subsection{What the example shows before fitting}\label{sec:BOS:3.8}
+
+Until it has been fitted to a patient, the example can be used to show relationships rather than values:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item how air trapping raises end-expiratory volume and intrinsic PEEP, and with them the pressure needed to trigger and ventilate;
+\item how EPAP lowers the triggering load from intrinsic PEEP and how EPAP above the stenting pressure raises end-expiratory volume instead;
+\item how a short expiratory time with a high backup rate builds up trapped volume;
+\item how oxygen raises SaO₂ while PaCO₂ rises in sleep;
+\item why a bronchodilator produces no change in this patient.
+\end{itemize}
+
+\setcounter{section}{3}\section{Validation Against Published Studies}\label{sec:BOS:4}
+
+No published series reports the measurements needed to validate the adult BOS example (Section~\ref{sec:BOS:1.7}); the pediatric BO example is validated in Section~\ref{sec:BOS:4.4}. This section therefore states which parameters rest on data, gives a fitting order for building the example for a patient, and lists the data that would allow validation.
+
+\setcounter{subsection}{0}\subsection{Which parameters to trust}\label{sec:BOS:4.1}
+
+{\small\itshape Table~\thechapter.3. Parameters of the BOS example, their basis and how much confidence they deserve.\par}\nopagebreak
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.938\hsize}L>{\hsize=0.742\hsize}L>{\hsize=1.594\hsize}L>{\hsize=0.725\hsize}L@{}}
+\toprule
+\textbf{Parameter} & \textbf{Example value} & \textbf{Basis} & \textbf{Confidence}\\
+\midrule\endhead
+Age, weight, height, sex & 45 y, 70 kg, 175 cm, male & None; a typical adult recipient & User input\\
+Lung tissue compliance & 0.85 × normal & Near normal or mildly reduced after transplantation [29, 30]; low compliance near FRC in BOS attributed to air trapping [20]; raised after single-lung transplant for emphysema [31] & Supported, small samples\\
+Respiratory muscle strength (MIP) & 100\% predicted & Near-normal after transplantation [24] & Supported; check the patient\\
+CO₂ drive gain / rate response to CO₂ & Normal / about 0.3 × normal & Drive and VT responses preserved, rate response reduced after transplantation; total CO₂ response reduced 31–40\% [21, 23] & Supported by denervation studies; not validated in BOS\\
+Resting rate & 20 breaths/min & Shorter inspiration after denervation [21] & Partly supported\\
+Airway resistance & 3.0 × normal & Borrowed from chronic bronchitis & User input\\
+Flow-limitation gain, stenting pressure & 3.0, 7 cmH₂O & Borrowed from chronic bronchitis & User input\\
+Low-V/Q fraction, ratio, shunt & 25\% at 0.30, shunt 3\% & Ventilation heterogeneity rises with stage [14] & User input\\
+Alveolar dead space & 0.20 mL/kg & Borrowed from chronic bronchitis & User input\\
+Resting oxygen consumption & 100\% predicted & No data & User input\\
+Starting PaCO₂, SaO₂, HCO₃⁻ & 55 mmHg, 88\%, 31 mmol/L & Illustrative & User input\\
+Sleep & Standard REM hypoventilation & No BOS data & User input\\
+Bronchodilators & No effect & Fixed obstruction [9] & Fixed in the app\\
+\bottomrule
+\end{xltabular}}
+
+\setcounter{subsection}{1}\subsection{A fitting order}\label{sec:BOS:4.2}
+
+Each step adjusts the parameter that mainly controls one measured value, so that later steps do not undo earlier ones.
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item \textbf{Body size and strength.} Enter age, sex, height and weight. Enter the patient's MIP and MEP if measured. If a hemidiaphragm is paralyzed, lower MIP.
+\item \textbf{Lung compliance.} Keep 0.85 times normal [29, 30] unless the patient has a measured static pressure–volume curve. Do not lower it to match a low compliance near FRC: that comes from air trapping [20] and is set in step 3. After single-lung transplantation for emphysema the native lung raises compliance [31], and this example does not apply. In restrictive allograft syndrome the graft is stiff [3]; that is a different phenotype.
+\item \textbf{Airway resistance and flow limitation.} Adjust resistance and the flow-limitation gain until the resting rate and tidal volume match the patient's, and, if measured, until the intrinsic PEEP or the fall in inspiratory capacity matches. A raised RV/TLC on plethysmography [34] indicates air trapping and supports a higher flow-limitation gain. In a spontaneously breathing patient, the shape of the expiratory flow curve on the app's flow trace and the Mead–Whittenberger plot shows whether expiration is flow-limited.
+\item \textbf{Gas exchange.} With the patient awake on room air, adjust the low-V/Q fraction and shunt until SaO₂ and the alveolar–arterial gradient match the arterial blood gas.
+\item \textbf{Drive and bicarbonate.} Set HCO₃⁻ from the blood gas. If the simulated awake PaCO₂ is then too low, lower the CO₂ drive gain; if it is too high, raise the gain or reduce the airway load.
+\item \textbf{Sleep.} If an overnight oximetry or transcutaneous CO₂ record is available, check the simulated NREM and REM values against it before testing therapy at night.
+\item \textbf{Therapy.} Only after steps 1–6 should EPAP, pressure support, backup rate and inspiratory time be tested on the example.
+\end{enumerate}
+
+\setcounter{subsection}{2}\subsection{Data that would allow validation}\label{sec:BOS:4.3}
+
+A future validation would need, in the same hypercapnic BOS patients: arterial blood gases awake and asleep; tidal volume and rate; static lung compliance or plethysmographic lung volumes; intrinsic PEEP or inspiratory capacity; MIP; and blood gases and breathing pattern on at least two NIV settings. A transplant center with a home NIV service, such as the one described by Kotecha et al. [16], is the likely source.
+
+\setcounter{subsection}{3}\subsection{Pediatric post-infectious BO: severity scale and validation}\label{sec:BOS:4.4}
+
+The Pediatric BO example is a 10-year-old, 28-kg child. Its severity input is FEV₁ (\% predicted), which is entered, not simulated. The scale runs from 45\%, the typical school-age cohort [35, 36, 44], to 25\%, a severe child with chronic hypercapnia [43]. The example opens at 25\%. It uses the corrected Pediatric baseline: the Normal child preset gives awake PaCO₂ 39.9 mmHg and sleep 44.1 mmHg (REM 47.4), within published pediatric sleep values [45, 46].
+
+{\small\itshape Table~\thechapter.4. Pediatric BO severity scale. Values between the two ends are interpolated linearly.\par}\nopagebreak
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.234\hsize}L>{\hsize=0.757\hsize}L>{\hsize=0.631\hsize}L>{\hsize=1.378\hsize}L@{}}
+\toprule
+\textbf{Parameter} & \textbf{FEV₁ 45\% (typical)} & \textbf{FEV₁ 25\% (severe)} & \textbf{Basis}\\
+\midrule\endhead
+Airway resistance & 2.5 × predicted & 3.2 × predicted & Raw 250 ± 65\% [36]; Rrs5 166–178\% [38]\\
+Flow-limitation fraction, expiratory time constant & 0.30, 5.0 & 0.40, 8.0 & RV 281–343\%, RV/TLC 49–59 [35, 36, 37]; fitted\\
+Alveolar dead space & 0.2 mL/kg & 0.5 mL/kg & Fitted to the severe case [43]\\
+Low-V/Q fraction, shunt & 10\%, 2\% & 15\%, 3\% & Fitted to resting SpO₂ [38, 43]\\
+Lung and chest-wall compliance & 0.88 and 1.0 × normal & Same & TLC 120–136\% [35, 36]\\
+Starting HCO₃⁻ & 24 mmol/L & 28 mmol/L & HCO₃⁻ 27.7 [43]\\
+\bottomrule
+\end{xltabular}}
+
+{\small\itshape Table~\thechapter.5. Pediatric BO, 8-h runs, room air unless stated (awake hours 0–2, asleep hours 2–8).\par}\nopagebreak
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.457\hsize}L>{\hsize=1.531\hsize}L>{\hsize=0.644\hsize}L>{\hsize=0.726\hsize}L>{\hsize=1.570\hsize}L>{\hsize=0.726\hsize}L>{\hsize=1.345\hsize}L@{}}
+\toprule
+\textbf{FEV₁} & \textbf{Support} & \textbf{Awake PaCO₂} & \textbf{Awake SaO₂} & \textbf{Sleep PaCO₂ (NREM / REM)} & \textbf{Sleep SaO₂} & \textbf{Awake RR, VT}\\
+\midrule\endhead
+45\% & None & 44.1 & 96.3\% & 53.5 (52.1 / 60.1) & 93.0\% & 24.8, 159 mL\\
+35\% & None & 48.2 & 95.4\% & 59.9 (58.0 / 66.6) & 89.5\% & 26.4, 150 mL\\
+25\% & None & 52.3 & 94.1\% & 64.0 (63.4 / 67.0) & 86.4\% & 28.6, 142 mL\\
+25\% & FiO₂ 0.28 & 53.3 & 98.1\% & 64.8 & 96.5\% & 25.9, 147 mL\\
+25\% & Nasal CPAP 5 & 52.4 & 94.0\% & 64.1 & 86.3\% & 29.0, 143 mL\\
+25\% & S/T 14/5, backup 18, Ti 0.9 s & 47.0 & 95.8\% & 57.4 (REM 64.8) & 91.3\% & 22.7, 174 mL\\
+25\% & S/T 18/5, backup 18, Ti 0.9 s & 46.0 & 96.0\% & 53.4 (REM 59.2) & 93.4\% & 19.2, 193 mL\\
+45\% & S/T 14/5, backup 18, Ti 0.9 s & 39.7 & 97.2\% & 45.5 (REM 51.2) & 95.9\% & 19.9, 197 mL\\
+\bottomrule
+\end{xltabular}}
+
+{\small\itshape Table~\thechapter.6. Published versus VentiVerse, pediatric BO.\par}\nopagebreak
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.221\hsize}L>{\hsize=1.265\hsize}L>{\hsize=0.733\hsize}L>{\hsize=0.676\hsize}L>{\hsize=1.105\hsize}L@{}}
+\toprule
+\textbf{Comparison} & \textbf{Published} & \textbf{VentiVerse} & \textbf{Use} & \textbf{Result}\\
+\midrule\endhead
+Awake PaCO₂, FEV₁ 25\% & 48 mmHg [43] & 52.3 & Calibration & +9\%\\
+Awake SaO₂, FEV₁ 25\% & 96\% [43] & 94.1\% & Calibration & −2\%\\
+Awake RR, FEV₁ 25\% & 20/min [43] & 28.6 & Independent & \textbf{Mismatch}, +43\%\\
+Resting SpO₂, typical & 97.8 ± 1.6\% [38] & 96.3\% (FEV₁ 45\%) & Independent & Within 1 SD\\
+Mean sleep SpO₂, typical & Median 96.5\% (93–98) [8]; below 93\% in 19\% [41] & 93.0\% & Independent & At the low end of the published range\\
+Tidal volume, typical & 9.91 ± 1.56 mL/kg (≤ 5 y) [40] & 5.7 mL/kg & Independent & \textbf{Mismatch}; younger children\\
+Airway resistance, typical & 250 ± 65\% [36] & 2.5 × & Input & Equal by construction\\
+PaCO₂ fall on NIV & About 70 → 55 (−21\%), 28-month-old [42] & 52.3 → 47.0 awake (−10\%) on S/T 14/5 & Independent & \textbf{Mismatch}; different age and settings\\
+\bottomrule
+\end{xltabular}}
+
+Figure~\thechapter.4 plots SaO₂ against the line of identity and gives every other quantitative comparison as VentiVerse ÷ published.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_bos__bo_identity3.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.4. Published versus VentiVerse values, pediatric BO. Left: SaO₂ on a 45° identity chart (\%; error bars, published SD where reported). Right: VentiVerse ÷ published for the other quantitative comparisons; changes are compared as the ratio of the changes. Dashed lines, identity; dotted lines, ±10\%. Filled, independent check; open, calibration target or input.\par}\end{figure}
+
+The typical end of the scale matches the cohorts by day: a child with FEV₁ 45\% is normoxic and close to normocapnic. In sleep, the model is worse than most published children. Its mean sleep SaO₂ of 93.0\% sits at the bottom of the published range, and its REM PaCO₂ of 60 mmHg has no published counterpart. The severe end matches the Huang case within 10\% for PaCO₂ and SaO₂ but breathes faster. The model tidal volume is lower than the infant and toddler values of Zheng [40], which come from younger children and are not a direct comparison. The single published NIV case [42] was a 28-month-old, 10-kg child with a starting PaCO₂ near 70, more severe than either end of this scale; the model's smaller fall in PaCO₂ is reported as a mismatch, not tuned.
+
+\setcounter{section}{4}\section{Ventilation Strategies in BOS: What the Literature Shows and What the Simulator Adds}\label{sec:BOS:5}
+
+These suggestions follow from the physiology in Sections~\ref{sec:BOS:1} and \ref{sec:BOS:2} and from the expiratory flow limitation and COPD chapters. None has been tested in BOS.
+
+\setcounter{subsection}{0}\subsection{EPAP: counter intrinsic PEEP, but stay below it}\label{sec:BOS:5.1}
+
+EPAP lowers the pressure that the inspiratory muscles must generate before each triggered breath. In flow-limited COPD, EPAP up to about the critical closing pressure, roughly 80\% of intrinsic PEEP, lowers that load without raising lung volume, and EPAP above it adds to hyperinflation (see the expiratory flow limitation chapter). In BOS there is the added risk of barotrauma [27], so EPAP should be raised in small steps while watching end-expiratory volume, tidal volume and comfort.
+
+\setcounter{subsection}{1}\subsection{Pressure support}\label{sec:BOS:5.2}
+
+A hyperinflated lung breathes on the flatter, upper part of its pressure–volume curve, so a given pressure support may produce a smaller tidal volume than expected. Pressure support should be titrated to tidal volume and to the fall in PaCO₂ or transcutaneous CO₂, not set from COPD defaults.
+
+\setcounter{subsection}{2}\subsection{Expiratory time and backup rate}\label{sec:BOS:5.3}
+
+Expiration is slow and flow-limited. A backup rate set a few breaths below the patient's own rate, with a short inspiratory time, leaves the longest possible expiration. A high backup rate shortens expiration and builds up trapped volume.
+
+\setcounter{subsection}{3}\subsection{Oxygen}\label{sec:BOS:5.4}
+
+Oxygen should be titrated to a target saturation, usually 88–92\% in chronic hypercapnia. In VentiVerse, as in the CF and COPD chapters, uncontrolled oxygen in a patient with low-V/Q units raises PaCO₂ during sleep.
+
+\setcounter{subsection}{4}\subsection{Adjuncts and bridges}\label{sec:BOS:5.5}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Heliox} lowers turbulent resistance and has been used with NIV and invasive ventilation in acute BOS failure [18].
+\item \textbf{Extracorporeal CO₂ removal} has bridged hypercapnic patients, many with BOS, to transplantation [17, 26].
+\item \textbf{Nasal high flow} should be used with caution, given the reported pneumomediastinum at low flow [27].
+\item \textbf{Drugs.} SABA, LABA and ipratropium are not indicated. Azithromycin, augmented immunosuppression and photopheresis are decided by the transplant team [1, 13, 25].
+\end{itemize}
+
+\setcounter{subsection}{5}\subsection{Who decides}\label{sec:BOS:5.6}
+
+The decision to start NIV, and its goals, belong to the patient and the transplant team. NIV may be a bridge to retransplantation, a symptomatic measure, or part of palliative care, and the settings may differ accordingly [16].
+
+\setcounter{subsection}{6}\subsection{Pediatric BO: oxygen, CPAP and bilevel}\label{sec:BOS:5.7}
+
+In the severe pediatric example (Table~\thechapter.5), FiO₂ 0.28 raised sleep SaO₂ from 86.4\% to 96.5\% but left sleep PaCO₂ unchanged at 64.8 mmHg. Nasal CPAP 5 changed nothing, because the obliterated bronchioles are fixed rather than collapsible. S/T bilevel with a backup rate of 18 and a long expiration raised tidal volume and lowered PaCO₂: 14/5 lowered sleep PaCO₂ to 57.4 mmHg and 18/5 to 53.4 mmHg, with REM still near 60. The same pattern, a lower PaCO₂ on NIV from a hypercapnic baseline, was reported in the only published pediatric NIV case with blood gases [42], where settings were chosen by measuring the work of breathing. Bilevel is not indicated in the typical child, who is normocapnic by day. Long-term mechanical ventilation was needed in 5 of 46 children in one cohort [37] and in 5.4\% of another series.
+
+\setcounter{section}{5}\section{General Discussion}\label{sec:BOS:6}
+
+The adult example breaks the pattern of the other disease chapters on purpose. A model of hypercapnic BOS could have been tuned to look as convincing as the others, but its targets would have been invented. Instead, the example uses only three transplant-specific measurements, each from small groups of recipients who mostly did not have hypercapnic BOS: near-normal graft tissue compliance [29, 30], a reduced CO₂ response [21, 23] and near-normal muscle strength [24]. Everything else is borrowed from obstructive diseases that have been validated, and it is labeled as such.
+
+The likely strengths of the example are its direction of effects. Fixed obstruction, air trapping and a weak CO₂ response together predict hypercapnia with intrinsic PEEP, a high triggering load and a clear benefit from long expiratory times. The likely weaknesses are its values: the absolute resistance, flow limitation and gas-exchange settings could each be wrong by a factor of two in a given patient. The fitting order in Section~\ref{sec:BOS:4} is designed to correct these from routine measurements.
+
+Two features may matter more in BOS than in COPD and are not modeled: loss of cough and mucociliary clearance in the graft, and the risk of air leak with positive pressure. Both argue for caution with high pressures and for close follow-up when NIV is started.
+
+A first version of this example entered the low compliance near FRC reported by Arens et al. [20] as stiff lung tissue (0.50 times normal). Those authors found normal recoil at high volume and did not attribute the change to the parenchyma, and other studies found the transplanted lung's elastic properties near normal [29, 30]. The example now uses 0.85 times normal and leaves the apparent stiffness to air trapping. A future version could replace the two-compartment lung with several parallel units of different resistance and time constant, so that patchy trapping and the apparent fall in compliance arise directly from regional emptying. A long time constant alone does not prove expiratory flow limitation, so such a model would still need the flow-limitation term.
+
+The pediatric example is the opposite case. Post-infectious BO has cohorts with lung function and oxygenation [35–38, 41] and a few hypercapnic children with blood gases [42, 43], so it could be calibrated and checked. The checks show what the model does well, daytime gas exchange across the severity range, and where it is weak: sleep is worse, and the severe child breathes faster, than the published children.
+
+\setcounter{section}{6}\section{Conclusions}\label{sec:BOS:7}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Hypercapnic BOS after lung transplantation is rare, and published physiology is too sparse to calibrate or validate a model; the VentiVerse example is labeled as not calibrated.
+\item Lung compliance, CO₂ drive and muscle strength can be set from studies of transplant recipients; airway resistance, flow limitation, gas exchange, metabolism and starting blood gases must be fitted to the patient.
+\item Fitting in a fixed order, each parameter to the measurement it controls, makes the example usable for an individual patient.
+\item Physiology suggests EPAP below intrinsic PEEP, pressure support titrated to tidal volume, a low backup rate with long expiration, controlled oxygen and caution with high pressures. Bronchodilators have no effect in this example.
+\end{itemize}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Pediatric post-infectious BO is calibrated on an FEV₁ scale from 45\% (typical, normoxic and near-normocapnic awake) to 25\% (severe, PaCO₂ 52 mmHg awake). Daytime values match the cohorts and the severe case within 10\%; sleep is worse than published, and the NIV response is smaller than in the single published case.
+\item In severe pediatric BO, oxygen corrects saturation but not CO₂, CPAP has no effect, and S/T bilevel with a low backup rate lowers PaCO₂.
+\end{itemize}
+
+\clearpage\section*{References}
+
+{\footnotesize\raggedright
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item Meyer KC, Raghu G, Verleden GM, Corris PA, Aurora P, Wilson KC, et al. An international ISHLT/ATS/ERS clinical practice guideline: diagnosis and management of bronchiolitis obliterans syndrome. Eur Respir J. 2014;44:1479–503.
+\item Verleden GM, Glanville AR, Lease ED, Fisher AJ, Calabrese F, Corris PA, et al. Chronic lung allograft dysfunction: definition, diagnostic criteria, and approaches to treatment. A consensus report from the Pulmonary Council of the ISHLT. J Heart Lung Transplant. 2019;38:493–503.
+\item Glanville AR, et al. Chronic lung allograft dysfunction: definition and update of restrictive allograft syndrome. A consensus report from the Pulmonary Council of the ISHLT. J Heart Lung Transplant. 2019;38:483–92.
+\item Kulkarni HS, Cherikh WS, Chambers DC, Garcia VC, Hachem RR, Kreisel D, et al. Bronchiolitis obliterans syndrome-free survival after lung transplantation: an International Society for Heart and Lung Transplantation Thoracic Transplant Registry analysis. J Heart Lung Transplant. 2019;38:5–16.
+\item Pang Y, et al. The ISHLT chronic lung allograft dysfunction consensus criteria are applicable to pulmonary chronic graft-versus-host disease. Blood Adv. 2022;6:4196–207.
+\item Pu G, et al. Risk factors for bronchiolitis obliterans syndrome after haematopoietic stem cell transplantation: a systematic review and meta-analysis. BMC Pulm Med. 2025.
+\item Zago A, et al. Narrative review of the pathophysiology of post-infectious bronchiolitis obliterans. Biomolecules. 2026.
+\item Traunero A, et al. Outbreak of post-infectious bronchiolitis obliterans after adenovirus infection: a case series and review. Pediatr Pulmonol. 2025.
+\item Fadel A, et al. Post-Stevens–Johnson syndrome bronchiolitis obliterans: report of a complex case and literature review. Cureus. 2024.
+\item Matar M, et al. End-stage respiratory failure secondary to bronchiolitis obliterans syndrome induced by toxic epidermal necrolysis. Transplant Proc. 2021.
+\item Cai Y, et al. Follicular lymphoma associated bronchiolitis obliterans treated with lung transplantation: 2 cases and literature review. Zhonghua Jie He He Hu Xi Za Zhi. 2025.
+\item Estenne M, Maurer JR, Boehler A, Egan JJ, Frost A, Hertz M, et al. Bronchiolitis obliterans syndrome 2001: an update of the diagnostic criteria. J Heart Lung Transplant. 2002;21:297–310.
+\item Jaing TH, et al. Extracorporeal photopheresis for bronchiolitis obliterans syndrome after allogeneic haematopoietic cell transplantation: a systematic review. Respir Med. 2026.
+\item Thompson BR, Ellis MJ, Stuart-Andrews C, Lopez M, Kedarisetty S, Snell GI, Prisk GK. Early bronchiolitis obliterans syndrome shows an abnormality of perfusion not ventilation in lung transplant recipients. Respir Physiol Neurobiol. 2015;216:28–34.
+\item Thompson BR, et al. Ventilation heterogeneity early post lung transplant as a marker of future BOS and mortality. JHLT Open. 2026.
+\item Kotecha S, Buchan C, Parker K, Toghill J, Paul E, Miller B, et al. Domiciliary non-invasive ventilation post lung transplantation. Respirology. 2018;23:96–9.
+\item Moscatelli A, et al. Noninvasive ventilation and low-flow veno-venous extracorporeal carbon dioxide removal as a bridge to lung transplantation in a child with refractory hypercapnic respiratory failure due to bronchiolitis obliterans. Pediatr Crit Care Med. 2010;11:e8–12.
+\item Kirkby S, Robertson M, Evans L, Preston TJ, Tobias JD, Galantowicz ME, et al. Helium-oxygen mixture to facilitate ventilation in patients with bronchiolitis obliterans syndrome after lung transplantation. Respir Care. 2013;58:e42–6.
+\item Kneidinger N, et al. Impact of nocturnal noninvasive ventilation on pulmonary rehabilitation in patients with end-stage lung disease awaiting lung transplantation. Respiration. 2018;95:161–8.
+\item Arens R, McDonough JM, Zhao H, Blumenthal NP, Kotloff RM, Grunstein MM, et al. Altered lung mechanics after double-lung transplantation. Am J Respir Crit Care Med. 1998;158:1403–9.
+\item Sanders MH, Owens GR, Sciurba FC, Rogers RM, Paradis IL, Griffith BP, et al. Ventilation and breathing pattern during progressive hypercapnia and hypoxia after human heart-lung transplantation. Am Rev Respir Dis. 1989;140:38–44.
+\item Trachiotis GD, Knight SR, Hann M, Pohl MS, Patterson GA, Cooper JD, et al. Respiratory responses to CO₂ rebreathing in lung transplant recipients. Ann Thorac Surg. 1994;58:1709–17.
+\item Scherer MJ, Weinreich G, Kleibrink BE, Rabis T, Kamler M, Teschler H, Sommerwerck U. Decreased hypercapnic ventilatory response in long-term lung transplant recipients is associated with exercise impairment. Lung. 2016;194:563–9.
+\item Estenne M. Effect of lung transplant and volume reduction surgery on respiratory muscle function. J Appl Physiol. 2009;107:977–86.
+\item Vos R, Vanaudenaerde BM, Verleden SE, De Vleeschauwer SI, Willems-Widyastuti A, Van Raemdonck DE, et al. A randomised controlled trial of azithromycin to prevent chronic rejection after lung transplantation. Eur Respir J. 2011;37:164–72.
+\item Schellongowski P, Riss K, Staudinger T, Ullrich R, Krenn CG, Sitzwohl C, et al. Extracorporeal CO₂ removal as bridge to lung transplantation in life-threatening hypercapnia. Transpl Int. 2015;28:297–304.
+\item Ito T, Suzuki T, Maeda M, Iwamoto S, Hirayama M, Yamada Y, Azuma E. Pulmonary barotrauma following nasal high-flow therapy in a patient with bronchiolitis obliterans syndrome. Am J Case Rep. 2019;20:1619–22.
+\item Liang J, Chen Y, Zhou J, Li H, Zheng M, Liu F, et al. Lung transplantation for bronchiolitis obliterans after hematopoietic stem cell transplantation: a retrospective single-center study. Ann Transl Med. 2022;10:659.
+\item Chacon RA, Corris PA, Dark JH, Gibson GJ. Respiratory mechanics after heart-lung and bilateral lung transplantation. Thorax. 1997;52:718–22.
+\item Glanville AR, Theodore J, Harvey J, Robin ED. Elastic behavior of the transplanted lung. Exponential analysis of static pressure-volume relationships. Am Rev Respir Dis. 1988;137:308–12.
+\item Moy ML, Loring SH, Ingenito EP, Mentzer SJ, Reilly JJ Jr. Causes of allograft dysfunction after single lung transplantation for emphysema: extrinsic restriction versus intrinsic obstruction. J Heart Lung Transplant. 1999;18:986–93.
+\item Barisione G, Bacigalupo A, Crimi E, Brusasco V. Acute bronchodilator responsiveness in bronchiolitis obliterans syndrome following hematopoietic stem cell transplantation. Chest. 2011;139:633–9.
+\item Aguilar PR, Michelson AP, Isakow W. Obliterative bronchiolitis. Transplantation. 2016;100:272–83.
+\item Kneidinger N, Milger K, Janitza S, Ceelen F, Leuschner G, Dinkel J, et al. Lung volumes predict survival in patients with chronic lung allograft dysfunction. Eur Respir J. 2017;49:1601315.
+\item Aguerre V, Castaños C, Pena HG, Grenoville M, Murtagh P. Postinfectious bronchiolitis obliterans in children: clinical and pulmonary function findings. Pediatr Pulmonol. 2010;45:1180-5. PMID 20717912.
+\item Teixeira MFC, Rodrigues JC, Leone C, Adde FV. Acute bronchodilator responsiveness to tiotropium in postinfectious bronchiolitis obliterans in children. Chest. 2013;144:974-980. PMID 23558666.
+\item Colom AJ, Maffey A, Garcia Bournissen F, Teper A. Pulmonary function of a paediatric cohort of patients with postinfectious bronchiolitis obliterans. A long term follow-up. Thorax. 2015;70:169-74. PMID 25388479.
+\item Salazar-Pérez F, Sanz-Santiago V, de Mir-Messa I, Sardón Prado O, Rezola Arcelus E, Corcuera Elosegui P, et al. Cardiorespiratory fitness in patients with post-infectious bronchiolitis obliterans: a cross-sectional study. ERJ Open Res. 2025;11:. PMID 41333985.
+\item Kim YH, Shin HJ, Sol IS, Kim SY, Kim JD, Yoon H, et al. Lung Clearance Index and Quantitative Computed Tomography of Post-Infectious Bronchiolitis Obliterans in Infants. Sci Rep. 2017;7:15128. PMID 29123150.
+\item Zheng H, Yu X, Chen Y, Lin W, Liu L. Effects of Inhaled Corticosteroids on Lung Function in Children With Post-infectious Bronchiolitis Obliterans in Remission. Front Pediatr. 2022;10:827508. PMID 35620151.
+\item Uyan ZS, Turan I, Ay P, Cakir E, Ozturk E, Gedik AH, et al. Sleep disordered breathing and sleep quality in children with bronchiolitis obliterans. Pediatr Pulmonol. 2016;51:308-15. PMID 26129911.
+\item Giovannini-Chami L, Khirani S, Thouvenin G, Ramirez A, Fauroux B. Work of breathing to optimize noninvasive ventilation in bronchiolitis obliterans. Intensive Care Med. 2012;38:722-4. PMID 22270472.
+\item Huang Z, Jiang B, Zhao H, Feng Y. Respiratory management of pediatric patient with bronchiolitis obliterans syndrome during general anesthesia surgery: a case report. Transl Pediatr. 2025;14:1033-1038. PMID 40519745.
+\item Mattiello R, Mallol J, Fischer GB, Mocelin HT, Rueda B, Sarria EE. Pulmonary function in children and adolescents with postinfectious bronchiolitis obliterans. J Bras Pneumol. 2010;36:453-9. PMID 20835592.
+\item Marcus CL, Omlin KJ, Basinki DJ, Bailey SL, Rachal AB, Von Pechmann WS, et al. Normal polysomnographic values for children and adolescents. Am Rev Respir Dis. 1992;146:1235-9. PMID 1443877.
+\item Uliel S, Tauman R, Greenfeld M, Sivan Y. Normal polysomnographic respiratory values in children and adolescents. Chest. 2004;125:872-8. PMID 15006944.
+\item Colom AJ, Teper AM, Vollmer WM, Diette GB. Risk factors for the development of bronchiolitis obliterans in children with bronchiolitis. Thorax. 2006;61:503-6. PMID 16517579.
+\end{enumerate}
+\par}

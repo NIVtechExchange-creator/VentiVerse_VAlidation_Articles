@@ -1,0 +1,597 @@
+\chapter{COPD–Obstructive Sleep Apnea Overlap}\label{ch:COPD_OSA_Overlap}
+
+\begin{keypoints}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Overlap desaturates more than either disease alone because each event starts from a lower saturation and a smaller oxygen store.
+\item In the model, CPAP 7 cmH₂O abolished the obstructive events, matching the published mean effective pressure of 7.3 cmH₂O, but left the hypoxemia of the lungs.
+\item Oxygen alone corrects saturation but leaves most events; high-flow reduces both.
+\item Hypercapnic overlap patients may remain hypoventilating in REM on CPAP; bilevel with a backup rate and oxygen corrects both.
+\item The model overestimates REM AHI and T90 and underestimates mPAP; these are stated limitations, not tuning targets.
+\end{itemize}
+\end{keypoints}
+
+\setcounter{section}{0}\section{Introduction: Overlap Syndrome Pathology and How It Determines the Patient Settings in the Simulator}\label{sec:COPD_OSA_Overlap:1}
+
+\setcounter{subsection}{0}\subsection{Two diseases in one patient}\label{sec:COPD_OSA_Overlap:1.1}
+
+Flenley introduced the term "overlap syndrome" in 1985 for patients who have both COPD and obstructive sleep apnea [1]. The two diseases act on different parts of the respiratory system. COPD is a disease of the lungs: small-airway narrowing, mucus, and emphysema raise airway resistance, cause expiratory flow limitation, and create poorly ventilated (low ventilation–perfusion) lung units, so that the patient is hypoxemic and, in more severe disease, hypercapnic while awake. OSA is a disease of the pharynx: during sleep the muscles that hold the pharynx open lose tone, and in susceptible people the airway narrows (hypopnea) or closes (apnea) until an arousal reopens it.
+
+Each disease alone already affects breathing during sleep. In COPD, ventilation falls during sleep because the chemical drive and the activity of the accessory muscles decline, most in REM sleep, when all muscles except the diaphragm are inhibited. Because a COPD patient starts on the steep part of the oxyhemoglobin dissociation curve, the same fall in alveolar ventilation produces a much larger fall in SaO₂ than in a healthy person; these "REM desaturations" are hypoventilation, not apneas [2, 3]. In OSA, each event briefly removes ventilation altogether and is followed by an arousal and a few large recovery breaths.
+
+When the diseases coexist, their effects add and multiply:
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item \textbf{A lower starting point.} The overlap patient begins each apnea already hypoxemic, on the steep part of the dissociation curve, so each event desaturates more [4, 5].
+\item \textbf{A smaller oxygen store.} Hyperinflation increases the gas volume, but the alveolar PO₂ of that gas is low; low-V/Q units hold little oxygen; and the fall in lung volume during sleep further shrinks the store. Desaturation during apnea is faster when the lung oxygen store is small [6].
+\item \textbf{Reduced chemosensitivity.} Overlap patients have a markedly lower ventilatory response to CO₂ than OSA patients with the same AHI (0.71 vs 2.7 L/min/mmHg in Radwan et al.), so they recover less vigorously after each event and accumulate CO₂ through the night [7].
+\item \textbf{Daytime hypercapnia.} Hypercapnia is rare in pure OSA but common in overlap; it correlates with airway obstruction and with nocturnal desaturation [4, 8, 9].
+\item \textbf{Pulmonary hypertension.} Repeated hypoxemia adds to the daytime hypoxemia of COPD; mean pulmonary artery pressure is higher in overlap than in OSA (20 ± 6 vs 15 ± 5 mmHg) [4], and a single case report describes a non-obese overlap patient with mPAP 27 mmHg [10].
+\item \textbf{Lung volume and the pharynx.} Lung volume pulls the pharynx open through caudal traction on the trachea. Raising lung volume by about 1 L lowered the CPAP needed to abolish events from 11.9 to 4.8 cmH₂O [11]. Hyperinflation in emphysema may therefore protect the pharynx, whereas a bronchitic, overweight patient with less hyperinflation and more fluid may be more collapsible.
+\end{enumerate}
+
+\setcounter{subsection}{1}\subsection{How common it is, who has it, and why it matters}\label{sec:COPD_OSA_Overlap:1.2}
+
+About 10–20\% of OSA patients also have COPD [4, 9]; Chaouat et al. found COPD in 11\% of 265 consecutive OSA patients [4]. In the community, mild airway obstruction by itself was associated with only a slight increase in OSA, but patients with both conditions had more sleep disruption and more desaturation than patients with either alone [12]. Overlap is therefore not simply more common; it is worse.
+
+Overlap patients are heterogeneous. Many are obese bronchitic patients with daytime hypercapnia (in de Miguel et al., 33 of 55 were hypercapnic, with AHI 44 vs 30 in the normocapnic group) [13]. Others are non-obese, with emphysema and an anatomically narrow pharynx, such as the 52-year-old man described by Matsuura et al. (FEV₁/FVC 59\%, PaO₂ 62 Torr, PaCO₂ 47 Torr, AHI 70/h, predominantly in REM, mPAP 27 mmHg) [10].
+
+The prognosis follows from the physiology. In Marin et al., untreated overlap patients had a higher risk of death (relative risk 1.79) and of severe COPD exacerbation (1.70) than patients with COPD alone; overlap patients treated with CPAP did not [14]. In hypoxemic COPD with moderate-to-severe OSA, 5-year survival was 71\% with CPAP and 26\% without [15].
+
+\setcounter{subsection}{2}\subsection{The mechanisms of obstructive sleep apnea}\label{sec:COPD_OSA_Overlap:1.3}
+
+The overlap model reduces obstructive sleep apnea to one number, the sleeping Pcrit, with a stage offset and epoch-to-epoch noise (Section~\ref{sec:COPD_OSA_Overlap:3.2}). That is enough for a respiratory simulator whose purpose is ventilation and gas exchange. Obstructive sleep apnea itself is a much richer disorder, and the reader should know what the single number stands in for. This section describes the mechanisms in more depth; Section~\ref{sec:COPD_OSA_Overlap:2.1} states which of them the model represents.
+
+\textbf{1.3.1 Prevalence.} In the Wisconsin Sleep Cohort, 24\% of middle-aged men and 9\% of women had an AHI of 5/h or more, and 4\% of men and 2\% of women had the sleep apnea syndrome (AHI ≥ 5/h with daytime sleepiness) [16]. COPD is just as common in the same age group, so the two diseases meet by chance in about 1\% of adults, before any causal link is considered [5].
+
+\textbf{1.3.2 Anatomy: too much tissue in too small a box.} The pharynx is a soft tube enclosed by bone: the mandible and maxilla in front, the cervical spine behind. Its size depends on the balance between the bony enclosure and the soft tissue inside it, the tongue, soft palate, lateral pharyngeal walls and fat pads. Anything that enlarges the soft tissue or shrinks the box narrows the lumen and raises Pcrit.
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Passive collapsibility.} Isono et al. measured the closing pressure of the paralyzed pharynx under general anesthesia. It was −3.8 ± 3.4 cmH₂O at the velopharynx in normal subjects, against +0.9 and +2.8 cmH₂O in mild and severe sleep-disordered breathing. The velopharynx, behind the soft palate, was the site of first closure in 49 of 57 subjects [17].
+\item \textbf{Soft-tissue volume.} On volumetric MRI, larger lateral pharyngeal walls, tongue and total soft tissue each raised the odds of sleep apnea 4.7- to 7-fold [18].
+\item \textbf{Obesity and neck size.} Neck circumference was the strongest single correlate of nocturnal desaturation (r = 0.63), stronger than general obesity (r = 0.54) [19]. A 10\% weight gain predicted a 32\% rise in the AHI, and a 10\% weight loss a 26\% fall [20].
+\item \textbf{Weight loss lowers Pcrit.} Weight loss lowered Pcrit from +3.1 to −2.4 cmH₂O, and apnea almost disappeared in every patient whose Pcrit fell below −4 cmH₂O [21]. Tongue fat matters more than weight itself: the reduction in tongue fat correlated with the fall in AHI after weight loss, even after controlling for the amount of weight lost [22].
+\item \textbf{Craniofacial build and genetics.} A small or retruded mandible shrinks the bony box without any excess tissue. This is how a non-obese patient such as Matsuura's develops severe apnea [10]. Sleep apnea clusters in families independent of obesity: in one family study, 21\% of relatives of patients were affected, against 12\% of controls' relatives [23]. Craniofacial shape, fat distribution, and ventilatory control are all inherited.
+\item \textbf{Sex and age.} At matched BMI, age and severity, the passive Pcrit was 1.9 cmH₂O lower in women than in men. Apnea was largely absent when passive Pcrit was below −5 cmH₂O and rose steeply above it [24]. Sleep apnea was 3.3 times more common in men than in women, and was rare in premenopausal women and in postmenopausal women taking hormone replacement [25]. Genioglossus activity was highest in the luteal phase and lowest after menopause, and correlated with progesterone [26].
+\item \textbf{Lung volume.} Lung volume pulls the trachea and pharynx caudally ("tracheal traction"). Raising lung volume by 1 L lowered the required CPAP from 11.9 to 4.8 cmH₂O [11]. This is why hyperinflation in emphysema may protect the pharynx, and why the bronchitic, less hyperinflated overlap patient may be more exposed.
+\item \textbf{Rostral fluid shift.} Fluid that pools in the legs during the day moves to the neck when the patient lies down. In non-obese men, the overnight fall in leg fluid volume correlated with the rise in neck circumference (r = −0.79) and with the AHI (r = −0.77), and together they explained 68\% of the variation in the AHI [27]. Fluid shift links obstructive apnea to heart failure, venous insufficiency and the edema of cor pulmonale, which is common in hypoxemic overlap patients.
+\end{itemize}
+
+\textbf{1.3.3 Muscle tone: the compensation that sleep removes.} An anatomically narrow pharynx stays open while the patient is awake because the dilator muscles work harder. Awake genioglossus activity was 41\% of maximum in apnea patients against 13\% in controls [28]. Part of this tone is a reflex: negative pressure in the pharynx activates the genioglossus within about 40 ms. In sleep the response is 61\% smaller and twice as slow [29]. At sleep onset the compensation falls away, and in REM sleep the general muscle atonia removes most of what is left. This is the reason obstructive events lengthen and cluster in REM.
+
+Drugs and alcohol act on the same muscles and on arousal:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Alcohol} selectively depresses hypoglossal motor output and raises the arousal threshold. It induced obstructive apnea in snorers [30], and in asymptomatic men it increased apneas from 20 to 110 and desaturations from 118 to 226 per night [31].
+\item \textbf{Benzodiazepines.} Triazolam 0.25 mg raised the arousal threshold to occlusion. Events lasted slightly longer (26.8 vs 23.8 s) and the nadir SaO₂ was lower (80 vs 84\%) [32]. The effect is modest at a single hypnotic dose, but it matters in a patient whose oxygen store is already small.
+\item \textbf{Opioids} depress respiratory drive and dilator activity. Chronic use produced a dose-dependent rise in obstructive and central apneas, and ataxic breathing in 70\% of users [33].
+\end{itemize}
+
+In an overlap patient who already has a reduced CO₂ response, each of these deepens the nocturnal hypoventilation as well as the obstruction. This is why sedatives and alcohol need particular caution in hypercapnic overlap.
+
+\textbf{1.3.4 Airway instability and the physics of snoring.} The Starling-resistor equation used in Section~\ref{sec:COPD_OSA_Overlap:3.2} is the steady, lumped limit of a distributed problem. Treated as a one-dimensional collapsible tube, the pharynx obeys three coupled equations: conservation of mass, conservation of momentum, and a tube law that links the cross-sectional area A to the transmural pressure:
+
+\[ \frac{\partial A}{\partial t} + \frac{\partial (A u)}{\partial x} = 0, \qquad \frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} = -\frac{1}{\rho}\frac{\partial P}{\partial x} - \frac{f\,u}{A}, \qquad P - P_{ext} = K_p\,F\!\left(\frac{A}{A_0}\right) \]
+
+Here u is the flow velocity, ρ the air density, f a viscous loss term, P\_ext the tissue pressure, and K\_p the wall stiffness. The tube law gives a wave speed, the speed at which a pressure disturbance travels along the wall:
+
+\[ c = \sqrt{\frac{A}{\rho}\frac{dP}{dA}} \]
+
+\textbf{Flow limitation.} When air speeds up through a narrowing, its pressure falls (Bernoulli). The lower pressure narrows the tube further, which speeds the air up again. This is positive feedback. When the flow velocity reaches the wave speed (speed index u/c = 1), the tube "chokes": further effort lowers the downstream pressure but no longer increases flow. This is the physical basis of the flat inspiratory flow plateau seen in hypopneas, and it is what the Starling-resistor equation summarizes with the single ceiling (P\_nose − Pcrit)/R\_us.
+
+\textbf{Flutter.} Close to that limit, the wall can become dynamically unstable. Energy from the airflow feeds a self-excited oscillation of the wall, and the wall flutters. Grotberg and Gavriely derived the flutter condition for collapsible tubes as a model of wheezes [34]. Gavriely and Jensen applied the same theory to snoring, where the oscillating structure is the pharyngeal wall [35]. Huang modeled palatal snoring as a flexible cantilevered plate, the soft palate, in axial flow: above a critical airflow velocity the palate flutters, and the flutter is the snore [36]. Snoring is therefore a sign that the airway is operating near its stability limit, which is why it precedes and accompanies obstructive hypopneas.
+
+\textbf{Why these equations are not in VentiVerse.} They are a good illustration of the trade-offs in Part II of this book:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Time step.} Wall flutter occurs at tens to hundreds of hertz. An explicit Euler scheme for the tube equations must satisfy the Courant–Friedrichs–Lewy condition Δt < Δx/(|u| + c). With a 1-mm grid and wave speeds of a few meters per second, that requires Δt of the order of 0.1 ms, about a hundred times smaller than the simulator's 10-ms step. This is a stiff, spatially distributed problem, unlike the lumped lung model that Euler integration handles well.
+\item \textbf{Unmeasured inputs.} The equations need pharyngeal geometry, wall stiffness, and tissue pressure along the airway, which no overlap study reports.
+\item \textbf{No change to validated outputs.} The outputs validated here (AHI, SaO₂, PaCO₂, CPAP requirement) are breath-scale quantities, and the lumped equation reproduces the flow ceiling that determines them. Snoring sound is not validated.
+\end{itemize}
+
+The PDEs would add a large cost and no agreement, which is the "model vanity" that Section~\ref{sec:COPD_OSA_Overlap:2.1} rules out.
+
+\textbf{1.3.5 Ventilatory control: loop gain and arousal threshold.} Anatomy explains only part of obstructive sleep apnea. Mechanical load accounted for only 34\% of the variability in severity in Younes' patients [37]. Eckert et al. measured four traits, now summarized as the "PALM" phenotypes: Pcrit (anatomy), arousal threshold, loop gain, and muscle responsiveness [38, 39]. About a third of patients each had minimal genioglossus responsiveness, a low arousal threshold (37\%), or high loop gain (36\%), and non-anatomic traits played an important role in 56\% [38].
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Loop gain} is the ratio of the ventilatory response to the disturbance that caused it. A high loop gain overcorrects each event, so the recovery hyperventilation drives the PaCO₂ below the apneic threshold, drive falls, and the cycle repeats.
+\item \textbf{A low arousal threshold} wakes the patient before CO₂ has built enough drive to open the airway, which fragments sleep and destabilizes breathing.
+\end{itemize}
+
+Overlap patients differ here. Their blunted CO₂ response [7] lowers the loop gain, which tends to stabilize breathing. It also lets PaCO₂ and desaturation build further before arousal, which is why overlap events desaturate more and why hypercapnia accumulates overnight.
+
+\textbf{1.3.6 Phenotypes in summary.}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.486\hsize}L>{\hsize=0.873\hsize}L>{\hsize=1.249\hsize}L>{\hsize=1.392\hsize}L@{}}
+\toprule
+\textbf{Trait (PALM)} & \textbf{How it is measured} & \textbf{What drives it} & \textbf{How the model represents it}\\
+\midrule\endhead
+Anatomy (Pcrit) & Pressure–flow curve during sleep [40] & Obesity, neck and tongue fat, small jaw, fluid shift, low lung volume, male sex, age & The single sleeping Pcrit (−5 cmH₂O; case-fitted −4 for Matsuura)\\
+Muscle responsiveness & Genioglossus EMG response to drive [28, 29] & Sleep stage, REM atonia, alcohol, sedatives, hormones & Fixed stage offsets (N3 −2, REM +1.5 cmH₂O)\\
+Arousal threshold & Esophageal pressure at arousal [32] & Sleep fragmentation, sedatives, alcohol & A fixed 20-s obstruction limit, plus the existing CO₂ and O₂ arousal thresholds\\
+Loop gain & CPAP-drop method [39] & Chemosensitivity, circulation delay, lung CO₂ store & Inherited from the COPD control settings; not tuned separately\\
+\bottomrule
+\end{xltabular}}
+
+\setcounter{subsection}{3}\subsection{Why the overlap patient needs therapy}\label{sec:COPD_OSA_Overlap:1.4}
+
+Therapy has two targets. The pharynx is treated with positive airway pressure: CPAP or the expiratory pressure (EPAP) of bilevel. The lungs and the reduced drive are treated with oxygen and, when the patient is hypercapnic, with pressure support and a backup rate. CPAP alone succeeds in most overlap patients: over six months, CPAP improved PaO₂, PaCO₂, bicarbonate, and FEV₁ [13], and in severe COPD with sleep-disordered breathing CPAP lowered PaCO₂ from 58 to 48 mmHg and hospital admissions from 3.85 to 0.73 per year [43]. However, CPAP failed in 23\% of overlap patients in Kuklisova et al.; failure was predicted by awake hypercapnia and by the time spent below 90\% saturation, and bilevel ventilation corrected the hypercapnia [44]. Oxygen alone raises saturation but does not open the pharynx [45].
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ct__ct_ovl.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\emph{CT Plate~\thechapter.1. COPD–OSA overlap: emphysema with dependent basal atelectasis.}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ct__ct_osa.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\emph{CT Plate~\thechapter.2. Upper airway at the oropharynx: patent awake, collapsed during an obstructive event in sleep.}
+
+\setcounter{section}{1}\section{The Model at a Glance}\label{sec:COPD_OSA_Overlap:2}
+
+The lung, gas-exchange, control and sleep equations are the same as for chronic bronchitis and emphysema and are derived in Parts II–IV of the book. This section lists what makes the patient an overlap patient: moderate COPD, obesity and a collapsible pharynx. The pharyngeal model, which only this preset uses, is described in full in Section~\ref{sec:COPD_OSA_Overlap:3}.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.855\hsize}L>{\hsize=0.771\hsize}L>{\hsize=0.896\hsize}L>{\hsize=0.478\hsize}L@{}}
+\toprule
+\textbf{Setting} & \textbf{Overlap preset} & \textbf{Evidence} & \textbf{Explained in}\\
+\midrule\endhead
+Patient & Man, 60 y, 175 cm, 100 kg (BMI 33 kg/m²) & Overlap cohorts & §21.1\\
+Airway resistance (cmH₂O/L/s) & 8 (1.6 × normal) & FEV₁ 50–70\% of predicted & §6.1\\
+Flow-limitation gain; stenting pressure & 1.0; 7 cmH₂O & Moderate COPD & §6.3\\
+Slow compartment; time-constant ratio & 45\%; 4 & Uneven emptying & §6.6\\
+Lung compliance; chest-wall compliance (\% of normal) & 100; 80 & Obesity & §6.1\\
+Available inspiratory pressure (\% of normal) & 90 & — & §7.2\\
+Tonic drive \(P_0\) (cmH₂O); CO₂ gain (cmH₂O/mmHg); neural rate (/min) & 8; 1.0; 16 & — & §8.3\\
+Alveolar dead space (mL/kg) & 0.2 (20 mL) & — & §10.4\\
+Low-V/Q perfusion at V/Q 0.30; shunt & 15\%; 3\% & Awake PaO₂ about 66 mmHg & §9.2\\
+HCO₃⁻ (mmol/L) → CO₂ setpoint (mmHg) & 26 → 43 (hypercapnic variant 30 → 50) & PaCO₂ 42–47 mmHg & §21.5\\
+Effective sleeping Pcrit (cmH₂O); SD between 30-s epochs & −5; 2 & Passive Pcrit −6.5 to +2.5 cmH₂O [40] & Section~\ref{sec:COPD_OSA_Overlap:3.2}\\
+Pcrit shift: REM; N3 (cmH₂O) & +1.5; −2 & REM-predominant events [10, 9] & Section~\ref{sec:COPD_OSA_Overlap:3.2}\\
+Upstream (nasal) resistance (cmH₂O/L/s) & 12 & Pressure–flow slope [40] & Section~\ref{sec:COPD_OSA_Overlap:3.2}\\
+FRC for the lung oxygen store (L) & 2.4 & — & Section~\ref{sec:COPD_OSA_Overlap:3.4}\\
+\bottomrule
+\end{xltabular}}
+
+\begin{dzquote}
+\textbf{Essentials: the pharynx as a Starling resistor} (§11.5). When the pressure downstream of the pharynx falls below Pcrit, inspiratory flow no longer rises with effort. Pcrit well below zero keeps the airway open; a few cmH₂O below zero gives flow limitation and hypopnea; at or above zero the pharynx is closed and the event is an apnea. Raising the nasal pressure above the highest sleeping Pcrit with CPAP or EPAP splints the airway.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: arousal ends the event} (§11.4). Obstructed time accumulates across breaths; at 20 s the patient arouses for 8 s and the airway reopens. During the event PaCO₂ may rise no faster than measured apneic rates, 10 mmHg in the first minute and 3.5 mmHg/min after that [41, 42].
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: why the overlap patient desaturates more} (§9.3). He starts on the steep part of the dissociation curve because of his low-V/Q units, and during an apnea the lung oxygen store empties at 60–90 mmHg per minute rather than the 12 mmHg per minute implied by the PaCO₂ rise alone [6]. The same event therefore costs him more saturation than it costs a patient with OSA alone.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: sleep stage and REM length} (Chapter 11). REM lowers drive and raises Pcrit, so obstruction and hypoventilation cluster in REM. Sleep staging is random, so every simulated night differs; all results are single nights.
+\end{dzquote}
+
+\setcounter{subsection}{0}\subsection{Which mechanisms are modeled, and which are left as limitations}\label{sec:COPD_OSA_Overlap:2.1}
+
+A mechanism was included only if it is measured, can be calibrated, is bounded, and matters for validation (§2.7).
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.013\hsize}L>{\hsize=0.722\hsize}L>{\hsize=0.603\hsize}L>{\hsize=1.663\hsize}L@{}}
+\toprule
+\textbf{Mechanism} & \textbf{Physiological effect} & \textbf{In the model?} & \textbf{Reason}\\
+\midrule\endhead
+Pharyngeal collapse (Starling resistor, Pcrit) & Obstructive apneas and hypopneas & Yes & Pcrit measured in snorers, hypopnea and apnea patients [40]; bounded by construction (flow ≥ 0)\\
+Expiratory narrowing, closure and opening hysteresis & Airway lost in late expiration; reopening needs a higher pressure & Yes & End-expiratory narrowing before apnea [51]; opening pressure above closing pressure [52]; the 2 and 4 cmH₂O offsets are assumptions\\
+Stage dependence of collapse (REM > NREM > N3) & More events in REM & Yes; as fixed offsets & REM predominance reported [10, 9]; fixed offsets cannot run away\\
+Night-to-night and epoch-to-epoch variability & Clusters of events & Yes; bounded noise, ±3 SD & Produces clusters of events without a controller\\
+Arousal ending an obstruction & Ends each obstruction & Yes; 20 s & Universal clinical observation; prevents unphysiological 60–120 s apneas\\
+Apneic PaCO₂ rise rate & CO₂ rise during apnea & Yes; cap & Measured: about 10 mmHg in the first minute, 3–4 mmHg/min after [41, 42]\\
+Lung oxygen store & Faster desaturation in overlap & Yes; bounded deficit & Physical mass balance [6]; it is the main reason apneas desaturate more in overlap\\
+Reduced CO₂ response & Less ventilatory response to CO₂ & Partly (inherited from the COPD drive settings) & Measured [7]; not tuned separately\\
+Genioglossus reflex, loop gain, arousal threshold as separate controllers & Upper-airway stability & No; limitation & Measurable [38], but adaptive controllers can lock into oscillation and were not needed to match the outputs\\
+Lung-volume effect on Pcrit & Pcrit changes with lung volume & No; limitation & Measured [11], but couples hyperinflation and the pharynx in a feedback loop; discussed in Section~\ref{sec:COPD_OSA_Overlap:6}\\
+Obesity, neck and tongue fat, small jaw, sex, age & Higher Pcrit & Represented through Pcrit (lumped) & Each acts by raising Pcrit [21, 24]; the case-fitted Pcrit of −4 cmH₂O represents Matsuura's small jaw\\
+Flow-induced wall instability, flutter and snoring (collapsible-tube PDEs) & Snoring and flutter & No; limitation & Needs Δt ≈ 0.1 ms and unmeasured geometry; the lumped Starling ceiling gives the same breath-scale flow limit (Section~\ref{sec:COPD_OSA_Overlap:1.3})\\
+Rostral fluid shift, body position & Pcrit changes overnight & No; limitation & Measured [27], but no overlap validation study reports them\\
+Alcohol, benzodiazepines, opioids & Higher Pcrit, later arousal & No; limitation (could be taught as a Pcrit and arousal offset) & Effects measured [31, 32, 33] but not in overlap patients\\
+Pulmonary hypertension and cor pulmonale & Right-heart load & Reported (mPAP estimate), not fed back & Hemodynamics reported only in Chaouat and Matsuura\\
+Long-term effect of CPAP (bicarbonate reset, lung function) & Bicarbonate and lung-function change & No; limitation & A months-long process; the model simulates one night\\
+\bottomrule
+\end{xltabular}}
+
+\setcounter{section}{2}\section{The Simulator in the Overlap Syndrome Preset}\label{sec:COPD_OSA_Overlap:3}
+
+\setcounter{subsection}{0}\subsection{Lungs, gas exchange, and control}\label{sec:COPD_OSA_Overlap:3.1}
+
+The overlap preset uses the shared lung, gas-exchange, control and sleep equations (§6.1, §9.2, §8.3, Chapter 11) with the settings of the Model at a Glance section. The mechanisms below are active only when the overlap preset is loaded.
+
+\setcounter{subsection}{1}\subsection{The pharynx as a Starling resistor}\label{sec:COPD_OSA_Overlap:3.2}
+
+\textbf{What Pcrit is.} The pharynx is the only part of the airway with no bone or cartilage to hold it open. It is a soft tube surrounded by tissue, held open by the dilator muscles, mainly the genioglossus. Whether it stays open depends on the balance of pressures across its wall: the pressure inside the lumen, which falls during inspiration, against the pressure of the surrounding tissue, which is raised by fat, a small jaw, large tonsils, and fluid. The critical closing pressure, Pcrit, is the pressure inside the airway at which the tube closes. It summarizes in one number the anatomy and the muscle tone of the pharynx:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Pcrit well below zero} (−10 to −5 cmH₂O): a stiff, open pharynx. The airway stays open even during the negative pressure of inspiration. This is a healthy sleeper or a simple snorer.
+\item \textbf{Pcrit a few cmH₂O below zero} (about −4 to −1 cmH₂O): the airway narrows during each inspiration. Flow rises with effort only up to a ceiling and then stays flat (inspiratory flow limitation), tidal volume falls, and the event is a hypopnea.
+\item \textbf{Pcrit at or above zero}: the pharynx is closed even at atmospheric pressure. No effort can open it; the event is an obstructive apnea, and only an arousal (which restores muscle tone) or positive airway pressure reopens it.
+\end{itemize}
+
+\textbf{How Pcrit is measured.} During sleep, the pressure at the nose is lowered step by step with a mask, and the maximal inspiratory flow is recorded at each level. Maximal flow falls in a straight line as nasal pressure falls; Pcrit is the nasal pressure at which the line reaches zero flow, and the slope of the line is 1/R\_us, the resistance of the airway upstream of the collapsing segment. Gleadhill et al. used this method and found mean Pcrit values of −6.5 cmH₂O in snorers, −1.6 cmH₂O in patients with obstructive hypopneas, and +2.5 cmH₂O in patients with obstructive apneas (Figure~\thechapter.1A) [40]. Measured this way with the muscles relaxed ("passive" Pcrit), Pcrit describes anatomy; measured while the patient breathes normally ("active" Pcrit), it is lower, because the dilator muscles respond to the narrowing. The difference is the muscle compensation described by Eckert et al. [38].
+
+\textbf{Why Pcrit explains CPAP.} If the pressure at the nose is raised above Pcrit, the tube cannot close. The CPAP that abolishes events is the pressure that lifts the nasal end of the pressure–flow line high enough for normal peak inspiratory flow, a few cmH₂O above the patient's highest sleeping Pcrit. This is why CPAP requirement and Pcrit are closely related, and why anything that lowers Pcrit (weight loss, a larger lung volume [11], a mandibular device) lowers the CPAP requirement.
+
+\textbf{Why Pcrit changes with sleep stage.} Muscle tone is highest in N3 and lowest in REM, when the dilator muscles share the general muscle atonia; the sleeping Pcrit is therefore lower in slow-wave sleep and higher in REM, and obstructive events cluster in REM [10, 9].
+
+\textbf{REM episode length.} How long each REM episode lasts matters here because REM is where the pharynx is most collapsible and ventilation is lowest, so the length of REM sets how much obstruction and hypoventilation a night accumulates. Sleep stages advance every 30 s from age-dependent transition probabilities, and a 90-minute NREM–REM cycle allows REM to start only in the last fifth of each cycle and not in the first hour of sleep. Each cycle contains one REM period. When REM starts, the REM time of that period is drawn from a gamma distribution (shape 2.7) fitted to 603 REM periods from 153 polysomnographic nights of healthy adults aged 25–101 years in the Sleep-EDF database, with REM interruptions shorter than 15 minutes counted within the period: REM time per period mean 21.1 minutes, SD 12.7, median 19.5, 95th percentile 44.9, 99th percentile 55.5 minutes [46, 47]. The mean falls with age (23.9, 21.9, and 19.1 minutes below 40, at 40–59, and at 60 years or older; 19.1 minutes for this 60-year-old preset). A cap at twice the mean (about 42 minutes) would cut off real periods, since more than 1 in 20 healthy REM periods is longer than 44.9 minutes; instead the drawn time is capped at 60 minutes, just above the 99th percentile. Time spent in brief arousals inside the period counts toward its duration, so frequent arousals cannot lengthen it, and once the time has run out REM cannot restart until the next cycle.
+
+These healthy nights contain few breathing-related arousals, so they describe REM that is not fragmented by apnea. In obstructive sleep apnea REM is cut short: in the Sleep Heart Health Study, severe OSA raised the REM arousal index from 14 to 27 per hour, shortened REM bouts to about one third of their control length, and lowered REM from 20.3\% to 17.3\% of sleep [48]. The model shortens REM in two ways. First, every arousal (from desaturation, CO₂, or an obstruction lasting 20 s) moves sleep to wake, so repeated events delay entry into REM within the cycle window. Second, an arousal that interrupts REM ends the REM episode with probability 0.005; sleep then returns to NREM, and REM may resume after at least 2.5 minutes using only the time left in the period. The probability is small because the simulated REM arousal rate (over 100 per hour on room air) is several times the published index. This is a bounded approximation of OSA sleep fragmentation, not a full model of how the brain decides to leave REM.
+
+\textbf{The equation.} In the model the pharynx is a collapsible tube between a fixed upstream segment (the nose) and the downstream trachea. When downstream pressure falls below the tube's critical closing pressure Pcrit, inspiratory flow becomes independent of effort and limited to
+
+\[ \dot V_{I,\max} = \frac{P_{\text{nose}} - P_{\text{crit}}}{R_{\text{us}}} \]
+
+where P\_nose is the pressure at the nose (0 on room air, the CPAP or EPAP level on positive pressure) and R\_us is the upstream resistance [40]. If Pcrit ≥ P\_nose, the airway is closed and inspiratory flow is zero: an obstructive apnea. If Pcrit is a few cmH₂O below P\_nose, flow is limited and tidal volume falls: an obstructive hypopnea. This single equation also explains CPAP: raising P\_nose above Pcrit by enough to allow normal peak flow abolishes both.
+
+In the simulator, inspiratory flow at every 10-ms step is limited to \ensuremath{\dot{V}}I,max, so the effect of collapse emerges from the existing breath loop. Pcrit is drawn once per 30-s epoch:
+
+\[ P_{\text{crit}} = P_{\text{crit},0} + \Delta_{\text{stage}} + \sigma z, \qquad z \sim \text{approximately } N(0,1),\ |z| \le 3 \]
+
+with P\_crit,0 = −5 cmH₂O, σ = 2 cmH₂O, Δ = 0 in N1 and N2, −2 in N3, and +1.5 cmH₂O in REM (Figure~\thechapter.1B). Gleadhill et al. measured passive Pcrit of −6.5 cmH₂O in snorers, −1.6 in hypopnea patients and +2.5 in apnea patients [40]. The model's value is an "effective" sleeping Pcrit: lower than the passive value, because pharyngeal dilator muscles remain partly active during sleep, as described by Eckert et al. [38]. The upstream resistance of 12 cmH₂O/L/s gives a maximal flow of 0.4 L/s at a Pcrit of −5 cmH₂O on room air, close to the peak inspiratory flow of quiet sleep, so in most epochs breathing is unimpeded and in the more collapsible epochs it is limited or stopped. The airway is fully patent while the patient is awake.
+
+\textbf{Expiration.} In expiration the dilator muscles relax and the pharynx narrows, most at end-expiration [51]. The model raises Pcrit linearly from the end of inspiratory effort to the end of the breath, by 2 cmH₂O at end-expiration. If the pressure at the nose falls below this expiratory Pcrit, expiratory flow is limited to (alveolar pressure − expiratory Pcrit)/R\_us, and the airway closes when that limit reaches zero. A closed airway stays closed until the pressure at the nose exceeds Pcrit by 4 cmH₂O, or until an arousal restores muscle tone: opening the pharynx needs more pressure than closing it, and Kirkness et al. measured mean closing and opening pressures of 4.4 and 10.8 cmH₂O [52]. The 2 cmH₂O rise and the 4 cmH₂O opening margin are assumptions. With the preset's Pcrit the expiratory closing pressure is at most about 4.5 cmH₂O (REM, at the 3-SD limit), so the mechanism matters on room air and at low pressures, not on CPAP of 5 cmH₂O or more.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ovl__ovl_pcrit.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\textbf{Figure~\thechapter.1.} A: maximal inspiratory flow against nasal pressure for a Starling-resistor pharynx with an upstream resistance of 12 cmH₂O/L/s, at the mean Pcrit values measured by Gleadhill et al. in snorers, hypopnea patients and apnea patients. Flow is zero when nasal pressure is at or below Pcrit; the dashed line is the peak flow of quiet sleep. B: the distribution of the effective sleeping Pcrit drawn for each 30-s epoch in the overlap preset, by sleep stage. Epochs with Pcrit above about −3.4 cmH₂O limit tidal volume below 70\% (hypopnea); epochs with Pcrit at or above 0 are apneas on room air. CPAP 7 cmH₂O lies above almost the entire distribution.
+
+\setcounter{subsection}{2}\subsection{Obstruction, arousal, and the apneic CO₂ rise}\label{sec:COPD_OSA_Overlap:3.3}
+
+A breath is classified as obstructed when the pharynx limited its flow and its tidal volume was less than 70\% of a running reference built from unobstructed breaths. Obstructed time accumulates across consecutive breaths; when it reaches 20 s, the patient arouses for 8 s, the airway reopens, and the sleep stage generator resumes from the stage before the arousal. The same 20-s limit applies to central pauses in every sleep stage (COPD with Chronic Bronchitis chapter, limitation 6).
+
+During an obstruction, PaCO₂ may rise no faster than measured in apneic humans: 10 mmHg in the first minute and 3.5 mmHg/min thereafter [41, 42]. The same cap applies to any pause longer than 10 s that is not a machine-timed backup breath.
+
+\setcounter{subsection}{3}\subsection{The lung oxygen store}\label{sec:COPD_OSA_Overlap:3.4}
+
+In the standard model, alveolar PO₂ follows from the alveolar gas equation, so it falls during an apnea only as fast as PaCO₂ rises, about 12 mmHg per minute. In reality, during an apnea oxygen continues to leave the alveoli at the rate of oxygen uptake, and alveolar PO₂ falls at
+
+\[ \frac{dP_{A}O_2}{dt} \approx -\frac{0.863\,\dot V O_2}{\text{FRC}} \]
+
+which is 60–90 mmHg per minute for the overlap patient's oxygen uptake and FRC [6]. To represent this without replacing the validated gas-exchange equations, the overlap preset adds a bounded oxygen deficit D (mmHg) to the alveolar gas equation:
+
+\[ P_AO_2 = P_IO_2 - \frac{P_aCO_2}{R} - D, \qquad P_AO_2 \ge 20 \text{ mmHg} \]
+
+During an obstructed breath D grows by the oxygen that the missing ventilation would have delivered, \( b\,(1 - \dot V_A/\dot V_{A,\text{ref}})\,T \), minus the part already represented by the PaCO₂ rise; between events it washes out with the alveolar time constant FRC/\ensuremath{\dot{V}}A. Awake, D is zero and the model is identical to the COPD model; D cannot grow without obstruction and cannot exceed the value that would empty the store, so it cannot run away.
+
+\setcounter{subsection}{4}\subsection{Scoring respiratory events}\label{sec:COPD_OSA_Overlap:3.5}
+
+Events are scored from the simulated breath table with rules adapted from the AASM manual [49]. A respiratory event is a run of sleep breaths lasting at least 10 s in which every tidal volume is below 70\% of the median tidal volume of the preceding 2 minutes. It is an apnea if most of its breaths are below 20\% of that baseline, and a hypopnea if it is followed, within 20 s of its end, by a fall of at least 3\% in the 8-s averaged SaO₂. The AHI is events per hour of sleep. The oxygen desaturation index (ODI) counts falls of at least 3\% below the 2-minute mean of the 8-s averaged SaO₂ lasting at least 10 s. T90 is the percentage of sleep time with 8-s averaged SaO₂ below 90\%; the nadir is the lowest 8-s averaged value. Because the simulator does not compute EEG arousals, hypopneas are scored by desaturation only (the "3\% rule"). Central events and REM hypoventilation that reduce tidal volume by 30\% with a 3\% desaturation are scored as hypopneas, as they would be on a clinical polysomnogram without an esophageal pressure signal.
+
+\setcounter{subsection}{5}\subsection{How the application loads the overlap preset}\label{sec:COPD_OSA_Overlap:3.6}
+
+Selecting "COPD / OSA overlap syndrome" in the Adult phenotype list loads a 60-year-old, 175-cm, 100-kg man with the settings of Section~\ref{sec:COPD_OSA_Overlap:2}, room air, HCO₃⁻ 26 mmol/L, and the pharyngeal model. The pharyngeal settings (Pcrit, its variability, upstream resistance and FRC) are part of the preset; the pharynx only collapses while the sleep engine is running and the patient is asleep. Positive airway pressure applied through any mask raises P\_nose, so CPAP, bilevel EPAP, and the expiratory pressure generated by high-flow all splint the airway.
+
+\setcounter{subsection}{6}\subsection{Simulations}\label{sec:COPD_OSA_Overlap:3.7}
+
+Each night was a single stochastic run, not an average: 2 hours awake followed by 6 hours of sleep with the stochastic sleep engine, exported as a breath table and analyzed with the scoring rules above. Awake values are the means of the second awake hour. Because each run is one night, two runs of the same scenario differ by a few events per hour and a few percent of T90.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.447\hsize}L>{\hsize=1.553\hsize}L@{}}
+\toprule
+\textbf{Scenario} & \textbf{Settings}\\
+\midrule\endhead
+Overlap, room air & Preset as loaded\\
+COPD only & Same patient, pharyngeal model off\\
+OSA only & Same patient and pharynx, normal adult lungs (R 5, no flow limitation, low-V/Q 3\% at V/Q 0.6, shunt 2\%)\\
+Oxygen & 2 L/min nasal cannula\\
+Nasal high-flow & 30 L/min, FiO₂ 30\%\\
+CPAP & 5, 7, and 10 cmH₂O, room air; 7 cmH₂O with FiO₂ 28\%\\
+Bilevel S/T & IPAP 16 / EPAP 8 cmH₂O, backup 12/min, Ti 1.2 s, room air and FiO₂ 28\%\\
+Hypercapnic overlap & R 12, flow-limitation gain 2, low-V/Q 22\%, HCO₃⁻ 30; room air, CPAP 8, S/T 18/8 backup 14 with and without FiO₂ 28\%\\
+Matsuura case & 52-year-old man, 170 cm, 70 kg, HCO₃⁻ 27; preset Pcrit −5 and case-fitted Pcrit −4 cmH₂O; room air and CPAP 8\\
+\bottomrule
+\end{xltabular}}
+
+\setcounter{section}{3}\section{Validation Against Published Studies}\label{sec:COPD_OSA_Overlap:4}
+
+\setcounter{subsection}{0}\subsection{Overlap compared with each disease alone: Sanders et al. 2003}\label{sec:COPD_OSA_Overlap:4.1}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.820\hsize}L>{\hsize=1.027\hsize}L>{\hsize=0.768\hsize}L>{\hsize=1.027\hsize}L>{\hsize=1.063\hsize}L>{\hsize=0.610\hsize}L>{\hsize=0.919\hsize}L>{\hsize=0.691\hsize}L>{\hsize=1.437\hsize}L>{\hsize=0.610\hsize}L>{\hsize=1.027\hsize}L@{}}
+\toprule
+\textbf{Scenario} & \textbf{Awake PaCO₂} & \textbf{Awake PaO₂} & \textbf{Sleep PaCO₂} & \textbf{Mean sleep SaO₂} & \textbf{T90} & \textbf{Nadir (8-s)} & \textbf{AHI} & \textbf{REM / NREM AHI} & \textbf{ODI} & \textbf{Sleep time (h)}\\
+\midrule\endhead
+COPD only & 45.2 & 73 & 52.4 & 90\% & 30\% & 82\% & 0.9 & 3 / 0 & 1 & 5.8\\
+OSA only (normal lungs) & 43.6 & 89 & 45.2 & 89\% & 39\% & 30\% & 60.7 & 102 / 57 & 39 & 3.7\\
+Overlap & 45.2 & 73 & 47.5 & 83\% & 93\% & 54\% & 52.1 & 125 / 43 & 38 & 4.0\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{Table~\thechapter.1.} The same patient simulated with COPD only, OSA only (normal lungs), and both. Awake values are means of the second awake hour; sleep values are over the sleep period. SaO₂ values use the 8-s average.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ovl__ovl_phenotypes.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\textbf{Figure~\thechapter.2.} Sleep oxygenation and events in COPD only, OSA only, and overlap.
+
+The COPD-only patient has no obstructive events but spends 30\% of sleep below 90\%: this is the sustained REM and NREM hypoventilation of COPD. The OSA-only patient has 61 events per hour, but because he starts from a normal PaO₂ (89 mmHg) most events cause only brief dips, and T90 is 39\%. The overlap patient combines the two: the AHI is similar to the OSA-only patient, but every event starts from a lower saturation, so mean sleep SaO₂ (83\%) and the nadir (54\%) are the lowest of the three. This is the pattern reported in the Sleep Heart Health Study, where patients with both conditions had more desaturation than patients with either alone [12], and by Chaouat et al. [4].
+
+Mean sleep PaCO₂ is lower in the overlap night (47 mmHg) than in the COPD-only night (52 mmHg), because the overlap patient spends more time in arousals and recovery breathing; the COPD-only patient sleeps longer and hypoventilates without interruption. Clinically, overlap patients are more often hypercapnic awake; in the model this is a property of the preset's lungs (Section~\ref{sec:COPD_OSA_Overlap:4.5}) rather than of the events.
+
+\setcounter{subsection}{1}\subsection{The untreated overlap patient: Chaouat 1995, Radwan 1995, and de Miguel 2002}\label{sec:COPD_OSA_Overlap:4.2}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ovl__ovl_trend.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\textbf{Figure~\thechapter.3.} Overlap preset, 8-hour night on room air (left) and on CPAP 7 cmH₂O (right). Top: hypnogram, with REM marked in red. Below: 8-s averaged SaO₂, 15-breath moving average of PaCO₂, and tidal volume of every breath.
+
+\begin{wrapfigure}{r}{.5\linewidth}\vspace{-10pt}\centering\includegraphics[width=\linewidth]{dz/fig_ovl__ovl_events.png}\par\smallskip{\footnotesize\itshape \par}\vspace{-8pt}\end{wrapfigure}
+
+\textbf{Figure~\thechapter.4.} Ten minutes of REM sleep on room air. Obstructive apneas and hypopneas (tidal volume near zero or reduced) end in arousals (W) with large recovery breaths; the 8-s averaged SaO₂ (dark line; per-breath values light) falls 15–25\% with every event, and PaCO₂ rises 5–10 mmHg and is then blown off.
+
+Awake, the overlap patient has PaO₂ 73 mmHg, PaCO₂ 45 mmHg, SaO₂ 94\%, and an estimated mPAP of 16 mmHg. In Chaouat's 30 overlap patients the corresponding values were 66 ± 10, 42 ± 6, and 20 ± 6 mmHg [4]. The simulated PaO₂ and PaCO₂ are both within one standard deviation; the PaCO₂ is about 3 mmHg high because the preset was calibrated between Chaouat's cohort and the more hypercapnic patients of de Miguel and Matsuura. The mPAP estimate is low, as discussed in Section~\ref{sec:COPD_OSA_Overlap:6}.
+
+Asleep, the AHI was 52/h (125/h in REM and 43/h in NREM), mean sleep SaO₂ 83\%, T90 93\%, ODI 38/h, and estimated mPAP during sleep 23 mmHg. Radwan et al. reported an AHI of 54/h and a mean sleep SaO₂ of 84\% in their overlap patients [7]; de Miguel et al. reported a mean AHI of 37 [13]. The simulated mean SaO₂ is within 1 percentage point of Radwan's and the AHI matches Radwan's, but it is higher than de Miguel's, mainly because of REM. Sleep was fragmented (total sleep time 4.0 of 6 hours), as expected in severe OSA.
+
+\setcounter{subsection}{2}\subsection{Oxygen and nasal high-flow: Spicuzza et al. 2023}\label{sec:COPD_OSA_Overlap:4.3}
+
+Spicuzza et al. studied 40 elderly overlap patients on room air, on conventional oxygen, and on nocturnal nasal high-flow with oxygen [45]. Their patients had milder OSA (AHI 25.4/h) than the preset, so the comparison is mainly of the direction and relative size of the effects.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.444\hsize}L>{\hsize=0.850\hsize}L>{\hsize=0.870\hsize}L>{\hsize=0.788\hsize}L>{\hsize=0.991\hsize}L>{\hsize=0.891\hsize}L>{\hsize=1.166\hsize}L@{}}
+\toprule
+\textbf{Measure} & \textbf{Spicuzza room air} & \textbf{VentiVerse room air} & \textbf{Spicuzza O₂} & \textbf{VentiVerse O₂ 2 L/min} & \textbf{Spicuzza high-flow} & \textbf{VentiVerse high-flow 30 L/min}\\
+\midrule\endhead
+AHI (/h) & 25.4 & 52 & 19.4 & 47 & 5.4 & 1.2\\
+Change in AHI & — & — & −24\% & −11\% & −79\% & −98\%\\
+Mean sleep SaO₂ & 86.2\% & 83.1\% & 91.8\% & 95.4\% & 93.9\% & 97.2\%\\
+T90 & 48.7\% & 93\% & 16.8\% & 3.1\% & 8.8\% & 0.1\%\\
+Sleep PaCO₂ (mmHg) & — & 47.5 & — & 49.3 & — & 50.7\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{Table~\thechapter.2.} Oxygen and nasal high-flow in the overlap preset compared with Spicuzza et al.
+
+Oxygen at 2 L/min raised mean sleep SaO₂ from 83\% to 95\% and reduced T90 from 93\% to 3\%, but the AHI fell only from 52 to 47/h (−11\%); Spicuzza found a reduction from 25.4 to 19.4/h (−24\%). Oxygen raises the baseline from which each event starts, so fewer events reach the 3\% desaturation needed to score a hypopnea, but it does not open the pharynx. Sleep PaCO₂ rose by 1.8 mmHg.
+
+Nasal high-flow at 30 L/min reduced the AHI to 1.2/h (published 5.4/h), with most residual events in REM (8/h against 0.5/h in NREM), because the expiratory pressure it generates, about 2–4 cmH₂O at the nose, adds to the airway's patency, and its FiO₂ of 30\% corrects the hypoxemia. Both simulated therapies raised SaO₂ more and reduced T90 more than in Spicuzza's patients, which is consistent with the model's tendency to overstate the oxygen response of the low-V/Q compartment.
+
+\setcounter{subsection}{3}\subsection{CPAP titration: de Miguel 2002, Mansfield 1999, and Kuklisova 2017}\label{sec:COPD_OSA_Overlap:4.4}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=2.007\hsize}L>{\hsize=1.028\hsize}L>{\hsize=0.743\hsize}L>{\hsize=1.028\hsize}L>{\hsize=0.964\hsize}L>{\hsize=0.697\hsize}L>{\hsize=0.878\hsize}L>{\hsize=0.720\hsize}L>{\hsize=1.294\hsize}L>{\hsize=0.697\hsize}L>{\hsize=0.943\hsize}L@{}}
+\toprule
+\textbf{Scenario} & \textbf{Awake PaCO₂} & \textbf{Awake PaO₂} & \textbf{Sleep PaCO₂} & \textbf{Mean sleep SaO₂} & \textbf{T90} & \textbf{Nadir (8-s)} & \textbf{AHI} & \textbf{REM / NREM AHI} & \textbf{ODI} & \textbf{Sleep time (h)}\\
+\midrule\endhead
+Room air & 45.2 & 73 & 47.5 & 83\% & 93\% & 54\% & 52.1 & 125 / 43 & 38 & 4.0\\
+CPAP 5 & 45.0 & 72 & 52.4 & 90\% & 43\% & 68\% & 1.0 & 8 / 0 & 3 & 5.8\\
+CPAP 7 & 44.9 & 72 & 51.5 & 90\% & 24\% & 81\% & 1.2 & 6 / 0 & 1 & 5.8\\
+CPAP 10 & 44.7 & 71 & 50.6 & 91\% & 23\% & 83\% & 1.0 & 8 / 0 & 1 & 5.8\\
+CPAP 7 + FiO₂ 28\% & 45.9 & 104 & 54.2 & 97\% & 0\% & 94\% & 0.0 & 0 / 0 & 0 & 5.9\\
+S/T 16/8, backup 12 & 41.6 & 74 & 45.3 & 93\% & 0\% & 90\% & 0.2 & 1 / 0 & 0 & 5.9\\
+S/T 16/8 + FiO₂ 28\% & 41.6 & 105 & 46.1 & 98\% & 0\% & 97\% & 0.0 & 0 / 0 & 0 & 5.8\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{Table~\thechapter.3.} CPAP titration in the overlap preset.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ovl__ovl_therapy.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\textbf{Figure~\thechapter.5.} AHI, sleep T90, mean sleep SaO₂, and mean sleep PaCO₂ across the therapy suite.
+
+CPAP 5 cmH₂O reduced the AHI to 1.0/h, with the residual events in REM (8.1/h) and an ODI of 3/h from residual flow limitation; CPAP 7 cmH₂O reduced the AHI to 1.2/h (REM 6.0/h) and CPAP 10 to 1.0/h. The lowest pressure that brought the AHI below 5/h and removed obstruction in every stage, including REM, was therefore 7 cmH₂O, matching the mean effective CPAP of 7.3 cmH₂O in de Miguel et al. [13]. This follows directly from the Starling resistor: the most collapsible REM epochs have a Pcrit of up to +2.5 cmH₂O (the +3 SD bound), and normal peak inspiratory flow requires P\_nose about 5 cmH₂O above Pcrit (Figure~\thechapter.1B).
+
+CPAP consolidated sleep (total sleep time 5.8 h compared with 4.0 h) and raised the nadir from 54\% to 81\%, but it did not correct the hypoxemia of the lungs: T90 remained 24\% on CPAP 7 and 23\% on CPAP 10, and the night now looks like the COPD-only night. Adding FiO₂ 28\% to CPAP 7 reduced T90 to 0.0\% and left no scored events (AHI 0.0/h). The few REM events on CPAP alone are not obstructions: with the airway splinted, they are REM hypoventilation scored as hypopneas (Section~\ref{sec:COPD_OSA_Overlap:4.5}). This is the clinical rule that overlap patients who remain hypoxemic on CPAP need supplemental oxygen [5].
+
+In a single night, CPAP did not lower PaCO₂: mean sleep PaCO₂ was 51 mmHg on CPAP 7 against 47 mmHg on room air. Mansfield and Naughton reported a fall in awake PaCO₂ from 58 to 48 mmHg after three months of CPAP in compliant patients [43], and de Miguel reported a fall after six months [13]. Those changes are chronic: correcting nocturnal hypoventilation lowers the bicarbonate that sets the daytime CO₂ setpoint, and lung function improves. The model holds bicarbonate fixed for a night, so it cannot reproduce them; with HCO₃⁻ lowered by 4 mmol/L, the model's daytime PaCO₂ would fall by about 6 mmHg (§21.5).
+
+\setcounter{subsection}{4}\subsection{The hypercapnic overlap patient: CPAP failure and bilevel rescue}\label{sec:COPD_OSA_Overlap:4.5}
+
+Kuklisova et al. found that CPAP failed in 23\% of overlap patients, and that failure was predicted by awake PaCO₂ and by the time spent below 90\% saturation [44]. The hypercapnic variant has more severe COPD and an awake PaCO₂ of 54 mmHg and PaO₂ 60 mmHg, close to the patients of Mansfield and Naughton (58.0 and 54.8 mmHg) [43].
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.949\hsize}L>{\hsize=1.029\hsize}L>{\hsize=0.744\hsize}L>{\hsize=1.029\hsize}L>{\hsize=1.029\hsize}L>{\hsize=0.643\hsize}L>{\hsize=0.905\hsize}L>{\hsize=0.677\hsize}L>{\hsize=1.353\hsize}L>{\hsize=0.643\hsize}L>{\hsize=0.998\hsize}L@{}}
+\toprule
+\textbf{Scenario} & \textbf{Awake PaCO₂} & \textbf{Awake PaO₂} & \textbf{Sleep PaCO₂} & \textbf{Mean sleep SaO₂} & \textbf{T90} & \textbf{Nadir (8-s)} & \textbf{AHI} & \textbf{REM / NREM AHI} & \textbf{ODI} & \textbf{Sleep time (h)}\\
+\midrule\endhead
+Room air & 53.9 & 60 & 54.9 & 76\% & 100\% & 63\% & 69.0 & 134 / 62 & 26 & 3.2\\
+CPAP 8 & 53.0 & 60 & 61.4 & 81\% & 98\% & 69\% & 5.3 & 33 / 1 & 9 & 5.6\\
+S/T 18/8, backup 14 & 48.6 & 63 & 55.2 & 86\% & 90\% & 69\% & 2.7 & 2 / 3 & 4 & 5.6\\
+S/T 18/8 + FiO₂ 28\% & 48.9 & 96 & 57.5 & 96\% & 0\% & 91\% & 0.7 & 2 / 0 & 0 & 5.8\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{Table~\thechapter.4.} The hypercapnic overlap variant.
+
+CPAP 8 cmH₂O abolished the NREM obstructive events (NREM AHI 0.6/h) but not the REM events (REM AHI 33/h), and T90 remained 98\%. The REM events on CPAP are not obstructions; the airway is splinted. They are REM hypoventilation: tidal volume falls more than 30\% when the accessory muscles are inhibited, and the saturation falls more than 3\% because the patient is on the steep part of the curve. A clinical polysomnogram would score them as hypopneas, and the patient would be labeled a CPAP failure. Bilevel S/T 18/8 cmH₂O with a backup rate of 14 lowered the awake PaCO₂ from 54 to 49 mmHg and the REM AHI to 2/h, and with FiO₂ 28\% T90 fell to 0.0\%. The REM AHI on bilevel with oxygen (2/h) is again REM hypoventilation scored by tidal volume, while the saturation stays above 90\%; it shows that a tidal-volume-based AHI overstates residual disease in a patient on bilevel, and that the transcutaneous or arterial CO₂ and the oximetry are the better targets. This is the published sequence: CPAP first, bilevel with oxygen when hypercapnia and hypoxemia persist [44, 5].
+
+\setcounter{subsection}{5}\subsection{A published case: Matsuura et al. 2008}\label{sec:COPD_OSA_Overlap:4.6}
+
+The patient was a 52-year-old non-obese man with emphysema, FEV₁/FVC 59\%, PaO₂ 62 Torr, PaCO₂ 47 Torr, mPAP 27 mmHg, and an AHI of 70/h, worst in REM; he had a narrow upper airway and a small jaw [10].
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=2.587\hsize}L>{\hsize=0.945\hsize}L>{\hsize=0.707\hsize}L>{\hsize=0.945\hsize}L>{\hsize=0.978\hsize}L>{\hsize=0.561\hsize}L>{\hsize=0.845\hsize}L>{\hsize=0.635\hsize}L>{\hsize=1.292\hsize}L>{\hsize=0.561\hsize}L>{\hsize=0.945\hsize}L@{}}
+\toprule
+\textbf{Scenario} & \textbf{Awake PaCO₂} & \textbf{Awake PaO₂} & \textbf{Sleep PaCO₂} & \textbf{Mean sleep SaO₂} & \textbf{T90} & \textbf{Nadir (8-s)} & \textbf{AHI} & \textbf{REM / NREM AHI} & \textbf{ODI} & \textbf{Sleep time (h)}\\
+\midrule\endhead
+Preset Pcrit −5, room air & 45.5 & 74 & 50.5 & 88\% & 62\% & 70\% & 29.8 & 87 / 24 & 29 & 4.7\\
+Fitted Pcrit −4, room air & 45.5 & 74 & 47.7 & 85\% & 86\% & 61\% & 67.9 & 114 / 61 & 41 & 3.9\\
+Fitted Pcrit −4, CPAP 8 & 45.3 & 73 & 50.9 & 91\% & 22\% & 86\% & 0.5 & 2 / 0 & 1 & 5.9\\
+\bottomrule
+\end{xltabular}}
+
+Published: PaO₂ 62, PaCO₂ 47 Torr, AHI 70/h (REM-predominant), mPAP 27 mmHg. Simulated awake mPAP 15 mmHg.
+
+\textbf{Table~\thechapter.5.} Matsuura case simulated with the preset Pcrit and with a case-fitted Pcrit.
+
+With the preset's pharynx (Pcrit −5 cmH₂O) the simulated AHI was 30/h. Because the patient was not obese, the preset's Pcrit, which represents a typical, mostly obese overlap cohort, does not describe his anatomically narrow airway. Raising Pcrit to −4 cmH₂O, a value between Gleadhill's snorer and hypopnea groups [40], gave an AHI of 68/h (REM 114/h), comparable to the published 70/h and REM-predominant. Awake PaCO₂ was 46 mmHg (published 47) and PaO₂ 74 mmHg (published 62). CPAP 8 cmH₂O abolished the events (AHI 0.5/h). The simulated mPAP (15 mmHg) was far below the published 27 mmHg.
+
+\setcounter{subsection}{6}\subsection{Summary of agreement across studies}\label{sec:COPD_OSA_Overlap:4.7}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ovl__ovl_pub_vs_sim.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\textbf{Figure~\thechapter.6.} Published (dark gray) and simulated (blue) values for every quantitative comparison.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ovl__ovl_identity3.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.7. Published versus VentiVerse values. Left: PaCO₂ on a 45° identity chart (mmHg; error bars, published SD where reported). Right: VentiVerse ÷ published for the other quantitative comparisons; changes are compared as the ratio of the changes, and points beyond the axis are labeled with their ratio. Dashed lines, identity; dotted lines, ±10\%. Filled, independent check; open, calibration target or input.\par}\end{figure}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.462\hsize}L>{\hsize=1.981\hsize}L>{\hsize=0.493\hsize}L>{\hsize=0.597\hsize}L>{\hsize=0.466\hsize}L@{}}
+\toprule
+\textbf{Study} & \textbf{Comparison} & \textbf{Published} & \textbf{VentiVerse} & \textbf{Within}\\
+\midrule\endhead
+Chaouat 1995 & Chaouat awake PaO₂ & 66 & 73.0 & no\\
+Chaouat 1995 & Chaouat awake PaCO₂ & 42 & 45.2 & yes\\
+Chaouat 1995 & Chaouat mPAP & 20 & 15.9 & no\\
+Radwan 1995 & Radwan AHI & 54 & 52.1 & yes\\
+Radwan 1995 & Radwan mean sleep SaO₂ & 84 & 83.1 & yes\\
+de Miguel 2002 & de Miguel AHI & 37.3 & 52.1 & no\\
+de Miguel 2002 & de Miguel effective CPAP (cmH₂O) & 7.3 & 7.0 & yes\\
+Spicuzza 2023 & Spicuzza SaO₂ room air & 86.2 & 83.1 & yes\\
+Spicuzza 2023 & Spicuzza SaO₂ O₂ & 91.8 & 95.4 & yes\\
+Spicuzza 2023 & Spicuzza SaO₂ high-flow & 93.9 & 97.2 & yes\\
+Spicuzza 2023 & Spicuzza T90 room air & 48.7 & 93.1 & no\\
+Spicuzza 2023 & Spicuzza T90 O₂ & 16.8 & 3.1 & no\\
+Spicuzza 2023 & Spicuzza T90 high-flow & 8.8 & 0.1 & no\\
+Spicuzza 2023 & Spicuzza AHI room air & 25.4 & 52.1 & no\\
+Spicuzza 2023 & Spicuzza AHI O₂ & 19.4 & 46.6 & no\\
+Spicuzza 2023 & Spicuzza AHI high-flow & 5.4 & 1.2 & no\\
+Mansfield 1999 & Mansfield awake PaCO₂ & 58 & 53.9 & yes\\
+Mansfield 1999 & Mansfield awake PaO₂ & 54.8 & 60.3 & no\\
+Matsuura 2008 & Matsuura PaO₂ & 62 & 74.0 & no\\
+Matsuura 2008 & Matsuura PaCO₂ & 47 & 45.5 & yes\\
+Matsuura 2008 & Matsuura mPAP & 27 & 15.4 & no\\
+Matsuura 2008 & Matsuura AHI (fitted Pcrit) & 70 & 67.9 & yes\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{Table~\thechapter.6.} All quantitative comparisons. "Within" means within 10\% or 2 units of the published value.
+
+10 of the 22 comparisons were within 10\% or 2 units. Blood gases agreed best (mean bias +3.7 mmHg). Sleep oxygenation agreed in cohorts with similar OSA severity, but the model overestimated T90 in Spicuzza's milder cohort. The AHI was overestimated except in the case-fitted Matsuura simulation and on high-flow. mPAP was underestimated in both comparisons.
+
+\setcounter{subsection}{7}\subsection{Disease duration: the FEV₁ clock}\label{sec:COPD_OSA_Overlap:4.8}
+
+FEV₁ is not an input to VentiVerse, but it is represented by the parameters that produce it: airway resistance, expiratory flow limitation and the inspiratory pressure lost to hyperinflation. The months input moves FEV₁ along the published average decline and sets those parameters from it. Month 0 is FEV₁ 80\% of predicted (predicted FEV₁ taken as 3.0 L), and for the overlap example FEV₁ falls 33 mL per year, the ECLIPSE mean [50]. The example sits at its anchor, FEV₁ 60\%, at month 218.
+
+\textbf{What the clock changes.} The months input sets eight settings of the overlap example and its starting blood gases. The app interpolates linearly between the points below, and month 218 is the validated preset itself.
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.701\hsize}L>{\hsize=0.654\hsize}L>{\hsize=1.097\hsize}L>{\hsize=1.593\hsize}L>{\hsize=1.138\hsize}L>{\hsize=0.969\hsize}L>{\hsize=0.770\hsize}L>{\hsize=0.815\hsize}L>{\hsize=0.481\hsize}L>{\hsize=1.781\hsize}L@{}}
+\toprule
+\textbf{Month} & \textbf{FEV₁ (\% pred.)} & \textbf{Airway resistance (cmH₂O/L/s)} & \textbf{Available inspiratory pressure (fraction of normal)} & \textbf{Fixed alveolar dead space (mL)} & \textbf{Flow-limitation gain} & \textbf{Low-V/Q perfusion (\%)} & \textbf{Low-V/Q ratio} & \textbf{Shunt (\%)} & \textbf{Starting PaCO₂ / SaO₂ / HCO₃⁻}\\
+\midrule\endhead
+0 & 80 & 6.0 & 1.00 & 0.0 & 0.00 & 3 & 0.60 & 2 & 40 / 95 / 24\\
+109 & 70 & 6.9 & 0.98 & 3.5 & 0.18 & 5 & 0.55 & 2 & 40 / 95 / 24\\
+\textbf{218 (anchor)} & \textbf{60} & \textbf{8.0} & \textbf{0.90} & \textbf{20.0} & \textbf{1.00} & \textbf{15} & \textbf{0.30} & \textbf{3} & \textbf{44 / 92 / 26}\\
+436 & 40 & 12.0 & 0.90 & 20.0 & 1.50 & 15 & 0.30 & 3 & 44 / 92 / 26\\
+\bottomrule
+\end{xltabular}}
+
+Resistance follows 1/FEV₁, so it rises throughout. Flow-limitation gain, available inspiratory pressure, alveolar dead space, the low-V/Q units, shunt and the starting bicarbonate change little while FEV₁ is high and most steeply near the anchor. Beyond the anchor only resistance and flow-limitation gain keep worsening; the gas-exchange settings, inspiratory pressure and starting blood gases stay at the anchor values. Not on the clock: the pharynx (Pcrit, its variability, upstream resistance), body size, lung and chest-wall compliance, tonic drive, CO₂ gain, neural rate and the slow compartment. Obstructive sleep apnea is therefore present at every month; only the lungs progress.
+
+\textbf{What the simulator shows (Figure~\thechapter.8).} In 8-hour runs on room air, awake PaCO₂ was 44.4 mmHg at FEV₁ 80\%, 45.4 at 70\% (month 109), 50.0 at the anchor and 55.6 at FEV₁ 40\% (month 436). Sleep PaCO₂ was 50.5, 51.5, 54.9 and 58.5 mmHg, and the time below 90\% saturation in sleep was 14\%, 13\%, 80\% and 99\%. Even with normal lungs the pharynx alone produces nocturnal hypercapnia and desaturation; the COPD component turns it into the sustained desaturation of the overlap syndrome.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ovl__copd_fev1_clock.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.8. VentiVerse output along the COPD months input (FEV₁ clock). (A) Mean PaCO₂ awake (solid, 0–2 h) and asleep (dashed, 2–8 h) in 8-hour runs on room air without a device for the hypercapnic emphysema, hypercapnic chronic bronchitis and COPD/OSA overlap examples; open markers are the anchor months that reproduce the validated settings. (B) Model inputs set by the clock. All values are model output on population-average trajectories, not forecasts for individual patients.\par}\end{figure}
+
+\setcounter{section}{4}\section{Ventilation Strategies in the Overlap Syndrome: What the Literature Shows and What the Simulator Adds}\label{sec:COPD_OSA_Overlap:5}
+
+\setcounter{subsection}{0}\subsection{Look for the overlap}\label{sec:COPD_OSA_Overlap:5.1}
+
+Because CPAP improves survival in overlap but not in COPD alone [14, 15], every COPD patient with snoring, obesity, daytime sleepiness, morning headache, pulmonary hypertension, or hypercapnia out of proportion to the FEV₁ should have a sleep study, and every OSA patient with smoking history or dyspnea should have spirometry [5, 9]. In the simulator, the COPD-only and overlap nights look similar on an overnight oximetry trend (T90 30\% and 93\%); the difference is the saw-tooth pattern of events (Figure~\thechapter.4) and the ODI (1 vs 38/h).
+
+\setcounter{subsection}{1}\subsection{Treat the pharynx with CPAP}\label{sec:COPD_OSA_Overlap:5.2}
+
+CPAP titrated to abolish obstructive events (about 7–10 cmH₂O in typical patients [13]) is the first treatment. In the simulator, CPAP 7 removed the events and consolidated sleep but left the lung disease untreated.
+
+\setcounter{subsection}{2}\subsection{Treat persistent hypoxemia with oxygen added to positive pressure}\label{sec:COPD_OSA_Overlap:5.3}
+
+If T90 remains high on CPAP, oxygen is added. Oxygen alone is not a substitute: it corrected saturation but left 47 events/h in the simulator and in Spicuzza's patients [45], and it raised sleep PaCO₂. Nasal high-flow is an alternative in patients who do not tolerate CPAP; it reduced the AHI to 1/h in the simulator and to 5.4/h in Spicuzza's study.
+
+\setcounter{subsection}{3}\subsection{Use bilevel with a backup rate when hypercapnia persists}\label{sec:COPD_OSA_Overlap:5.4}
+
+Patients with daytime hypercapnia and long hypoxemic time are those in whom CPAP fails [44]. EPAP must be high enough to splint the airway (here 8 cmH₂O) and IPAP high enough to unload the lungs; a backup rate maintains ventilation during REM. In the hypercapnic variant this lowered awake PaCO₂ by 5 mmHg, and adding oxygen brought T90 below 1\%.
+
+\setcounter{section}{5}\section{General Discussion}\label{sec:COPD_OSA_Overlap:6}
+
+\setcounter{subsection}{0}\subsection{What the model predicts well}\label{sec:COPD_OSA_Overlap:6.1}
+
+The overlap preset reproduces the defining features of the syndrome without any overlap-specific tuning of the lungs: awake blood gases within one standard deviation of Chaouat's cohort, deeper desaturation than either disease alone, REM predominance, a CPAP requirement of 7 cmH₂O, the failure of oxygen alone to remove events, the efficacy of high-flow, and the pattern of CPAP failure and bilevel rescue in hypercapnic patients. These results emerge from one equation for the pharynx, one bounded oxygen deficit, and the arousal rule.
+
+\setcounter{subsection}{1}\subsection{Why predictions differ from published values}\label{sec:COPD_OSA_Overlap:6.2}
+
+\textbf{AHI and REM.} The REM AHI (125/h) is about 2.9 times the NREM AHI (43/h), higher than the 1.5- to 2-fold ratio of most clinical series. REM occupied only 11\% of sleep, however, so the whole-night AHI (52/h) is close to Radwan's 54/h. The REM offset of +1.5 cmH₂O is retained because it also sets the CPAP requirement: with it, CPAP 7 cmH₂O is the lowest pressure that removes obstruction in REM, matching the mean effective CPAP of 7.3 cmH₂O in de Miguel et al. [13], and a smaller REM offset would place the effective pressure below the published value. Two features of the model raise the REM AHI. The offset is applied to every REM epoch, whereas real REM collapsibility varies between phasic and tonic REM. And the scoring counts REM hypoventilation with a 3\% desaturation as a hypopnea, which inflates the REM AHI in hypoxemic patients even when the airway is open.
+
+\textbf{T90.} The model spends more time below 90\% than Spicuzza's patients, both on room air and on oxygen. The preset is more hypoxemic during NREM sleep than many overlap patients, because the model's sleep-related fall in ventilation in COPD is large (sleep PaCO₂ rises 7 mmHg in the COPD-only night).
+
+\textbf{Sleep PaCO₂.} In the model, events lower mean sleep PaCO₂ because each arousal is followed by recovery hyperventilation, so the overlap night has a lower mean sleep PaCO₂ than the COPD-only night. In patients, CO₂ accumulates over a night of events when chemosensitivity is low [7]. The model's recovery breaths are probably too large for a patient with an overlap patient's blunted CO₂ response.
+
+\textbf{mPAP.} The model's pulmonary artery pressure is an estimate from hypoxic vasoconstriction alone, with no vascular remodeling. The published values (20–27 mmHg) include remodeling from years of nocturnal hypoxemia, so the model underestimates them.
+
+\textbf{Long-term effects of CPAP.} The model simulates one night with fixed bicarbonate, so it cannot reproduce the fall in daytime PaCO₂ after months of CPAP [43, 13].
+
+\setcounter{subsection}{2}\subsection{Limitations}\label{sec:COPD_OSA_Overlap:6.3}
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item The pharynx is a single Starling resistor with a stage offset and random epoch-to-epoch variability. There is no genioglossus reflex, loop gain, arousal-threshold controller, or effect of body position [38].
+\item Lung volume does not change Pcrit, although raising lung volume lowers the CPAP requirement [11]. Coupling dynamic hyperinflation to Pcrit would create a feedback between the lungs and the pharynx that could not be calibrated from the validation studies.
+\item Arousal is a fixed rule (20 s of obstruction, or the existing CO₂ and oxygen thresholds), not an EEG-based arousal; arousals are scored only through the sleep-stage record.
+\item The lung oxygen-store deficit is a bounded approximation of a full mass balance. It is active only in the overlap preset and only during obstruction.
+\item Each scenario is a single stochastic night; repeated nights differ by several events per hour.
+\item The published studies used different scoring rules (some apnea-only indices, some 4\% desaturation rules), so AHI comparisons are approximate.
+\item Pulmonary hypertension is estimated, not modeled; cor pulmonale, fluid retention, and rostral fluid shift are not represented.
+\item Long-term outcomes (survival, exacerbations) cannot be simulated; the chapter reports them from the literature only.
+\end{enumerate}
+
+\setcounter{section}{6}\section{Conclusions}\label{sec:COPD_OSA_Overlap:7}
+
+A COPD lung model with a bounded collapsible pharynx, a 20-s arousal rule, an apneic CO₂ rise cap, and a lung oxygen-store deficit reproduces the defining physiology of the overlap syndrome and the published effects of oxygen, high-flow, CPAP, and bilevel therapy. The overlap preset is a suitable teaching patient for the principle that the overlap syndrome has two targets, the pharynx and the lungs, and that each therapy addresses one or both.
+
+\clearpage\section*{References}
+
+{\footnotesize\raggedright
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item Flenley DC. Sleep in chronic obstructive lung disease. Clin Chest Med. 1985;6(4):651-61. PMID 2935359.
+\item Catterall JR, Douglas NJ, Calverley PM et al. Transient hypoxemia during sleep in chronic obstructive pulmonary disease is not a sleep apnea syndrome. Am Rev Respir Dis. 1983;128(1):24-9. PMID 6870065.
+\item Koo KW, Sax DS, Snider GL. Arterial blood gases and pH during sleep in chronic obstructive pulmonary disease. Am J Med. 1975;58(5):663-70. PMID 236652.
+\item Chaouat A, Weitzenblum E, Krieger J, Ifoundza T, Oswald M, Kessler R. Association of chronic obstructive pulmonary disease and sleep apnea syndrome. Am J Respir Crit Care Med. 1995;151(1):82-6. PMID 7812577.
+\item Weitzenblum E, Chaouat A, Kessler R, Canuet M. Overlap syndrome: obstructive sleep apnea in patients with chronic obstructive pulmonary disease. Proc Am Thorac Soc. 2008;5(2):237-41. PMID 18250217.
+\item Farmery AD, Roe PG. A model to describe the rate of oxyhaemoglobin desaturation during apnoea. Br J Anaesth. 1996;76(2):284-91. PMID 8777112.
+\item Radwan L, Maszczyk Z, Koziorowski A, Koziej M, Cieslicki J, Sliwinski P, et al. Control of breathing in obstructive sleep apnoea and in patients with the overlap syndrome. Eur Respir J. 1995;8(4):542-5. PMID 7664851.
+\item Resta O, Foschino Barbaro MP, Bonfitto P, Talamo S, Mastrosimone V, Stefano A, et al. Hypercapnia in obstructive sleep apnoea syndrome. Neth J Med. 2000;56(6):215-22. PMID 10821977.
+\item López-Acevedo MN, Torres-Palacios A, Elena Ocasio-Tascón M, Campos-Santiago Z, Rodríguez-Cintrón W. Overlap syndrome: an indication for sleep studies? A pilot study. Sleep Breath. 2009;13(4):409-13. PMID 19479291.
+\item Matsuura Y, Ameku K, Numakura T, Shiomi T, Horie T, Ohta Y. [Overlap syndrome involving obstructive sleep apnea syndrome associated with chronic obstructive pulmonary disease]. Nihon Kokyuki Gakkai Zasshi. 2008;46(8):673-8. PMID 18788439.
+\item Heinzer RC, Stanchina ML, Malhotra A, Fogel RB, Patel SR, Jordan AS, et al. Lung volume and continuous positive airway pressure requirements in obstructive sleep apnea. Am J Respir Crit Care Med. 2005;172(1):114-7. PMID 15817803.
+\item Sanders MH, Newman AB, Haggerty CL, Redline S, Lebowitz M, Samet J, et al. Sleep and sleep-disordered breathing in adults with predominantly mild obstructive airway disease. Am J Respir Crit Care Med. 2003;167(1):7-14. PMID 12502472.
+\item de Miguel J, Cabello J, Sánchez-Alarcos JM, Alvarez-Sala R, Espinós D, Alvarez-Sala JL. Long-term effects of treatment with nasal continuous positive airway pressure on lung function in patients with overlap syndrome. Sleep Breath. 2002;6(1):3-10. PMID 11917258.
+\item Marin JM, Soriano JB, Carrizo SJ, Boldova A, Celli BR. Outcomes in patients with chronic obstructive pulmonary disease and obstructive sleep apnea: the overlap syndrome. Am J Respir Crit Care Med. 2010;182(3):325-31. PMID 20378728.
+\item Machado MC, Vollmer WM, Togeiro SM, Bilderback AL, Oliveira MV, Leitão FS, et al. CPAP and survival in moderate-to-severe obstructive sleep apnoea syndrome and hypoxaemic COPD. Eur Respir J. 2010;35(1):132-7. PMID 19574323.
+\item Young T, Palta M, Dempsey J, Skatrud J, Weber S, Badr S. The occurrence of sleep-disordered breathing among middle-aged adults. N Engl J Med. 1993;328(17):1230-5. PMID 8464434.
+\item Isono S, Remmers JE, Tanaka A, Sho Y, Sato J, Nishino T. Anatomy of pharynx in patients with obstructive sleep apnea and in normal subjects. J Appl Physiol. 1997;82(4):1319-26. PMID 9104871.
+\item Schwab RJ, Pasirstein M, Pierson R, Mackley A, Hachadoorian R, Arens R, et al. Identification of upper airway anatomic risk factors for obstructive sleep apnea with volumetric magnetic resonance imaging. Am J Respir Crit Care Med. 2003;168(5):522-30. PMID 12746251.
+\item Davies RJ, Stradling JR. The relationship between neck circumference, radiographic pharyngeal anatomy, and the obstructive sleep apnoea syndrome. Eur Respir J. 1990;3(5):509-14. PMID 2376247.
+\item Peppard PE, Young T, Palta M, Dempsey J, Skatrud J. Longitudinal study of moderate weight change and sleep-disordered breathing. JAMA. 2000;284(23):3015-21. PMID 11122588.
+\item Schwartz AR, Gold AR, Schubert N, Stryzak A, Wise RA, Permutt S, et al. Effect of weight loss on upper airway collapsibility in obstructive sleep apnea. Am Rev Respir Dis. 1991;144(3 Pt 1):494-8. PMID 1892285.
+\item Wang SH, Keenan BT, Wiemken A, Zang Y, Staley B, Sarwer DB, et al. Effect of weight loss on upper airway anatomy and the apnea-hypopnea index. The importance of tongue fat. Am J Respir Crit Care Med. 2020;201(6):718-27. PMID 31918559.
+\item Redline S, Tishler PV, Tosteson TD, Williamson J, Kump K, Browner I, et al. The familial aggregation of obstructive sleep apnea. Am J Respir Crit Care Med. 1995;151(3 Pt 1):682-7. PMID 7881656.
+\item Kirkness JP, Schwartz AR, Schneider H, Punjabi NM, Maly JJ, Laffan AM, et al. Contribution of male sex, age, and obesity to mechanical instability of the upper airway during sleep. J Appl Physiol. 2008;104(6):1618-24. PMID 18420722.
+\item Bixler EO, Vgontzas AN, Lin HM, Ten Have T, Rein J, Vela-Bueno A, et al. Prevalence of sleep-disordered breathing in women: effects of gender. Am J Respir Crit Care Med. 2001;163(3 Pt 1):608-13. PMID 11254512.
+\item Popovic RM, White DP. Upper airway muscle activity in normal women: influence of hormonal status. J Appl Physiol. 1998;84(3):1055-62. PMID 9480969.
+\item Redolfi S, Yumino D, Ruttanaumpawan P, Yau B, Su MC, Lam J, et al. Relationship between overnight rostral fluid shift and obstructive sleep apnea in nonobese men. Am J Respir Crit Care Med. 2009;179(3):241-6. PMID 19011149.
+\item Mezzanotte WS, Tangel DJ, White DP. Waking genioglossal electromyogram in sleep apnea patients versus normal controls (a neuromuscular compensatory mechanism). J Clin Invest. 1992;89(5):1571-9. PMID 1569196.
+\item Horner RL, Innes JA, Morrell MJ, Shea SA, Guz A. The effect of sleep on reflex genioglossus muscle activation by stimuli of negative airway pressure in humans. J Physiol. 1994;476(1):141-51. PMID 8046629.
+\item Issa FG, Sullivan CE. Alcohol, snoring and sleep apnea. J Neurol Neurosurg Psychiatry. 1982;45(4):353-9. PMID 7077345.
+\item Taasan VC, Block AJ, Boysen PG, Wynne JW. Alcohol increases sleep apnea and oxygen desaturation in asymptomatic men. Am J Med. 1981;71(2):240-5. PMID 7258218.
+\item Berry RB, Kouchi K, Bower J, Prosise G, Light RW. Triazolam in patients with obstructive sleep apnea. Am J Respir Crit Care Med. 1995;151(2 Pt 1):450-4. PMID 7842205.
+\item Walker JM, Farney RJ, Rhondeau SM, Boyle KM, Valentine K, Cloward TV, et al. Chronic opioid use is a risk factor for the development of central sleep apnea and ataxic breathing. J Clin Sleep Med. 2007;3(5):455-61. PMID 17803007.
+\item Grotberg JB, Gavriely N. Flutter in collapsible tubes: a theoretical model of wheezes. J Appl Physiol. 1989;66(5):2262-73. PMID 2745289.
+\item Gavriely N, Jensen O. Theory and measurements of snores. J Appl Physiol. 1993;74(6):2828-37. PMID 8365987.
+\item Huang L. Mechanical modeling of palatal snoring. J Acoust Soc Am. 1995;97(6):3642-8. PMID 7790645.
+\item Younes M. Contributions of upper airway mechanics and control mechanisms to severity of obstructive apnea. Am J Respir Crit Care Med. 2003;168(6):645-58. PMID 12773321.
+\item Eckert DJ, White DP, Jordan AS, Malhotra A, Wellman A. Defining phenotypic causes of obstructive sleep apnea. Identification of novel therapeutic targets. Am J Respir Crit Care Med. 2013;188(8):996-1004. PMID 23721582.
+\item Wellman A, Eckert DJ, Jordan AS, Edwards BA, Passaglia CL, Jackson AC, et al. A method for measuring and modeling the physiological traits causing obstructive sleep apnea. J Appl Physiol. 2011;110(6):1627-37. PMID 21436459.
+\item Gleadhill IC, Schwartz AR, Schubert N, Wise RA, Permutt S, Smith PL. Upper airway collapsibility in snorers and in patients with obstructive hypopnea and apnea. Am Rev Respir Dis. 1991;143(6):1300-3. PMID 2048817.
+\item Eger EI, Severinghaus JW. The rate of rise of PaCO₂ in the apneic anesthetized patient. Anesthesiology. 1961;22:419-25. PMID 13725901.
+\item Stock MC, Downs JB, McDonald JS, Silver MJ, McSweeney TD, Fairley DS. The carbon dioxide rate of rise in awake apneic humans. J Clin Anesth. 1988;1(2):96-103. PMID 3152423.
+\item Mansfield D, Naughton MT. Effects of continuous positive airway pressure on lung function in patients with chronic obstructive pulmonary disease and sleep disordered breathing. Respirology. 1999;4(4):365-70. PMID 10612570.
+\item Kuklisova Z, Tkacova R, Joppa P, Wouters E, Sastry M. Severity of nocturnal hypoxia and daytime hypercapnia predicts CPAP failure in patients with COPD and obstructive sleep apnea overlap syndrome. Sleep Med. 2017;30:139-45. PMID 28215237.
+\item Spicuzza L, Sambataro G, Schisano M, Ielo G, Mancuso S, Vancheri C. Nocturnal nasal high-flow oxygen therapy in elderly patients with concomitant chronic obstructive pulmonary disease and obstructive sleep apnea. Sleep Breath. 2023;27(3):1049-55. PMID 36057738.
+\item Kemp B, Zwinderman AH, Tuk B, Kamphuisen HA, Oberyé JJ. Analysis of a sleep-dependent neuronal feedback loop: the slow-wave microcontinuity of the EEG. IEEE Trans Biomed Eng. 2000;47(9):1185-94. PMID 11008419.
+\item Goldberger AL, Amaral LA, Glass L, Hausdorff JM, Ivanov PC, Mark RG, et al. PhysioBank, PhysioToolkit, and PhysioNet: components of a new research resource for complex physiologic signals. Circulation. 2000;101(23):e215-20. PMID 10851218.
+\item Bianchi MT, Cash SS, Mietus J, Peng CK, Thomas R. Obstructive sleep apnea alters sleep stage transition dynamics. PLoS One. 2010;5(6):e11356. PMID 20596541.
+\item Berry RB, Budhiraja R, Gottlieb DJ, Gozal D, Iber C, Kapur VK, et al. Rules for scoring respiratory events in sleep: update of the 2007 AASM Manual for the Scoring of Sleep and Associated Events. J Clin Sleep Med. 2012;8(5):597-619. PMID 23066376.
+\item Vestbo J, Edwards LD, Scanlon PD, Yates JC, Agusti A, Bakke P, et al. Changes in forced expiratory volume in 1 second over time in COPD. N Engl J Med. 2011;365(13):1184–1192.
+\item Morrell MJ, Arabi Y, Zahn B, Badr MS. Progressive retropalatal narrowing preceding obstructive apnea. Am J Respir Crit Care Med. 1998;158(6):1974-81. PMID 9847295.
+\item Kirkness JP, Schwartz AR, Patil SP, Pichard LE, Marx JJ, Smith PL, Schneider H. Dynamic modulation of upper airway function during sleep: a novel single-breath method. J Appl Physiol. 2006;101(5):1489-94. PMID 16825526.
+\end{enumerate}
+\par}

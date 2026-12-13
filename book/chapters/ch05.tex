@@ -58,11 +58,11 @@ The model deliberately varies breathing from breath to breath (\cref{ch:ch08}), 
 
 \paragraph{Analytic solutions.} With a passive patient and a constant applied pressure, \cref{eq:num-eom} has an exponential solution with time constant $RC$ for each compartment. The Euler loop reproduces it within the error of \cref{tab:num-err}, and the pressure-control comparison of \cref{tab:solv-bench} confirms the full equation of motion with the pressure lag against a high-order reference solution.
 
-\paragraph{Step size.} The full model was run for one hour of the chronic bronchitis patient used in the disease chapters, unsupported and on bilevel S/T 16/4, at the production step of \SI{2}{\milli\second} and at \SI{1}{\milli\second}. Because breathing varies at random, each \SI{2}{\milli\second} case was run twice, so that the difference between the two step sizes can be compared with the difference between two runs at the same step. \Cref{tab:impl-dt} gives the means over the second half-hour. Halving the step changed mean PaCO\textsubscript{2} by less than \SI{0.1}{\mmHg}, no more than the difference between two repeat runs at \SI{2}{\milli\second}, and changed tidal volume by at most \SI{1}{\milli\liter}. None of the outputs changed by a clinically meaningful amount.
+\paragraph{Step size.} The full model was run for one hour of the chronic bronchitis patient used in the disease chapters, unsupported and on bilevel S/T 16/4, at the production step of \SI{2}{\milli\second} and at \SI{1}{\milli\second}. Because breathing varies at random, each \SI{2}{\milli\second} case was run twice, so that the difference between the two step sizes can be compared with the difference between two runs at the same step. \Cref{tab:impl-dt} gives the means over the second half-hour. Halving the step changed mean PaCO\textsubscript{2} by less than \SI{0.1}{\mmHg}, no more than the difference between two repeat runs at \SI{2}{\milli\second}, and changed tidal volume by at most \SI{3}{\milli\liter}. None of the outputs changed by a clinically meaningful amount.
 
 \begin{table}[ht]
 \centering
-\caption{Step-size verification: one hour of the chronic bronchitis patient (\cref{ch:ch12}), means of breaths between 30 and 60 minutes. VT is the median tidal volume; RR is breaths per minute; the last column is carbon dioxide output, $\dot V_A\,\mathrm{PaCO_2}/0.863$, minus metabolic production, as a percentage of production.}
+\caption{Step-size verification: one hour of the chronic bronchitis patient (\cref{ch:ch12}), means of breaths between 30 and 60 minutes. Each \SI{2}{\milli\second} case was run twice with identical settings; the two runs differ only in the model's random breath-to-breath variation, so the difference between them shows how much the results change by chance alone, the yardstick for judging the \SI{1}{\milli\second} run. VT is the median tidal volume; RR is breaths per minute; the last column is carbon dioxide output, $\dot V_A\,\mathrm{PaCO_2}/0.863$, minus metabolic production, as a percentage of production.}
 \label{tab:impl-dt}
 \small
 \setlength{\tabcolsep}{4pt}
@@ -71,19 +71,19 @@ The model deliberately varies breathing from breath to breath (\cref{ch:ch08}), 
 Therapy & Step & PaCO\textsubscript{2} & PaO\textsubscript{2} & SaO\textsubscript{2} & VT & RR & $\dot V_E$ & PEEPi & CO\textsubscript{2} out \\
  & & mmHg & mmHg & \% & mL & /min & L/min & cmH\textsubscript{2}O & \% \\
 \midrule
-Unsupported & 2 ms, run A & 57.3 & 53.6 & 83.7 & 335 & 19.1 & 6.36 & 3.03 & $-$3.0 \\
- & 2 ms, run B & 57.3 & 53.7 & 83.7 & 337 & 19.1 & 6.39 & 3.05 & $-$2.2 \\
+Unsupported & 2 ms, first run & 57.3 & 53.6 & 83.7 & 335 & 19.1 & 6.36 & 3.03 & $-$3.0 \\
+ & 2 ms, repeat run & 57.3 & 53.7 & 83.7 & 337 & 19.1 & 6.39 & 3.05 & $-$2.2 \\
  & 1 ms & 57.3 & 53.6 & 83.7 & 334 & 19.1 & 6.33 & 3.01 & $-$4.1 \\
 \addlinespace
-S/T 16/4 & 2 ms, run A & 49.7 & 58.9 & 89.4 & 492 & 12.0 & 5.91 & 2.60 & +6.5 \\
- & 2 ms, run B & 49.6 & 58.9 & 89.4 & 492 & 12.0 & 5.91 & 2.60 & +6.4 \\
+S/T 16/4 & 2 ms, first run & 49.7 & 58.9 & 89.4 & 492 & 12.0 & 5.91 & 2.60 & +6.5 \\
+ & 2 ms, repeat run & 49.6 & 58.9 & 89.4 & 492 & 12.0 & 5.91 & 2.60 & +6.4 \\
  & 1 ms & 49.7 & 58.8 & 89.4 & 492 & 12.0 & 5.90 & 2.60 & +6.5 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 
-\paragraph{Carbon dioxide conservation.} At steady state, the carbon dioxide eliminated by alveolar ventilation, $\dot V_A \cdot \mathrm{PaCO_2}/0.863$, must equal the carbon dioxide produced. The last column of \cref{tab:impl-dt} gives the difference over the second half-hour as a percentage of metabolic production ($\dot V_{\mathrm{O_2}} \times$ respiratory exchange ratio). Unsupported, output was 2\% to 4\% below production in the three runs, while on S/T it was about 6\% above production. Neither run had fully reached steady state within the hour. On S/T, which started at time zero, PaCO\textsubscript{2} fell by about \SI{8}{\mmHg} and the body stores were still unloading carbon dioxide; the smaller deficit in the unsupported runs is consistent with the stores still filling from the starting blood gas. The balance varied by up to 1.8 percentage points between runs, about as much between repeat runs at \SI{2}{\milli\second} as between step sizes. \Cref{ch:ch10} examines the balance over longer runs.
+\paragraph{Carbon dioxide conservation.} At steady state, the carbon dioxide eliminated by alveolar ventilation, $\dot V_A \cdot \mathrm{PaCO_2}/0.863$, must equal the carbon dioxide produced. The last column of \cref{tab:impl-dt} gives the difference over the second half-hour as a percentage of metabolic production ($\dot V_{\mathrm{O_2}} \times$ respiratory exchange ratio). Unsupported, output was 2\% to 4\% below production in the three runs, while on S/T it was about 6\% above production. Neither therapy had fully reached steady state within the hour. On S/T, which started at time zero, PaCO\textsubscript{2} fell by about \SI{8}{\mmHg} and the body stores were still unloading carbon dioxide; the deficit in the unsupported runs is consistent with the stores still filling from the starting blood gas. The balance varied by up to 1.9 percentage points between runs, about as much between repeat runs at \SI{2}{\milli\second} as between step sizes. \Cref{ch:ch10} examines the balance over longer runs.
 
 \paragraph{Regression runs.} Before any change to the model is released, the scenarios of the disease chapters are rerun and compared with their previous results, so that a change made for one disease is seen in every other disease it affects.
 

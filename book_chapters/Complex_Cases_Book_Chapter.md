@@ -19,7 +19,7 @@ Most presets in VentiVerse respond to settings in the expected way: more support
 The cases were chosen with three rules:
 
 1. **A published case or series exists** with numbers that the simulator can be compared with.
-2. **The solution uses ordinary ventilator settings**: mode, pressures, volumes, rate, timing, FiO₂, backup rate or chest-drain suction. Cases whose treatment needs other equipment are described in Section 8 and not built.
+2. **The solution uses ordinary ventilator settings**: mode, pressures, volumes, rate, timing, FiO₂, backup rate or chest-drain suction. Cases whose treatment needs other equipment are described in Section 11 and not built.
 3. **Nothing is scripted.** The preset changes the patient, not the outcome. A correct setting works because the model's physiology responds to it, and a wrong one fails for the same reason.
 
 Complex presets are not teaching or skill-practice cases. They have no pass criteria and no hints; they are patients.
@@ -53,15 +53,15 @@ Sleep cases were run for 8 h (2 h awake, then 6 h of sleep). Events were scored 
 
 ### 3.1 The clinical problem
 
-Cheyne–Stokes respiration (CSR) is a crescendo–decrescendo pattern of breathing alternating with central apnea. In heart failure it comes from a high loop gain: the ventilatory response to CO₂ is about twice normal (5.1 ± 3.1 against 2.1 ± 1.0 L/min/mmHg in Javaheri 1999, n = 20), PaCO₂ sits close to the apneic threshold, and the long lung-to-chemoreceptor circulation time delays the feedback [1,2]. The cycle is long: 59.0 ± 4.9 s in heart failure, with a lung-to-ear circulation time of 24.3 ± 2.0 s [3]. Because the instability is in the controller, treatments aimed at the airway help only partly. In Teschler 2001 (n = 14), AHI was 44.5/h untreated, 28.2/h on oxygen, 26.8/h on CPAP, 14.8/h on bilevel and 6.3/h on ASV [4]. ASV is contraindicated in heart failure with reduced ejection fraction (LVEF ≤ 45%) after SERVE-HF, where it controlled events (AHI 6.6/h at 12 months) but raised all-cause mortality (hazard ratio 1.28, 95% CI 1.06–1.55) [5].
+Cheyne–Stokes respiration (CSR) is a crescendo–decrescendo pattern of breathing alternating with central apnea. In heart failure it comes from a high loop gain: the ventilatory response to CO₂ is about twice normal (5.1 ± 3.1 against 2.1 ± 1.0 L/min/mmHg in Javaheri 1999, n = 20), PaCO₂ sits close to the apneic threshold, and the long lung-to-chemoreceptor circulation time delays the feedback [1, 2]. The cycle is long: 59.0 ± 4.9 s in heart failure, with a lung-to-ear circulation time of 24.3 ± 2.0 s [3]. Because the instability is in the controller, treatments aimed at the airway help only partly. In Teschler 2001 (n = 14), AHI was 44.5/h untreated, 28.2/h on oxygen, 26.8/h on CPAP, 14.8/h on bilevel and 6.3/h on ASV [4]. ASV is contraindicated in heart failure with reduced ejection fraction (LVEF ≤ 45%) after SERVE-HF, where it controlled events (AHI 6.6/h at 12 months) but raised all-cause mortality (hazard ratio 1.28, 95% CI 1.06–1.55) [5].
 
 ![Plate 1](fig_cc/cc_csr_plate.png)
 
-*Plate 1. Cheyne–Stokes respiration as a high-loop-gain oscillation: a high CO₂ sensitivity and a slow lung-to-chemoreceptor circulation make ventilation overshoot (A, B); ASV support opposes the patient's swings (C). Traces are schematic, not VentiVerse runs or clinical recordings. AI-generated educational schematic, not a clinical image.*
+*Plate 1. Cheyne–Stokes respiration as a high-loop-gain oscillation: a high CO₂ sensitivity and a slow lung-to-chemoreceptor circulation make ventilation overshoot (A, B); ASV support opposes the patient's swings (C). Traces are schematic, not VentiVerse runs or clinical recordings.*
 
 ### 3.2 How the preset is built
 
-The adult preset "Cheyne-Stokes (CHF / post-stroke)" has a CO₂ drive gain 2.5 times normal (d<sub>g</sub> = 10, against 4 in the Normal adult; Javaheri measured 2.4 times), a peripheral weight of 0.75, peripheral and central delays of 24 and 30 s with a 40-s central lag, and HCO₃⁻ 24 mmol/L. These give an awake PaCO₂ of 36.6 mmHg: the patient is hypocapnic and sleeps close to the apneic threshold, as in heart failure with central apnea [1,9]. The child (CNS tumor or AVM) and preterm (immature CNS) presets use the same mechanism with age-appropriate values; they have not been recalibrated against published cases.
+The adult preset "Cheyne-Stokes (CHF / post-stroke)" has a CO₂ drive gain 2.5 times normal (d<sub>g</sub> = 10, against 4 in the Normal adult; Javaheri measured 2.4 times), a peripheral weight of 0.75, peripheral and central delays of 24 and 30 s with a 40-s central lag, and HCO₃⁻ 24 mmol/L. These give an awake PaCO₂ of 36.6 mmHg: the patient is hypocapnic and sleeps close to the apneic threshold, as in heart failure with central apnea [1, 9]. The child (CNS tumor or AVM) and preterm (immature CNS) presets use the same mechanism with age-appropriate values; they have not been recalibrated against published cases.
 
 ### 3.3 The two generic ASV controllers
 
@@ -104,10 +104,10 @@ The preset combines the high-loop-gain controller of the Cheyne–Stokes preset 
 
 | Treatment | AHI (/h) | Central apnea index (/h) | Sleep PaCO₂ (mmHg) |
 |---|---|---|---|
-| Unsupported | 32.9 | 8.7 | 46.3 |
-| CPAP 10 | 12.8 | 10.1 | 45.2 |
-| ASV, ResMed-style | 0 | 0 | 43.2 |
-| S/T capture | 0 | 0 | 40.8 |
+| Unsupported | 32.8 | 11.8 | 45.9 |
+| CPAP 10 | 12.1 | 8.8 | 45.9 |
+| ASV, ResMed-style | 0 | 0 | 43.1 |
+| S/T capture | 0.2 | 0 | 41.0 |
 
 Untreated events are mostly obstructive, and on CPAP most remaining events are central with a central apnea index above 5/h, which meets the definition of TECSA. ASV and S/T capture both abolish the events. **Where the model fails:** the model has no adaptation over weeks, so it cannot show the spontaneous resolution that occurred in 33 of 42 patients in Javaheri 2009 [10]. The simulated patient represents the persistent minority.
 
@@ -115,11 +115,11 @@ Untreated events are mostly obstructive, and on CPAP most remaining events are c
 
 ### 5.1 The clinical problem
 
-A bronchopleural fistula (BPF) connects the airways to the pleural space. Gas that enters the fistula leaves through the chest drain, so part of each breath never takes part in gas exchange, and the leak grows with airway pressure and chest-drain suction. The concise review by Grotberg et al. (2021) found the same themes across case reports: lower peak inspiratory pressure, lower tidal volume, lower PEEP, shorter inspiratory time and lower rate, while limiting negative intrapleural pressure, reduce flow across the fistula. Lung isolation, independent lung ventilation (ILV), ECMO and endobronchial valves are reserved for refractory cases [12,13].
+A bronchopleural fistula (BPF) connects the airways to the pleural space. Gas that enters the fistula leaves through the chest drain, so part of each breath never takes part in gas exchange, and the leak grows with airway pressure and chest-drain suction. The concise review by Grotberg et al. (2021) found the same themes across case reports: lower peak inspiratory pressure, lower tidal volume, lower PEEP, shorter inspiratory time and lower rate, while limiting negative intrapleural pressure, reduce flow across the fistula. Lung isolation, independent lung ventilation (ILV), ECMO and endobronchial valves are reserved for refractory cases [12, 13].
 
 ![Plate 2](fig_cc/cc_bpf_plate.png)
 
-*Plate 2. Bronchopleural fistula: gas leaves the airway through the fistula into the pleural space and out through the chest drain, bubbling through the water seal of a three-chamber drainage unit with regulated suction. AI-generated educational schematic, not a clinical image.*
+*Plate 2. Bronchopleural fistula: gas leaves the airway through the fistula into the pleural space and out through the chest drain, bubbling through the water seal of a three-chamber drainage unit with regulated suction.*
 
 ### 5.2 How the preset is built
 
@@ -153,7 +153,7 @@ Obesity raises pleural pressure, so a PEEP that is adequate in a lean patient le
 
 ![Plate 3](fig_cc/cc_obese_plate.png)
 
-*Plate 3. Esophageal pressure as a surrogate of pleural pressure in obese ARDS. The pressures drawn are those of the preset at PEEP 22 (Table 5): transpulmonary pressure +2.6 cmH₂O at end-expiration and +13.3 cmH₂O at end-inspiration. Time axis not to scale. AI-generated educational schematic, not a clinical image.*
+*Plate 3. Esophageal pressure as a surrogate of pleural pressure in obese ARDS. The pressures drawn are those of the preset at PEEP 22 (Table 5): transpulmonary pressure +2.6 cmH₂O at end-expiration and +13.3 cmH₂O at end-inspiration. Time axis not to scale.*
 
 ### 6.2 How the preset is built
 
@@ -178,7 +178,7 @@ where P<sub>rel</sub> is the postural esophageal baseline (3.3 cmH₂O supine), 
 | 26 | 114 | 40.8 | 5.5 | 16.2 | 2.66 |
 | Recruitment (40 cmH₂O, 40 s), then 22 | 137 | 37.0 | 2.6 | 13.3 | 2.66 |
 
-At ARDSNet PEEP the end-expiratory transpulmonary pressure is −3.7 cmH₂O, against −5 ± 5 in Fumagalli 2019. It becomes positive between PEEP 18 and 22, as in the published titration (21–22 ± 3–4). The case forces a decision that the usual rules get wrong: at PEEP 22 the plateau pressure is 36 cmH₂O, above the usual limit of 30, but the end-inspiratory transpulmonary pressure is only 13.3 cmH₂O because most of the airway pressure is spent on the chest wall. A plateau limit of 30 would therefore block the PEEP that works. The case also has a CO₂ problem that appears only after hours: at 420 mL × 24, PaCO₂ rises slowly to 68–70 mmHg by 6 h at both PEEP 13 and 22; at a rate of 30 it settles at 54–56 mmHg.
+At ARDSNet PEEP the end-expiratory transpulmonary pressure is −3.7 cmH₂O, against −5 ± 5 in Fumagalli 2019. It becomes positive between PEEP 18 and 22, as in the published titration (21–22 ± 3–4). The case forces a decision that the usual rules get wrong: at PEEP 22 the plateau pressure is 37 cmH₂O, above the usual limit of 30, but the end-inspiratory transpulmonary pressure is only 13.3 cmH₂O because most of the airway pressure is spent on the chest wall. A plateau limit of 30 would therefore block the PEEP that works. The case also has a CO₂ problem that appears only after hours: at 420 mL × 24, PaCO₂ rises slowly to 68–70 mmHg by 6 h at both PEEP 13 and 22; at a rate of 30 it settles at 54–56 mmHg.
 
 **Where the model fails.** The oxygenation gain is smaller than published: P/F rises by 17% from PEEP 13 to 22 (published +29% for the incremental trial) and by 43% after recruitment (published +70%). Cardiac output falls by 6% from PEEP 13 to 22, whereas De Santis Santiago found no hemodynamic impairment [15]; the model's venous-return effect of PEEP is not reduced by the high pleural pressure of obesity.
 
@@ -213,7 +213,7 @@ Progesterone raises ventilatory drive in pregnancy, and the normal maternal PaCO
 
 ### 8.2 How the preset is built
 
-"Pregnancy ARDS (30 weeks)" is the moderate ARDS phenotype in a 30-year-old woman (80 kg, 165 cm) with HCO₃⁻ 20 mmol/L, VO₂ raised by 30%, chest-wall compliance 65% of normal and FRC 80% of normal. Anatomic dead space is set from body size before pregnancy (1.6 mL/kg, 128 mL) and alveolar dead space at 0.6 mL/kg, which gives a physiological dead space of about 200 mL at a tidal volume of 400 mL. The fetus is not modeled.
+"Pregnancy ARDS (30 weeks)" is the moderate ARDS phenotype in a 30-year-old woman (80 kg, 165 cm) with HCO₃⁻ 20 mmol/L, VO₂ raised by 30%, chest-wall compliance 65% of normal and FRC 80% of normal. Anatomic dead space is set from body size before pregnancy (1.6 mL/kg, 128 mL) and alveolar dead space at 0.6 mL/kg, which gives a physiological dead space of about 175 mL at a tidal volume of 400 mL. The fetus is not modeled.
 
 ### 8.3 What the simulator shows
 
@@ -228,7 +228,7 @@ Progesterone raises ventilatory drive in pregnancy, and the normal maternal PaCO
 | VT 400 × 32, PEEP 16, FiO₂ 1.0 | 28.7 | 7.46 | 78.8 | 96.1 | 32.3 | 22.9 |
 | VT 400 × 32, recruitment then PEEP 16, FiO₂ 0.8 | 28.8 | 7.45 | 85.8 | 95.9 | 32.3 | 22.9 |
 
-The usual ARDS settings leave the patient with a PaCO₂ of 51–66 mmHg and a pH of 7.11–7.22, an acidosis that would be accepted in other adults but not here. The user has to raise the rate to 26–32/min to bring PaCO₂ into the pregnancy range of 28–33 mmHg, and then use recruitment and a PEEP of 16 cmH₂O to bring PaO₂ above 70 mmHg; the plateau pressure of 32 cmH₂O is partly due to the stiff chest wall, as the end-inspiratory transpulmonary pressure of 23 cmH₂O shows. **Where the model fails:** there is no fetal compartment, no aortocaval compression and no effect of position, so fetal oxygen delivery and the benefit of left lateral tilt or prone positioning cannot be shown.
+The usual ARDS settings leave the patient with a PaCO₂ of 51–66 mmHg and a pH of 7.11–7.22, an acidosis that would be accepted in other adults but not here. The user has to raise the rate to 26–32/min to bring PaCO₂ to or into the pregnancy range of 28–32 mmHg, and then use recruitment and a PEEP of 16 cmH₂O to bring PaO₂ above 70 mmHg; the plateau pressure of 32 cmH₂O is partly due to the stiff chest wall, as the end-inspiratory transpulmonary pressure of 23 cmH₂O shows. **Where the model fails:** there is no fetal compartment, no aortocaval compression and no effect of position, so fetal oxygen delivery and the benefit of left lateral tilt or prone positioning cannot be shown.
 
 ## 9. Infant abdominal compartment syndrome
 
@@ -238,7 +238,7 @@ Intra-abdominal hypertension pushes the diaphragm into the chest, stiffens the c
 
 ![Plate 4](fig_cc/cc_acs_plate.png)
 
-*Plate 4. Infant abdominal compartment syndrome before (A) and after (B) decompressive laparotomy. The surgery is not simulated; the simulator represents decompression by restoring the chest-wall compliance to normal (Section 9.2). AI-generated educational schematic, not a clinical image.*
+*Plate 4. Infant abdominal compartment syndrome before (A) and after (B) decompressive laparotomy. The surgery is not simulated; the simulator represents decompression by restoring the chest-wall compliance to normal (Section 9.2).*
 
 ### 9.2 How the preset is built
 
@@ -264,7 +264,7 @@ With a typical infant pressure limit the tidal volume is about 6 mL/kg and the i
 
 ![Plate 5](fig_slt/slt_plate1.png)
 
-*Plate 5. Single-lung transplant for emphysema: the early stable state (left) and progressive native-lung hyperinflation with graft compression and mediastinal shift (right). AI-generated educational schematic, not a clinical image.*
+*Plate 5. Single-lung transplant for emphysema: the early stable state (left) and progressive native-lung hyperinflation with graft compression and mediastinal shift (right).*
 
 After single-lung transplantation for emphysema the two lungs share one airway and one ventilator but have opposite mechanics. The native lung is highly compliant and empties slowly; the graft is normal or stiff and receives most of the pulmonary blood flow, 83 ± 8% at rest in stable recipients [28]. Positive pressure goes preferentially to the native lung, which traps gas, shifts the mediastinum and compresses the graft. Acute native-lung hyperinflation was seen radiographically in 16 of 51 recipients, symptomatic in 8 and severe in 2; most were managed with reduced minute ventilation, early extubation and pressors [27]. A review puts the incidence at 15–30% and recommends a tidal volume of 4–6 mL/kg, a low rate, a long expiratory time and little or no external PEEP [29]. In 13 of 132 recipients who needed differential lung ventilation for severe hyperinflation, PaO₂ was 8.23 kPa (61.7 mmHg) before and 16.6 kPa (124.5 mmHg) one hour after; the estimated native-to-graft dynamic compliance ratio was 2.69 [26]. When the graft itself fails, independent lung ventilation with high PEEP on the graft and low PEEP on the native lung has been used [30, 31].
 
@@ -272,7 +272,7 @@ After single-lung transplantation for emphysema the two lungs share one airway a
 
 ![Plate 6](fig_slt/slt_plate2.png)
 
-*Plate 6. Imaging appearance of native-lung hyperinflation: chest radiograph, coronal and axial CT. Synthetic images, not patient scans. AI-generated educational schematic, not a clinical image.*
+*Plate 6. Imaging appearance of native-lung hyperinflation: chest radiograph, coronal and axial CT. Synthetic images, not patient scans.*
 
 "Single-lung transplant, emphysema (early post-op native hyperinflation)" (Adult, Complex cases) is a 58-year-old, 65-kg patient. Three preset-only fields turn the existing fast and slow lung compartments into two lungs:
 
@@ -297,7 +297,7 @@ The tidal split between the lungs is uncertain: Mitchell's compliance ratio impl
 
 ![Plate 7](fig_slt/slt_plate3.png)
 
-*Plate 7. Differential mechanics: the graft fills and empties quickly; the native emphysematous lung has low recoil, expiratory flow limitation and air trapping. AI-generated educational schematic, not a clinical image.*
+*Plate 7. Differential mechanics: the graft fills and empties quickly; the native emphysematous lung has low recoil, expiratory flow limitation and air trapping.*
 
 Standard settings reproduce the severe hypoxemia of Mitchell's patients (PaO₂ 64 against 62 mmHg; fitted). A lower rate with a longer expiratory time is the strongest lever: trapped volume falls from 82 to 18 mL and PaO₂ rises to 128 mmHg, close to the 124.5 mmHg Mitchell reported after differential ventilation (not fitted, and a different intervention). Raising PEEP to 10 lowers both PaO₂ and cardiac output, as the review warns [29]. The low-rate, low-volume strategy costs a PaCO₂ of about 50 mmHg, the permissive hypercapnia of Weill's series [27]. **Where the model fails:** the graft-compression term is an assumption fitted to one number; the mediastinal shift and the hemodynamic collapse of severe cases are not produced; with Ueno's pre-ILV settings (PC 14, PEEP 8) PaCO₂ is 29 mmHg against 70 mmHg in her patient, whose rejected graft is not modeled [30]; and independent lung ventilation, the rescue in the published cases, is not simulated.
 
@@ -307,7 +307,7 @@ These therapies need equipment or a second circuit that the simulator does not h
 
 ![Plate 8](fig_slt/slt_plate4.png)
 
-*Plate 8. Native-lung volume reduction for persistent hyperinflation: graft compression and mediastinal shift (A), resection or bronchoscopic exclusion of the most hyperinflated native lung (B) and re-expansion of the graft (C). Volume reduction is described but not simulated (Section 11). AI-generated educational schematic, not a clinical image.*
+*Plate 8. Native-lung volume reduction for persistent hyperinflation: graft compression and mediastinal shift (A), resection or bronchoscopic exclusion of the most hyperinflated native lung (B) and re-expansion of the graft (C). Volume reduction is described but not simulated (Section 11).*
 
 - **ECMO, when mechanical ventilation fails.** In EOLIA (n = 249, very severe ARDS), 60-day mortality was 35% with early venovenous ECMO and 46% with conventional management (relative risk 0.76, 95% CI 0.55–1.04); 28% of the control group crossed over to ECMO, and 57% of them died [24]. It is the escalation step for the obese ARDS and pregnancy ARDS presets when recruitment and PEEP fail. ECMO was also used in the H1N1 pregnancy case [22].
 - **Independent lung ventilation** for BPF or strongly asymmetric lung disease, including the single-lung transplant case of Section 10, through a double-lumen tube and two ventilators [13, 26, 30, 31].

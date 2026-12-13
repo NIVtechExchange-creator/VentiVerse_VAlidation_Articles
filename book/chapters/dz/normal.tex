@@ -1,0 +1,168 @@
+\chapter{Normal Respiratory Physiology}\label{ch:Normal}
+
+\begin{keypoints}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The normal adult preset (35 y, 70 kg) uses normal compliance, resistance, muscle strength, metabolism and dead space; every disease chapter changes some of these settings.
+\item Awake at sea level the model breathes 13.0/min with a tidal volume of 482 mL; PaCO₂ is 41.5 mmHg, pH 7.37 and HCO₃⁻ 24.0 mmol/L.
+\item In sleep the loss of the wakefulness drive lowers ventilation; PaCO₂ rises to 45.3 mmHg in N2 and 48.8 mmHg in REM, and pH falls to 7.31. Bicarbonate does not change overnight, so the night is an uncompensated respiratory acidosis that reverses on waking.
+\item At 5,000 ft awake PaO₂ falls to 69.8 mmHg with SaO₂ 92.4\%; REM SaO₂ falls to 88.6\%.
+\item At 13,000 ft the model develops periodic breathing with pauses of up to 30 s even awake, and SaO₂ of about 59\%, lower than measured in acute exposure; this is a model limitation.
+\item Inhaled CO₂, carbon monoxide, opioids and other toxins challenge normal lungs; they are described here, and those the model cannot simulate are listed as limitations.
+\end{itemize}
+\end{keypoints}
+
+\setcounter{section}{0}\section{Introduction}\label{sec:Normal:1}
+
+\setcounter{subsection}{0}\subsection{Why a chapter on normal lungs}\label{sec:Normal:1.1}
+
+Every disease model in this book starts from the same normal adult. Each disease chapter changes a few settings of this patient, such as compliance, resistance, muscle strength or perfusion, and keeps the rest. This chapter describes the normal patient, shows how it keeps acid–base balance awake and asleep, and shows how it responds when a normal lung is challenged. It has no case studies to match and no treatment, but it is the baseline against which every disease is read.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ct__ct_normal.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\emph{CT Plate~\thechapter.1. Normal thoracic CT: axial section at the level of the main bronchi, and coronal reconstruction.}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ct__ct_normal_levels.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\emph{CT Plate~\thechapter.2. Normal axial levels: thoracic inlet, aortic arch, main bronchi and lung bases.}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ct__ct_survey.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\emph{CT Plate~\thechapter.3. Comparative CT survey: the same axial level in the normal adult and in the diseases of this book.}
+
+\setcounter{subsection}{1}\subsection{The respiratory system as a controlled pump}\label{sec:Normal:1.2}
+
+Breathing is a pump (the respiratory muscles and chest wall), a gas exchanger (the alveoli and capillaries) and a controller (the brainstem and its chemoreceptors). The controller sets the drive to the muscles from arterial PCO₂ and, to a lesser degree, PO₂ [7, 9]. The muscles generate pressure against the elastic and resistive load of the lung and chest wall. The resulting alveolar ventilation clears the CO₂ produced by metabolism, and PaCO₂ settles where clearance equals production.
+
+\setcounter{subsection}{2}\subsection{Acid–base balance}\label{sec:Normal:1.3}
+
+PaCO₂ and bicarbonate set the arterial pH through the Henderson–Hasselbalch relation, pH = 6.1 + log[HCO₃⁻/(0.0307 × PaCO₂)]. Ventilation changes PaCO₂ within minutes; the kidneys change bicarbonate over hours to days. In a healthy adult at sea level the reference values are PaCO₂ about 40 mmHg, pH 7.40 and HCO₃⁻ 24 mmol/L; PaO₂ falls with age and with altitude [3].
+
+\setcounter{subsection}{3}\subsection{Breathing during sleep}\label{sec:Normal:1.4}
+
+At sleep onset the wakefulness drive is lost. Ventilation falls, mainly through smaller tidal volumes, and PaCO₂ rises by a few mmHg; the response to CO₂ and to hypoxia is blunted, most in REM sleep [1, 2, 10]. In REM, breathing is irregular and the accessory muscles lose tone. A normal person tolerates these changes; a patient with a weak pump, a stiff chest or an obstructed airway does not, which is why most diseases in this book appear first in sleep.
+
+\setcounter{subsection}{4}\subsection{Challenges to normal lungs}\label{sec:Normal:1.5}
+
+Normal lungs can fail when the environment or a toxin overwhelms them.
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Altitude:} barometric pressure falls, so inspired and alveolar PO₂ fall. The hypoxic ventilatory response raises ventilation and lowers PaCO₂ [9]; acclimatization adds renal bicarbonate loss over days. On the summit of Everest climbers had a mean PaO₂ of about 25 mmHg [4]. High-altitude illness ranges from acute mountain sickness to pulmonary and cerebral edema [6].
+\item \textbf{Inhaled CO₂:} raising inspired CO₂ raises PaCO₂ and drives ventilation; rebreathing is the standard test of CO₂ sensitivity [8].
+\item \textbf{Carbon monoxide:} CO binds hemoglobin about 200 times more avidly than oxygen. Oxygen content and delivery fall while PaO₂ stays normal, and pulse oximetry reads falsely normal [5].
+\item \textbf{Opioids and sedatives:} these depress the brainstem controller, slowing the rate and blunting the CO₂ response [7].
+\item \textbf{Other toxins:} smoke, irritant gases and particulates injure the airways and alveoli and lead to the obstructive and parenchymal diseases of later chapters.
+\end{itemize}
+
+\setcounter{section}{1}\section{The Model at a Glance}\label{sec:Normal:2}
+
+The equations are the same for every patient and are derived in Parts II–IV of the book. The normal adult preset has no severity clock; every setting is constant.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.089\hsize}L>{\hsize=0.942\hsize}L>{\hsize=0.969\hsize}L@{}}
+\toprule
+\textbf{Setting} & \textbf{Value} & \textbf{Explained in}\\
+\midrule\endhead
+Patient & 35 y, 70 kg, male & Part III\\
+Lung and chest-wall compliance; airway resistance & 1.0 × normal & Part III, mechanics\\
+MIP / MEP & 85 / 145 cmH₂O (predicted) & Part III, muscles\\
+Alveolar dead space & 0.15 mL/kg & Part III, gas exchange\\
+Oxygen uptake & 1.0 × predicted (238 mL/min) & Part III, metabolism\\
+Starting PaCO₂ / SaO₂ / HCO₃⁻ & 40 / 98\% / 24 & Part III, control\\
+\bottomrule
+\end{xltabular}}
+
+\setcounter{subsection}{0}\subsection{Which mechanisms are modeled, and which are left as limitations}\label{sec:Normal:2.1}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.056\hsize}L>{\hsize=1.175\hsize}L>{\hsize=0.471\hsize}L>{\hsize=1.298\hsize}L@{}}
+\toprule
+\textbf{Mechanism} & \textbf{Physiological effect} & \textbf{In the model?} & \textbf{Reason}\\
+\midrule\endhead
+Elastic and resistive load of lung and chest wall & Sets the pressure needed for each breath & Yes & Shared mechanics of Part III\\
+Muscle pressure capacity & Limits the breath the patient can take & Yes & Predicted MIP and MEP\\
+Chemical control (CO₂ and O₂) & Sets ventilation and PaCO₂ & Yes & Shared controller of Part III [9]\\
+Wakefulness drive and sleep stages & Lower ventilation and higher PaCO₂ asleep & Yes & Measured in normal sleep [1, 2]\\
+Renal bicarbonate & Sets the long-term CO₂ setpoint & Yes & Unchanged over one night\\
+Barometric pressure (altitude) & Lower inspired PO₂ & Yes & Altitude setting, −500 to 13,000 ft\\
+Opioid or sedative depression & Lower rate and CO₂ response & Partly & The sedation switch removes all neural drive (apnea); graded depression is not modeled\\
+Inspired CO₂ & Higher PaCO₂ and ventilation & No; limitation & The model has no FiCO₂ setting\\
+Carbon monoxide & Lower oxygen content at normal PaO₂ & No; limitation & No carboxyhemoglobin in the oxygen-content model\\
+Altitude acclimatization & Renal bicarbonate loss over days & No; limitation & One-night simulations\\
+Airway and alveolar injury from toxins & Obstruction, edema & No; covered by the disease presets & Each disease chapter models the result\\
+\bottomrule
+\end{xltabular}}
+
+\setcounter{section}{2}\section{Simulations}\label{sec:Normal:3}
+
+Each run lasts 8 hours: 2 hours awake, then 6 hours of sleep with the shared sleep-stage model. The patient breathes room air with no support. Values are time-weighted means after the first 30 minutes.
+
+\setcounter{subsection}{0}\subsection{Acid–base balance awake and asleep at sea level}\label{sec:Normal:3.1}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_normal__normal_trend_sea.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. Normal adult at sea level over 8 hours: hypnogram, PaCO₂, pH, bicarbonate, minute ventilation, tidal volume and SaO₂.\par}\end{figure}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.720\hsize}L>{\hsize=1.141\hsize}L>{\hsize=0.845\hsize}L>{\hsize=1.198\hsize}L>{\hsize=1.112\hsize}L>{\hsize=1.112\hsize}L>{\hsize=0.845\hsize}L>{\hsize=1.025\hsize}L@{}}
+\toprule
+\textbf{Stage} & \textbf{PaCO₂ (mmHg)} & \textbf{pH} & \textbf{HCO₃⁻ (mmol/L)} & \textbf{\ensuremath{\dot{V}}E (L/min)} & \textbf{Rate (/min)} & \textbf{VT (mL)} & \textbf{SaO₂ (\%)}\\
+\midrule\endhead
+Wake & 41.5 & 7.37 & 24.0 & 6.27 & 13.0 & 482 & 96.9\\
+N1 & 43.3 & 7.36 & 24.1 & 5.63 & 12.4 & 450 & 96.5\\
+N2 & 45.3 & 7.34 & 24.1 & 5.39 & 12.6 & 425 & 96.1\\
+N3 & 47.0 & 7.32 & 24.2 & 5.23 & 12.8 & 408 & 95.6\\
+REM & 48.8 & 7.31 & 24.2 & 5.11 & 14.8 & 344 & 95.1\\
+\bottomrule
+\end{xltabular}}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_normal__normal_stages.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. PaCO₂, pH and minute ventilation by sleep stage in the normal adult.\par}\end{figure}
+
+Minute ventilation falls from 6.27 L/min awake to 5.23 L/min in N3 and 5.11 L/min in REM, mainly because tidal volume falls; rate is almost unchanged in NREM and rises in REM. PaCO₂ rises by 3.8 mmHg in N2 and 7.3 mmHg in REM. Because bicarbonate stays at 24 mmol/L, pH falls from 7.37 to 7.31. The direction of each change matches the published studies of normal sleep [1, 2]; the REM rise is at the upper end of the normal range. SaO₂ stays above 93\%.
+
+\setcounter{subsection}{1}\subsection{Altitude}\label{sec:Normal:3.2}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_normal__normal_trend_alt.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. The normal adult at sea level, 5,000 ft and 13,000 ft: PaO₂, SaO₂, PaCO₂ and minute ventilation.\par}\end{figure}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.528\hsize}L>{\hsize=0.929\hsize}L>{\hsize=0.852\hsize}L>{\hsize=0.955\hsize}L>{\hsize=0.929\hsize}L>{\hsize=0.904\hsize}L>{\hsize=0.904\hsize}L@{}}
+\toprule
+\textbf{Altitude} & \textbf{PaO₂ awake (mmHg)} & \textbf{SaO₂ awake (\%)} & \textbf{PaCO₂ awake (mmHg)} & \textbf{\ensuremath{\dot{V}}E awake (L/min)} & \textbf{Rate awake (/min)} & \textbf{SaO₂ REM (\%)}\\
+\midrule\endhead
+Sea level & 92.1 & 96.9 & 41.5 & 6.27 & 13.0 & 95.1\\
+5,000 ft (1,524 m) & 69.8 & 92.4 & 40.1 & 6.57 & 14.4 & 88.6\\
+13,000 ft (3,962 m) & 35.2 & 59.4 & 38.3 & 5.42 & 6.5 & no sleep\\
+\bottomrule
+\end{xltabular}}
+
+At 5,000 ft PaO₂ falls by about 22 mmHg and PaCO₂ by 1.4 mmHg, in line with the lower PaO₂ of reference values at 1,400 m [3]. In sleep SaO₂ falls below 90\% in REM.
+
+At 13,000 ft the controller becomes unstable: hypoxia raises the drive, the resulting fall in PaCO₂ removes it, and breathing cycles between deep breaths and pauses of up to 30 s. Periodic breathing is a real feature of high altitude, mainly in sleep [6], but the simulated patient shows it awake, has an awake SaO₂ of about 59\% and does not fall asleep. Measured values in acute exposure at this altitude are higher; the model's hypoxic response and its PaCO₂ threshold for apnea are calibrated for sea-level disease, not for extreme hypoxia.
+
+\setcounter{section}{3}\section{Limitations}\label{sec:Normal:4}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Graded drug depression:} the sedation switch removes all drive; partial opioid depression cannot be simulated [7].
+\item \textbf{Inspired CO₂ and carbon monoxide:} neither can be set in the model [5, 8].
+\item \textbf{Severe altitude:} above about 10,000 ft the controller becomes unstable awake and the oxygen values fall below measured ones (Section~\ref{sec:Normal:3.2}).
+\item \textbf{Acclimatization:} renal and hematologic adaptation over days is not modeled.
+\item \textbf{One normal patient:} age, sex and body size change the predicted values; the chapter shows a single 35-year-old man.
+\end{itemize}
+
+\setcounter{section}{4}\section{Conclusions}\label{sec:Normal:5}
+
+The normal adult keeps PaCO₂ near 40 mmHg awake, and lets it rise by a few mmHg asleep, with an uncompensated fall in pH that reverses on waking. This sleep-related rise is the margin that disease consumes: every later chapter changes the pump, the load or the gas exchanger, and the first sign is usually a larger rise in PaCO₂ during sleep. The model reproduces normal sleep and moderate altitude, but not extreme altitude, inhaled CO₂ or carbon monoxide.
+
+\clearpage\section*{References}
+
+{\footnotesize\raggedright
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item Douglas NJ, White DP, Pickett CK, Weil JV, Zwillich CW. Respiration during sleep in normal man. Thorax. 1982;37(11):840-4. PMID 7164002.
+\item Robin ED, Whaley RD, Crump CH, Travis DM. Alveolar gas tensions, pulmonary ventilation and blood pH during physiologic sleep in normal subjects. J Clin Invest. 1958;37(7):981-9. PMID 13563626.
+\item Crapo RO, Jensen RL, Hegewald M, Tashkin DP. Arterial blood gas reference values for sea level and an altitude of 1,400 meters. Am J Respir Crit Care Med. 1999;160(5):1525-31. PMID 10556115.
+\item Grocott MP, Martin DS, Levett DZ, et al. Arterial blood gases and oxygen content in climbers on Mount Everest. N Engl J Med. 2009;360(2):140-9. PMID 19129527.
+\item Weaver LK. Clinical practice. Carbon monoxide poisoning. N Engl J Med. 2009;360(12):1217-25. PMID 19297574.
+\item Hackett PH, Roach RC. High-altitude illness. N Engl J Med. 2001;345(2):107-14. PMID 11450659.
+\item Pattinson KT. Opioids and the control of respiration. Br J Anaesth. 2008;100(6):747-58. PMID 18456641.
+\item Read DJ, Leigh J. Blood-brain tissue Pco2 relationships and ventilation during rebreathing. J Appl Physiol. 1967;23(1):53-70. PMID 6028163.
+\item Weil JV, Byrne-Quinn E, Sodal IE, et al. Hypoxic ventilatory drive in normal man. J Clin Invest. 1970;49(6):1061-72. PMID 5422012.
+\item Phillipson EA. Control of breathing during sleep. Am Rev Respir Dis. 1978;118(5):909-39. PMID 216294.
+\end{enumerate}
+\par}

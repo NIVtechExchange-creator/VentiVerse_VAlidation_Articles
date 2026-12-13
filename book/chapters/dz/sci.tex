@@ -1,0 +1,488 @@
+\chapter{Cervical Spinal Cord Injury}\label{ch:SCI}
+
+\begin{keypoints}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Five SCI examples (complete C1–C2, C3–C4, C5, C6–C8 and incomplete C4) share a clock in weeks since injury, an SCI-only posture effect and a tracheostomy airway correction.
+\item VC in C6–C8 injury was 30\% of predicted at week 1 and rose 83\% by week 13 (Ledsome: 30\% and doubling); VC was 13–18\% higher supine than upright (Estenne: 16\%).
+\item C1–C2 and C3–C4 failed unsupported in week 1; C5 kept awake PaCO₂ 42.6 mmHg but failed in sleep; lower and incomplete injuries breathed unaided.
+\item In C3–C4 injury ventilator-free trials were passed awake from day 35 and day and night from day 56 (Peterson: 37.6 and 58.7 days).
+\item Resting ventilation was 24–26\% above published values; chronic strength and VC were calibration targets, not independent validations.
+\end{itemize}
+\end{keypoints}
+
+\setcounter{section}{0}\section{Introduction}\label{sec:SCI:1}
+
+Worldwide, the typical person with traumatic SCI is a man in his early 30s. In Australia, Western Europe and North America, motor-vehicle crashes are the most common cause, and falls are the most common cause in South-East Asia and Oceania [1]. Respiratory complications remain the most common cause of death after SCI. Patients are most vulnerable to respiratory illness in the first year after injury, but respiratory complications continue throughout life [1].
+
+The diaphragm is supplied by the phrenic nerve from the C3, C4 and C5 segments. The intercostal muscles are supplied by the thoracic segments and the abdominal muscles by the lower thoracic segments. A cervical cord injury therefore removes most of the expiratory muscles and the intercostals at every cervical level, and the level decides how much of the diaphragm remains:
+
+{\small\itshape Table~\thechapter.1. Respiratory muscles and usual course by level of complete cervical injury.\par}\nopagebreak
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.560\hsize}L>{\hsize=0.586\hsize}L>{\hsize=0.943\hsize}L>{\hsize=1.911\hsize}L@{}}
+\toprule
+\textbf{Level (complete injury)} & \textbf{Diaphragm} & \textbf{Expiratory muscles and cough} & \textbf{Usual course}\\
+\midrule\endhead
+C1–C2 & None & None & Ventilated full time unless phrenic pacing is possible\\
+C3–C4 & Partial & None & Intubated early; weaning takes weeks\\
+C5 & Mostly preserved & Clavicular pectoralis only & Often ventilated early, then breathes unaided\\
+C6–C8 & Preserved & Clavicular pectoralis only & Usually breathes unaided; weak cough\\
+Incomplete & Variable & Variable & Milder than the complete injury at the same level\\
+\bottomrule
+\end{xltabular}}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_sci__sci_concept1.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. Conceptual illustrations of two forms of cervical cord injury. Left, C4–C5 disc extrusion compressing the cord. Right, cord contusion at C4.\par}\end{figure}
+
+\setcounter{subsection}{0}\subsection{Why ventilation fails}\label{sec:SCI:1.1}
+
+In the first week, spinal shock leaves the intercostal and abdominal muscles flaccid. The rib cage is drawn inward when the diaphragm contracts, the abdomen gives the diaphragm no support, and secretions and atelectasis stiffen the lung. Ledsome and Sharp found that VC was 30\% of predicted in the first week after complete C5–C6 injury, lower with higher injuries, and that VC roughly doubled by three months as tone returned to the chest wall [2]. Mueller and colleagues followed patients from rehabilitation to one year after discharge and found that FVC, FEV₁ and maximal inspiratory pressure (MIP) kept improving, with higher lesions associated with worse function [3].
+
+In chronic injury, lung function settles at a level-specific plateau. In Mateus's series, FVC was 49 ± 25\% of predicted at C4–C5 and 61 ± 22\% at C6–C8; MIP was 50 ± 23\% and maximal expiratory pressure (MEP) only 19 ± 14\% of predicted at C4–C5 [4]. Linn and colleagues found FVC below 50\% of predicted in many people with chronic complete high tetraplegia [5, 6].
+
+Posture works the opposite way from normal. With a flaccid abdomen, the abdominal contents fall when the patient sits up, the diaphragm is pulled down and shortened, and it generates less pressure. Estenne and De Troyer found VC 16\% higher supine than seated in tetraplegia [7].
+
+\setcounter{subsection}{1}\subsection{Breathing control and sleep}\label{sec:SCI:1.2}
+
+People with chronic tetraplegia breathe with small tidal volumes; Spungen and colleagues measured resting minute ventilation of 5.24 ± 1.15 L/min, against 7.16 ± 1.29 L/min in controls [8]. McCool and colleagues found that quadriplegic subjects increased neural drive to keep ventilation constant when posture shortened the diaphragm [9]. In acute cervical SCI, Raurich and colleagues found a halved hypercapnic drive response (0.24 against 0.48 cmH₂O per mmHg) but no reduction in the ventilatory response to CO₂ (0.52 against 0.64 L/min per mmHg) [10]. Vaughan and colleagues found an increased hypoxic ventilatory response during NREM sleep in tetraplegia [11].
+
+Sleep-disordered breathing is common. In a meta-analysis, the prevalence of an apnea–hypopnea index of at least 5, 15 and 30 events per hour was 83\%, 59\% and 36\% [12]. Di Maria and colleagues found that daytime blood gases and oximetry predicted nocturnal hypoventilation poorly and recommended transcutaneous CO₂ monitoring [13].
+
+\setcounter{subsection}{2}\subsection{What this chapter adds}\label{sec:SCI:1.3}
+
+SCI differs from progressive neuromuscular diseases in two ways that matter for modeling: weakness is greatest at the start and then improves, and expiratory weakness is far greater than inspiratory weakness at every cervical level. This chapter adds five level-specific simulated examples, a clock in weeks since injury, an SCI-only posture effect and the tracheostomy airway correction, and tests them against the published data.
+
+\setcounter{subsection}{3}\subsection{Clinical recognition: airway and ventilation by level}\label{sec:SCI:1.4}
+
+Como and colleagues reviewed 45 patients with complete cervical SCI [14]. All complete injuries at C5 and above required a definitive airway and tracheostomy, and 71\% of the survivors were still ventilated at discharge. With complete injuries at C6 and below, 79\% received a definitive airway, 50\% a tracheostomy, and 15\% of survivors were ventilated at discharge. Only 35\% of incomplete injuries required a definitive airway.
+
+\setcounter{subsection}{4}\subsection{Clinical management: weaning}\label{sec:SCI:1.5}
+
+Weaning after high tetraplegia usually uses progressive ventilator-free periods on a tracheostomy (T-piece or tracheostomy collar), daytime first. Peterson and colleagues compared tidal volumes during ventilation in patients with C3–C4 injury weaned by T-piece: patients ventilated with larger tidal volumes were weaned in a mean of 37.6 days and those with smaller tidal volumes in 58.7 days [15].
+
+\setcounter{subsection}{5}\subsection{Clinical management: chronic injury}\label{sec:SCI:1.6}
+
+People with chronic cervical injury who breathe unaided can still hypoventilate in sleep, and a mild acute illness can tip them into hypercapnic failure. An and colleagues described two people with chronic C4 injury in whom COVID-19 presented as hypercapnia with few typical symptoms [16]. Room-air saturation was 90–95\%, and arterial blood gases showed PaCO₂ 62.4 and 59.4 mmHg with PaO₂ 77.3 and 76.7 mmHg. Phrenic or diaphragm pacing can free some people with high injury from the ventilator [17].
+
+\setcounter{section}{1}\section{The Model at a Glance}\label{sec:SCI:2}
+
+The equations are the same for every disease and are derived in Parts II–IV of the book. This section lists the settings of the five SCI examples at weeks 1 and 52, the evidence for each, and where each is explained. The injury level selects the example; the week clock that moves the settings is explained in Section~\ref{sec:SCI:3.1}.
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=2.230\hsize}L>{\hsize=0.702\hsize}L>{\hsize=0.768\hsize}L>{\hsize=0.742\hsize}L>{\hsize=0.782\hsize}L>{\hsize=0.884\hsize}L>{\hsize=1.327\hsize}L>{\hsize=0.565\hsize}L@{}}
+\toprule
+\textbf{Parameter} & \textbf{C1–C2} & \textbf{C3–C4} & \textbf{C5} & \textbf{C6–C8} & \textbf{C4 incomplete} & \textbf{Basis} & \textbf{Explained in}\\
+\midrule\endhead
+MIP, \% predicted, week 1 / 52 & 1 / 3 & 8 / 38 & 16 / 54 & 26 / 62 & 30 / 59 & VC targets [2, 4–6] & §7.2\\
+MEP, \% predicted, week 1 / 52 & 4 / 5 & 10 / 15 & 12 / 20 & 18 / 30 & 35 / 55 & Mateus [4] & §7.2\\
+Lung compliance factor, week 1 / 52 & 0.60 / 0.80 & 0.60 / 0.85 & 0.60 / 0.88 & 0.62 / 0.95 & 0.70 / 1.00 & Atelectasis early [2] & §6.1\\
+Chest-wall compliance factor, week 1 / 52 & 1.00 / 0.65 & 1.00 / 0.62 & 1.00 / 0.62 & 1.00 / 0.65 & 1.00 / 0.72 & Flaccid early, stiff later [2] & §6.1\\
+Target VC, \% predicted, week 1 / 52 & 5 / 9 & 15 / 40 & 22 / 50 & 30 / 61 & 40 / 72 & [2, 4–6] & §7.2\\
+\bottomrule
+\end{xltabular}}
+
+All examples are men aged 35 years, 70 kg and 175 cm, with oxygen consumption 0.90 of predicted (reduced muscle mass), shunt fraction 0.03 and normal airway resistance. C1–C2 values assume no phrenic function.
+
+\begin{dzquote}
+\textbf{Essentials: the level decides the diaphragm} (§7.2). The phrenic nerve arises from C3–C5. Injury at C1–C2 removes the diaphragm; lower cervical injury spares it but paralyzes the intercostal and abdominal muscles, so expiratory strength is lost more than inspiratory strength.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: spinal shock, then recovery} (§6.1). At week 1 strength is lowest, the chest wall is flaccid (factor 1.0) and the lungs stiff and atelectatic (0.6–0.7). Over the following months strength rises, lung compliance recovers and the chest wall stiffens.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: posture is reversed} (Section~\ref{sec:SCI:3.2}). Without abdominal tone the diaphragm works better supine, so VC is higher supine than upright, the opposite of most patients.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: breathing through a tracheostomy} (§16.2). The tube bypasses the upper airway's resistance and half of the anatomic dead space and adds its own resistance; the model applies the net change.
+\end{dzquote}
+
+\setcounter{subsection}{0}\subsection{Which mechanisms are modeled, and which are left as limitations}\label{sec:SCI:2.1}
+
+A mechanism was included only if it is measured, can be calibrated, is bounded, and matters for validation (§2.7).
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.138\hsize}L>{\hsize=1.050\hsize}L>{\hsize=0.534\hsize}L>{\hsize=1.278\hsize}L@{}}
+\toprule
+\textbf{Mechanism} & \textbf{Physiological effect} & \textbf{In the model?} & \textbf{Reason}\\
+\midrule\endhead
+Level-specific inspiratory and expiratory strength & Weakness set by injury level & Yes & Published VC, MIP and MEP by level\\
+Week clock from spinal shock to chronic injury & VC recovers over weeks & Yes & Published course of VC after injury\\
+Reversed posture effect on VC & VC higher supine than seated & Yes & Abdominal contents push the flaccid diaphragm up when supine\\
+Tracheostomy airway correction & Lower resistance and dead space & Yes & Many patients are ventilated through a tracheostomy\\
+Sleep hypoventilation & Nocturnal CO₂ rise & Yes & Shared sleep model\\
+Secretions, cough and pneumonia & Retained secretions, infection & No; limitation & No cough or secretion model\\
+Ventilation-dependent atelectasis & Benefit of large tidal volumes in weaning [15] & No; limitation & The model has no atelectasis that depends on tidal volume\\
+Chronic tetraplegic breathing pattern & Resting minute ventilation & Partly; 24–26\% above Spungen [8] & The simulated pattern is closer to normal than published\\
+Autonomic instability & Bradycardia during suctioning, hypotension & No; limitation & No autonomic model\\
+Phrenic or diaphragm pacing [17] & Ventilation without a ventilator & No; limitation & Not implemented\\
+Individual course & Timing of recovery & No; population clock & Five knots on a population norm\\
+Calibrated chronic VC, MIP, MEP and posture factor & Agreement with the same data & Yes; not independent & Calibrated to the published values, so not validation\\
+Night-to-night variation & Sleep-stage sequence & Yes; random & Another night would differ in detail\\
+\bottomrule
+\end{xltabular}}
+
+\setcounter{section}{2}\section{The Simulator in the Cervical SCI Presets}\label{sec:SCI:3}
+
+\setcounter{subsection}{0}\subsection{Injury level and a clock in weeks since injury}\label{sec:SCI:3.1}
+
+The level of injury determines which respiratory muscles remain. The diaphragm is supplied by the phrenic nerve from C3–C5, so an injury at C1–C2 removes it, while lower cervical injuries spare the diaphragm but paralyze the intercostal and abdominal muscles, so expiratory strength is lost more than inspiratory strength. Each level therefore has its own example with its own MIP and MEP (Section~\ref{sec:SCI:2} and the tables below).
+
+The SCI examples use a clock in weeks since injury, with knots at weeks 1, 5, 13, 52 and 104. At each knot the example has its own MIP and MEP fractions of predicted, lung and chest-wall compliance factors, shunt and starting blood gases. Between knots each value \(y\) is interpolated:
+
+\[ y(w) = y_k + (y_{k+1} - y_k)\,\frac{w - w_k}{w_{k+1} - w_k}, \qquad w_k \le w \le w_{k+1} \]
+
+where \(w\) is weeks since injury. The week-1 values represent spinal shock: very low strength, a flaccid, highly compliant chest wall (factor 1.0) and stiff, atelectatic lungs (factor 0.6–0.7). Chest-wall compliance then falls as tone and later stiffness develop, lung compliance recovers, and strength rises. The strength values were chosen so that the emergent VC matches the published targets [2–6]. The clock is a population norm, not a forecast for an individual patient. The default is week 52.
+
+\textbf{What the clock changes.} The week input moves six settings and the starting blood gases in every example: lung and chest-wall compliance, available inspiratory pressure, MIP, MEP and shunt. The app interpolates linearly between knots; week 52 is the validated chronic anchor, and after week 104 the week-104 values are held. Not on the clock: injury level (a separate example), airway resistance, alveolar dead space, drive, CO₂ gain, metabolic rate (0.90 of predicted) and body size.
+
+\textbf{C1–C2 complete (no diaphragm)}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.637\hsize}L>{\hsize=1.010\hsize}L>{\hsize=1.183\hsize}L>{\hsize=1.737\hsize}L>{\hsize=0.580\hsize}L>{\hsize=0.580\hsize}L>{\hsize=0.491\hsize}L>{\hsize=1.781\hsize}L@{}}
+\toprule
+\textbf{Week} & \textbf{Lung compliance (\% normal)} & \textbf{Chest-wall compliance (\% normal)} & \textbf{Available inspiratory pressure (fraction of normal)} & \textbf{MIP (\% pred.)} & \textbf{MEP (\% pred.)} & \textbf{Shunt (\%)} & \textbf{Starting PaCO₂ / SaO₂ / HCO₃⁻}\\
+\midrule\endhead
+1 & 60 & 100 & 0.01 & 1 & 4 & 10 & 40 / 92 / 24\\
+13 & 75 & 80 & 0.02 & 2 & 4 & 4 & 40 / 97 / 24\\
+\textbf{52 (anchor)} & \textbf{80} & \textbf{65} & \textbf{0.03} & \textbf{3} & \textbf{5} & \textbf{3} & \textbf{40 / 97 / 24}\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{C3–C4 complete}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.630\hsize}L>{\hsize=0.935\hsize}L>{\hsize=1.077\hsize}L>{\hsize=1.609\hsize}L>{\hsize=0.630\hsize}L>{\hsize=0.653\hsize}L>{\hsize=0.537\hsize}L>{\hsize=1.928\hsize}L@{}}
+\toprule
+\textbf{Week} & \textbf{Lung compliance (\% normal)} & \textbf{Chest-wall compliance (\% normal)} & \textbf{Available inspiratory pressure (fraction of normal)} & \textbf{MIP (\% pred.)} & \textbf{MEP (\% pred.)} & \textbf{Shunt (\%)} & \textbf{Starting PaCO₂ / SaO₂ / HCO₃⁻}\\
+\midrule\endhead
+1 & 60 & 100 & 0.08 & 8 & 10 & 10 & 43 / 92 / 24\\
+5 & 70 & 90 & 0.10 & 10 & 12 & 7 & 43 / 94 / 26\\
+13 & 78 & 75 & 0.21 & 21 & 14 & 4 & 43 / 94 / 26\\
+\textbf{52 (anchor)} & \textbf{85} & \textbf{62} & \textbf{0.38} & \textbf{38} & \textbf{15} & \textbf{3} & \textbf{43 / 94 / 26}\\
+104 & 85 & 60 & 0.43 & 43 & 16 & 3 & 43 / 94 / 26\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{C5 complete}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.629\hsize}L>{\hsize=0.932\hsize}L>{\hsize=1.074\hsize}L>{\hsize=1.605\hsize}L>{\hsize=0.651\hsize}L>{\hsize=0.651\hsize}L>{\hsize=0.535\hsize}L>{\hsize=1.923\hsize}L@{}}
+\toprule
+\textbf{Week} & \textbf{Lung compliance (\% normal)} & \textbf{Chest-wall compliance (\% normal)} & \textbf{Available inspiratory pressure (fraction of normal)} & \textbf{MIP (\% pred.)} & \textbf{MEP (\% pred.)} & \textbf{Shunt (\%)} & \textbf{Starting PaCO₂ / SaO₂ / HCO₃⁻}\\
+\midrule\endhead
+1 & 60 & 100 & 0.16 & 16 & 12 & 10 & 41 / 92 / 24\\
+5 & 70 & 90 & 0.24 & 24 & 14 & 7 & 41 / 94 / 25\\
+13 & 80 & 75 & 0.41 & 41 & 17 & 4 & 41 / 95 / 25\\
+\textbf{52 (anchor)} & \textbf{88} & \textbf{62} & \textbf{0.54} & \textbf{54} & \textbf{20} & \textbf{3} & \textbf{41 / 95 / 25}\\
+104 & 88 & 60 & 0.61 & 61 & 21 & 3 & 41 / 95 / 25\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{C6–C8 complete}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.629\hsize}L>{\hsize=0.932\hsize}L>{\hsize=1.074\hsize}L>{\hsize=1.605\hsize}L>{\hsize=0.651\hsize}L>{\hsize=0.651\hsize}L>{\hsize=0.535\hsize}L>{\hsize=1.923\hsize}L@{}}
+\toprule
+\textbf{Week} & \textbf{Lung compliance (\% normal)} & \textbf{Chest-wall compliance (\% normal)} & \textbf{Available inspiratory pressure (fraction of normal)} & \textbf{MIP (\% pred.)} & \textbf{MEP (\% pred.)} & \textbf{Shunt (\%)} & \textbf{Starting PaCO₂ / SaO₂ / HCO₃⁻}\\
+\midrule\endhead
+1 & 62 & 100 & 0.26 & 26 & 18 & 10 & 40 / 92 / 24\\
+5 & 72 & 90 & 0.33 & 33 & 22 & 7 & 40 / 94 / 24\\
+13 & 88 & 75 & 0.54 & 54 & 26 & 4 & 40 / 96 / 24\\
+\textbf{52 (anchor)} & \textbf{95} & \textbf{65} & \textbf{0.62} & \textbf{62} & \textbf{30} & \textbf{3} & \textbf{40 / 96 / 24}\\
+104 & 95 & 63 & 0.69 & 69 & 31 & 3 & 40 / 96 / 24\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{C4 incomplete}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.625\hsize}L>{\hsize=0.968\hsize}L>{\hsize=1.069\hsize}L>{\hsize=1.596\hsize}L>{\hsize=0.648\hsize}L>{\hsize=0.648\hsize}L>{\hsize=0.533\hsize}L>{\hsize=1.913\hsize}L@{}}
+\toprule
+\textbf{Week} & \textbf{Lung compliance (\% normal)} & \textbf{Chest-wall compliance (\% normal)} & \textbf{Available inspiratory pressure (fraction of normal)} & \textbf{MIP (\% pred.)} & \textbf{MEP (\% pred.)} & \textbf{Shunt (\%)} & \textbf{Starting PaCO₂ / SaO₂ / HCO₃⁻}\\
+\midrule\endhead
+1 & 70 & 100 & 0.30 & 30 & 35 & 10 & 40 / 92 / 24\\
+5 & 80 & 90 & 0.37 & 37 & 42 & 7 & 40 / 94 / 24\\
+13 & 92 & 80 & 0.47 & 47 & 50 & 4 & 40 / 96 / 24\\
+\textbf{52 (anchor)} & \textbf{100} & \textbf{72} & \textbf{0.59} & \textbf{59} & \textbf{55} & \textbf{3} & \textbf{40 / 96 / 24}\\
+104 & 100 & 70 & 0.65 & 65 & 56 & 3 & 40 / 96 / 24\\
+\bottomrule
+\end{xltabular}}
+
+\setcounter{subsection}{1}\subsection{Posture}\label{sec:SCI:3.2}
+
+For the SCI examples only, sitting upright multiplies MIP by 0.698, and the usual upright gain in lung and chest-wall compliance is not applied:
+
+\[ \mathrm{MIP}_{upright} = 0.698 \times \mathrm{MIP}_{supine} \]
+
+The factor was set so that the emergent VC is about 16\% higher supine than upright [7]. No other disease in VentiVerse is affected.
+
+\setcounter{subsection}{2}\subsection{Strength and capacity}\label{sec:SCI:3.3}
+
+MIP sets the inspiratory pressure capacity, which falls as the lung fills and as inspiratory flow rises, as described in the ALS and DMD chapters. The pressure requested by the respiratory controller, which depends on PaCO₂, pH and SaO₂, is delivered only up to capacity. Effort is the requested pressure as a percentage of capacity at FRC. \(\mathrm{MIP}_{eff}\) is MIP reduced by tension–time diaphragm fatigue.
+
+Predicted MIP and MEP for a man follow age (MIP = 120 − 0.41 × age; MEP = 174 − 0.83 × age, cmH₂O). Vital capacity is not entered: it emerges from the inspiratory and expiratory pressure–volume balance of the lung and chest wall in series, so it changes when MIP, MEP or compliance change.
+
+\setcounter{subsection}{3}\subsection{Breathing through a tracheostomy}\label{sec:SCI:3.4}
+
+A tracheostomy bypasses the nose, mouth, pharynx and larynx. When the airway is set to invasive, native airway resistance is multiplied by 0.6 and anatomic dead space by 0.67, following the share of resistance and dead space in the upper airway [18, 19]. The tube's own resistance is then added.
+
+\setcounter{subsection}{4}\subsection{Disease parameters}\label{sec:SCI:3.5}
+
+The parameters of the five examples are listed in Section~\ref{sec:SCI:2}.
+
+\setcounter{subsection}{5}\subsection{Simulated examples}\label{sec:SCI:3.6}
+
+Each simulated example was run as a blind run (the simulator advances in simulated time without the display) for 8 hours: 2 hours awake, then 6 hours of sleep. Sleep stages advance by probability every 30 s, so simulated nights differ; each result is a single night, as a single sleep study would be. All runs completed with no page errors.
+
+{\small\itshape Table~\thechapter.2. Simulated examples and runs.\par}\nopagebreak
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.425\hsize}L>{\hsize=1.359\hsize}L>{\hsize=1.460\hsize}L>{\hsize=0.755\hsize}L@{}}
+\toprule
+\textbf{Group} & \textbf{Example and week} & \textbf{Support} & \textbf{Purpose}\\
+\midrule\endhead
+A & All five examples, weeks 1, 13 and 52, supine & None (room air) & Breathing unaided by level and week\\
+B & All five examples, week 52, upright & None & Posture\\
+C & C3–C4, weeks 3, 5, 6, 7, 8 and 13 & Tracheostomy, CPAP 0, room air (ventilator-free trial for 8 hours) & Weaning\\
+D & C1–C2 week 52; C3–C4 week 1 & Tracheostomy, pressure control (PC) 5 or 6 above PEEP 5, rate 12, Ti 1.1 s & Full ventilation\\
+E & C5 week 1; C3–C4 week 52 & Full-face mask, S/T 13/5, backup rate 12, Ti 1.2 s & Noninvasive ventilation\\
+F & C3–C4 week 52 with an acute chest infection & Room air; 28\% and 35\% oxygen & An 2026 case\\
+\bottomrule
+\end{xltabular}}
+
+\setcounter{subsection}{6}\subsection{Vital capacity and strength along the clock}\label{sec:SCI:3.7}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_sci__sci_clock.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. Weeks-since-injury clock for the five simulated examples (blue lines; knot values of the model). A, supine VC; B, MIP, both \% predicted. Dark gray: published values (Ledsome [2], week 1 after complete C5–C6 injury and doubling by three months; Mateus [4], chronic C4–C5 and C6–C8, mean ± SD; dotted line, Linn's upper bound for chronic high tetraplegia [6]).\par}\end{figure}
+
+{\small\itshape Table~\thechapter.3. VentiVerse VC, supine, \% predicted (liters).\par}\nopagebreak
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.449\hsize}L>{\hsize=1.161\hsize}L>{\hsize=1.092\hsize}L>{\hsize=1.161\hsize}L>{\hsize=1.138\hsize}L@{}}
+\toprule
+\textbf{Week} & \textbf{C3–C4 complete} & \textbf{C5 complete} & \textbf{C6–C8 complete} & \textbf{C4 incomplete}\\
+\midrule\endhead
+1 & 10 (0.53) & 22 (1.13) & 30 (1.56) & 40 (2.11)\\
+13 & 30 (1.54) & 42 (2.20) & 55 (2.87) & 62 (3.25)\\
+52 & 40 (2.09) & 50 (2.60) & 61 (3.18) & 72 (3.74)\\
+\bottomrule
+\end{xltabular}}
+
+The C6–C8 example reproduces Ledsome's 30\% of predicted at week 1 [2]. VC rises by 83\% (C6–C8) and 91\% (C5) from week 1 to week 13, close to the doubling Ledsome reported. At week 1 the C3–C4 example's VC is 10\% of predicted, below its 15\% target, because breathing fails and VC is reported after the failure. At week 52, MIP and MEP in the C5 example are 54\% and 20\% of predicted, against Mateus's 50\% and 19\% for C4–C5 [4]. C1–C2 VC is 4–6\% of predicted at every week.
+
+\setcounter{subsection}{7}\subsection{Breathing unaided, by level and week}\label{sec:SCI:3.8}
+
+{\small\itshape Table~\thechapter.4. Unsupported 8-hour runs, supine. Awake values are the mean of the last 1.5 hours of wakefulness; sleep values are the mean of the 6-hour sleep period. T90: percentage of sleep time with SaO₂ below 90\%.\par}\nopagebreak
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.025\hsize}L>{\hsize=0.572\hsize}L>{\hsize=2.238\hsize}L>{\hsize=0.771\hsize}L>{\hsize=1.370\hsize}L>{\hsize=0.731\hsize}L>{\hsize=0.720\hsize}L>{\hsize=0.572\hsize}L@{}}
+\toprule
+\textbf{Example} & \textbf{Week} & \textbf{Awake RR / VT / VE} & \textbf{Awake PaCO₂} & \textbf{Sleep RR / VT} & \textbf{Sleep PaCO₂} & \textbf{Sleep SaO₂} & \textbf{T90}\\
+\midrule\endhead
+C1–C2 & 1, 13, 52 & Fails within 2.2 min & 120* & – & – & – & –\\
+C3–C4 & 1 & Fails at 13.8 min & 120* & – & – & – & –\\
+C3–C4 & 13 & 19.7 / 345 / 6.8 & 46.4 & 24.1 / 288 & 53.7 & 92.7 & 13\\
+C3–C4 & 52 & 17.9 / 362 / 6.5 & 47.2 & 20.1 / 313 & 53.4 & 93.3 & 7\\
+C5 & 1 & 23.3 / 328 / 7.7 & 42.6 & 39.4 / 228 & 65.4 & 80.8 & 83\\
+C5 & 13 & 17.7 / 371 / 6.6 & 45.2 & 19.8 / 320 & 51.9 & 93.5 & 7\\
+C5 & 52 & 17.7 / 368 / 6.5 & 45.7 & 20.3 / 316 & 52.6 & 93.5 & 7\\
+C6–C8 & 1 & 18.9 / 366 / 6.9 & 43.0 & 21.4 / 316 & 48.8 & 93.0 & 5\\
+C6–C8 & 13 & 17.5 / 381 / 6.7 & 43.6 & 19.5 / 327 & 50.5 & 93.9 & 5\\
+C6–C8 & 52 & 17.4 / 378 / 6.6 & 44.0 & 19.3 / 328 & 50.3 & 94.2 & 3\\
+C4 incomplete & 1 & 18.2 / 376 / 6.9 & 42.7 & 22.0 / 313 & 50.8 & 92.1 & 16\\
+C4 incomplete & 13 & 17.3 / 384 / 6.7 & 43.3 & 18.8 / 333 & 49.7 & 94.2 & 4\\
+C4 incomplete & 52 & 17.2 / 384 / 6.6 & 43.6 & 18.8 / 334 & 49.7 & 94.5 & 2\\
+\bottomrule
+\end{xltabular}}
+
+\textbackslash{}*The simulator's PaCO₂ ceiling, meaning ventilatory failure. RR in breaths/min, VT in mL, VE in L/min, PaCO₂ in mmHg, SaO₂ in \%.
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.706\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_sci__sci_levels.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. Awake PaCO₂, sleep PaCO₂ and sleep time with SaO₂ below 90\%, by example and week (all VentiVerse). Values of 120 mmHg and 100\% mark ventilatory failure.\par}\end{minipage}\hfill\begin{minipage}[t]{0.264\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_sci__sci_trend_c5.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.4. C5 complete injury, unsupported, week 1 (dark blue) and week 52 (light blue dashed). Top, hypnogram of the week-52 night; REM sleep is the red bar, and the gray band is the sleep period. Lines are 15-breath moving averages. At week 1 awake PaCO₂ is 42.6 mmHg with a rate of 23 breaths/min, but breathing fails one hour into sleep. At week 52 sleep PaCO₂ rises in each REM period.\par}\end{minipage}
+\end{figure}
+
+The pattern by level matches Como's series [14]: the C1–C2 and C3–C4 examples cannot breathe unaided in the first week, the C5 example is marginal (normal awake gases, failure in sleep), and the C6–C8 and incomplete examples breathe unaided from week 1. The C5 week-1 run shows the published warning that daytime gases do not predict the night [13]: awake PaCO₂ is 42.6 mmHg, and during sleep the rate climbs to 39 breaths/min with SaO₂ 81\%.
+
+At week 52, in every example that breathes unaided, awake PaCO₂ is 43.6–47.2 mmHg and sleep PaCO₂ is 49.7–53.4 mmHg, with time below 90\% of 2–7\% of the night. Awake tidal volume is 362–384 mL and minute ventilation 6.5–6.6 L/min.
+
+\setcounter{subsection}{8}\subsection{Posture}\label{sec:SCI:3.9}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_sci__sci_trend_pos.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.5. C3–C4 complete injury, week 52, unsupported, supine (dark blue) and upright (light blue dashed).\par}\end{figure}
+
+{\small\itshape Table~\thechapter.5. VC supine and upright at week 52.\par}\nopagebreak
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.006\hsize}L>{\hsize=0.930\hsize}L>{\hsize=0.956\hsize}L>{\hsize=1.203\hsize}L>{\hsize=0.904\hsize}L@{}}
+\toprule
+\textbf{Example} & \textbf{VC supine (L)} & \textbf{VC upright (L)} & \textbf{Supine above upright} & \textbf{Estenne 1987 [7]}\\
+\midrule\endhead
+C3–C4 & 2.09 & 1.77 & 17.6\% & 16\%\\
+C5 & 2.60 & 2.24 & 16.0\% & 16\%\\
+C6–C8 & 3.18 & 2.78 & 14.5\% & 16\%\\
+C4 incomplete & 3.74 & 3.32 & 12.8\% & 16\%\\
+\bottomrule
+\end{xltabular}}
+
+Blood gases barely change with posture: in the C3–C4 example awake PaCO₂ is 47.2 mmHg supine and 47.1 upright, and sleep PaCO₂ 53.4 and 53.7. Effort rises from 24\% to 33\% of capacity when upright, so the model holds ventilation by raising drive, as McCool found [9].
+
+\setcounter{section}{3}\section{Validation Against Published Studies}\label{sec:SCI:4}
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.522\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_sci__sci_bars.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.6. Published (dark gray) and VentiVerse (blue) values for each quantitative comparison.\par}\end{minipage}\hfill\begin{minipage}[t]{0.448\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_sci__sci_identity3.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.7. Published versus VentiVerse values. Left: PaCO₂ on a 45° identity chart (mmHg; error bars, published SD where reported). Right: VentiVerse ÷ published for the other quantitative comparisons; changes are compared as the ratio of the changes, and points beyond the axis are labeled with their ratio. Dashed lines, identity; dotted lines, ±10\%. Filled, independent check; open, calibration target or input.\par}\end{minipage}
+\end{figure}
+
+{\small\itshape Table~\thechapter.6. Quantitative comparisons. "Calibration" marks values the model parameters were set to match; these are not independent validations.\par}\nopagebreak
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.165\hsize}L>{\hsize=0.449\hsize}L>{\hsize=2.305\hsize}L>{\hsize=0.491\hsize}L>{\hsize=0.582\hsize}L>{\hsize=0.561\hsize}L>{\hsize=1.445\hsize}L@{}}
+\toprule
+\textbf{Panel} & \textbf{No.} & \textbf{Comparison} & \textbf{Published} & \textbf{VentiVerse} & \textbf{Difference} & \textbf{Type}\\
+\midrule\endhead
+VC (\% predicted) & 1 & Week 1, C5–C6 [2] (C6–C8 example) & 30 & 30 & 0\% & Calibration\\
+ & 2 & Chronic C4–C5 [4] (C5 example) & 49 & 50 & +2\% & Calibration\\
+ & 3 & Chronic C6–C8 [4] & 61 & 61 & 0\% & Calibration\\
+Strength (\% predicted) & 1 & MIP, chronic C4–C5 [4] & 50 & 54 & +8\% & Calibration\\
+ & 2 & MEP, chronic C4–C5 [4] & 19 & 20 & +5\% & Calibration\\
+An 2026 [16], room air (run b) & 1 & PaCO₂ (mmHg), awake & 60.9 & 54.2 & −11\% & Independent\\
+ & 2 & PaO₂ (mmHg) & 77.0 & 76.5 & −1\% & Fitted (illness inputs)\\
+ & 3 & Saturation (\%) & 92.5 & 92.7 & 0\% & Fitted (illness inputs)\\
+Breathing at rest & 1 & VE (L/min), C5 example [8] & 5.24 & 6.5 & +24\% & Independent\\
+ & 2 & VE (L/min), C6–C8 example [8] & 5.24 & 6.6 & +26\% & Independent\\
+Weaning, C3–C4 (days) & 1 & Larger-VT group [15] vs first daytime liberation & 37.6 & 35 & −7\% & Independent\\
+ & 2 & Smaller-VT group [15] vs first full day and night & 58.7 & 56 & −5\% & Independent\\
+VC rise week 1 to 13 (\%) & 1 & C6–C8 [2] & 100 & 83 & −17\% & Independent\\
+ & 2 & C5 [2] & 100 & 91 & −9\% & Independent\\
+VC supine above upright (\%) & 1–4 & C3–C4, C5, C6–C8, C4 incomplete [7] & 16 & 17.6, 16.0, 14.5, 12.8 & −20\% to +10\% & Calibration (factor set at C5)\\
+\bottomrule
+\end{xltabular}}
+
+Linn's finding that FVC is often below 50\% of predicted in chronic high tetraplegia [5, 6] is an upper bound, not a point value, so it is not plotted; the C3–C4 example's 40\% is consistent with it.
+
+\setcounter{section}{4}\section{Ventilation Strategies in Cervical SCI: What the Literature Shows and What the Simulator Adds}\label{sec:SCI:5}
+
+Three uses of support were simulated: ventilator-free trials during weaning from the tracheostomy, full and noninvasive ventilation, and oxygen in a hypercapnic acute illness in chronic injury.
+
+\setcounter{subsection}{0}\subsection{Weaning from the tracheostomy}\label{sec:SCI:5.1}
+
+{\small\itshape Table~\thechapter.7. C3–C4 complete injury, 8-hour ventilator-free trials on the tracheostomy (CPAP 0, room air).\par}\nopagebreak
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.940\hsize}L>{\hsize=0.657\hsize}L>{\hsize=1.158\hsize}L>{\hsize=0.743\hsize}L>{\hsize=0.743\hsize}L>{\hsize=0.586\hsize}L>{\hsize=2.174\hsize}L@{}}
+\toprule
+\textbf{Week (day)} & \textbf{VC (L)} & \textbf{Awake RR / VT} & \textbf{Awake PaCO₂} & \textbf{Sleep PaCO₂} & \textbf{Sleep T90} & \textbf{Result}\\
+\midrule\endhead
+3 (21) & 0.71 & 33 / 195 & 66.9 & 85.9 & 100\% & Fails awake\\
+5 (35) & 0.97 & 25 / 260 & 43.4 & 71.7 & 97\% & Passes 2 h awake; fails in sleep\\
+6 (42) & 1.09 & 23 / 278 & 43.6 & 59.0 & 78\% & Passes awake; fails in sleep\\
+7 (49) & 1.19 & 21 / 291 & 43.8 & 52.2 & 12\% & Marginal in sleep\\
+8 (56) & 1.25 & 20 / 295 & 44.0 & 48.4 & 2\% & Passes day and night\\
+13 (91) & 1.54 & 18 / 317 & 44.7 & 48.8 & 1\% & Passes day and night\\
+\bottomrule
+\end{xltabular}}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_sci__sci_trend_wean.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.8. Ventilator-free trials at weeks 5, 7 and 8 in the C3–C4 example. At week 5, rate rises through the awake period and breathing fails soon after sleep onset. At week 7, PaCO₂ rises in REM. At week 8, the whole night is passed.\par}\end{figure}
+
+The model frees the day first and the night later, as in clinical practice. The first week in which 2 hours awake are passed is week 5 (day 35), close to Peterson's 37.6 days in the larger-tidal-volume group [15]. The first week in which day and night are both passed is week 8 (day 56), close to the 58.7 days in the smaller-tidal-volume group. The two published values come from groups that differed in ventilator settings, and the two model values are different endpoints, so this comparison shows that the model's recovery speed is in the published range, not that it reproduces the tidal-volume effect.
+
+\setcounter{subsection}{1}\subsection{Ventilatory support}\label{sec:SCI:5.2}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_sci__sci_trend_support.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.9. Supported 8-hour runs: C3–C4 week 1 on PC 6/PEEP 5 by tracheostomy (dark blue); C1–C2 week 52 on PC 5/PEEP 5 by tracheostomy (light blue dashed; adequate awake, fails in sleep); C5 week 1 on S/T 13/5 by full-face mask (navy dotted). All rates 12 breaths/min backup.\par}\end{figure}
+
+{\small\itshape Table~\thechapter.8. Supported runs.\par}\nopagebreak
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.254\hsize}L>{\hsize=1.863\hsize}L>{\hsize=0.982\hsize}L>{\hsize=0.639\hsize}L>{\hsize=0.639\hsize}L>{\hsize=0.623\hsize}L@{}}
+\toprule
+\textbf{Example} & \textbf{Settings} & \textbf{Awake RR / VT} & \textbf{Awake PaCO₂} & \textbf{Sleep PaCO₂} & \textbf{Sleep SaO₂}\\
+\midrule\endhead
+C1–C2, week 52 & PC 7/PEEP 5, rate 12 & 13 / 486 & 38.0 & 39.9 & 97.0\\
+C1–C2, week 52 & PC 5/PEEP 5, rate 12 & 18 / 389 & 38.7 & 69.4 & 70.9\\
+C3–C4, week 1 & PC 6/PEEP 5, rate 12 & 13 / 460 & 38.6 & 41.2 & 96.7\\
+C5, week 1 & S/T 13/5, backup 12, mask & 12 / 550 & 35.2 & 36.6 & 97.5\\
+C3–C4, week 52 & S/T 13/5, backup 12, mask & 12 / 543 & 36.6 & 38.3 & 97.4\\
+\bottomrule
+\end{xltabular}}
+
+With a tracheostomy, the C1–C2 example has almost no lung–chest-wall recoil to overcome, so small pressures give large tidal volumes: PC 7 gives 486 mL and PaCO₂ 38–40 mmHg. PC 5 is enough while awake (389 mL, PaCO₂ 39), but it fails in sleep: without a diaphragm the patient cannot add breaths of useful size, rate rises to 35 per minute with tidal volumes of 226 mL, sleep PaCO₂ reaches 69 mmHg and SaO₂ is below 90\% for 75\% of the night. Pressures of 8 above EPAP by mask bring the C5 week-1 and chronic C3–C4 examples to the low-normal range (PaCO₂ 35–37 mmHg awake, 37–38 asleep), so in the model these patients need low pressures and a backup rate, not the settings used for obstructive or restrictive lung disease. With reverse triggering on, the same settings over-ventilated both mask examples (PaCO₂ 28–30 mmHg awake) and made PC 5 look sufficient for the C1–C2 example; reverse triggering is off by default in the SCI presets.
+
+\setcounter{subsection}{2}\subsection{A hypercapnic acute illness in chronic injury}\label{sec:SCI:5.3}
+
+An and colleagues' patients had chronic C4 injury, room-air saturation of 90–95\%, PaCO₂ 59.4 and 62.4 mmHg and PaO₂ 76.7 and 77.3 mmHg [16]. We represented the illness in the C3–C4 week-52 example by lowering lung compliance (factor 0.4 or 0.3), adding alveolar dead space (30–60 mL) and raising metabolic rate by 30\% for fever, with shunt 0.03–0.05 (runs a–c), or shunt 0.15–0.18 with oxygen.
+
+{\small\itshape Table~\thechapter.9. Acute illness in the chronic C3–C4 example.\par}\nopagebreak
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.441\hsize}L>{\hsize=1.935\hsize}L>{\hsize=0.480\hsize}L>{\hsize=1.547\hsize}L>{\hsize=1.156\hsize}L>{\hsize=0.441\hsize}L@{}}
+\toprule
+\textbf{Run} & \textbf{Lung compliance factor / alveolar dead space / shunt} & \textbf{FiO₂} & \textbf{Awake PaCO₂ / PaO₂ / SaO₂} & \textbf{Sleep PaCO₂ / SaO₂} & \textbf{T90}\\
+\midrule\endhead
+a & 0.4 / 30 mL / 0.03 & 0.21 & 52.0 / 79 / 93.6 & 58.5 / 90.2 & 22\%\\
+b & 0.3 / 45 mL / 0.03 & 0.21 & 54.2 / 77 / 92.7 & 60.6 / 88.9 & 53\%\\
+c & 0.3 / 60 mL / 0.05 & 0.21 & 54.3 / 74 / 91.8 & 62.9 / 85.8 & 88\%\\
+d & 0.4 / 30 mL / 0.15 & 0.28 & 52.3 / 82 / 94.0 & 61.8 / 93.0 & 2\%\\
+e & 0.3 / 45 mL / 0.18 & 0.28 & 54.1 / 77 / 92.6 & 64.9 / 91.3 & 14\%\\
+f & 0.3 / 45 mL / 0.18 & 0.35 & 55.9 / 86 / 94.1 & 66.6 / 93.6 & 0\%\\
+\bottomrule
+\end{xltabular}}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_sci__sci_trend_inf.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.10. Chronic C3–C4 example with an acute chest infection on room air (runs a–c).\par}\end{figure}
+
+On room air, run b gives awake PaO₂ 77 mmHg and SaO₂ 92.7\%, matching the published values, with awake PaCO₂ 54 mmHg (published 59–62). Sleep PaCO₂ is 61 mmHg. The published report does not say when the gases were drawn. In the model, the illness raises rate to 26 breaths/min and minute ventilation to 9.6 L/min, but tidal volume cannot rise above 370 mL, so the extra dead-space ventilation produces hypercapnia without severe hypoxemia, as the authors describe. Adding oxygen to the more shunted runs raises saturation and also raises sleep PaCO₂ by 3–6 mmHg.
+
+\setcounter{section}{5}\section{General Discussion}\label{sec:SCI:6}
+
+\setcounter{subsection}{0}\subsection{Teaching points}\label{sec:SCI:6.1}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The level of injury decides how much diaphragm remains, but every cervical injury removes most expiratory muscle. MEP is the lowest of the three measurements.
+\item Respiratory function is worst in the first week and improves for a year. A decision made in week 1 should be revisited.
+\item In tetraplegia, VC is higher supine than upright, the reverse of normal. Blood gases change little because drive rises.
+\item Weaning frees the day before the night. In the model, the C3–C4 example passes 2 hours awake at week 5 but cannot pass a full night until week 8.
+\item Daytime blood gases can be normal while the night fails. In the C5 week-1 run, awake PaCO₂ was 42.6 mmHg and the night failed.
+\item With a tracheostomy and no diaphragm, small pressures move large volumes, but the patient cannot compensate for too little. PC 7 kept the C1–C2 example normocapnic; PC 5 was enough awake and failed in sleep.
+\item In chronic injury, a mild chest illness can produce hypercapnia with near-normal saturation, and oxygen raises saturation without correcting CO₂.
+\end{itemize}
+
+\setcounter{subsection}{1}\subsection{Limitations}\label{sec:SCI:6.2}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Secretions, cough and pneumonia are not modeled. MEP sets expiratory pressure, but cough effectiveness and the secretion load that drives early intubation are not simulated.
+\item The tidal-volume effect on weaning [15] is not reproduced, because the model has no ventilation-dependent atelectasis.
+\item Resting minute ventilation is 24–26\% higher than Spungen's measurement [8]; the model's chronic tetraplegic breathing pattern is closer to normal than published.
+\item Autonomic instability, bradycardia during suctioning and hypotension are not modeled.
+\item Phrenic or diaphragm pacing [17] is not modeled.
+\item The clock is a population norm with five knots. Individual recovery varies widely, and incomplete injuries are represented by a single example.
+\item The chronic VC, MIP and MEP values and the posture factor were calibrated to the published data, so their agreement is not independent validation.
+\item Each run is a single simulated night; sleep stages are random, so another night would differ in detail.
+\end{itemize}
+
+\setcounter{section}{6}\section{Conclusions}\label{sec:SCI:7}
+
+With level-specific strength and compliance, a clock in weeks since injury, a reversed posture effect and the tracheostomy airway correction, VentiVerse reproduces the published course of respiratory function after cervical SCI. VC is lowest in the first week, nearly doubles by three months and settles at a level-specific plateau. The need for ventilation by level matches Como's series, and C3–C4 weaning falls between days 35 and 56, within Peterson's range. Nocturnal hypoventilation appears with normal daytime gases, and a mild chest illness produces the published hypercapnia with near-normal saturation. The main gaps are secretions and cough, the tidal-volume effect on weaning and resting minute ventilation that is higher than published.
+
+\clearpage\section*{References}
+
+{\footnotesize\raggedright
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item Berlowitz DJ, Wadsworth B, Ross J. Respiratory problems and management in people with spinal cord injury. Breathe (Sheff). 2016;12(4):328–340. doi:10.1183/20734735.012616
+\item Ledsome JR, Sharp JM. Pulmonary function in acute cervical cord injury. Am Rev Respir Dis. 1981;124(1):41–44. doi:10.1164/arrd.1981.124.1.41
+\item Mueller G, de Groot S, van der Woude L, et al. Time-courses of lung function and respiratory muscle pressure generating capacity after spinal cord injury: a prospective cohort study. J Rehabil Med. 2008;40(4):269–276. doi:10.2340/16501977-0162
+\item Mateus SR, Beraldo PS, Horan TA. Maximal static mouth respiratory pressure in spinal cord injured patients: correlation with motor level. Spinal Cord. 2007;45(8):569–575. doi:10.1038/sj.sc.3101998
+\item Linn WS, Adkins RH, Gong H Jr, et al. Pulmonary function in chronic spinal cord injury: a cross-sectional survey of 222 southern California adult outpatients. Arch Phys Med Rehabil. 2000;81(6):757–763. doi:10.1016/s0003-9993(00)90107-2
+\item Linn WS, Spungen AM, Gong H Jr, et al. Forced vital capacity in two large outpatient populations with chronic spinal cord injury. Spinal Cord. 2001;39(5):263–268. doi:10.1038/sj.sc.3101155
+\item Estenne M, De Troyer A. Mechanism of the postural dependence of vital capacity in tetraplegic subjects. Am Rev Respir Dis. 1987;135(2):367–371. doi:10.1164/arrd.1987.135.2.367
+\item Spungen AM, Bauman WA, Lesser M, et al. Breathing pattern and ventilatory control in chronic tetraplegia. Lung. 2009;187(6):375–381. doi:10.1007/s00408-009-9186-y
+\item McCool FD, Brown R, Mayewski RJ, et al. Effects of posture on stimulated ventilation in quadriplegia. Am Rev Respir Dis. 1988;138(1):101–105. doi:10.1164/ajrccm/138.1.101
+\item Raurich JM, Rialp G, Llompart-Pou JA, et al. Respiratory CO₂ response in acute cervical spinal cord injury. Spinal Cord. 2014;52(1):39–43. doi:10.1038/sc.2013.115
+\item Vaughan S, Sankari A, Carroll S, et al. Tetraplegia is associated with increased hypoxic ventilatory response during nonrapid eye movement sleep. Physiol Rep. 2022;10(17):e15455. doi:10.14814/phy2.15455
+\item Graco M, McDonald L, Green SE, et al. Prevalence of sleep-disordered breathing in people with tetraplegia: a systematic review and meta-analysis. Spinal Cord. 2021;59(5):474–484. doi:10.1038/s41393-020-00595-0
+\item Di Maria J, Hartley S, Levy J, et al. Screening strategies for sleep-disordered breathing in patients with spinal cord injury in a tertiary care rehabilitation center. Respir Care. 2024;69(9):1116–1128. doi:10.4187/respcare.11726
+\item Como JJ, Sutton ER, McCunn M, et al. Characterizing the need for mechanical ventilation following cervical spinal cord injury with neurologic deficit. J Trauma. 2005;59(4):912–916. doi:10.1097/01.ta.0000187660.03742.a6
+\item Peterson WP, Barbalata L, Brooks CA, et al. The effect of tidal volumes on the time to wean persons with high tetraplegia from ventilators. Spinal Cord. 1999;37(4):284–288. doi:10.1038/sj.sc.3100818
+\item An CH, Kim JH, Do KH. Significant hypercapnia as an initial manifestation of COVID-19 without typical symptoms in chronic cervical spinal cord injury. J Spinal Cord Med. 2026:1–6. doi:10.1080/10790268.2026.2731728
+\item DiMarco AF, Onders RP, Ignagni A, et al. Phrenic nerve pacing via intramuscular diaphragm electrodes in tetraplegic subjects. Chest. 2005;127(2):671–678. doi:10.1378/chest.127.2.671
+\item Ferris BG Jr, Mead J, Opie LH. Partitioning of respiratory flow resistance in man. J Appl Physiol. 1964;19:653–658. doi:10.1152/jappl.1964.19.4.653
+\item Nunn JF, Campbell EJM, Peckett BW. Anatomical subdivisions of the volume of respiratory dead space and effect of position of the jaw. J Appl Physiol. 1959;14:174–176. doi:10.1152/jappl.1959.14.2.174
+\end{enumerate}
+\par}

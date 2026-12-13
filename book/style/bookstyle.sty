@@ -1,7 +1,7 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{style/bookstyle}
 % Page: 8 x 10 in textbook trim, binding-aware margins
-\RequirePackage[paperwidth=8in,paperheight=10in,inner=0.8in,outer=0.7in,top=0.8in,bottom=0.8in,headsep=0.25in,footskip=0.4in]{geometry}
+\RequirePackage[paperwidth=8in,paperheight=10in,inner=0.875in,outer=0.7in,top=0.8in,bottom=0.8in,headsep=0.25in,footskip=0.4in]{geometry}
 \RequirePackage[T1]{fontenc}
 \RequirePackage{tgpagella}
 \RequirePackage[sc]{mathpazo}
@@ -31,6 +31,7 @@
 \usepgfplotslibrary{groupplots}
 \RequirePackage{imakeidx}
 % index removed
+\RequirePackage{chapterbib}
 \RequirePackage[numbers,sort&compress]{natbib}
 
 % Palette
@@ -43,7 +44,7 @@
 % Chapter and section headings
 \RequirePackage{titlesec}
 \titleformat{\chapter}[display]
-  {\normalfont\color{bkblue}}
+  {\normalfont\color{bkblue}\global\vv@keeppagefalse}
   {\filleft\sffamily\fontsize{14}{16}\selectfont\scshape\color{bkgray}Chapter\hspace{0.4em}{\fontsize{40}{40}\selectfont\color{bkteal}\thechapter}}
   {6pt}
   {\titlerule[1.5pt]\vspace{8pt}\filright\sffamily\bfseries\fontsize{22}{26}\selectfont}
@@ -52,8 +53,19 @@
 \titleformat{\section}{\sffamily\Large\bfseries\color{bkblue}}{\thesection}{0.8em}{}
 \titleformat{\subsection}{\sffamily\large\bfseries\color{bkteal}}{\thesubsection}{0.8em}{}
 \titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{bkgray}}{\thesubsubsection}{0.8em}{}
-\makeatletter\def\@endpart{\vfil\newpage}\makeatother
-\titleformat{\part}[display]{\centering\sffamily\color{bkblue}}{\Large\scshape Part \thepart}{14pt}{\fontsize{32}{38}\selectfont\bfseries}
+% Parts: a heading at the top of a new page; the first chapter starts on the same page
+\makeatletter
+\newif\ifvv@keeppage
+\let\vv@origclearpage\clearpage
+\renewcommand\clearpage{\ifvv@keeppage\else\vv@origclearpage\fi}
+\renewcommand\part[1]{\vv@origclearpage\refstepcounter{part}%
+  \addcontentsline{toc}{part}{\protect\numberline{\thepart}\hspace{1em}#1}%
+  \markboth{}{}%
+  {\centering\sffamily\color{bkblue}{\large\scshape Part \thepart}\par\vspace{2pt}%
+   {\fontsize{20}{24}\selectfont\bfseries #1}\par}%
+  \vspace{4pt}{\color{bkblue}\hrule height 1.5pt}\vspace{30pt}%
+  \global\vv@keeppagetrue}
+\makeatother
 
 % Running heads
 \RequirePackage{fancyhdr}
@@ -96,4 +108,5 @@
 \newcommand{\Ers}{E_{\mathrm{rs}}}
 \newcommand{\dd}{\,\mathrm{d}}
 \RequirePackage{longtable}
+\RequirePackage{placeins}
 \endinput

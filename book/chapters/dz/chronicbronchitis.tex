@@ -1,0 +1,454 @@
+\chapter{COPD with Chronic Bronchitis}\label{ch:ChronicBronchitis}
+
+\begin{keypoints}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The blue bloater's hypoxemia comes mainly from low-V/Q units, not shunt; small amounts of oxygen correct it.
+\item Oxygen raises PaCO₂ mainly through V/Q and dead space; the rise is small awake but larger in sleep.
+\item Bronchodilators reduce air trapping and intrinsic PEEP more than they change PaCO₂.
+\item CPAP alone does not correct hypercapnia in chronic bronchitis without sleep apnea.
+\item Bilevel pressure support of about 16/4 cmH₂O with a moderate backup rate lowers PaCO₂; higher settings can over-ventilate this phenotype.
+\end{itemize}
+\end{keypoints}
+
+\setcounter{section}{0}\section{Introduction: Chronic Bronchitis Pathology and How It Determines the Patient Settings in the Simulator}\label{sec:ChronicBronchitis:1}
+
+\setcounter{subsection}{0}\subsection{The disease}\label{sec:ChronicBronchitis:1.1}
+
+Chronic obstructive pulmonary disease (COPD) is defined by persistent airflow limitation, a post-bronchodilator ratio of forced expiratory volume in one second to forced vital capacity (FEV₁/FVC) below 0.70, caused mainly by long-term inhalation of tobacco smoke or other particles. Two pathological processes contribute in varying proportions. In \textbf{emphysema}, alveolar walls are destroyed. In \textbf{chronic bronchitis}, defined clinically as a productive cough on most days for at least three months in each of two consecutive years, the airways themselves are diseased: mucous glands enlarge, goblet cells multiply, airway walls thicken with inflammation and fibrosis, and mucus partly fills the lumen of the small airways.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_cb__cb_ai_mechanism.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\emph{Illustration 1. Chronic bronchitis: a normal bronchus with ciliated epithelium and a thin mucus layer (top left); a bronchus with chronic inflammation, mucus-gland hyperplasia, excess viscous mucus and a narrowed lumen (bottom left); and the airway wall with goblet-cell hyperplasia, impaired ciliary transport and neutrophil and macrophage inflammation (right).}
+
+Narrowed and plugged airways have three consequences, and each one appears in the model:
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item \textbf{High airway resistance.} Resistance to flow rises steeply as the radius of an airway falls. Thick walls and mucus raise inspiratory and expiratory resistance, so every breath costs more muscle pressure. Unlike emphysema, the lung tissue itself keeps a near-normal elastic recoil, so lung compliance is close to normal.
+\item \textbf{Expiratory flow limitation, air trapping, and intrinsic PEEP.} Narrow small airways close early in expiration, especially when the patient pushes harder. Expiration is a passive emptying through these airways, and its speed is set by the time constant, resistance multiplied by compliance. If the next breath starts before the lung has emptied to its relaxed volume, gas is trapped, and the trapped volume holds alveolar pressure above airway pressure at end-expiration. That pressure is \emph{intrinsic PEEP} (PEEPi), equal to the trapped volume divided by the respiratory-system compliance. The inspiratory muscles must overcome PEEPi before any air flows in.
+\item \textbf{Low ventilation–perfusion (V/Q) units.} Alveoli behind narrowed or plugged airways keep their blood supply but receive little fresh gas. Blood leaving them is poorly oxygenated and carries extra CO₂. Using the multiple inert gas elimination technique, Wagner and colleagues found that patients with severe cough and sputum had large, well-defined modes of low-V/Q units, while patients with emphysema had high-V/Q units instead; neither group had a meaningful true shunt, and diffusion limitation did not contribute to hypoxemia [1].
+\end{enumerate}
+
+\textbf{Mucus production and clearance failure.} In chronic bronchitis the problem is not only that the airways make more mucus. Cigarette smoke injures the airway epithelium: ciliated cells are lost or beat less coordinately, goblet cells multiply, and submucosal glands enlarge and secrete more [2]. The mucus itself also changes. In patients with chronic bronchitis, sputum is dehydrated and more concentrated, its osmotic pressure rises, and mucociliary transport slows in proportion [3]. The common phrase "ciliary paralysis" therefore oversimplifies the disease: impaired clearance results from abnormal cilia and abnormal mucus together, and ciliary injury also occurs in smokers with emphysema. Mucus that is not cleared can plug small airways, make ventilation uneven, favor infection and exacerbations, and raise resistance and the work of breathing [2]. Cough is the backup clearance system. Forced expirations clear mucus from the central airways, and how well they do so depends on the expiratory flow the patient can generate, which falls as lung recoil is lost [4]. In the model these effects are represented by their average consequences, a raised airway resistance and a population of low-V/Q units. The burden of mucus itself, which varies from hour to hour, is not simulated; Section~\ref{sec:ChronicBronchitis:2.1} explains why.
+
+\begin{wrapfigure}{r}{.44\linewidth}\vspace{-10pt}\centering\includegraphics[width=\linewidth]{dz/fig_cb__cb_ai_consequences.jpg}\par\smallskip{\footnotesize\itshape \par}\vspace{-8pt}\end{wrapfigure}
+
+\emph{Illustration 2. Respiratory consequences of chronic bronchitis: chronic productive cough, raised airway resistance, dynamic hyperinflation and air trapping, V/Q mismatch with hypoxemia, and a higher risk of exacerbations. The diaphragm is drawn domed; with hyperinflation it is flattened.}
+
+Low-V/Q units are the reason the patient with chronic bronchitis is more hypoxemic than the patient with emphysema at the same FEV₁. Hypoxemia, in turn, drives pulmonary vasoconstriction, polycythemia, and, over years, pulmonary hypertension and right heart failure (cor pulmonale). These were the patients enrolled in the landmark long-term oxygen trials [5, 6].
+
+\textbf{How chronic bronchitis changes the course of COPD.} Chronic mucus hypersecretion adds to the rate of FEV₁ loss and to the risk of hospital admission (Figure~\thechapter.1).
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_cb__cb_progression.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. Published effect of chronic mucus hypersecretion on the course of COPD. (A) Extra FEV₁ loss in 4,081 men and 5,354 women of the Copenhagen City Heart Study who reported mucus hypersecretion at both surveys 5 years apart, compared with those without it, adjusted for age, height, weight change and smoking (lines: mean; shading: 95\% confidence interval) [52]. The shaded area beyond 5 years extends the measured rates. The dashed line is the extra decline per occasion of mucus hypersecretion between ages 43 and 60–64 in the British 1946 birth cohort [53]. (B) Relative risk of hospitalization for COPD over the following 8–10 years in the same Copenhagen cohort, with 95\% confidence intervals [52]. Adjusting for FEV₁ roughly halves the risk, so part, but not all, of the extra risk is carried by lower lung function. In the British cohort, mucus hypersecretion often remitted after smoking cessation [53].\par}\end{figure}
+
+\setcounter{subsection}{1}\subsection{Clinical phenotypes: what "pink puffer" and "blue bloater" really mean}\label{sec:ChronicBronchitis:1.2}
+
+The labels go back to Dornhorst, who in 1955 described two kinds of patient with respiratory insufficiency [7]. Burrows and colleagues then compared patients in London and Chicago clinically, physiologically, and at autopsy, and found an emphysematous type and a bronchial type of chronic airways obstruction [8]. Filley and colleagues described the same two clinical types in terms of oxygen transport [9].
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{The "pink puffer"} has predominantly emphysema. He is \emph{pink} because his oxygenation is relatively well preserved: his high-V/Q units and strong drive keep PaO₂ and PaCO₂ near normal. He is a \emph{puffer} because he is breathless, breathes fast with effort, often through pursed lips, and is usually thin.
+\item \textbf{The "blue bloater"} has predominantly chronic bronchitis. He is \emph{blue} because low-V/Q units make him cyanotic, and he retains CO₂. He is a \emph{bloater} because of \textbf{fluid retention and body build}: chronic hypoxemia leads to pulmonary hypertension and right heart failure (cor pulmonale), with peripheral edema, and these patients tend to be stocky or overweight.
+\end{itemize}
+
+\textbf{The name is easy to misread.} "Bloater" sounds as if it describes an over-inflated chest, but it does not. Marked static hyperinflation, the barrel chest, and flattened diaphragms are features mainly of the emphysematous type, in which lost elastic recoil and collapsing small airways trap gas [8]. \emph{Dynamic} hyperinflation, the extra gas trapped when expiration is cut short, is also most severe in emphysema. The patient with chronic bronchitis can hyperinflate as well, because narrow airways slow emptying, but it is usually less marked. In this chapter's preset the trapped gas produces an intrinsic PEEP of about 3 cmH₂O, less than in the hypercapnic emphysema patient. The "bloating" of the blue bloater is edema and habitus, not lung volume.
+
+Most patients have both processes. Current guidelines no longer use these labels: they classify patients by spirometry, symptoms, and exacerbation history [10]. The labels remain useful for teaching, because they describe two different routes to respiratory failure, and those two routes need different model settings.
+
+Why does the blue bloater retain CO₂? Three mechanisms add together:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{A high load.} Resistance and intrinsic PEEP raise the pressure the inspiratory muscles must generate for each breath. In 311 stable COPD patients, PaCO₂ was best predicted by the ratio of airway resistance to maximal inspiratory pressure, and the prevalence of hypercapnia rose from almost 0\% to 100\% as that ratio increased [11].
+\item \textbf{A blunted response to CO₂.} Patients who retain CO₂ breathe less for a given rise in PaCO₂ than patients who do not. Part of this is mechanical (the load limits the ventilation that a given neural drive can produce) and part is a lower chemoreflex gain.
+\item \textbf{Wasted ventilation and low tidal volumes.} A rapid, shallow pattern spends a large share of each breath on dead space.
+\end{itemize}
+
+The kidneys compensate for chronic CO₂ retention by retaining bicarbonate. A raised serum HCO₃⁻ is therefore a marker of chronic hypercapnia, and it sets the CO₂ level that the brainstem defends.
+
+Sleep makes all of this worse. Sleep removes the wakefulness drive, lowers chemoreflex sensitivity, and, in REM, removes the tone of the accessory muscles. In 13 blue bloaters studied overnight, every patient had episodes in which saturation fell by more than 10\%, while only 3 of 7 pink puffers did; most episodes occurred during hypoventilation rather than apnea, and during them PaO₂ fell by about 11 mmHg while PaCO₂ rose by about 4 mmHg [12]. Because the awake PaO₂ of these patients already lies on the steep part of the oxyhemoglobin dissociation curve, a small fall in PaO₂ produces a large fall in saturation; patients with awake PaO₂ below 60 mmHg fell below 50 mmHg during sleep [13].
+
+\setcounter{subsection}{2}\subsection{Why stable patients with chronic bronchitis need therapy}\label{sec:ChronicBronchitis:1.3}
+
+Stable patients receive therapy for four problems:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Chronic hypoxemia.} Long-term oxygen therapy for at least 15 hours a day improved survival in hypoxemic patients with chronic bronchitis and emphysema and CO₂ retention [5], and continuous oxygen was better than nocturnal oxygen alone [6].
+\item \textbf{Oxygen-induced hypercapnia.} Uncontrolled oxygen raises PaCO₂ in CO₂ retainers, mainly by increasing the dead-space fraction as hypoxic vasoconstriction is released, with a smaller fall in ventilation [14, 15].
+\item \textbf{Airway resistance and hyperinflation.} Inhaled bronchodilators lower resistance and air trapping. Their most consistent effect on lung volumes is a fall in residual volume and functional residual capacity, with a rise in inspiratory capacity [21–23].
+\item \textbf{Load and chronic hypercapnia.} CPAP offsets intrinsic PEEP [24, 25], and bilevel pressure support unloads the inspiratory muscles, lowers PaCO₂, and slows and deepens breathing [26–28].
+\end{itemize}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ct__ct_cb.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\emph{CT Plate~\thechapter.1. Chronic bronchitis: bronchial wall thickening, mucus plugging and mosaic attenuation. CT alone does not establish chronic bronchitis.}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ct__ct_cb_air.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\emph{CT Plate~\thechapter.2. Inspiratory and expiratory CT: persistent low attenuation on expiration (air trapping).}
+
+\setcounter{section}{1}\section{The Model at a Glance}\label{sec:ChronicBronchitis:2}
+
+The equations are the same for every disease and are derived in Parts II–IV of the book. The shared sub-models draw on published sources for predicted strength and lung volumes, breathing pattern, sleep architecture, oxygen delivery and blood-gas chemistry [29–32, 34–39, 49–51]. This section lists only what makes the patient bronchitic, and where each piece is explained.
+
+\textbf{FEV₁ is the primary clinical marker.} GOLD stages 3 and 4 (FEV₁ 30–49\% and below 30\% of predicted) cover the patients of the studies used here, and PaCO₂ rises as FEV₁ falls [11]. The \emph{blood gas} separates chronic bronchitis from emphysema at the same FEV₁: a lower PaO₂ for a given PaCO₂ reflects low-V/Q units, while a high dead space with a better PaO₂ reflects emphysema. MIP is a secondary marker; hyperinflation is milder than in emphysema, so strength is largely preserved.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.608\hsize}L>{\hsize=0.734\hsize}L>{\hsize=1.217\hsize}L>{\hsize=0.441\hsize}L@{}}
+\toprule
+\textbf{Setting} & \textbf{Hypercapnic chronic bronchitis} & \textbf{Evidence} & \textbf{Explained in}\\
+\midrule\endhead
+Patient & Man, 63 y, 78 kg & — & §21.1\\
+Lung compliance (\% of normal); chest wall & 100; normal & No emphysema on CT, normal diffusing capacity & §6.1\\
+Airway resistance (cmH₂O/L/s) & 16 (3.2 × normal) & FEV₁ 30–40\% of predicted [11] & §6.1\\
+Slow compartment; time-constant ratio & 50\%; 4.5 & Uneven emptying & §6.6\\
+Flow-limitation gain; stenting pressure & 3.0; 7 cmH₂O & Measured intrinsic PEEP 2.9 ± 0.6 cmH₂O [25] & §6.3\\
+Available inspiratory pressure (\% of normal) & 90 (MIP about 77 cmH₂O) & Mild hyperinflation & §7.2\\
+Tonic drive \(P_0\) (cmH₂O); CO₂ gain (cmH₂O/mmHg) & 8; 1.0 & Hypercapnia with preserved strength & §8.3\\
+Neural breathing rate (/min) & 18 & Resting rate of the cohorts & §8.6\\
+Alveolar dead space (mL/kg) & 0.2 (16 mL) & Capillary bed preserved & §10.4\\
+Low-V/Q perfusion at V/Q 0.25; shunt & 25\%; 2\% & Inert-gas studies [1] & §9.2\\
+Metabolic rate (\% of normal) & 105 & — & §21.1\\
+HCO₃⁻ (mmol/L) → CO₂ setpoint (mmHg) & 32 → 53 & Measured blood gases & §21.5\\
+\bottomrule
+\end{xltabular}}
+
+Hyperinflation and intrinsic PEEP are not inputs. They emerge from resistance, compliance, flow limitation and expiratory time (§6.3).
+
+\begin{dzquote}
+\textbf{Essentials: hypoxemia out of proportion to obstruction} (§9.2). A quarter of pulmonary blood flow goes to units with V/Q 0.25, the bronchitic pattern described by Wagner and colleagues [1]; the shunt is only 2\%. Room-air PaO₂ is 53 mmHg with SaO₂ 83\%, more hypoxemic than the hypercapnic emphysema patient at a similar PaCO₂. Because the defect is low V/Q rather than shunt, small amounts of oxygen correct it.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: flow limitation, twice that of emphysema} (§6.3). The gain is 3.0, twice the emphysema value, because the airways themselves are narrowed. The simulated dynamic intrinsic PEEP is 3.1 cmH₂O, against 2.9 ± 0.6 cmH₂O measured in severe stable COPD [25].
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: a modest drive, not weakness} (§8.3, §8.6, §7.3). Capacity at FRC is about 59 cmH₂O and the awake peak muscle pressure 16.2 cmH₂O, an effort ratio of about 0.27: three times that of a healthy man, but far from his limit. The CO₂ response is barely blunted and rapid shallow breathing adds almost nothing. He breathes 19/min with VT 338 mL, and his tension–time index stays well below the fatigue threshold of 0.15. His hypercapnia comes from the low tonic drive and from low-V/Q gas exchange.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: dead space and CO₂} (§10.4). The alveolar dead space is only 16 mL, yet VD/VT is 57\% because the breaths are small and rapid. He produces about 190 mL/min of CO₂ and has an alveolar ventilation of 2.9 L/min, so the alveolar ventilation equation predicts a PaCO₂ near 57 mmHg, close to the simulated 57.6 mmHg.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: the bicarbonate setpoint} (§21.5). HCO₃⁻ 32 mmol/L sets the CO₂ setpoint at \(40\times32/24\approx53\) mmHg. With a tonic drive of 8 cmH₂O and a gain of 1.0 cmH₂O/mmHg, his own breathing stops when PaCO₂ falls below about 45 mmHg, so NIV that lowers PaCO₂ that far turns every breath into a timed breath.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: sleep and oxygen} (Chapter 11, §9.4, §16.1). Sleep lowers tonic drive and CO₂ gain, most in REM, and on the steep part of the dissociation curve a small fall in PaO₂ gives a large fall in SaO₂ [12, 13]. Oxygen releases hypoxic pulmonary vasoconstriction and raises dead space: nasal oxygen at 1–2 L/min raises the awake PaCO₂ by less than 3 mmHg, but sleep PaCO₂ rises to about 70 mmHg. Nasal oxygen gives an effective FiO₂ of \(0.21+0.79\,\min(1,Q_{O_2}T_i/V_T)\). Sleep staging is random, so every simulated night differs; all results are single nights.
+\end{dzquote}
+
+\setcounter{subsection}{0}\subsection{Which mechanisms are modeled, and which are left as limitations}\label{sec:ChronicBronchitis:2.1}
+
+A mechanism was included only if it is measured, can be calibrated, is bounded, and matters for validation (§2.7).
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.087\hsize}L>{\hsize=1.116\hsize}L>{\hsize=0.440\hsize}L>{\hsize=1.357\hsize}L@{}}
+\toprule
+\textbf{Mechanism} & \textbf{Physiological effect} & \textbf{In the model?} & \textbf{Reason}\\
+\midrule\endhead
+Airway narrowing (wall thickening, average mucus) & Raised inspiratory and expiratory resistance & Yes & Passes all four tests; set by the FEV₁ range of the cohorts\\
+Pressure-dependent small-airway collapse & Expiratory flow limitation & Yes & Produces the measured intrinsic PEEP\\
+Static and dynamic hyperinflation & Intrinsic PEEP, reduced inspiratory capacity & Yes, emergent & Follows from resistance, flow limitation, and expiratory time\\
+Diaphragm shortening at high lung volume & Less pressure for the same drive & Yes & Length–tension relation already used for the other chapters\\
+Low-V/Q units, small shunt & Hypoxemia out of proportion to PaCO₂ & Yes & Measured by inert gas studies [1]\\
+Hypoxic pulmonary vasoconstriction & Its release on oxygen raises dead space and PaCO₂ & Yes & Needed for oxygen-induced hypercapnia [14, 15]\\
+Renal bicarbonate compensation & Sets the CO₂ level the patient defends & Yes & Measured in every blood gas\\
+Sleep-stage changes in drive and accessory-muscle tone & Nocturnal hypoventilation & Yes & Measured in the sleep studies [12, 13]\\
+Mucus burden varying over hours & Rising resistance and low V/Q between clearances & No; limitation & No published time course to calibrate it\\
+Cough events and cough-induced arousal & Clearance, but also arousal, mask leak, NIV interruption & No; limitation & Nocturnal cough has been described [16], but no quantitative law links cough, clearance, and sleep\\
+Expiratory laryngeal narrowing, pursed lips & Patient-generated back-pressure that may splint airways & No; limitation & Observed in exercise [17, 18]; an adaptive controller would fail the bounded test\\
+Inspiratory laryngeal adduction on NIV & Less delivered pressure at high IPAP & No; limitation & A single exploratory study [19]\\
+Pulmonary hypertension, cor pulmonale, edema & Right heart failure & No; limitation & No validation study reports hemodynamics\\
+Overlap obstructive sleep apnea & Upper-airway collapse in sleep & No; limitation & A separate phenotype, best treated in its own chapter [20]\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{How mucus burden could change over time, and why it is not modeled.} Mucus burden is not constant. Secretions build up overnight while the patient is supine, cough is suppressed, and the airway is drier. Most patients clear them by coughing after waking. A cough clears mucus well only if the patient first takes a large breath and then generates a high expiratory flow [4]. Tenacious, dehydrated mucus resists clearance however often the patient coughs [3]. Nighttime cough epochs occur in stable COPD [16]. Each one may clear an airway, but it may also wake the patient, break the mask seal, or desynchronize the ventilator. A secretion model could therefore make PaCO₂ and SaO₂ drift across the night, and could make some nights much worse than others. None of these couplings has been measured in a form that could set its parameters, so any result would be unprovable. Mucus therefore enters the model only as its average effect on resistance and V/Q matching, and its variation over time is discussed as a limitation (Section~\ref{sec:ChronicBronchitis:6.3}).
+
+\setcounter{section}{2}\section{The Simulator in the Chronic Bronchitis Preset}\label{sec:ChronicBronchitis:3}
+
+The preset was simulated for 8 hours, 2 hours awake and then 6 hours of stochastic sleep, on room air without support and on each therapy. Table~\thechapter.1 summarizes the nights. Bronchodilators were given once at the start of the run; in the application their effect builds over about 30 seconds and is held for the run.
+
+\textbf{How saturation is reported.} Clinicians do not judge oxygenation from single breaths. A pulse oximeter averages its signal over several seconds; sleep-scoring rules require an averaging time of 3 seconds or less for scoring desaturations [40], and many clinical oximeters default to about 8 seconds. Overnight oxygenation is then summarized as the mean saturation, the time spent below 90\% (T90), and the lowest value. The simulator calculates SaO₂ once per breath, so in this chapter, and in the playback summary of the application, T90 and the lowest SaO₂ are taken from an 8-second time-weighted moving average of SaO₂, as an oximeter would display it. The nightly mean is the same with or without averaging, and T90 changed by no more than 4 points in any night.
+
+\textbf{Table~\thechapter.1.} Eight-hour simulations of the chronic bronchitis preset. Awake values are means of the second half of the awake period; asleep values are means of the sleep period. T90 is the percentage of sleep time with 8-second averaged SaO₂ below 90\%, and the lowest SaO₂ is the minimum of that averaged signal.
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=2.041\hsize}L>{\hsize=0.753\hsize}L>{\hsize=1.183\hsize}L>{\hsize=1.669\hsize}L>{\hsize=0.646\hsize}L>{\hsize=0.761\hsize}L>{\hsize=0.630\hsize}L>{\hsize=0.630\hsize}L>{\hsize=0.688\hsize}L@{}}
+\toprule
+\textbf{Therapy} & \textbf{Awake PaCO₂} & \textbf{Awake PaO₂ / SaO₂} & \textbf{Awake RR, VT} & \textbf{Intrinsic PEEP} & \textbf{Asleep PaCO₂} & \textbf{Asleep SaO₂} & \textbf{T90 asleep} & \textbf{Lowest SaO₂ asleep}\\
+\midrule\endhead
+Room air, no support & 57.6 & 53 / 83\% & 19.1, 338 mL & 2.7 & 63.7 & 77\% & 100\% & 68\%\\
+Nasal O₂ 1 L/min & 59.1 & — / 92\% & 19.1, 332 mL & 2.6 & 70.7 & 85\% & 82\% & 67\%\\
+Nasal O₂ 2 L/min & 59.7 & — / 95\% & 19.0, 331 mL & 2.6 & 68.3 & 93\% & 10\% & 88\%\\
+100\% O₂ & 59.9 & — / 100\% & 18.3, 337 mL & 2.4 & 68.4 & 100\% & 0\% & 100\%\\
+SABA & 54.3 & — / 88\% & 22.2, 326 mL & 1.9 & 61.5 & 81\% & 99\% & 69\%\\
+Ipratropium & 55.8 & — / 86\% & 21.8, 324 mL & 2.5 & 63.6 & 78\% & 100\% & 68\%\\
+LABA & 55.2 & — / 86\% & 22.8, 319 mL & 2.4 & 62.6 & 80\% & 99\% & 69\%\\
+SABA + ipratropium & 53.3 & — / 89\% & 17.7, 365 mL & 1.0 & 59.2 & 84\% & 99\% & 76\%\\
+CPAP 5 & 57.3 & — / 83\% & 19.1, 338 mL & 2.6 & 63.6 & 77\% & 100\% & 68\%\\
+CPAP 8 & 56.4 & — / 84\% & 19.1, 342 mL & 1.8 & 63.4 & 77\% & 100\% & 68\%\\
+PS 12 / EPAP 4 (16/4), no backup & 52.7 & — / 87\% & 11.7, 468 mL & 0.5 & 59.9 & 81\% & 99\% & 69\%\\
+S/T 16/4, backup 12 & 48.9 & 60 / 90\% & 12.0, 492 mL & 0.0 & 56.8 & 84\% & 95\% & 69\%\\
+S/T 16/4, backup 8 & 51.4 & — / 88\% & 8.6, 569 mL & 0.1 & 55.4 & 85\% & 100\% & 79\%\\
+S/T 16/4, backup 12, FiO₂ 28\% & 49.0 & — / 97\% & 12.0, 492 mL & 0.0 & 58.0 & 95\% & 0\% & 91\%\\
+S/T 14/4, backup 10, FiO₂ 28\% & 52.2 & — / 97\% & 11.3, 477 mL & 0.3 & 60.7 & 95\% & 0\% & 92\%\\
+S/T 20/5, backup 14 & 36.4 & — / 96\% & 14.0, 580 mL & 0.0 & 55.2 & 85\% & 96\% & 74\%\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{The unsupported patient} (Figure~\thechapter.2) breathes 19 times a minute with a tidal volume of 338 mL and an effort of about 28\% of his capacity. His PaO₂ of 53 mmHg is lower than that of the hypercapnic emphysema patient at the same PaCO₂, because a quarter of his pulmonary blood flow passes poorly ventilated units. In sleep, PaCO₂ rises by about 6 mmHg and SaO₂ falls to about 77\%. Hypoxic and hypercapnic arousals fragment his sleep: in the night shown there were 37 arousals per hour and 4.9 hours of sleep in the 6-hour sleep period, with REM 18\% of sleep, and PaCO₂ peaks and the deepest desaturations fall in the REM periods. Fragmented sleep and sustained nocturnal desaturation are characteristic of the blue-bloater phenotype [12, 13].
+
+\textbf{The patient on S/T 16/4 with a backup rate of 12} (Figure~\thechapter.3) is fully captured awake: every breath is timed, his own effort falls to zero, and PaCO₂ falls by 9 mmHg. Asleep, he triggers about three-quarters of his breaths, and PaCO₂ settles about 7 mmHg below the unsupported night.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__CBN_base_trend.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\textbf{Figure~\thechapter.2.} Chronic bronchitis preset, room air, unsupported: 2 hours awake, then 6 hours asleep. Top: hypnogram, with REM sleep marked in red. Below: 15-breath moving averages of PaCO₂, SaO₂, respiratory rate (with the percentage of patient-triggered breaths), tidal volume, minute ventilation, and inspiratory effort as a percentage of capacity. The gray band marks the sleep period.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__CBN_st16_4_trend.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\textbf{Figure~\thechapter.3.} The chronic bronchitis preset on S/T 16/4 cmH₂O with a backup rate of 12 per minute. Awake, every breath is timed and PaCO₂ falls to about 49 mmHg; asleep, he triggers most breaths and PaCO₂ settles in the high 50s.
+
+\setcounter{section}{3}\section{Validation Against Published Studies}\label{sec:ChronicBronchitis:4}
+
+Published patients were translated into model inputs as described in §22.2, and the charts are read as in §22.3. Two chronic-bronchitis-specific rules applied:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{One patient.} Every study was simulated with the same hypercapnic chronic bronchitis preset; FEV₁ was used only to confirm that the published patients were in its severity range (about 30–45\% of predicted, with chronic hypercapnia). Resistance and flow-limitation gain were never changed between studies.
+\item \textbf{Changes, not absolute values.} For therapy studies, the published change (therapy minus control) was compared with the simulated change in the same simulated patient.
+\end{itemize}
+
+Each scenario ran for 8 hours (2 awake, 6 of stochastic sleep). Dark gray bars are published values and blue bars VentiVerse values; "d" marks a change from control.
+
+\setcounter{subsection}{0}\subsection{Baseline patient: Navalesi et al. 2000}\label{sec:ChronicBronchitis:4.1}
+
+\textbf{Published patients.} Navalesi and colleagues studied 26 patients with stable chronic hypercapnic respiratory failure, most with COPD, before short-term NIV. Their mean PaCO₂ was 59.2 ± 10.9 mmHg [28].
+
+\textbf{Model inputs.} The preset on room air.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_cb__cmp_Navalesi2000baselinebronchitispresetroom.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\textbf{Figure~\thechapter.4.} Baseline PaCO₂: published (gray) vs VentiVerse (blue).
+
+\textbf{Agreement.} The preset's PaCO₂ of 57.6 mmHg is within 2 mmHg of the published mean. Its PaO₂ of 53 mmHg and HCO₃⁻ of 32 mmol/L are typical of the hypoxemic, compensated blue-bloater [1, 12].
+
+\setcounter{subsection}{1}\subsection{Oxygen: Robinson et al. 2000, Sassoon et al. 1987, and the long-term oxygen trials}\label{sec:ChronicBronchitis:4.2}
+
+\textbf{Published patients.} Robinson and colleagues gave 100\% oxygen to COPD patients during exacerbations. In the 12 CO₂ retainers, PaCO₂ rose 8.3 ± 5.6 mmHg [15]. Sassoon and colleagues gave hyperoxia for 15 minutes to 17 stable patients (FEV₁ 0.95 L): transcutaneous PCO₂ and VD/VT rose while ventilation changed little, so most of the CO₂ rise came from gas exchange rather than from reduced drive [14]. The MRC and NOTT trials gave about 2 L/min for at least 15 hours a day, aiming for a PaO₂ above 60 mmHg [5, 6].
+
+\textbf{Model inputs.} Room air vs FiO₂ 1.0, and room air vs nasal oxygen at 1 and 2 L/min.
+
+\begin{wrapfigure}{r}{.5\linewidth}\vspace{-10pt}\centering\includegraphics[width=\linewidth]{dz/fig_cb__cmp_Robinson2000CO2retainers100O2.png}\par\smallskip{\footnotesize\itshape \par}\vspace{-8pt}\end{wrapfigure}
+
+\textbf{Figure~\thechapter.5.} Change in PaCO₂ on 100\% oxygen: Robinson's retainers (gray) vs the chronic bronchitis preset (blue).
+
+\textbf{Agreement.} Direction and mechanism agree with Sassoon: oxygen raised PaCO₂ by 1.5 mmHg at 1 L/min, 2.1 at 2 L/min, and 2.3 on 100\% oxygen, with VD/VT rising and minute ventilation almost unchanged. At 1–2 L/min the awake SaO₂ rose from 83\% to 92–95\%, the range targeted in the oxygen trials, for a PaCO₂ cost of less than 3 mmHg.
+
+\textbf{Differences.} The model's rise on 100\% oxygen is less than a third of Robinson's mean. Robinson's patients were in exacerbation, with a higher hypoxic drive to withdraw and worse V/Q mismatch than a stable patient. In this preset, the low-V/Q units have a V/Q of 0.25, which limits how much CO₂ their release of hypoxic vasoconstriction can add. Stable patients in Sassoon's study rose by amounts closer to the model's.
+
+\setcounter{subsection}{2}\subsection{Bronchodilators: Celli et al. 2003, O'Donnell et al. 2004, and Whale et al. 2006}\label{sec:ChronicBronchitis:4.3}
+
+\textbf{Published patients.} In stable COPD with FEV₁ about 43\% of predicted, tiotropium reduced thoracic gas volume by 0.5–0.7 L and increased inspiratory capacity by 0.2–0.35 L [21, 22]. In stable hypercapnic COPD, nebulized albuterol produced a small fall in PaCO₂ and a small fall in PaO₂ at high doses [41]. Fenoterol at high doses widened the A–a gradient by worsening V/Q matching [42].
+
+\textbf{Model inputs.} SABA, ipratropium, LABA, and SABA plus ipratropium, each against the room-air baseline.
+
+\textbf{Agreement.} All four reduced intrinsic PEEP (2.7 to 1.0–2.5 cmH₂O) and lowered PaCO₂ by 1.8–4.3 mmHg, in the direction Whale reported. The combination had the largest effect, as in combined-therapy trials.
+
+\textbf{Differences.} In the model SaO₂ rose by 3–6 points, whereas high-dose β₂ agonists can lower PaO₂ slightly [41, 42]. The model represents the pulmonary vascular effect of β₂ agonists only as a small change in the low-V/Q fraction, and its default bronchodilator V/Q effect improves matching rather than worsening it. The model does not compute FEV₁ or inspiratory capacity, so the large published changes in lung volume are represented only indirectly, by the fall in intrinsic PEEP.
+
+\setcounter{subsection}{3}\subsection{CPAP: Petrof et al. 1990 and O'Donoghue et al. 2002}\label{sec:ChronicBronchitis:4.4}
+
+\textbf{Published patients.} In severe COPD, CPAP at 5–15 cmH₂O left tidal volume and respiratory rate essentially unchanged while reducing inspiratory work [24]. In stable severe COPD, CPAP reduced dynamic intrinsic PEEP from 2.9 to 0.9 cmH₂O without changing the breathing pattern [25].
+
+\textbf{Model inputs.} CPAP 5 and 8 cmH₂O against the room-air baseline.
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_cb__cmp_Petrof1990CPAPCPAP8.png}\par\smallskip{\footnotesize\itshape \par}\end{minipage}\hfill\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_cb__cmp_ODonoghue2002CPAPCPAP8.png}\par\smallskip{\footnotesize\itshape \par}\end{minipage}
+\end{figure}
+
+\textbf{Figures~\thechapter.6–\thechapter.7.} Breathing-pattern change and intrinsic PEEP on CPAP 8: published (gray) vs VentiVerse (blue).
+
+\textbf{Agreement.} The breathing pattern did not change: RR was identical and VT changed by 5 mL on CPAP 8. The baseline intrinsic PEEP (2.7 cmH₂O) matches O'Donoghue's 2.9 cmH₂O.
+
+\textbf{Differences.} CPAP 8 reduced intrinsic PEEP to 1.8 cmH₂O, about half the published fall. In the model the stenting pressure, the external pressure that fully opposes flow limitation, is 7 cmH₂O, so CPAP reaches its full effect only near that level. O'Donoghue titrated CPAP individually to each patient's measured intrinsic PEEP.
+
+\setcounter{subsection}{4}\subsection{Bilevel pressure support and NIV: Navalesi et al. 2000, Díaz et al. 2002, and Vitacca et al. 2000}\label{sec:ChronicBronchitis:4.5}
+
+\textbf{Published patients.} In Navalesi's cohort, a session of NIV through a full-face mask lowered PaCO₂ from 59.2 to 49.5 mmHg [28]. In 36 stable hypercapnic patients, three weeks of daytime NIV lowered PaCO₂ by 8.4 mmHg, raised PaO₂ by 8.6 mmHg, and raised VT by 181 mL, with FRC and intrinsic PEEP falling [26]. Vitacca and colleagues found that pressure support at about 16/3.6 cmH₂O reduced the diaphragm pressure–time product by 56\% [27].
+
+\textbf{Model inputs.} S/T 16/4 with a backup of 12 (Navalesi, Díaz), and pressure support 12 above EPAP 4 without a backup (Vitacca).
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.282\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_cb__cmp_Navalesi2000NIVfullfacemaskST164.png}\par\smallskip{\footnotesize\itshape \par}\end{minipage}\hfill\begin{minipage}[t]{0.406\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_cb__cmp_Diaz2002NIVST164.png}\par\smallskip{\footnotesize\itshape \par}\end{minipage}\hfill\begin{minipage}[t]{0.282\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_cb__cmp_Vitacca2000pressuresupport164patienttrig.png}\par\smallskip{\footnotesize\itshape \par}\end{minipage}
+\end{figure}
+
+\textbf{Figures~\thechapter.8–\thechapter.10.} Bilevel pressure support: published (gray) vs VentiVerse (blue).
+
+\textbf{Agreement.} The rise in PaO₂ (6.1 vs 8.6 mmHg) is about 2.5 mmHg smaller than Díaz's. PaCO₂ fell by 8.7 mmHg, within 1 mmHg of both published cohorts. Intrinsic PEEP fell to zero, as Díaz's mechanism requires.
+
+\textbf{Differences.} The model's tidal volume rose less (155 vs 181 mL), and a backup of 12 captured every breath of a patient whose own rate was 19. Díaz measured gases after three weeks of NIV, off the ventilator, when lung volumes had fallen; a single simulated session cannot reproduce that remodeling. With pressure support alone, effort fell 49\%, less than Vitacca's 56\%. Vitacca measured the pressure–time product, which also falls with the shorter inspiratory time on support; the model compares peak muscle pressure.
+
+\setcounter{subsection}{5}\subsection{Sleep: Catterall et al. 1983 and Koo et al. 1975}\label{sec:ChronicBronchitis:4.6}
+
+\textbf{Published patients.} In 13 blue bloaters, desaturation episodes during sleep raised PaCO₂ by 4.2 mmHg and lowered PaO₂ by 11.2 mmHg, mostly from hypoventilation [12]. Koo and colleagues found a maximum sleep fall in PaO₂ of 13.5 mmHg in severe stable COPD [13].
+
+\textbf{Model inputs.} The room-air night: sleep mean minus awake mean.
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_cb__cmp_Catterall1983sleepbluebloatersroomair.png}\par\smallskip{\footnotesize\itshape \par}\end{minipage}\hfill\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_cb__cmp_Koo1975sleeproomair.png}\par\smallskip{\footnotesize\itshape \par}\end{minipage}
+\end{figure}
+
+\textbf{Figures~\thechapter.11–\thechapter.12.} Sleep change in PaCO₂ and PaO₂: published (gray) vs VentiVerse (blue).
+
+\textbf{Agreement.} Direction agrees, and the sleep PaCO₂ rise (6.1 mmHg) lies between Catterall's episode mean and the 10 mmHg rises Tarrega found in a fifth of oxygen-treated hypercapnic patients [43].
+
+\textbf{Differences.} The published PaO₂ falls are the maxima of desaturation episodes; the model's −4.3 mmHg is a whole-night mean. The model's episodes are deeper than its mean: on room air the lowest 8-second averaged SaO₂ was 68\%, against a sleep mean of 77\%. Because the patient sits on the steep part of the oxyhemoglobin curve, this small mean change in PaO₂ already lowers SaO₂ by 6 points.
+
+\setcounter{subsection}{6}\subsection{Summary of agreement across studies}\label{sec:ChronicBronchitis:4.7}
+
+Figure~\thechapter.13 plots all 14 comparisons against the line of identity. The baseline gas, the NIV-induced rise in PaO₂, the intrinsic PEEP at baseline, and the unchanged breathing pattern on CPAP lie on or near the line. The largest departures are the oxygen-induced rise in PaCO₂ (exacerbation vs stable patients), the tidal volume rise with NIV (three weeks of NIV vs a single session), and the sleep falls in PaO₂ (episode maxima vs nightly means).
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_cb__cb_identity3.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.13. Published versus VentiVerse values. Left: PaCO₂ on a 45° identity chart (mmHg; error bars, published SD where reported). Right: VentiVerse ÷ published for the other quantitative comparisons; changes are compared as the ratio of the changes, and points beyond the axis are labeled with their ratio. Dashed lines, identity; dotted lines, ±10\%. Filled, independent check; open, calibration target or input.\par}\end{figure}
+
+\setcounter{subsection}{7}\subsection{Disease duration: the FEV₁ clock}\label{sec:ChronicBronchitis:4.8}
+
+FEV₁ is not an input to VentiVerse, but it is represented by the parameters that produce it: airway resistance, expiratory flow limitation and hyperinflation, which shortens the diaphragm and lowers the inspiratory pressure available during breathing [11]. The months input moves FEV₁ along the published average decline and sets those parameters from it. Month 0 is FEV₁ 80\% of predicted (predicted FEV₁ taken as 3.0 L). Airway resistance rises in proportion to 1/FEV₁; flow-limitation gain, MIP, alveolar dead space, the low-V/Q fraction and the starting bicarbonate change little while FEV₁ is high and most steeply as it nears the anchor (in proportion to the 2.5th power of the fraction of FEV₁ lost, and the 6th power for bicarbonate), because hypercapnia appears late, when the load on the inspiratory muscles outgrows their strength. Beyond the anchor month, mechanics are extrapolated and gas exchange is held at the anchor values. At its anchor month each simulated example reproduces its validated settings exactly, so earlier validation runs stand unchanged. For both chronic bronchitis examples FEV₁ falls 56 mL per year: the ECLIPSE mean of 33 mL [54] plus the 23 mL per year extra loss in men with chronic mucus hypersecretion [52]. Both examples sit at their anchor, FEV₁ 35\%, at month 289.
+
+\textbf{What the clock changes.} The months input sets seven settings of the hypercapnic chronic bronchitis example and its starting blood gases. The app interpolates linearly between the points below, and month 289 is the validated preset itself.
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.663\hsize}L>{\hsize=0.607\hsize}L>{\hsize=1.041\hsize}L>{\hsize=1.418\hsize}L>{\hsize=1.041\hsize}L>{\hsize=0.925\hsize}L>{\hsize=0.699\hsize}L>{\hsize=0.806\hsize}L>{\hsize=1.799\hsize}L@{}}
+\toprule
+\textbf{Month} & \textbf{FEV₁ (\% pred.)} & \textbf{Airway resistance (cmH₂O/L/s)} & \textbf{Available inspiratory pressure (fraction of normal)} & \textbf{Fixed alveolar dead space (mL)} & \textbf{Flow-limitation gain} & \textbf{Low-V/Q perfusion (\%)} & \textbf{Low-V/Q ratio} & \textbf{Starting PaCO₂ / SaO₂ / HCO₃⁻}\\
+\midrule\endhead
+0 & 80 & 7.0 & 1.00 & 0.0 & 0.00 & 3 & 0.60 & 40 / 95 / 24\\
+96 & 65 & 8.6 & 0.99 & 1.0 & 0.19 & 4 & 0.58 & 40 / 95 / 24\\
+193 & 50 & 11.2 & 0.96 & 5.7 & 1.09 & 11 & 0.47 & 42 / 94 / 25\\
+250 & 41 & 13.6 & 0.93 & 10.8 & 2.08 & 18 & 0.36 & 47 / 90 / 27\\
+\textbf{289 (anchor)} & \textbf{35} & \textbf{16.0} & \textbf{0.90} & \textbf{15.6} & \textbf{3.00} & \textbf{25} & \textbf{0.25} & \textbf{58 / 82 / 32}\\
+354 & 25 & 22.5 & 0.90 & 15.6 & 3.34 & 25 & 0.25 & 58 / 82 / 32\\
+\bottomrule
+\end{xltabular}}
+
+Resistance follows 1/FEV₁, so it rises throughout. Flow-limitation gain, available inspiratory pressure, alveolar dead space, the low-V/Q units and the starting bicarbonate change little while FEV₁ is high and most steeply near the anchor. Beyond the anchor only resistance and flow-limitation gain keep worsening; the gas-exchange settings, inspiratory pressure and starting blood gases stay at the anchor values. Not on the clock: lung and chest-wall compliance (100\%), shunt (2\%), tonic drive (8 cmH₂O), CO₂ gain, neural rate, the slow compartment, metabolic rate and age.
+
+\textbf{What the simulator shows (Figure~\thechapter.14, hypercapnic example).} Awake PaCO₂ was 41.8 mmHg at FEV₁ 80\%, 42.6 at 65\% (month 96) and 47.1 at 50\% (month 193). It then rose to 55.6 at 41\% (month 250), 61.5 at the anchor and 67.3 at FEV₁ 25\% (month 354). Sleep PaCO₂ at FEV₁ 50\% was 55.4 mmHg, with 22\% of sleep below 90\% saturation. Patients in the MRC oxygen trial had PaCO₂ 56–60 mmHg at FEV₁ 0.58–0.75 L [5]; the example reaches that range at FEV₁ about 40\%, so it represents patients who become hypercapnic at a relatively high FEV₁.
+
+\textbf{Between visits.} At these rates FEV₁ falls about 0.1–0.2\% of predicted per month, so a 3–6-month interval between visits changes the simulated need very little. Unlike ALS, the changes between visits in COPD come mainly from exacerbations, not from steady decline. Individual rates vary widely (between-patient SD 59 mL/year in ECLIPSE [54]), so the patient's own measured decline should replace the average once it is known.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_cb__copd_fev1_clock.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.14. VentiVerse output along the COPD months input (FEV₁ clock). (A) Mean PaCO₂ awake (solid, 0–2 h) and asleep (dashed, 2–8 h) in 8-hour runs on room air without a device, supine, for the hypercapnic emphysema, hypercapnic chronic bronchitis and COPD/OSA overlap simulated examples; open markers are the anchor months that reproduce the validated settings. Dark gray: published cohort values (Murphy 2012; HOT-HMV 2017 and Köhnlein 2014 at NIV entry; Lahrmann 1999, the borderline hypercapnic phenotype, which is not on the clock). FEV₁ falls 46 mL/year for emphysema (ECLIPSE mean 33 plus 13 with emphysema), 56 mL/year for chronic bronchitis (plus 23 with mucus hypersecretion in men) and 33 mL/year for overlap, from 80\% of a predicted 3.0 L at month 0; the top scale is the chronic bronchitis clock (56 mL/year). (B) Model inputs set by the clock for the hypercapnic chronic bronchitis example. All values are model output on population-average trajectories, not forecasts for individual patients.\par}\end{figure}
+
+\setcounter{section}{4}\section{Treatment Strategies for the Stable Patient with Chronic Bronchitis: What the Literature Shows and What the Simulator Predicts}\label{sec:ChronicBronchitis:5}
+
+\setcounter{subsection}{0}\subsection{Identify the phenotype first}\label{sec:ChronicBronchitis:5.1}
+
+Chronic bronchitis and emphysema can share an FEV₁ and a PaCO₂ and still need different first steps. The bronchitic patient is more hypoxemic for his PaCO₂, has near-normal compliance and less hyperinflation, and his MIP is often preserved [1, 21]. In the simulator this means that oxygen and bronchodilators address most of his daytime problem, while NIV is reserved for persistent hypercapnia and nocturnal hypoventilation.
+
+\setcounter{subsection}{1}\subsection{Bronchodilators: the first treatment for the load}\label{sec:ChronicBronchitis:5.2}
+
+Long-acting bronchodilators reduce air trapping and intrinsic PEEP more consistently than they raise FEV₁, and the volume response becomes larger as FEV₁ falls [21–23, 44]. In the simulator, every bronchodilator lowered intrinsic PEEP and PaCO₂ slightly, and the combination of a β₂ agonist with an anticholinergic had the largest effect. The PaCO₂ benefit (about 2–4 mmHg) is small; the main benefit is the reduction in load, which the simulator shows as a lower effort ratio.
+
+\setcounter{subsection}{2}\subsection{Oxygen: target the saturation, not the flow}\label{sec:ChronicBronchitis:5.3}
+
+Long-term oxygen for at least 15 hours a day prolongs survival in hypoxemic chronic bronchitis [5, 6]. Oxygen raises PaCO₂ mainly by worsening V/Q matching and dead space, not by suppressing drive [14]. In the simulator, 1–2 L/min reached an awake SaO₂ of 92–95\% with a PaCO₂ rise of less than 3 mmHg, but the sleep PaCO₂ rose to about 70 mmHg. This is the nocturnal hypoventilation on oxygen that Tarrega and colleagues found in a fifth of their patients [43], and it is the signal to consider NIV.
+
+\setcounter{subsection}{3}\subsection{CPAP: modest effect without overlap syndrome}\label{sec:ChronicBronchitis:5.4}
+
+CPAP reduces the intrinsic PEEP load without changing the breathing pattern [24, 25]. In the simulator, CPAP 5–8 cmH₂O lowered intrinsic PEEP but left PaCO₂ and SaO₂ almost unchanged awake and asleep. In stable chronic bronchitis without obstructive sleep apnea, CPAP alone is therefore not expected to correct hypercapnia; its main role is in overlap syndrome, which this preset does not model.
+
+\setcounter{subsection}{4}\subsection{Bilevel pressure support: moderate pressure, an appropriate backup rate, and oxygen}\label{sec:ChronicBronchitis:5.5}
+
+Stable hypercapnic patients treated with NIV improve their daytime gases, lung volumes, and exercise capacity [26, 28, 45], and long-term nocturnal NIV added to oxygen improves sleep quality and survival [46]. The simulator reproduces the physiology:
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item \textbf{Pressure.} S/T 16/4 cmH₂O, close to the 15–16 cmH₂O used by Vitacca and Díaz [26, 27], lowered PaCO₂ by 9 mmHg awake and eliminated intrinsic PEEP.
+\item \textbf{Backup rate.} With a backup of 12, every awake breath was timed. With a backup of 8, he triggered more breaths and PaCO₂ fell by 6 mmHg, slightly less than the published falls. A higher pressure and rate, S/T 20/5 with a backup of 14, drove the awake PaCO₂ to 36 mmHg, far below his setpoint, and should be avoided in this phenotype.
+\item \textbf{Oxygen with NIV.} Adding FiO₂ 28\% to S/T 16/4 kept the awake PaCO₂ unchanged and reduced time below 90\% in sleep from 95\% to 0\%.
+\item \textbf{Sleep.} NIV lowered the sleep PaCO₂ by 7 mmHg compared with the unsupported night, but sleep PaCO₂ stayed in the high 50s. Treating nocturnal hypoventilation in this phenotype requires the backup rate to remain effective in sleep, which should be confirmed with overnight monitoring.
+\end{enumerate}
+
+\setcounter{section}{5}\section{General Discussion}\label{sec:ChronicBronchitis:6}
+
+\setcounter{subsection}{0}\subsection{What the model predicts well}\label{sec:ChronicBronchitis:6.1}
+
+With one set of patient settings, the model reproduced the baseline PaCO₂ of a stable hypercapnic cohort, the direction of every therapy effect, the unchanged breathing pattern on CPAP, the baseline intrinsic PEEP, the PaO₂ gain with NIV, and the sleep rise in PaCO₂. It also separates the two causes of hypoxemia in chronic bronchitis: low-V/Q units, which respond to small amounts of oxygen, and hypoventilation, which responds to NIV.
+
+\setcounter{subsection}{1}\subsection{Why predictions differ from published values}\label{sec:ChronicBronchitis:6.2}
+
+Most differences come from conditions the model was not asked to reproduce. Robinson's patients were in exacerbation; Díaz measured gases after three weeks of NIV, off the ventilator; the sleep studies reported the worst desaturation episodes rather than nightly means; and O'Donoghue titrated CPAP to each patient's intrinsic PEEP. Two differences reflect the model itself: CPAP reduces intrinsic PEEP less than measured below the stenting pressure, and bronchodilators improve rather than slightly worsen V/Q matching.
+
+\setcounter{subsection}{2}\subsection{Limitations}\label{sec:ChronicBronchitis:6.3}
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item \textbf{Mucus and cough.} The model does not simulate mucus burden, cough, or airway infection. Airway narrowing is a fixed resistance and flow-limitation gain that stands for the average effect of mucus. In real patients the burden builds overnight, is cleared by coughing in the morning, and depends on how well each cough works and how tenacious the mucus is [3, 4, 16]. Nocturnal cough may also cause arousals, mask leak, and lost NIV time. These effects would make PaCO₂ and SaO₂ drift within a night and vary between nights more than the model predicts. They were left out deliberately, because no study provides the numbers needed to calibrate them (Section~\ref{sec:ChronicBronchitis:2.1}).
+\item FEV₁ and inspiratory capacity are not computed; severity is mapped to resistance and flow limitation.
+\item Pulmonary hypertension and cor pulmonale are not modeled, although they are common in hypercapnic blue bloaters.
+\item Upper-airway obstruction, and therefore overlap syndrome, is not modeled in this preset [20]. Laryngeal behavior is also absent: expiratory glottic narrowing, which may act as a patient-generated PEEP [17, 18], and inspiratory laryngeal adduction at high NIV pressures [19] could change how much of the set pressure reaches the alveoli, particularly at IPAP 20.
+\item Long-term adaptations to NIV (reduced hyperinflation, reset of the chemoreceptors) are not simulated in a single night.
+\item Apneic CO₂ kinetics are bounded rather than computed from a full body CO₂ store. No breath can raise PaCO₂ faster than apnea, and during any pause longer than 10 s, PaCO₂ may rise no faster than measured apneic rates (10 mmHg in the first minute, 3.5 mmHg/min after that) [47, 48], and any pause that reaches 20 s in any sleep stage ends in an arousal, after which breathing resumes. Real apneas can last 20–40 s before arousal, so the 20 s limit is a modeling bound. Because the model has no oxygen store that empties during apnea, desaturation during a pause comes only from the rise in PaCO₂ and is probably underestimated. Lowest values are therefore reported for description only and are not used for validation.
+\item All results are from single stochastic nights; REM time and desaturation depth vary from night to night.
+\end{enumerate}
+
+\setcounter{section}{6}\section{Conclusions}\label{sec:ChronicBronchitis:7}
+
+A single chronic bronchitis preset, calibrated only to FEV₁-range resistance, low-V/Q gas exchange, and a stable hypercapnic blood gas, reproduced the physiological direction of oxygen, bronchodilators, CPAP, and bilevel pressure support reported in published studies. Oxygen corrected hypoxemia at a small PaCO₂ cost awake but unmasked nocturnal hypoventilation; bronchodilators reduced intrinsic PEEP; CPAP reduced intrinsic PEEP without changing gas exchange; and bilevel pressure support at 16/4 cmH₂O corrected daytime hypercapnia, with oxygen needed to correct nocturnal desaturation.
+
+\clearpage\section*{References}
+
+{\footnotesize\raggedright
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item Wagner PD, Dantzker DR, Dueck R et al. Ventilation-perfusion inequality in chronic obstructive pulmonary disease. J Clin Invest. 1977;59(2):203-16. PMID 833271.
+\item Ramos FL, Krahnke JS, Kim V. Clinical issues of mucus accumulation in COPD. Int J Chron Obstruct Pulmon Dis. 2014;9:139-50. PMID 24493923.
+\item Anderson WH, Coakley RD, Button B et al. The relationship of mucus concentration (hydration) to mucus osmotic pressure and transport in chronic bronchitis. Am J Respir Crit Care Med. 2015;192(2):182-90. PMID 25909230.
+\item van der Schans CP, Piers DA, Beekhuis H et al. Effect of forced expirations on mucus clearance in patients with chronic airflow obstruction: effect of lung recoil pressure. Thorax. 1990;45(8):623-7. PMID 2402727.
+\item Medical Research Council Working Party. Long term domiciliary oxygen therapy in chronic hypoxic cor pulmonale complicating chronic bronchitis and emphysema. Report of the Medical Research Council Working Party. Lancet. 1981;1(8222):681-6. PMID 6110912.
+\item Nocturnal Oxygen Therapy Trial Group. Continuous or nocturnal oxygen therapy in hypoxemic chronic obstructive lung disease: a clinical trial. Nocturnal Oxygen Therapy Trial Group. Ann Intern Med. 1980;93(3):391-8. PMID 6776858.
+\item Dornhorst AC. Respiratory insufficiency. Lancet. 1955;268(6876):1185-7. PMID 14382541.
+\item Burrows B, Fletcher CM, Heard BE, Jones NL, Wootliff JS. The emphysematous and bronchial types of chronic airways obstruction. A clinicopathological study of patients in London and Chicago. Lancet. 1966;1(7442):830-5. PMID 4159957.
+\item Filley GF, Beckwitt HJ, Reeves JT, Mitchell RS. Chronic obstructive bronchopulmonary disease. II. Oxygen transport in two clinical types. Am J Med. 1968;44(1):26-38. PMID 5635286.
+\item Agustí A, Celli BR, Criner GJ et al. Global Initiative for Chronic Obstructive Lung Disease 2023 Report: GOLD Executive Summary. Eur Respir J. 2023;61(4):2300239. PMID 36858443.
+\item Bégin P, Grassino A. Inspiratory muscle dysfunction and chronic hypercapnia in chronic obstructive pulmonary disease. Am Rev Respir Dis. 1991;143(5 Pt 1):905-12. PMID 2024841.
+\item Catterall JR, Douglas NJ, Calverley PM et al. Transient hypoxemia during sleep in chronic obstructive pulmonary disease is not a sleep apnea syndrome. Am Rev Respir Dis. 1983;128(1):24-9. PMID 6870065.
+\item Koo KW, Sax DS, Snider GL. Arterial blood gases and pH during sleep in chronic obstructive pulmonary disease. Am J Med. 1975;58(5):663-70. PMID 236652.
+\item Sassoon CS, Hassell KT, Mahutte CK. Hyperoxic-induced hypercapnia in stable chronic obstructive pulmonary disease. Am Rev Respir Dis. 1987;135(4):907-11. PMID 3565937.
+\item Robinson TD, Freiberg DB, Regnis JA, Young IH. The role of hypoventilation and ventilation-perfusion redistribution in oxygen-induced hypercapnia during acute exacerbations of chronic obstructive pulmonary disease. Am J Respir Crit Care Med. 2000;161(5):1524-9.
+\item Fischer P, Gross V, Kroenig J et al. Description of nighttime cough epochs in patients with stable COPD GOLD II-IV. Int J Chron Obstruct Pulmon Dis. 2018;13:1071-8. PMID 29662309.
+\item Baz M, Haji GS, Menzies-Gow A et al. Dynamic laryngeal narrowing during exercise: a mechanism for generating intrinsic PEEP in COPD? Thorax. 2015;70(3):251-7. PMID 25586938.
+\item Miki K, Tsujino K, Fukui M et al. Laryngeal widening and adequate ventilation by expiratory pressure load training improve aerobic capacity in COPD: a randomised controlled trial. Thorax. 2024;79(1):23-34. PMID 37696622.
+\item Brekka AK, Solli PV, Indrekvam S et al. Laryngeal responses during non-invasive ventilation in stable chronic obstructive pulmonary disease: an observational study. Int J Chron Obstruct Pulmon Dis. 2026;21:596874. PMID 42232871.
+\item Malhotra A, Schwartz AR, Schneider H et al. Research priorities in pathophysiology for sleep-disordered breathing in patients with chronic obstructive pulmonary disease. An official American Thoracic Society research statement. Am J Respir Crit Care Med. 2018;197(3):289-99. PMID 29388824.
+\item Celli B, ZuWallack R, Wang S et al. Improvement in resting inspiratory capacity and hyperinflation with tiotropium in COPD patients with increased static lung volumes. Chest. 2003;124(5):1743-8. PMID 14605043.
+\item O'Donnell DE, Flüge T, Gerken F et al. Effects of tiotropium on lung hyperinflation, dyspnoea and exercise tolerance in COPD. Eur Respir J. 2004;23(6):832-40. PMID 15218994.
+\item Deesomchok A, Webb KA, Forkert L et al. Lung hyperinflation and its reversibility in patients with airway obstruction of varying severity. COPD. 2010;7(6):428-37. PMID 21166631.
+\item Petrof BJ, Legaré M, Goldberg P et al. Continuous positive airway pressure reduces work of breathing and dyspnea during weaning from mechanical ventilation in severe chronic obstructive pulmonary disease. Am Rev Respir Dis. 1990;141(2):281-9. PMID 2405757.
+\item O'Donoghue FJ, Catcheside PG, Jordan AS et al. Effect of CPAP on intrinsic PEEP, inspiratory effort, and lung volume in severe stable COPD. Thorax. 2002;57(6):533-9. PMID 12037230.
+\item Díaz O, Bégin P, Torrealba B et al. Effects of noninvasive ventilation on lung hyperinflation in stable hypercapnic COPD. Eur Respir J. 2002;20(6):1490-8. PMID 12503709.
+\item Vitacca M, Nava S, Confalonieri M et al. The appropriate setting of noninvasive pressure support ventilation in stable COPD patients. Chest. 2000;118(5):1286-93. PMID 11083676.
+\item Navalesi P, Fanfulla F, Frigerio P et al. Physiologic evaluation of noninvasive mechanical ventilation delivered with three types of masks in patients with chronic hypercapnic respiratory failure. Crit Care Med. 2000;28(6):1785-90. PMID 10890620.
+\item Similowski T, Yan S, Gauthier AP et al. Contractile properties of the human diaphragm during chronic hyperinflation. N Engl J Med. 1991;325(13):917-23. PMID 1881417.
+\item Evans JA, Whitelaw WA. The assessment of maximal respiratory mouth pressures in adults. Respir Care. 2009;54(10):1348-59.
+\item Gibson GJ. Pulmonary hyperinflation: a clinical overview. Eur Respir J. 1996;9(12):2640-9. PMID 8980982.
+\item Hankinson JL, Odencrantz JR, Fedan KB. Spirometric reference values from a sample of the general U.S. population. Am J Respir Crit Care Med. 1999;159(1):179-87.
+\item Lahrmann H, Wild M, Wanke T et al. Neural drive to the diaphragm after lung volume reduction surgery. Chest. 1999;116(6):1593-600. PMID 10593782.
+\item Tobin MJ, Chadha TS, Jenouri G et al. Breathing patterns. 2. Diseased subjects. Chest. 1983;84(3):286-94. PMID 6884104.
+\item Fletcher EC, Miller J, Divine GW et al. Nocturnal oxyhemoglobin desaturation in COPD patients with arterial oxygen tensions above 60 mm Hg. Chest. 1987;92(4):604-8. PMID 3652746.
+\item Ohayon MM, Carskadon MA, Guilleminault C, Vitiello MV. Meta-analysis of quantitative sleep parameters from childhood to old age in healthy individuals. Sleep. 2004;27(7):1255-73.
+\item Berthon-Jones M, Sullivan CE. Ventilatory and arousal responses to hypoxia in sleeping humans. Am Rev Respir Dis. 1982;125(6):632-9. PMID 6807150.
+\item Markovitz GH, Colthurst J, Storer TW, Cooper CB. Effective inspired oxygen concentration measured via transtracheal and oral gas analysis. Respir Care. 2010;55(4):453-9. PMID 20406513.
+\item Biselli P, Fricke K, Grote L et al. Reductions in dead space ventilation with nasal high flow depend on physiological dead space volume: metabolic hood measurements during sleep in patients with COPD and controls. Eur Respir J. 2018;51(5):1702251.
+\item Berry RB, Budhiraja R, Gottlieb DJ et al. Rules for scoring respiratory events in sleep: update of the 2007 AASM Manual for the Scoring of Sleep and Associated Events. J Clin Sleep Med. 2012;8(5):597-619. PMID 23066376.
+\item Whale CI, Sovani MP, Mortimer K et al. Effects of rac-albuterol on arterial blood gases in patients with stable hypercapnic chronic obstructive pulmonary disease. Br J Clin Pharmacol. 2006;62(2):153-7. PMID 16842389.
+\item Viegas CA, Ferrer A, Montserrat JM et al. Ventilation-perfusion response after fenoterol in hypoxemic patients with stable COPD. Chest. 1996;110(1):71-7. PMID 8681669.
+\item Tarrega J, Anton A, Guell R et al. Predicting nocturnal hypoventilation in hypercapnic chronic obstructive pulmonary disease patients undergoing long-term oxygen therapy. Respiration. 2011;82(1):4-9. PMID 20881374.
+\item Jarenbäck L, Eriksson G, Peterson S et al. Bronchodilator response of advanced lung function parameters depending on COPD severity. Int J Chron Obstruct Pulmon Dis. 2016;11():2939-2950. PMID 27932874.
+\item Díaz O, Bégin P, Andresen M et al. Physiological and clinical effects of diurnal noninvasive ventilation in hypercapnic COPD. Eur Respir J. 2005;26(6):1016-23. PMID 16319330.
+\item McEvoy RD, Pierce RJ, Hillman D et al. Nocturnal non-invasive nasal ventilation in stable hypercapnic COPD: a randomised controlled trial. Thorax. 2009;64(7):561-6. PMID 19213769.
+\item Eger EI, Severinghaus JW. The rate of rise of PaCO₂ in the apneic anesthetized patient. Anesthesiology. 1961;22:419–425. PMID 13725901.
+\item Stock MC, Downs JB, McDonald JS, Silver MJ, McSweeney TD, Fairley DS. The carbon dioxide rate of rise in awake apneic humans. J Clin Anesth. 1988;1(2):96–103. PMID 3152423.
+\item Kemp B, Zwinderman AH, Tuk B, Kamphuisen HA, Oberyé JJ. Analysis of a sleep-dependent neuronal feedback loop: the slow-wave microcontinuity of the EEG. IEEE Trans Biomed Eng. 2000;47(9):1185-94. PMID 11008419.
+\item Goldberger AL, Amaral LA, Glass L, Hausdorff JM, Ivanov PC, Mark RG, et al. PhysioBank, PhysioToolkit, and PhysioNet: components of a new research resource for complex physiologic signals. Circulation. 2000;101(23):e215-20. PMID 10851218.
+\item Bianchi MT, Cash SS, Mietus J, Peng CK, Thomas R. Obstructive sleep apnea alters sleep stage transition dynamics. PLoS One. 2010;5(6):e11356. PMID 20596541.
+\item Vestbo J, Prescott E, Lange P. Association of chronic mucus hypersecretion with FEV1 decline and chronic obstructive pulmonary disease morbidity. Copenhagen City Heart Study Group. Am J Respir Crit Care Med. 1996;153(5):1530-1535. PMID 8630597.
+\item Allinson JP, Hardy R, Donaldson GC, Shaheen SO, Kuh D, Wedzicha JA. The presence of chronic mucus hypersecretion across adult life in relation to chronic obstructive pulmonary disease development. Am J Respir Crit Care Med. 2016;193(6):662-672. PMID 26695373.
+\item Vestbo J, Edwards LD, Scanlon PD, et al. Changes in forced expiratory volume in 1 second over time in COPD. N Engl J Med. 2011;365(13):1184-92. PMID 21991892.
+\end{enumerate}
+\par}

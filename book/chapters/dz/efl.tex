@@ -1,0 +1,433 @@
+\chapter{Expiratory Flow Limitation}\label{ch:EFL}
+
+\begin{keypoints}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item EFL is not just a high resistance: below the critical pressure, airway pressure does not change expiratory flow.
+\item CPAP near the critical pressure lowered PEEPi by more than half at a cost of 0.14 L of lung volume.
+\item Above the critical pressure, CPAP added lung volume without further unloading.
+\item CPAP unloads; bilevel pressure support ventilates. CPAP lowered awake PaCO₂ by 9–10 mmHg, S/T 21/7 by 22 mmHg.
+\item The Mead–Whittenberger loop shows EFL as an open expiratory limb that closes when PEEP stents the airways.
+\end{itemize}
+\end{keypoints}
+
+\setcounter{section}{0}\section{Introduction: Expiratory Flow Limitation and How It Determines the Patient Settings in the Simulator}\label{sec:EFL:1}
+
+\setcounter{subsection}{0}\subsection{The disease}\label{sec:EFL:1.1}
+
+EFL is present when expiratory flow does not increase with a rise in the pressure driving expiration at the same lung volume. It is not the same as a raised resistance: with a fixed linear resistance, a larger driving pressure always gives a larger flow. In a flow-limited airway, the pressure inside the airway falls along its length until, at the equal pressure point, it equals pleural pressure; downstream of that point the airway is compressed, and further effort narrows it more instead of raising flow. Loss of elastic recoil and of parenchymal tethering in emphysema, and narrowing of small airways in chronic bronchitis, both move this point upstream and favor EFL during quiet breathing (tidal EFL).
+
+\begin{wrapfigure}{r}{.5\linewidth}\vspace{-10pt}\centering\includegraphics[width=\linewidth]{dz/fig_efl__efl_img1.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. A patent airway during normal expiration (left) and a dynamically compressed airway in expiratory flow limitation (right), with the equal pressure point marked. The equal pressure point is a teaching construct; its presence alone does not prove flow limitation.\par}\vspace{-8pt}\end{wrapfigure}
+
+Tidal EFL is common in stable COPD. Using negative expiratory pressure (NEP), Koulouris et al. found it in 11 of 26 stable patients both seated and supine, in 8 more only supine, and in 7 not at all [2]. In 117 ambulatory patients, Eltayara et al. found that the extent of tidal EFL was more closely related to chronic dyspnea than FEV₁ [3].
+
+\textbf{From flow limitation to intrinsic PEEP.} When expiration is cut short, end-expiratory lung volume (EELV) rises above the relaxation volume and alveolar pressure at end-expiration stays above the airway opening pressure. This intrinsic PEEP is a threshold load: the inspiratory muscles must lower alveolar pressure by PEEPi before inspiratory flow begins. In 96 stable patients, dynamic PEEPi correlated with FEV₁ (r = −0.56), airway resistance (r = 0.69) and PaCO₂ (r = 0.60) [4]. In ventilated COPD, EELV above the relaxation volume is common [15], and in ventilator-dependent COPD mean PEEPi was 8.3 cmH₂O with a lung resistance of 24.7 cmH₂O/L/s [7].
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_efl__efl_img2.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. A patient with COPD, a patent and a flow-limited airway, and the pressure profile along the airway, open upstream of the equal pressure point and compressed downstream.\par}\end{figure}
+
+\textbf{The waterfall and the critical PEEP.} When flow is limited, the airway downstream of the choke point behaves like a waterfall: raising or lowering the pressure at the airway opening does not change flow, as long as that pressure stays below the critical (choke-point) pressure [10, 13]. External PEEP below the critical pressure therefore does not change expiratory flow or lung volume, but it does lower the pressure difference the inspiratory muscles must overcome at the start of inspiration. Above the critical pressure, PEEP raises lung volume [10, 12].
+
+\setcounter{subsection}{1}\subsection{Clinical recognition}\label{sec:EFL:1.2}
+
+EFL is suspected when expiratory flow on the ventilator or on a tidal flow–volume loop is still above zero when the next breath starts, when the tidal expiratory flow–volume curve reaches the maximal forced curve, and when inspiratory efforts fail to trigger the ventilator. These signs show incomplete emptying but do not prove flow limitation. NEP is the bedside reference method: if a negative pressure at the mouth does not raise expiratory flow over part of the breath, that part is flow-limited [2, 17]. Forced oscillation at 5 Hz detects the same within-breath change as a fall in expiratory reactance [16]. PEEPi is measured as the fall in esophageal pressure before inspiratory flow starts (dynamic PEEPi) or by an end-expiratory occlusion in relaxed patients (static PEEPi).
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_efl__efl_img3.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. Consequences of EFL: dynamic hyperinflation with a flattened diaphragm, heterogeneous ventilation, progressive gas trapping over repeated breaths and an increased load on the respiratory muscles. Elevated PaCO₂ reflects inadequate alveolar ventilation, not EFL alone.\par}\end{figure}
+
+\setcounter{subsection}{2}\subsection{Why patients with flow-limited COPD need therapy}\label{sec:EFL:1.3}
+
+PEEPi adds a threshold load to every breath, delays triggering of a ventilator, and makes the hyperinflated diaphragm work at a short length. In acute and ventilator-dependent COPD, applied PEEP or CPAP near the measured PEEPi lowers inspiratory work [5–7, 11]. In stable hypercapnic COPD, the CO₂ load also has to be removed, which needs inspiratory pressure support. This chapter tests both.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ct__ct_efl.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\emph{CT Plate~\thechapter.1. Expiratory flow limitation: inspiratory and expiratory CT at the same level, with patchy air trapping on expiration.}
+
+\setcounter{section}{1}\section{The Model at a Glance}\label{sec:EFL:2}
+
+The equations are the same for every disease and are derived in Parts II–IV of the book. The shared sub-models draw on published sources for predicted strength and lung volumes, breathing pattern, sleep architecture, oxygen delivery and blood-gas chemistry [19–29]. This section lists what makes the example flow-limited, and where each piece is explained.
+
+\textbf{Intrinsic PEEP is the primary marker.} The example is calibrated to the flow-limited patients of Appendini et al. [6, 7]: dynamic PEEPi about 8 cmH₂O at rest, abolished by external PEEP up to a critical pressure without further hyperinflation. FEV₁ alone does not identify flow limitation.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.656\hsize}L>{\hsize=0.836\hsize}L>{\hsize=1.059\hsize}L>{\hsize=0.450\hsize}L@{}}
+\toprule
+\textbf{Setting} & \textbf{EFL example} & \textbf{Evidence} & \textbf{Explained in}\\
+\midrule\endhead
+Patient & Man, 66 y, 170 cm, 75 kg & Appendini cohort [6] & §21.1\\
+Lung compliance (\% of normal); chest wall & 110; normal & Emphysematous component & §6.1\\
+Airway resistance (cmH₂O/L/s) & 17.5 (3.5 × normal) & Severe COPD & §6.1\\
+Slow compartment; time-constant ratio & 50\%; 4.5 & Air trapping in slow regions & §6.6\\
+Flow-limitation gain; stenting pressure & 5; 6.5 cmH₂O & PEEP lowers PEEPi up to a critical level [6, 9] & Section~\ref{sec:EFL:3.1}\\
+Choke-point pressure \(P_{crit}\) & 6 cmH₂O (74\% of PEEPi) & Waterfall [6, 9] & Section~\ref{sec:EFL:3.1}\\
+MIP; MEP (cmH₂O) & 55 (60\% of predicted); 77 & Hyperinflation [18] & §7.2\\
+Tonic drive \(P_0\) (cmH₂O); CO₂ gain (cmH₂O/mmHg); neural rate (/min) & 10; 1.0; 18 & — & §8.3\\
+Alveolar dead space (mL/kg) & 0.2 (15 mL) & — & §10.4\\
+Low-V/Q perfusion at V/Q 0.35; shunt & 22\%; 2\% & Hypoxemia out of proportion to PaCO₂ & §9.2\\
+Metabolic rate (\% of predicted) & 105 & — & §21.1\\
+HCO₃⁻ (mmol/L) → CO₂ setpoint (mmHg) & 33 → 55 & Chronic hypercapnia & §21.5\\
+\bottomrule
+\end{xltabular}}
+
+The VentiVerse EFL example has no disease-duration clock: its severity is fixed by these settings.
+
+\begin{dzquote}
+\textbf{Essentials: flow limitation and the choke point} (Section~\ref{sec:EFL:3.1}). The effective flow-limitation gain is 5.0 with no PEEP, 4.1 at PEEP 5, 1.9 at PEEP 7 and 0.1 at PEEP 10: at the end of an unsupported expiration, resistance is six times its inspiratory value. The simulated dynamic PEEPi is 8.1 cmH₂O. External PEEP below \(P_{crit}\) (6 cmH₂O) replaces PEEPi without changing expiratory flow; above it, PEEP adds volume.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: the threshold load} (§7.2, §7.3). Capacity at FRC is about 42 cmH₂O. With no PEEP, 7.5 cmH₂O of each breath's muscle pressure is spent cancelling PEEPi before any flow occurs, and peak muscle pressure is about 22 cmH₂O, 52\% of capacity; on CPAP 10 effort falls to 36\%. The tension–time index is 0.069, below the fatigue threshold, so fatigue plays no part in his resting hypercapnia.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: the CO₂ response and dead space} (§8.3, §8.6, §10.4). The load blunts the CO₂ response by about 15\%. In the short steady-state awake run he breathes 17.9/min with VT 354 mL; VD/VT is 55\%, PaO₂ 53 mmHg and SaO₂ 80\%. The alveolar ventilation equation predicts PaCO₂ 50 mmHg; the simulated 66 mmHg is higher because blood leaving the low-V/Q units carries extra CO₂. In the awake period of the 8-hour night (Table~\thechapter.1) the same patient settles at VT about 320 mL and PaCO₂ 68 mmHg.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: the bicarbonate setpoint} (§21.5). HCO₃⁻ 33 mmol/L gives a setpoint of 55 mmHg and an apneic threshold of 52 mmHg. Bilevel support that lowers PaCO₂ below about 52 mmHg turns breaths into timed breaths. CPAP lowers the work of breathing but not PaCO₂.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: sleep} (Chapter 11). Sleep lowers tonic drive and CO₂ gain, most in REM. Sleep staging is random, so every simulated night differs; all results are single nights.
+\end{dzquote}
+
+\setcounter{subsection}{0}\subsection{Which mechanisms are modeled, and which are left as limitations}\label{sec:EFL:2.1}
+
+A mechanism was included only if it is measured, can be calibrated, is bounded, and matters for validation (§2.7).
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.164\hsize}L>{\hsize=1.175\hsize}L>{\hsize=0.444\hsize}L>{\hsize=1.217\hsize}L@{}}
+\toprule
+\textbf{Mechanism} & \textbf{Physiological effect} & \textbf{In the model?} & \textbf{Reason}\\
+\midrule\endhead
+Volume-dependent expiratory resistance & Flow falls as volume falls & Yes & The defining feature of flow limitation\\
+Stenting of the airways by PEEP & PEEP lowers intrinsic PEEP up to a critical level & Yes & Measured in [6, 9]\\
+A single choke-point pressure & Waterfall behavior of external PEEP & Yes & \(P_{crit}\) set at 74\% of PEEPi [6, 9]\\
+Two lung compartments with unequal time constants & Air trapping in slow regions & Yes & Needed for uneven emptying\\
+Dynamic PEEPi measured as an esophageal balloon would & PEEPi comparable to published values & Yes & The published PEEPi was measured this way\\
+Muscle capacity reduced by hyperinflation & Lower MIP & Yes & MIP 60\% of predicted [18]\\
+Gas exchange with dead space, low-V/Q units and shunt & Hypoxemia out of proportion to PaCO₂ & Yes & Shared gas-exchange model of Part III\\
+Chemical and tonic drive & Sets ventilation and PaCO₂ & Yes & Shared controller of Part III\\
+Fatigue & Falling muscle pressure under load & Yes & Shared tension–time model\\
+Metabolism & CO₂ production & Yes & 105\% of predicted\\
+Bicarbonate & CO₂ setpoint of chronic hypercapnia & Yes & HCO₃⁻ 33 gives a setpoint of 55 mmHg\\
+Sleep & Sleep hypoventilation & Yes & Shared sleep model\\
+The device and interface & Delivered pressure and trigger & Yes & Needed to simulate PEEP and NIV\\
+Forced expiration and FEV₁ & FEV₁ measurement & No; limitation & The model breathes tidally\\
+NEP & Negative expiratory pressure test of flow limitation & No; limitation & A laboratory test, not a treatment\\
+Many flow-limited units with different critical pressures & Gradual response to PEEP & No; limitation & One choke point is the simplest form that fits the data\\
+Recruitment of trapped units & PEEP reopens closed units & No; limitation & Not measured in the cases\\
+Expiratory muscle activity during quiet breathing & Active expiration raises PEEPi readings & No; limitation & Not present in the validation cases\\
+Mask leak & Lower delivered pressure & No; limitation & Covered in the Leak chapter\\
+The effect of PEEPi on venous return & Lower cardiac output & No; limitation & Not needed for the gas-exchange comparisons\\
+\bottomrule
+\end{xltabular}}
+
+\setcounter{section}{2}\section{The Simulator in the EFL Preset}\label{sec:EFL:3}
+
+The mechanics that define this example are set out here in full; the shared equations they extend are in §6.3.
+
+\setcounter{subsection}{0}\subsection{Mechanics: dynamic airway compression, the choke point and intrinsic PEEP}\label{sec:EFL:3.1}
+
+\textbf{Physiology.} During a passive expiration the pressure that drives gas out of the alveoli is the elastic recoil of the lung, \(P_{alv}=P_{el}+P_{pl}\). Pressure inside the airway falls along its length because of resistance. At the equal pressure point the pressure inside the airway equals pleural pressure; downstream of it the transmural pressure is negative and the airway is compressed [30]. Loss of recoil and of parenchymal tethering in emphysema, and thickened, narrowed small airways in chronic bronchitis, move this point upstream into small, collapsible airways. A compressed segment behaves as a choke point: flow reaches the largest value the segment can carry, and lowering the downstream pressure further only narrows it more [31]. Flow is then set by the recoil and the resistance upstream of the choke point, not by the pressure at the mouth. When this happens during quiet breathing (tidal EFL), the lung empties too slowly to reach its relaxed volume before the next breath. Emptying is also uneven: regions behind narrowed airways have long time constants, and trapping develops mostly there.
+
+\textbf{Mathematics: two compartments.} The lung is represented by two parallel compartments, fast and slow, each with its own resistance and compliance, in series with the chest wall. At every time step the flow into compartment \(j\) is
+
+\[
+\dot V_j=\frac{P_{aw}-PEEP-P_{mus}-V_j/C_j}{R_j\,M_{EFL}} ,
+\]
+
+where \(P_{aw}\) is the airway pressure from the device, \(V_j\) the compartment volume above its relaxed volume, and \(M_{EFL}=1\) during inspiration.
+
+\textbf{Mathematics: volume-dependent expiratory resistance.} As the lung empties, recoil falls, the choke point moves upstream and the effective resistance to expiration rises:
+
+\[
+M_{EFL}=1+G_{EFL,eff}\,u^{2},\qquad u=1-\frac{V-V_{EE}}{V_{peak}-V_{EE}},
+\]
+
+where \(u\) runs from 0 at the start of expiration to 1 at its end. Collapsing airways also exclude some units from the tidal volume, so compliance falls by up to 55\% at end-expiration (a factor \(1-\min(0.55,G_{EFL,eff}/8)\,u^2\)). External PEEP stents the airways open, which lowers the effective gain once PEEP approaches \(P_{stent}\):
+
+\[
+G_{EFL,eff}=\frac{G_{EFL}}{1+\exp\left[(PEEP-P_{stent})/\sigma\right]},\qquad \sigma=\max(0.5,\,0.15\,P_{stent}) .
+\]
+
+\textbf{Mathematics: the choke point (waterfall).} This term is new in this example. During expiration, the flow out of each compartment is computed against a downstream pressure that cannot fall below the choke-point pressure \(P_{crit}\):
+
+\[
+\dot V_j^{exp}=\min\!\left(0,\ \frac{\max(P_{aw},P_{crit})-PEEP-P_{mus}-V_j/C_j}{R_j}\right)\Big/ M_{EFL} .
+\]
+
+In words: while the airway pressure is below \(P_{crit}\), lowering it does not speed expiration, as in a Starling resistor; once it rises above \(P_{crit}\), it slows expiration and raises lung volume. The term applies only to examples that set it, so the other COPD examples are unchanged.
+
+\textbf{Intrinsic PEEP.} Nothing forces end-expiratory volume back to the relaxed volume. Trapped volume \(\Delta V_{trap}\) remains in the elastic term:
+
+\[
+PEEP_i=\frac{\Delta V_{trap}}{C_{rs}},\qquad PEEP_{tot}=PEEP+PEEP_i .
+\]
+
+VentiVerse measures dynamic PEEPi as an esophageal balloon would: as the muscle pressure already developed when inspiratory flow starts.
+
+\textbf{Worked example.} Lung compliance is 235.7 mL/cmH₂O and chest-wall compliance 214.3 mL/cmH₂O, so \(C_{rs}=1/(1/235.7+1/214.3)=112\) mL/cmH₂O. Resistance is 17.5 cmH₂O/L/s, so the time constant is \(17.5\times0.112=1.96\) s. Half of the lung is in the slow compartment, with a 4.5-fold time-constant ratio. With \(G_{EFL}=5\), \(P_{stent}=6.5\) and \(\sigma=0.98\) cmH₂O, the effective gain is 5.0 with no PEEP, 4.1 at PEEP 5, 1.9 at PEEP 7 and 0.1 at PEEP 10: at the end of an unsupported expiration resistance is six times its inspiratory value. \(P_{crit}\) is 6 cmH₂O, 74\% of the no-PEEP PEEPi and within the range in which Appendini and Georgopoulos applied PEEP without measurable hyperinflation [6, 9]. The simulated dynamic PEEPi is 8.1 cmH₂O.
+
+\setcounter{subsection}{1}\subsection{The Mead–Whittenberger plot}\label{sec:EFL:3.2}
+
+\textbf{Physiology.} Mead and Whittenberger measured esophageal pressure during spontaneous breathing, subtracted the elastic pressure, and plotted the remaining flow-resistive pressure against flow [1]. With a linear resistance, inspiration and expiration lie on one straight line through the origin whose slope is the resistance. When expiratory resistance rises as the lung empties, the expiratory limb opens into a loop: late in expiration a larger resistive pressure is needed for the same flow.
+
+\textbf{Mathematics.} The app plots flow \(Q\) against
+
+\[
+P_{fr}=(P_{aw}-PEEP)-\frac{\Delta V}{C_{rs}} ,
+\]
+
+the airway driving pressure minus the elastic recoil of the volume above end-expiration. Muscle pressure is not subtracted, so the loop is exact only in a passive patient; during spontaneous breathing the inspiratory limb also opens. The panel reports ΔR, the expiratory minus the inspiratory resistance at the flow peaks. During spontaneous breathing ΔR is not reliable: in the COPD examples it varied from −26 to +5 cmH₂O/L/s between consecutive breaths. The plot is therefore judged by its shape.
+
+\textbf{Worked example.} Figure~\thechapter.4 shows the simulated example on bilevel pressure support. With EPAP 5, below \(P_{crit}\), both limbs pass through the origin and the expiratory limb opens into a balloon reaching −0.45 L/s. With EPAP 12 the flow limitation is stented and the expiratory balloon nearly closes.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_efl__efl_mw_st.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.4. Mead–Whittenberger panel of the app for the EFL example on S/T with pressure support 10 cmH₂O. A, EPAP 5 (S/T 15/5); B, EPAP 12 (S/T 22/12). Green, inspiration; orange, expiration. Screen captures of the running app.\par}\end{figure}
+
+\setcounter{subsection}{2}\subsection{The Simulator in the EFL Example}\label{sec:EFL:3.3}
+
+The example was simulated for 8 hours, 2 hours awake and then 6 hours of stochastic sleep, with no support, on CPAP 7 and CPAP 12, and on S/T 21/7 (pressure support 14 cmH₂O above EPAP 7) with a backup rate of 12 per minute. Table~\thechapter.1 summarizes the nights. Awake values are means of the second awake hour; asleep values are means of the sleep period.
+
+\textbf{Table~\thechapter.1.} Eight-hour simulations of the EFL example.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.285\hsize}L>{\hsize=0.797\hsize}L>{\hsize=0.868\hsize}L>{\hsize=0.701\hsize}L>{\hsize=0.750\hsize}L>{\hsize=1.709\hsize}L>{\hsize=0.891\hsize}L@{}}
+\toprule
+\textbf{Therapy} & \textbf{Awake PaCO₂} & \textbf{Awake SaO₂} & \textbf{Awake PEEPi} & \textbf{Awake Pmus} & \textbf{Asleep PaCO₂ (mean / peak)} & \textbf{Asleep SaO₂}\\
+\midrule\endhead
+No support & 68.1 & 77.0\% & 7.9 & 25.6 & 72.3 / 75.2 & 70.4\%\\
+CPAP 7 & 59.3 & 86.6\% & 2.7 & 17.4 & 65.6 / 72.9 & 79.6\%\\
+CPAP 12 & 58.0 & 87.4\% & 1.4 & 15.8 & 64.5 / 72.3 & 80.6\%\\
+S/T 21/7, backup 12 & 45.6 & 94.7\% & 2.3 & 1.2 & 56.1 / 68.1 & 87.9\%\\
+\bottomrule
+\end{xltabular}}
+
+\emph{PaCO₂ in mmHg; PEEPi and Pmus in cmH₂O.}
+
+\textbf{The unsupported patient} breathes 18 times a minute with a tidal volume of about 320 mL and an effort of about 52\% of capacity. Each breath starts by cancelling about 8 cmH₂O of PEEPi. In sleep PaCO₂ rises by about 4 mmHg on average and SaO₂ falls to about 70\%.
+
+\textbf{On CPAP}, PEEPi falls to 2.7 cmH₂O at CPAP 7 and to 1.4 at CPAP 12, and the muscle pressure falls by 32–38\%. PaCO₂ falls by only 9–10 mmHg awake and changes little in sleep: CPAP removes the threshold load but does not add ventilation.
+
+\textbf{On S/T 21/7}, the backup rate and pressure support take over the breathing awake, the patient's own effort falls to about 1 cmH₂O, and PaCO₂ falls by 22 mmHg. During REM periods PaCO₂ rose to about 68 mmHg and PEEPi to about 4 cmH₂O, while ventilation oscillated between breaths. This REM behavior has not been compared with data.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_efl__efl_trend.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.5. Eight-hour runs with no support, CPAP 7, CPAP 12 and S/T 21/7 with backup 12. Values are 15-breath moving averages.\par}\end{figure}
+
+\setcounter{section}{3}\section{Validation Against Published Studies}\label{sec:EFL:4}
+
+Published patients were translated into model inputs as described in §22.2, and the charts are read as in §22.3. Two flow-limitation-specific rules applied:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{One patient.} Every study was simulated with the same EFL example, calibrated once to Appendini et al. 1996 (Section~\ref{sec:EFL:4.1}). Resistance, flow-limitation gain and \(P_{crit}\) were never changed between studies.
+\item \textbf{Changes, not absolute values.} For CPAP studies, the published change (CPAP minus no CPAP) was compared with the simulated change in the same simulated patient.
+\end{itemize}
+
+Dark gray bars are published values and blue bars VentiVerse values; "d" marks a change from control.
+
+\setcounter{subsection}{0}\subsection{Calibration: Appendini et al. 1996}\label{sec:EFL:4.1}
+
+Appendini et al. partitioned the inspiratory workload in ventilator-dependent COPD and found a mean dynamic PEEPi of 8.3 ± 1.9 cmH₂O with lung resistance 24.7 cmH₂O/L/s [7].
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.378\hsize}L>{\hsize=0.916\hsize}L>{\hsize=0.706\hsize}L@{}}
+\toprule
+\textbf{Variable} & \textbf{Published} & \textbf{VentiVerse}\\
+\midrule\endhead
+PEEPi, no PEEP (cmH₂O) & 8.3 ± 1.9 & 7.5\\
+\bottomrule
+\end{xltabular}}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_efl__efl_s_app96.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.6. Calibration target.\par}\end{figure}
+
+\setcounter{subsection}{1}\subsection{\texorpdfstring{CPAP at 80–90\% of PEEPi: Appendini et al. 1994}{CPAP at 80–90\% of PEEPi: Appendini et al. 1994}}\label{sec:EFL:4.2}
+
+In exacerbations of COPD, CPAP set at 80–90\% of dynamic PEEPi lowered PEEPi from 5.4 to 3.1 cmH₂O and the diaphragmatic pressure–time product from 322 to 203 cmH₂O·s [6]. In the model, 80–90\% of 7.5 cmH₂O is CPAP 6.0–6.8; CPAP 6 was used.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.292\hsize}L>{\hsize=0.679\hsize}L>{\hsize=0.711\hsize}L>{\hsize=1.319\hsize}L@{}}
+\toprule
+\textbf{Variable} & \textbf{Published} & \textbf{VentiVerse} & \textbf{Agrees?}\\
+\midrule\endhead
+Change in PEEPi & −43\% & −60\% & Direction yes, larger\\
+Change in PTPdi & −37\% & −18\% & No, smaller\\
+\bottomrule
+\end{xltabular}}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_efl__efl_s_app94.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.7. Appendini 1994.\par}\end{figure}
+
+\textbf{Interpretation.} The direction of both changes is reproduced. PEEPi falls more than published because the simulated patient starts from a higher PEEPi with a single critical pressure; effort falls less, for the reason discussed in Section~\ref{sec:EFL:6.2}.
+
+\setcounter{subsection}{2}\subsection{CPAP 0 to 10 in stable COPD: O'Donoghue et al. 2002}\label{sec:EFL:4.3}
+
+In severe stable COPD, CPAP 10 lowered PEEPi from 2.9 to 0.9 cmH₂O and the diaphragmatic pressure–time product per minute from 242 to 113, while EELV rose by 1.1 L [8].
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.356\hsize}L>{\hsize=0.661\hsize}L>{\hsize=0.709\hsize}L>{\hsize=1.275\hsize}L@{}}
+\toprule
+\textbf{Variable} & \textbf{Published} & \textbf{VentiVerse} & \textbf{Agrees?}\\
+\midrule\endhead
+Change in PEEPi & −69\% & −80\% & Yes, within 11 points\\
+Change in PTPdi/min & −53\% & −26\% & No, smaller\\
+Rise in EELV & 1.1 L & 0.44 L & No, smaller\\
+\bottomrule
+\end{xltabular}}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_efl__efl_s_odon.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.8. O'Donoghue 2002.\par}\end{figure}
+
+\textbf{Interpretation.} The relative fall in PEEPi agrees. Lung volume rises less than measured, because the model's compliance is linear and has no trapped units that open with pressure.
+
+\setcounter{subsection}{3}\subsection{CPAP 5 to 15 during weaning: Petrof et al. 1990}\label{sec:EFL:4.4}
+
+During weaning in severe COPD, CPAP 15 lowered inspiratory work per minute by 49.8\% and the inspiratory pressure–time product by 42.9\%; tidal volume did not change and rate fell by 12\% [5].
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.461\hsize}L>{\hsize=0.870\hsize}L>{\hsize=0.658\hsize}L>{\hsize=1.011\hsize}L@{}}
+\toprule
+\textbf{Variable} & \textbf{Published} & \textbf{VentiVerse} & \textbf{Agrees?}\\
+\midrule\endhead
+Change in work/min & −49.8\% & −19\% & No, smaller\\
+Change in PTP & −42.9\% & −25\% & No, smaller\\
+Change in VT & unchanged & +20\% & No, larger\\
+Change in rate & −12\% & 0\% & No\\
+\bottomrule
+\end{xltabular}}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_efl__efl_s_petrof.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.9. Petrof 1990.\par}\end{figure}
+
+\setcounter{subsection}{4}\subsection{The waterfall: Gay et al. 1989 and Georgopoulos et al. 1993}\label{sec:EFL:4.5}
+
+In flow-limited ventilated patients, applied PEEP did not change isovolume expiratory flow or EELV until it reached a critical value [10]. PEEP at 35\% and 58\% of PEEPi did not change lung volume, while PEEP at 86\% did [9]. In the model, CPAP up to 6 cmH₂O (74\% of PEEPi) raised total PEEP by 1.3 cmH₂O and EELV by 0.14 L; above that, EELV rose by about 0.12 L for each cmH₂O. The pattern, flat and then rising, agrees.
+
+\setcounter{subsection}{5}\subsection{PEEPi and PaCO₂: Haluszka et al. 1990}\label{sec:EFL:4.6}
+
+In 96 stable patients, PEEPi correlated with PaCO₂ (r = 0.60) [4]. Across the five COPD examples of the app with no PEEP, PEEPi and PaCO₂ rose together (r = 0.86). Five examples are not a population, so this is a qualitative check.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_efl__efl_peepi_paco2.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.10. PEEPi against PaCO₂ for the simulated COPD examples with no PEEP.\par}\end{figure}
+
+\setcounter{subsection}{6}\subsection{The Mead–Whittenberger loop: Mead and Whittenberger 1953}\label{sec:EFL:4.7}
+
+With a linear resistance the flow-resistive pressure lies on one straight line through the origin; a resistance that rises as the lung empties opens the expiratory limb [1]. On S/T 15/5 the example shows an open expiratory balloon, and on S/T 22/12 it nearly closes (Figure~\thechapter.4). This is a qualitative check of shape; ΔR is not used.
+
+\setcounter{subsection}{7}\subsection{Summary of agreement across studies}\label{sec:EFL:4.8}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=2.149\hsize}L>{\hsize=0.603\hsize}L>{\hsize=0.679\hsize}L>{\hsize=1.104\hsize}L>{\hsize=0.466\hsize}L@{}}
+\toprule
+\textbf{Target} & \textbf{Published} & \textbf{VentiVerse} & \textbf{Type} & \textbf{Agrees?}\\
+\midrule\endhead
+PEEPi, no PEEP [7] & 8.3 & 7.5 & Calibration & Yes\\
+dPEEPi, CPAP 80–90\% of PEEPi [6] & −43\% & −60\% & Independent & Direction only\\
+dPTPdi, CPAP 80–90\% of PEEPi [6] & −37\% & −18\% & Independent & No\\
+dPEEPi, CPAP 10 [8] & −69\% & −80\% & Independent & Yes\\
+dPTPdi/min, CPAP 10 [8] & −53\% & −26\% & Independent & No\\
+dEELV, CPAP 10 [8] & +1.1 L & +0.44 L & Independent & No\\
+dWork/min, CPAP 15 [5] & −49.8\% & −19\% & Independent & No\\
+dPTP, CPAP 15 [5] & −42.9\% & −25\% & Independent & No\\
+dVT, CPAP 15 [5] & unchanged & +20\% & Independent & No\\
+dRR, CPAP 15 [5] & −12\% & 0\% & Independent & No\\
+Waterfall: EELV flat, then rising [9, 10] & — & Flat to CPAP 6 & Qualitative & Yes\\
+PEEPi rises with PaCO₂ [4] & r = 0.60 & r = 0.86 & Qualitative & Yes\\
+Expiratory limb opens with EFL, closes with PEEP [1] & — & Figure~\thechapter.4 & Qualitative & Yes\\
+\bottomrule
+\end{xltabular}}
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.486\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_efl__efl_bars.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.11. Published and simulated values for the calibration target and the quantitative independent checks expressed in cmH₂O or percent. The rise in EELV is shown in Figure~\thechapter.8.\par}\end{minipage}\hfill\begin{minipage}[t]{0.484\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_efl__efl_identity3.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.12. Published versus VentiVerse values. Left: Intrinsic PEEP on a 45° identity chart (cmH₂O; error bars, published SD where reported). Right: VentiVerse ÷ published for the other quantitative comparisons; changes are compared as the ratio of the changes, and points beyond the axis are labeled with their ratio. Dashed lines, identity; dotted lines, ±10\%. Filled, independent check; open, calibration target or input.\par}\end{minipage}
+\end{figure}
+
+The calibration target and 1 of 9 quantitative independent checks agreed, and PEEPi at CPAP 80–90\% agreed in direction. All three qualitative checks agreed. Every disagreement on effort is in the same direction: the model's effort falls by about half of the published amount.
+
+\setcounter{section}{4}\section{Ventilation Strategies in Flow-Limited COPD: What the Literature Shows and What the Simulator Adds}\label{sec:EFL:5}
+
+\setcounter{subsection}{0}\subsection{Recognize flow limitation and measure PEEPi}\label{sec:EFL:5.1}
+
+The response to PEEP depends on whether expiratory flow is limited. In flow-limited patients, PEEP below the critical pressure does not change expiratory flow or EELV [10]; in patients without flow limitation, every cmH₂O of PEEP adds volume. NEP, the tidal flow–volume loop, and expiratory flow that has not reached zero before the next breath identify the patients who may benefit [2, 17]. In the model the benefit was largest when PEEPi was highest.
+
+\setcounter{subsection}{1}\subsection{Set CPAP or EPAP near, not above, the critical pressure}\label{sec:EFL:5.2}
+
+Appendini set CPAP at 80–90\% of dynamic PEEPi [6], and Georgopoulos found no rise in lung volume up to 58\% of PEEPi but a rise at 86\% [9]. In the model, CPAP 6 (80\% of PEEPi) lowered PEEPi from 7.5 to 3.0 cmH₂O at a cost of 0.14 L of lung volume; CPAP 7–8 gave most of the remaining fall. From CPAP 10 to 15, effort did not fall further but lung volume rose by 0.55 L. These thresholds come from individual studies and from one simulated patient. Real lungs contain units with different critical pressures, and some patients deflate or overinflate with PEEP [14], so the setting should be checked in each patient.
+
+\setcounter{subsection}{2}\subsection{Do not expect CPAP to correct hypercapnia}\label{sec:EFL:5.3}
+
+CPAP lowered PaCO₂ by 9–10 mmHg awake and changed sleep PaCO₂ little. It removes the threshold load, so each breath costs less effort, but it does not add ventilation. Petrof and O'Donoghue reported unloading, not correction of PaCO₂ [5, 8].
+
+\setcounter{subsection}{3}\subsection{Bilevel pressure support for the CO₂ load}\label{sec:EFL:5.4}
+
+On S/T 21/7 with a backup rate of 12, awake PaCO₂ fell from 68 to 46 mmHg and SaO₂ rose to 95\%. The EPAP of 7 cmH₂O, close to the critical pressure, cancels most of the PEEPi, so the patient triggers easily, and the pressure support supplies the ventilation. In ventilated patients with airflow obstruction, PEEP lowered the work of triggering in severe airflow obstruction without substantial hyperinflation [11].
+
+\setcounter{subsection}{4}\subsection{PEEPi, triggering and the trigger load}\label{sec:EFL:5.5}
+
+Before a supported breath starts, the patient must lower alveolar pressure by PEEPi plus the trigger sensitivity. With 8 cmH₂O of PEEPi, an EPAP of 3 left PEEPi at 7.2 cmH₂O in the model; EPAP 6 lowered it to 2.7 and PaCO₂ to 44 mmHg. Raising pressure support without raising EPAP leaves the threshold load in place.
+
+\setcounter{subsection}{5}\subsection{Limits of generalization}\label{sec:EFL:5.6}
+
+The critical pressure was set at 6 cmH₂O for one patient. The studies used here included acutely ill, ventilator-dependent and stable patients, with PEEPi from 2.9 to 8.3 cmH₂O. Their thresholds should not be applied as fixed settings; the general rule is to start below the measured PEEPi and watch lung volume and triggering.
+
+\setcounter{section}{5}\section{General Discussion}\label{sec:EFL:6}
+
+\setcounter{subsection}{0}\subsection{What the model predicts well}\label{sec:EFL:6.1}
+
+The model reproduces the calibration PEEPi, the relative fall in PEEPi with CPAP, the waterfall pattern of lung volume, the unchanged tidal volume with CPAP, the rise of PEEPi with PaCO₂, and a Mead–Whittenberger loop that opens with EFL and closes when the flow limitation is stented.
+
+\setcounter{subsection}{1}\subsection{Why predictions differ from published values}\label{sec:EFL:6.2}
+
+\textbf{Effort.} Inspiratory muscle pressure in the model is a tonic term plus a CO₂- and O₂-driven term. Removing the threshold load lowers effort only through the resulting fall in PaCO₂ and the smaller pressure needed per breath, so the model's effort falls by about half of the published amount. In patients, mechanoreceptor feedback from the unloaded respiratory system probably lowers drive directly.
+
+\textbf{Lung volume.} The rise in EELV at CPAP 10 was about two-fifths of O'Donoghue's. Lung volume in the model follows a linear compliance, with no trapped units that open as pressure rises.
+
+\textbf{Rate.} Petrof's patients slowed by 12\% on CPAP 15; the model's rate is set by the neural rate and did not change.
+
+\setcounter{subsection}{2}\subsection{Limitations}\label{sec:EFL:6.3}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{One critical pressure.} The model has one value and reproduces only the classic response, not the paradoxical deflation seen in some patients [14].
+\item \textbf{No NEP, spirometry or validated forced oscillation.} Tidal EFL is shown by the loop shape. The app's 5-Hz forced oscillation did not give a stable reactance difference, so the ΔXrs criterion of Dellacà et al. [16] was not tested.
+\item \textbf{Mead–Whittenberger ΔR.} The readout does not subtract muscle pressure and is not reliable during spontaneous breathing.
+\item \textbf{Proxies.} The pressure–time product is derived from the tension–time index, and the volume change from total PEEP and compliance.
+\item \textbf{REM on bilevel.} PaCO₂ rose in REM on S/T 21/7 with oscillating ventilation; this has not been checked against data.
+\item \textbf{Different patients.} Petrof and Appendini studied ventilated or acutely ill patients and O'Donoghue stable patients; one simulated example is compared with all of them.
+\end{itemize}
+
+\setcounter{section}{6}\section{Conclusions}\label{sec:EFL:7}
+
+A volume-dependent expiratory resistance with a choke-point pressure gives VentiVerse an EFL example that matches published PEEPi and reproduces the waterfall response to CPAP. The fall in PEEPi with CPAP agrees with published values; the fall in inspiratory effort is about half of that published, and hyperinflation above the critical pressure is smaller than measured.
+
+\clearpage\section*{References}
+
+{\footnotesize\raggedright
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item Mead J, Whittenberger JL. Physical properties of human lungs measured during spontaneous respiration. J Appl Physiol 1953;5:779–796. doi:10.1152/jappl.1953.5.12.779
+\item Koulouris NG, Valta P, Lavoie A, et al. A simple method to detect expiratory flow limitation during spontaneous breathing. Eur Respir J 1995;8:306–313. PMID 7758567
+\item Eltayara L, Becklake MR, Volta CA, Milic-Emili J. Relationship between chronic dyspnea and expiratory flow limitation in patients with chronic obstructive pulmonary disease. Am J Respir Crit Care Med 1996;154:1726–1734. PMID 8970362
+\item Haluszka J, Chartrand DA, Grassino AE, Milic-Emili J. Intrinsic PEEP and arterial PCO₂ in stable patients with chronic obstructive pulmonary disease. Am Rev Respir Dis 1990;141:1194–1197. PMID 2111105
+\item Petrof BJ, Legaré M, Goldberg P, et al. Continuous positive airway pressure reduces work of breathing and dyspnea during weaning from mechanical ventilation in severe chronic obstructive pulmonary disease. Am Rev Respir Dis 1990;141:281–289. PMID 2405757
+\item Appendini L, Patessio A, Zanaboni S, et al. Physiologic effects of positive end-expiratory pressure and mask pressure support during exacerbations of chronic obstructive pulmonary disease. Am J Respir Crit Care Med 1994;149:1069–1076. PMID 8173743
+\item Appendini L, Purro A, Patessio A, et al. Partitioning of inspiratory muscle workload and pressure assistance in ventilator-dependent COPD patients. Am J Respir Crit Care Med 1996;154:1301–1309. PMID 8912740
+\item O'Donoghue FJ, Catcheside PG, Jordan AS, et al. Effect of CPAP on intrinsic PEEP, inspiratory effort, and lung volume in severe stable COPD. Thorax 2002;57:533–539. PMID 12037230
+\item Georgopoulos D, Giannouli E, Patakas D. Effects of extrinsic positive end-expiratory pressure on mechanically ventilated patients with chronic obstructive pulmonary disease and dynamic hyperinflation. Intensive Care Med 1993;19:197–203. PMID 8366227
+\item Gay PC, Rodarte JR, Hubmayr RD. The effects of positive expiratory pressure on isovolume flow and dynamic hyperinflation in patients receiving mechanical ventilation. Am Rev Respir Dis 1989;139:621–626. PMID 2647006
+\item Smith TC, Marini JJ. Impact of PEEP on lung mechanics and work of breathing in severe airflow obstruction. J Appl Physiol 1988;65:1488–1499. PMID 3053583
+\item Ranieri VM, Dambrosio M, Brienza N. Intrinsic PEEP and cardiopulmonary interaction in patients with COPD and acute ventilatory failure. Eur Respir J 1996;9:1283–1292. PMID 8804950
+\item Tobin MJ, Lodato RF. PEEP, auto-PEEP, and waterfalls. Chest 1989;96:449–451. PMID 2670461
+\item Caramez MP, Borges JB, Tucci MR, et al. Paradoxical responses to positive end-expiratory pressure in patients with airway obstruction during controlled ventilation. Crit Care Med 2005;33:1519–1528. PMID 16003057
+\item Guérin C, LeMasson S, de Varax R, et al. Small airway closure and positive end-expiratory pressure in mechanically ventilated patients with chronic obstructive pulmonary disease. Am J Respir Crit Care Med 1997;155:1949–1956. PMID 9196101
+\item Dellacà RL, Santus P, Aliverti A, et al. Detection of expiratory flow limitation in COPD using the forced oscillation technique. Eur Respir J 2004;23:232–240. PMID 14979497
+\item Koulouris NG, Hardavella G. Physiological techniques for detecting expiratory flow limitation during tidal breathing. Eur Respir Rev 2011;20:147–155. doi:10.1183/09059180.00001911
+\end{enumerate}
+\par}
+
+{\footnotesize\raggedright
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item Similowski T, Yan S, Gauthier AP, et al. Contractile properties of the human diaphragm during chronic hyperinflation. N Engl J Med 1991;325:917–923. PMID 1881417
+\item Evans JA, Whitelaw WA. The assessment of maximal respiratory mouth pressures in adults. Respir Care 2009;54:1348–1359. PMID 19796415
+\item Lahrmann H, Wild M, Wanke T, et al. Neural drive to the diaphragm after lung volume reduction surgery. Chest 1999;116:1593–1600. PMID 10593782
+\item Tobin MJ, Chadha TS, Jenouri G, et al. Breathing patterns. 2. Diseased subjects. Chest 1983;84:286–294. PMID 6884104
+\item Fletcher EC, Miller J, Divine GW, et al. Nocturnal oxyhemoglobin desaturation in COPD patients with arterial oxygen tensions above 60 mm Hg. Chest 1987;92:604–608. PMID 3652746
+\item Ohayon MM, Carskadon MA, Guilleminault C, Vitiello MV. Meta-analysis of quantitative sleep parameters from childhood to old age in healthy individuals. Sleep 2004;27:1255–1273. PMID 15586779
+\item Berthon-Jones M, Sullivan CE. Ventilatory and arousal responses to hypoxia in sleeping humans. Am Rev Respir Dis 1982;125:632–639. PMID 6807150
+\item Markovitz GH, Colthurst J, Storer TW, Cooper CB. Effective inspired oxygen concentration measured via transtracheal and oral gas analysis. Respir Care 2010;55:453–459. PMID 20406513
+\item Biselli P, Fricke K, Grote L, et al. Reductions in dead space ventilation with nasal high flow depend on physiological dead space volume: metabolic hood measurements during sleep in patients with COPD and controls. Eur Respir J 2018;51:1702251. doi:10.1183/13993003.02251-2017
+\item Kemp B, Zwinderman AH, Tuk B, Kamphuisen HA, Oberyé JJ. Analysis of a sleep-dependent neuronal feedback loop: the slow-wave microcontinuity of the EEG. IEEE Trans Biomed Eng 2000;47:1185–1194. PMID 11008419
+\item Goldberger AL, Amaral LA, Glass L, et al. PhysioBank, PhysioToolkit, and PhysioNet: components of a new research resource for complex physiologic signals. Circulation 2000;101:e215–e220. PMID 10851218
+\item Bianchi MT, Cash SS, Mietus J, Peng CK, Thomas R. Obstructive sleep apnea alters sleep stage transition dynamics. PLoS One 2010;5:e11356. PMID 20596541
+\item Mead J, Turner JM, Macklem PT, Little JB. Significance of the relationship between lung recoil and maximum expiratory flow. J Appl Physiol 1967;22:95–108. PMID 6017658; doi:10.1152/jappl.1967.22.1.95
+\item Dawson SV, Elliott EA. Wave-speed limitation on expiratory flow—a unifying concept. J Appl Physiol 1977;43:498–515. PMID 914721; doi:10.1152/jappl.1977.43.3.498
+\end{enumerate}
+\par}

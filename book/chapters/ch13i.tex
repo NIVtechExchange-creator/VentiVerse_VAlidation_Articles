@@ -39,7 +39,7 @@ The formula used in almost every ventilator and clinical trial was published by 
 \mathrm{PBW}_\text{men} = 50 + 0.91\,(h - 152.4), \qquad \mathrm{PBW}_\text{women} = 45.5 + 0.91\,(h - 152.4),
 \label{eq:ibw}
 \end{equation}
-with height $h$ in cm and PBW in kg. The constant 152.4~cm is 5~feet; the original form is 50~kg plus 2.3~kg for each inch over 5~feet. The terms ideal body weight (IBW) and predicted body weight are used interchangeably at the bedside. Strictly, PBW is the ARDS Network name for the same equation. A 175~cm man has a PBW of 70.6~kg, so 6~mL/kg PBW is 424~mL whatever his actual weight. A 160~cm woman has a PBW of 52.4~kg and 6~mL/kg is 314~mL.
+with height $h$ in cm and PBW in kg. The constant 152.4~cm is 5~feet; the original form is 50~kg plus 2.3~kg for each inch over 5~feet. The terms ideal body weight (IBW) and predicted body weight are used interchangeably at the bedside. Strictly, PBW is the ARDS Network name for the same equation. A 175~cm man has a PBW of 70.6~kg, so 6~mL/kg PBW is 423~mL whatever his actual weight. A 160~cm woman has a PBW of 52.4~kg and 6~mL/kg is 314~mL.
 
 Two practical points follow. First, the result depends on height, and height is often estimated rather than measured in critically ill patients; an error of 5~cm changes the PBW and the set tidal volume by about 4.5~kg, or 6--9\%. Second, for the same height, women receive about 4.5~kg less, so a woman and a man of the same height have tidal volumes that differ by 27~mL at 6~mL/kg.
 
@@ -52,7 +52,7 @@ Equation~\eqref{eq:ibw} is linear and was written for adults at least 5~feet tal
 \mathrm{IBW}_\text{child} = 2.396\, e^{0.01863\,h},
 \label{eq:ibwchild}
 \end{equation}
-with $h$ in cm. The adult formulas were unsuitable for children in their comparison. At 100~cm the equation gives 15.5~kg, at 120~cm 22.3~kg and at 150~cm 39.1~kg. At 152.4~cm it gives 40.9~kg, against 50~kg from the adult male formula, so the two formulas do not meet at 5~feet. Growth-chart methods are a related family: they take the weight at the 50th percentile of weight-for-height or of body-mass index for the child's age and sex from a national growth chart.
+with $h$ in cm. The adult formulas were unsuitable for children in their comparison. At 100~cm the equation gives 15.5~kg, at 120~cm 22.4~kg and at 150~cm 39.2~kg. At 152.4~cm it gives 41.0~kg, against 50~kg from the adult male formula, so the two formulas do not meet at 5~feet. Growth-chart methods are a related family: they take the weight at the 50th percentile of weight-for-height or of body-mass index for the child's age and sex from a national growth chart.
 
 \paragraph{Pediatric practice.} The pediatric ARDS consensus conferences scale tidal volume to predicted or ideal body weight and recommend matching it to disease severity and respiratory-system compliance rather than to one fixed number~\citep{emeriaud2023,fernandez2023}. The evidence is much weaker than in adults; the 2023 review found 26 pediatric studies and relied in part on adult meta-analyses~\citep{fernandez2023}. In everyday practice many pediatric units use actual weight in children who are not obese and a height-based ideal weight only when actual weight is well above it.
 
@@ -94,7 +94,7 @@ V_\mathrm{BTPS} = V_T\, \frac{310}{273 + T}\, \frac{P_B - P_{H_2O}(T)}{P_B - 47}
 V_\mathrm{STPD} = V_\mathrm{BTPS}\, \frac{273}{310}\, \frac{P_B - 47}{760}.
 \label{eq:btps}
 \end{equation}
-Dry gas at 21~$^\circ$C expands by about 14\% when it is warmed to 37~$^\circ$C and saturated at sea level, and a BTPS volume is about 21\% larger than the same amount of gas at STPD. The constant 0.863 in Equation~\eqref{eq:alv} is exactly this conversion: it relates $\dot V$CO$_2$ at STPD to $\dot V_A$ at BTPS.
+Dry gas at 21~$^\circ$C expands by about 12\% when it is warmed to 37~$^\circ$C and saturated at sea level, and a BTPS volume is about 21\% larger than the same amount of gas at STPD. The constant 0.863 in Equation~\eqref{eq:alv} is exactly this conversion: it relates $\dot V$CO$_2$ at STPD to $\dot V_A$ at BTPS.
 
 \paragraph{The pressure reference: BTPS-A.} The definition of BTPS leaves one choice open: whether ``pressure'' means ambient (atmospheric) pressure or the actual pressure of the gas where it is measured. Gas in a ventilator circuit is not at atmospheric pressure. At an inspiratory pressure of 20~cmH$_2$O (14.7~mmHg) it is compressed by about 1.9\% relative to atmosphere, and at an expiratory pressure of 5~cmH$_2$O by about 0.5\%. A flow sensor that reports volume at the local circuit pressure therefore reports inspired gas, measured at IPAP, and expired gas, measured at EPAP, on different scales. In bilevel therapy the inspired and expired volumes of the same breath do not balance, the difference grows with the pressure difference, and an algorithm that infers leak from the inspired--expired imbalance attributes it to leak. In this book we recommend, and VentiVerse uses, \emph{BTPS-A}: body temperature, saturated, referenced to ambient atmospheric pressure. Every volume is then the volume the gas would occupy in the lung at atmospheric pressure, independent of the airway pressure at which it was measured, and inspired and expired volumes of a closed system balance at any IPAP and EPAP. The convention matters most in noninvasive bilevel ventilation, where leak estimation depends on volume balance, and at altitude, where ambient pressure differs from 760~mmHg.
 
@@ -129,7 +129,7 @@ with $\dot V$CO$_2$ in mL/min STPD and $\dot V_A$ in L/min BTPS. A resting adult
 
 \begin{table}[!htbp]
 \centering
-\caption{Approximate resting values by age. Rate: median from Fleming et al.~\citep{fleming2011} (birth, 2 years) and conventional adult range. V$_T$ is per kg of actual weight in neonates and infants and of PBW from childhood. Minute ventilation per kg is the product of the two columns before it. Oxygen consumption and dead space per kg are the VentiVerse profile defaults (Chapter~\ref{ch:ch12}).}
+\caption{Approximate resting values by age. Rate: median from Fleming et al.~\citep{fleming2011} (birth, 2 years) and conventional adult range. V$_T$ is per kg of actual weight in neonates and infants and of PBW from childhood. Minute ventilation per kg is approximately the product of the two columns before it; the adult value is the usual resting 5--8~L/min. Oxygen consumption and dead space per kg are the VentiVerse profile defaults (Chapter~\ref{ch:ch12}).}
 \label{tab:agenorm}
 \small
 \begin{tabular}{lccccc}
@@ -199,7 +199,7 @@ Ventilators display three signals against time, the \emph{scalars}: airway press
 
 \subsection{Pressure--time}
 
-In volume control with constant flow, airway pressure rises in a step (the resistive pressure, flow $\times$ resistance) and then linearly (the elastic pressure, volume/compliance) to the peak; an end-inspiratory hold then reveals the plateau. The shape of the pressure rise during constant flow is the \emph{stress index}: fitting $P = a\,t^b + c$, a value of $b$ below 1 (concave down) indicates tidal recruitment and above 1 (concave up) overdistension~\citep{ranieri2000,grasso2004}. In pressure control and pressure support, pressure is square by design and its information lies in the rise time, overshoot, and the dips and bumps that patient effort imposes on it: a dip at the start of inspiration shows the effort needed to trigger, a scooped pressure during a flow-cycled breath shows effort exceeding the set flow (flow starvation in volume control), and a spike at the end of inspiration shows active expiration against a breath that has not cycled.
+In volume control with constant flow, airway pressure rises in a step (the resistive pressure, flow $\times$ resistance) and then linearly (the elastic pressure, volume/compliance) to the peak; an end-inspiratory hold then reveals the plateau. The shape of the pressure rise during constant flow is the \emph{stress index}: fitting $P = a\,t^b + c$, a value of $b$ below 1 (concave down) indicates tidal recruitment and above 1 (concave up) overdistension~\citep{ranieri2000,grasso2004}. In pressure control and pressure support, pressure is square by design and its information lies in the rise time, overshoot, and the dips and bumps that patient effort imposes on it: a dip at the start of inspiration shows the effort needed to trigger, and a spike at the end of inspiration shows active expiration against a breath that has not cycled. In volume control, a scooped pressure during inspiration shows effort exceeding the set flow (flow starvation).
 
 \subsection{Flow--time}
 

@@ -1,6 +1,6 @@
 \section{Describing a mode}
 \label{sec:modes-classify}
-Each mode in this part is described under the same headings: its history, the variable it controls, how the VentiVerse algorithm implements it, the conditions it suits and those it does not, the main evidence, and recent innovations. The controlled variable is the one the device holds to its target within a breath, regardless of the patient's mechanics: pressure (pressure control, pressure support, CPAP), flow and therefore volume (volume control), or the patient's own effort (proportional assist, NAVA). Any variable the device does not control is decided by the patient's resistance, compliance and effort. A mode is then defined by three choices~\citep{chatburn2014}:
+Each mode in this part is described under the same headings: its history, the variable it controls, how the VentiVerse algorithm implements it, the conditions it suits and those it does not, the main evidence, and recent innovations. The controlled variable is the one the device holds to its target within a breath, regardless of the patient's mechanics: pressure (pressure control, pressure support, CPAP), flow and therefore volume (volume control), and in proportional assist and NAVA again pressure, but with a target that follows the patient's effort from moment to moment (servo targeting). Any variable the device does not control is decided by the patient's resistance, compliance and effort. A mode is then defined by three choices~\citep{chatburn2014}:
 \begin{itemize}[leftmargin=*,nosep]
 \item \emph{Breath sequence:} continuous mandatory ventilation (CMV, every breath machine-cycled, either mandatory or assisted), intermittent mandatory ventilation (IMV, mandatory or assisted breaths with spontaneous breaths between them) or continuous spontaneous ventilation (CSV, every breath spontaneous). The breath types are defined in \cref{sec:modes-breaths}.
 \item \emph{Trigger and cycle:} whether the patient or the machine starts and ends each breath.
@@ -31,10 +31,10 @@ Each mode is then described by its mix of breath types. For example, S/T is a mi
 
 \begin{table}[ht]
 \centering
-\caption{Modes and therapies in this part. CV, controlled variable; P, pressure; F, flow (volume). Breaths: M, mandatory; A, assisted; S, spontaneous. Modes marked $\ast$ are implemented in VentiVerse.}
+\caption{Modes and therapies in this part. CV, controlled variable; P, pressure; F, flow (volume). PAV and NAVA control pressure in proportion to the patient's flow and volume or diaphragm activity. Sequence, the breath sequence: CMV, continuous mandatory ventilation (every breath mandatory, machine- or patient-triggered); IMV, intermittent mandatory ventilation (spontaneous breaths between mandatory breaths); CSV, continuous spontaneous ventilation (every breath spontaneous). Breaths: M, mandatory; A, assisted; S, spontaneous. Modes marked $\ast$ are implemented in VentiVerse.}
 \label{tab:modes-class}
 \small
-\begin{tabularx}{\linewidth}{@{}l c l c l X@{}}
+\begin{tabularx}{\linewidth}{@{}l c l c l >{\raggedright\arraybackslash}X@{}}
 \toprule
 Mode & CV & Sequence & Breaths & Introduced & Typical uses\\
 \midrule
@@ -47,9 +47,9 @@ IMV / SIMV & F or P & IMV & M, A, S & 1971/1973 & historical weaning; rarely nee
 MMV & F or P & IMV & M, S & 1977 & precursor of ASV\\
 Pressure support$^\ast$ & P & CSV & S & 1981 & weaning, spontaneous ventilation, NIV\\
 Bilevel S/T$^\ast$ & P & IMV & M, S & 1990 & hypercapnic COPD, NMD, OHS\\
-VAPS / iVAPS$^\ast$ & P & IMV & M, S & 2007 / 2010s & home NIV with changing load\\
-PAV & effort & CSV & S & 1992 & asynchrony, weaning\\
-NAVA & effort & CSV & S & 1999 & asynchrony, infants, NIV\\
+VAPS / iVAPS$^\ast$ & P & IMV & M, S & 1999 / 2010s & home NIV with changing load\\
+PAV & P & CSV & S & 1992 & asynchrony, weaning\\
+NAVA & P & CSV & S & 1999 & asynchrony, infants, NIV\\
 ASV & P & IMV & M, S & 1994 & closed-loop invasive ventilation\\
 Adaptive servo-ventilation$^\ast$ & P & IMV & M, S & 2001 & central sleep apnea, Cheyne--Stokes\\
 APRV & P & IMV & M, S & 1987 & recruitment in ARDS (contested)\\
@@ -60,9 +60,14 @@ HOT-HMV$^\ast$ & P & IMV & M, S & 2017 & hypercapnic COPD after admission\\
 \end{tabularx}
 \end{table}
 
-\section{A short history}
+\section{A history of mechanical ventilation}
 \label{sec:modes-history}
-Mechanical ventilation began with negative pressure. Drinker and Shaw's iron lung (Harvard, 1928) and Emerson's cheaper tank (1931) lowered the pressure around the body so that air entered through the open mouth; the patient's airway was not touched. The turn to positive pressure came from the Copenhagen polio epidemic of 1952, in which Blegdam Hospital admitted up to 50 patients a day and most with bulbar polio died in tank ventilators. The anesthetist Bj{\o}rn Ibsen proposed tracheostomy with a cuffed tube and manual positive-pressure ventilation, and medical students ventilated patients by hand in shifts for weeks~\citep{kacmarek2011hist}. Mechanical positive-pressure ventilators followed: the Engstr\"om volume ventilator (Sweden, mid-1950s), which already allowed end-expiratory pressure, and later the Bennett MA-1 and the Siemens Servo 900. In 1967 Ashbaugh and colleagues, using a 1954 Engstr\"om ventilator found in a Denver storeroom, described the acute respiratory distress syndrome and reported that positive end-expiratory pressure (PEEP) improved hypoxemia~\citep{ashbaugh1967}.
+The history of mechanical ventilation is the history of how control of the breath has been divided between the machine and the patient. The first devices replaced the respiratory pump completely. Later designs sensed the patient's effort, allowed unassisted breaths between machine breaths, assisted spontaneous breaths, and finally adjusted the support from measurements of ventilation, mechanics or neural drive. Four changes in the control architecture mark the way: \emph{replacement}, in which the machine schedules and ends every inspiration; \emph{interaction}, in which the patient's effort can start a machine breath; \emph{shared work}, in which spontaneous breaths coexist with mandatory breaths or replace them; and \emph{adaptation}, in which a measured quantity governs part of the support. \Cref{tab:modes-timeline} lists the milestones. Their dates are of different kinds: a clinical report, a commercial introduction, a historical event or a patent. A publication shows that a technique existed by that date, not who invented it or when it reached every market.
+
+\subsection{Replacing the respiratory pump}
+The first mechanical aids acted on the chest wall from outside. Heinrich Dr\"ager patented the Pulmotor, an automatic resuscitator, in 1907~\citep{dragerpulmotor}. Drinker and Shaw's iron lung was used clinically at Harvard in 1928 and described in 1929~\citep{drinker1929}: it lowered the pressure around the body so that air entered through the open mouth, and the patient's airway was not touched. Emerson's cheaper tank followed in 1931. Through the 1940s, intermittent positive-pressure devices grew out of anesthesia and resuscitation equipment~\citep{kacmarek2011hist}.
+
+The turn to positive pressure came with the Copenhagen polio epidemic of 1952, in which Blegdam Hospital admitted up to 50 patients a day and most with bulbar polio died in tank ventilators. The anesthetist Bj{\o}rn Ibsen proposed tracheostomy with a cuffed tube and manual positive-pressure ventilation, and medical students ventilated patients by hand in shifts for weeks. Lassen reported the experience in 1953, and mortality fell sharply~\citep{lassen1953,kacmarek2011hist}. In 1954 Engstr\"om described a mechanical volume ventilator that could ventilate paralyzed patients for weeks without hand ventilation~\citep{engstrom1954}. In 1967 Ashbaugh and colleagues, using a 1954 Engstr\"om ventilator found in a Denver storeroom, described the acute respiratory distress syndrome and reported that positive end-expiratory pressure (PEEP) improved hypoxemia~\citep{ashbaugh1967}. PEEP is a baseline pressure, not a breath type, and it became central to oxygenation in every later mode.
 
 \begin{plate}[!htbp]
 \centering
@@ -71,4 +76,91 @@ Mechanical ventilation began with negative pressure. Drinker and Shaw's iron lun
 \label{plate:modes-M1}
 \end{plate}
 
-The first ventilators gave controlled breaths only: the patient could not trigger a breath and had to be sedated or paralyzed to match the machine. Each later mode tried to give back some control to the patient. Patient triggering came first, then IMV (1971--1973), which let the patient breathe between mandatory breaths. The Servo 900C (1981) introduced pressure control and pressure support~\citep{kacmarek2011hist}. Microprocessor ventilators in the 1990s added dual modes (PRVC, 1991) and the first closed-loop modes (ASV, 1994--1998). Proportional assist (1992) and NAVA (1999) tied the support to the patient's own effort. In parallel, home and sleep medicine produced nasal CPAP (1981), bilevel pressure (1990), volume-assured pressure support (2007) and, most recently, KPAP (2024). The chapters that follow take up each line of development.
+These ventilators gave controlled breaths: the machine set the start and end of each inspiration, and a patient who breathed against it had to be sedated or paralyzed. Controlled ventilation maintained gas exchange through paralysis but ignored whatever effort the patient still had. Sensing that effort became the next design goal.
+
+\subsection{Giving the breath back to the patient}
+In the 1950s and 1960s the Bird and Bennett pressure respirators let the patient's effort start an inflation, which the machine ended when the airway pressure reached a set value~\citep{kacmarek2011hist}. Volume ventilators such as the Bennett MA-1 then offered assist-control: a set tidal volume and a minimum rate, with every breath, whether triggered by the patient or by the timer, delivering the set volume. The patient could start a breath but not shape or end it.
+
+In 1971 three developments appeared together. Kirby and colleagues described intermittent mandatory ventilation (IMV) in an infant ventilator later sold as the Baby Bird, in which the infant breathed freely between machine breaths~\citep{kirby1971}. Gregory and colleagues treated neonatal respiratory distress with continuous positive airway pressure (CPAP), which holds the airway pressure up while the infant does all of the breathing~\citep{gregory1971}. The Siemens Servo 900 introduced electronic flow regulation and built-in measurement~\citep{getingeservo}. Downs and colleagues brought IMV to adults as a weaning method in 1973~\citep{downs1973}, the Servo 900B synchronized the mandatory breaths with the patient's efforts (SIMV) in 1976~\citep{getingeservo}, and in 1977 Hewlett, Platt and Terry proposed mandatory minute volume, in which machine breaths are added only when the patient's own minute ventilation falls below a target~\citep{hewlett1977}. Mandatory minute volume was the first mode in which a measured output, rather than a fixed breath count, set the support.
+
+The Servo 900C of 1981 introduced electronically regulated pressure control and pressure support~\citep{getingeservo,kacmarek2011hist}. In pressure control the ventilator sets the pressure and usually ends the breath by time; in pressure support the patient starts the breath and the fall of inspiratory flow ends it, so the patient controls the timing of every breath (\cref{sec:modes-psvfull}). The same year Sullivan and colleagues reversed obstructive sleep apnea with nasal CPAP~\citep{sullivan1981}, carrying positive pressure out of the intensive care unit into the home, and Marchak and colleagues in Toronto reported high-frequency oscillation, small rapid volume swings around a mean airway pressure, in premature infants~\citep{marchak1981}. From the mid-1980s, beginning with the Puritan Bennett 7200 in 1983, microprocessor control, better sensors and electronic valves made more flexible triggering and cycling possible, including flow triggering~\citep{kacmarek2011hist}.
+
+\begin{plate}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/plate_M1b.png}
+\caption{After the tank and the hand-squeezed bag. Left: pneumatic positive-pressure respirators of the 1950s and 1960s, which the patient could trigger and which ended the breath at a set pressure. Right: the electronic servo control of 1971, which measured flow and pressure and adjusted the inspiratory valve within each breath.}
+\label{plate:modes-M1b}
+\end{plate}
+
+\begin{plate}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/plate_M1c.png}
+\caption{Giving the breath back to the patient. In controlled ventilation the machine triggers and cycles every breath and the diaphragm is passive. In assist-control the patient's effort triggers a breath that the machine cycles. In intermittent mandatory ventilation spontaneous breaths occur between mandatory breaths. In pressure support the patient triggers each breath, and the breath cycles when the patient's inspiratory flow falls.}
+\label{plate:modes-M1c}
+\end{plate}
+
+\subsection{From set breaths to adaptive support}
+In 1987 Brochard and colleagues showed that pressure support lowers the work of spontaneous breathing~\citep{brochard1987}, and Downs and Stock described airway pressure release ventilation (APRV), a long high pressure with brief releases during which the patient breathes freely~\citep{downs1987aprv,stock1987}. Baum and colleagues described biphasic positive airway pressure (BIPAP) in 1989, timed alternation between two pressure levels with spontaneous breathing at both~\citep{baum1989}. It is related to APRV but is not the home bilevel of the next paragraph.
+
+Home bilevel began with a Respironics patent filed in September 1989 by Sanders and Zdrojkowski and granted in 1992, which described separate inspiratory and expiratory pressures and spontaneous, spontaneous/timed and timed operation~\citep{sanders1992patent}. Sanders and Kern reported the clinical use of separately adjusted inspiratory and expiratory pressures for sleep apnea in 1990~\citep{sanders1990}. The spontaneous/timed (S/T) mode of today, flow-cycled support with timed backup breaths, comes from this work.
+
+The ICU ventilators then began to adjust pressure toward a volume. The Servo 300 of 1991 introduced pressure-regulated volume control (PRVC) and volume support, in which the pressure of mandatory or spontaneous breaths is changed from breath to breath to reach a set tidal volume~\citep{getingeservo}. In 1992 Amato and colleagues described volume-assured pressure support (VAPSV), which works within a single breath: the breath starts as pressure support, and if the volume is not reached as flow falls, the ventilator continues at a set flow until it is~\citep{amato1992}. VAPSV is a different algorithm from the breath-to-breath AVAPS of home ventilators. The same year Younes proposed proportional assist ventilation, in which the pressure follows the patient's own effort in proportion to the resistive and elastic load~\citep{younes1992}.
+
+\subsection{Closing the loop around physiology}
+In 1994 Fabry and colleagues described automatic tube compensation, which adds the pressure lost across the endotracheal tube at each instant of flow~\citep{fabry1994}, and Laubscher and colleagues described an adaptive lung ventilation controller that chooses tidal volume and rate from the measured mechanics~\citep{laubscher1994}. It reached the European market as adaptive support ventilation (ASV) in 1998. In 1995 Brochard and colleagues established noninvasive ventilation for acute exacerbations of COPD in a randomized trial~\citep{brochard1995}, a milestone of evidence rather than a new mode. In 1999 Sinderby and colleagues used the electrical activity of the diaphragm to trigger, size and cycle the ventilator's breaths, the principle of neurally adjusted ventilatory assist (NAVA)~\citep{sinderby1999}.
+
+AVAPS also dates from 1999. Hill, Kissel and Frank of Respironics filed the patent for average volume ventilation in June 1999 (granted 2005): the device measures the tidal volume of each breath, averages it over several breaths, compares the average with a target and adjusts the inspiratory pressure~\citep{hill2005avaps}. Storre and colleagues published the first randomized trial of AVAPS, in obesity hypoventilation, in 2006~\citep{storre2006}.
+
+\begin{plate}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/plate_M1d.png}
+\caption{Support that follows the patient. Proportional assist (1992) delivers pressure in proportion to the patient's flow and volume and to the estimated respiratory load. NAVA (1999) delivers pressure in proportion to the electrical activity of the diaphragm, measured by an esophageal catheter. AVAPS (patent 1999) averages the tidal volume over several breaths and adjusts the inspiratory pressure toward a target.}
+\label{plate:modes-M1d}
+\end{plate}
+
+In 2000 the ARDS Network trial showed that a lower tidal volume reduces mortality in acute lung injury~\citep{ards2000}. The trial changed the targets of existing modes, not the modes themselves. Teschler and colleagues described adaptive servo-ventilation for Cheyne--Stokes respiration in heart failure in 2001~\citep{teschler2001}; it shares an acronym with ICU adaptive support ventilation but is a different algorithm. In 2006 proportional assist with automatic estimation of resistance and elastance (PAV+) was evaluated clinically~\citep{kondili2006}, and Lellouche and colleagues tested a computer-driven weaning protocol that adjusts pressure support from measured breathing variables~\citep{lellouche2006}. INTELLiVENT-ASV added feedback from end-tidal carbon dioxide and pulse oximetry to adaptive support ventilation~\citep{arnal2012}, and intelligent volume-assured pressure support (iVAPS) targets an estimated alveolar ventilation rather than tidal volume~\citep{kelly2014}. In sleep medicine, automatic adjustment of the expiratory pressure was added to bilevel devices (auto-EPAP). In 2011 Truschel and Mahadevan of Philips Respironics patented a way to measure upper-airway resistance for this purpose: a small infrasonic pressure oscillation, 1--2~\si{\cmH} below \SI{20}{\hertz}, is superimposed at the end of expiration, and the ratio of oscillatory pressure to oscillatory flow gives the resistance of the upper airway, which falls as the expiratory pressure opens it~\citep{truschel2018patent}. The most recent addition is KPAP (2024), developed by David White and William Noah, which lowers the pressure during inspiration and restores the therapeutic pressure before late expiration, when the pharynx is most likely to close~\citep{white2024kpap}. The SleepRes patent application for the method, with priority from October 2021, names William Noah, Bernard Hete and Michael Knepper as inventors~\citep{noah2024patent}.
+
+\subsection{What the history means for classification}
+New commercial names usually combine existing control principles rather than create new breath types. A mode is best described by three questions~\citep{chatburn2014}: what is controlled, pressure or flow; who starts and ends each breath, the machine or the patient; and how the target is set, by a fixed setting, by adaptation over breaths, by a servo signal such as effort, or by a protocol. A volume target in PRVC or AVAPS does not make the breaths volume-controlled: they remain pressure breaths whose pressure is adjusted. The order of the history also suggests the order of a model: a pneumatic plant, a controller of gas delivery, a trigger and cycle detector, a breath sequence, an adaptive target and physiological feedback. VentiVerse is built in these layers, and each can be studied alone and then as part of the coupled system. This is an engineering reading of the history, not a historical claim. The chapters that follow take up each line of development.
+
+\begin{table}[!htbp]
+\centering
+\caption{Milestones in mechanical ventilation. Evidence: P, clinical or engineering publication; C, commercial introduction; E, historical event; Pat., patent (priority or filing date).}
+\label{tab:modes-timeline}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+Year & Evidence & Milestone\\
+\midrule
+1907 & Pat. & Dr\"ager Pulmotor, automatic resuscitator\\
+1928--1929 & E/P & Drinker--Shaw iron lung: negative-pressure tank ventilation\\
+1952--1953 & E/P & Copenhagen polio epidemic: manual positive pressure through cuffed tracheostomy (Ibsen; Lassen)\\
+1954 & P & Engstr\"om universal respirator: prolonged mechanical positive-pressure ventilation\\
+1950s--1960s & C & Bird and Bennett respirators: patient-triggered, pressure-cycled inflation\\
+1967 & P & PEEP in adult respiratory distress (Ashbaugh)\\
+1971 & P/C & Infant IMV (Kirby); neonatal CPAP (Gregory); Servo 900 electronic flow control\\
+1973 & P & Adult IMV for weaning (Downs)\\
+1976 & C & SIMV on the Servo 900B\\
+1977 & P & Mandatory minute volume (Hewlett)\\
+1981 & C/P & Pressure control and pressure support (Servo 900C); nasal CPAP for OSA (Sullivan); HFOV in infants (Marchak)\\
+1983 & C & Microprocessor-controlled ICU ventilator (Puritan Bennett 7200)\\
+1987 & P & Physiology of pressure support (Brochard); APRV (Downs and Stock)\\
+1989 & P/Pat. & ICU BIPAP (Baum); bilevel S/T patent (Sanders and Zdrojkowski, granted 1992)\\
+1990 & P & Nasal bilevel pressure for OSA (Sanders and Kern)\\
+1991 & C & PRVC and volume support (Servo 300)\\
+1992 & P & Proportional assist ventilation (Younes); within-breath VAPSV (Amato)\\
+1994 & P & Automatic tube compensation (Fabry); adaptive lung ventilation controller (Laubscher)\\
+1995 & P & Randomized trial of NIV in COPD exacerbations (Brochard)\\
+1998 & C & Adaptive support ventilation, Europe\\
+1999 & P/Pat. & NAVA (Sinderby); AVAPS patent (Hill, Kissel and Frank; clinical trial 2006)\\
+2000 & P & Low tidal volume in ARDS (ARDS Network)\\
+2001 & P & Adaptive servo-ventilation for Cheyne--Stokes respiration (Teschler)\\
+2006 & P & PAV+ (Kondili); computer-driven weaning (Lellouche); AVAPS trial (Storre)\\
+2011 & Pat. & Bilevel auto-EPAP from upper-airway resistance measured by infrasonic oscillation (Truschel and Mahadevan, granted 2018)\\
+2012 & P & INTELLiVENT-ASV with end-tidal CO$_2$ and SpO$_2$ feedback (Arnal)\\
+2014 & P & iVAPS targeting alveolar ventilation (Kelly)\\
+2021 & Pat. & KPAP patent application (Noah, Hete and Knepper; SleepRes)\\
+2024 & P & KPAP (White and Noah)\\
+\bottomrule
+\end{tabularx}
+\end{table}

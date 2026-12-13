@@ -1,0 +1,356 @@
+\chapter{Bronchiectasis}\label{ch:Bronchiectasis}
+
+\begin{keypoints}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The preset (woman, 57 y, 52 kg; airway resistance 12 cmH₂O/L/s; lung compliance 0.75 of the size-scaled value; flow-limitation gain 1.5; 30\% of perfusion at V/Q 0.25; 4\% shunt; MIP 64 cmH₂O; HCO₃⁻ 30 mmol/L) gives awake PaCO₂ 52.0 and PaO₂ 57 mmHg, matching hypercapnic CF trial patients (52 ± 4 mmHg).
+\item In sleep on room air mean PaCO₂ was 56.6 mmHg (peak 68), mean SaO₂ 82\%, and minute ventilation fell 19\% from NREM to REM.
+\item Nasal oxygen raised mean sleep SaO₂ to 94\% but raised sleep PaCO₂ by 4.0 mmHg.
+\item Bilevel S/T 15/5 lowered the peak nocturnal PaCO₂ by 11 mmHg (published 17, 95\% CI 7–28); with FiO₂ 28\% no sleep time was spent below 90\%.
+\item Breathing 50\% oxygen awake changed PaCO₂ by +0.6 mmHg (published +0.5).
+\item Secretions, cough, infection and exacerbation are not modeled.
+\end{itemize}
+\end{keypoints}
+
+\setcounter{section}{0}\section{Introduction: Bronchiectasis Pathology and How It Determines the Patient Settings in the Simulator}\label{sec:Bronchiectasis:1}
+
+\setcounter{subsection}{0}\subsection{The disease}\label{sec:Bronchiectasis:1.1}
+
+Bronchiectasis is permanent dilatation of bronchi caused by a cycle of infection, neutrophilic inflammation, impaired mucociliary clearance, and structural airway damage. Each part of the cycle feeds the next: retained mucus harbors bacteria, bacteria sustain inflammation, and inflammation destroys the airway wall and the cilia that clear the mucus. The causes include prior severe infection, immune deficiency, primary ciliary dyskinesia, allergic bronchopulmonary aspergillosis, and cystic fibrosis; in many adults no cause is found. Bronchiectasis also coexists with COPD, and patients with both have more exacerbations and higher mortality than those with COPD alone [1].
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_bx__bx_ai_bronchus.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\textbf{Figure~\thechapter.1.} Bronchiectasis: multifocal dilated bronchi (left) and a bronchiectatic bronchus in cross-section (right) with a dilated irregular lumen, damaged ciliated epithelium, an inflamed thickened wall, retained infected mucus and remodeled wall.
+
+\begin{wrapfigure}{r}{.5\linewidth}\vspace{-10pt}\centering\includegraphics[width=\linewidth]{dz/fig_bx__bx_ai_cycle.png}\par\smallskip{\footnotesize\itshape \par}\vspace{-8pt}\end{wrapfigure}
+
+\textbf{Figure~\thechapter.2.} The infection–inflammation cycle: retained mucus, bacterial infection (for example \emph{Pseudomonas aeruginosa} or \emph{Haemophilus influenzae}), neutrophilic inflammation, and airway damage that further impairs clearance.
+
+The lung function consequences were measured early. In 31 patients with bronchographically proven bronchiectasis, Pande et al. found a restrictive defect with varying airway obstruction, partly reversible with a bronchodilator; dynamic compliance was usually decreased and pulmonary resistance increased. All patients were hypoxemic and some were hypercapnic. The widened alveolar–arterial oxygen gradient was due mainly to ventilation–perfusion maldistribution and partly to true right-to-left shunt, which in the patients studied in detail amounted to 13.6\% of cardiac output [2]. Small-airway abnormality on oscillometry is present even in mild-to-moderate disease [3]. Tidal expiratory flow limitation, measured by negative expiratory pressure, occurred in 9 of 23 patients with bilateral bronchiectasis (4 seated and supine, 5 supine only), and these patients had more dyspnea and lower exercise capacity [4]. Respiratory muscle strength is reduced: maximal inspiratory pressure was 76–79 cmH₂O in moderate-to-severe disease [5] and both inspiratory and expiratory pressures were lower than in controls, more in women [6].
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_bx__bx_ai_crosssec.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\textbf{Figure~\thechapter.3.} Normal bronchus (left) and bronchiectatic bronchus (right). In the simulator the narrowed, mucus-filled, flow-limited airways set airway resistance and expiratory flow limitation; the dilated lumen itself is not modeled. Airway size is not to scale; on CT, bronchiectasis is diagnosed when the inner bronchial diameter exceeds that of the adjacent pulmonary artery.
+
+\setcounter{subsection}{1}\subsection{Hypercapnic respiratory failure}\label{sec:Bronchiectasis:1.2}
+
+Chronic respiratory failure develops when the load on the respiratory muscles (high resistance, stiff lungs, wasted ventilation) exceeds what they can sustain. Hypoxemia comes first, from low-V/Q units and shunt. Hypercapnia follows when the patient adopts a rapid, shallow breathing pattern: each breath has a large fraction of dead space, so alveolar ventilation falls even when minute ventilation is normal. The kidneys retain bicarbonate, so the daytime pH stays near normal.
+
+The outcome is poor. After a first ICU admission for respiratory failure, 1-year mortality was 40\% in one series [7]. In acute hypercapnic failure NIV is effective in most patients: in Phua et al. the mean pH at the start of NIV was 7.25 and NIV failed in 32\% [8], and in Hadda et al. NIV succeeded in 65\% of 99 episodes, with no failures attributed to secretions alone [9]. Nasal high-flow is also used in hypercapnic bronchiectasis; PaCO₂ fell by 4.0 ± 12.7 mmHg over 24 hours in a retrospective series [10], and it was feasible in acute exacerbations of COPD with bronchiectasis [11].
+
+For chronic failure, the main evidence for home NIV comes from two French series. Gacouin et al. treated 16 consecutive patients (12 women, mean age 57 ± 11 years) with nocturnal nasal volume-cycled ventilation added to long-term oxygen. Room-air blood gases did not improve significantly, but PaCO₂ stopped rising after the period of worsening before NIV, and in the 11 patients alive at 2 years, hospital days fell from 17 to 7 per year [12]. Benhamou et al. compared 14 patients on oxygen and nasal ventilation with 14 matched patients on oxygen alone: hospital days fell, but PaO₂ course and median survival (46 vs 40 months) did not differ [13]. Reviews conclude that NIV has some benefit in bronchiectasis and cystic fibrosis but that survival remains poor [14].
+
+\setcounter{subsection}{2}\subsection{Sleep}\label{sec:Bronchiectasis:1.3}
+
+Sleep removes the wakefulness drive to breathe, lowers chemosensitivity, and, in REM sleep, inhibits the intercostal and accessory muscles. A patient whose breathing already depends on accessory muscles therefore hypoventilates most in REM. In cystic fibrosis with severe lung disease, desaturation during sleep is due largely to hypoventilation, worst in REM [15]. Milross et al. measured ventilation directly with a pneumotachograph in 13 adults with cystic fibrosis (FEV₁ 32\% predicted): ventilation was unchanged from wake to NREM sleep but fell from NREM to REM on room air and on low-flow oxygen; on bilevel support there was no significant NREM-to-REM fall, and the REM rise in transcutaneous CO₂ was attenuated [16]. Gozal found the same pattern in 6 patients (FEV₁ 29\%): oxygen and bilevel ventilation both improved saturation in REM and NREM, but oxygen increased transcutaneous CO₂ while bilevel ventilation improved alveolar ventilation in all sleep stages, without changing sleep architecture [17]. In a randomized crossover trial in hypercapnic cystic fibrosis (n = 8, FEV₁ 35\%, PaCO₂ 52 ± 4 mmHg), 6 weeks of nocturnal NIV lowered the maximum nocturnal transcutaneous CO₂ by 17 mmHg (95\% CI 7–28) compared with air, without changing daytime PaCO₂ [18]. Over 12 months, NIV improved event-free survival compared with oxygen in cystic fibrosis [19].
+
+Obstructive sleep apnea is also common in non-cystic fibrosis bronchiectasis: it was present in 41\% of 49 patients, with an oxygen desaturation index of 14 per hour, a lowest SpO₂ of 83\%, and about 30 minutes of sleep below 90\% [20]. These patients were mostly normocapnic.
+
+\setcounter{subsection}{3}\subsection{Cystic fibrosis as a physiological analog}\label{sec:Bronchiectasis:1.4}
+
+Cystic fibrosis is bronchiectasis with a known genetic cause. Its patients are younger and their disease is more diffuse, but the respiratory mechanics of advanced disease, the pattern of sleep hypoventilation, and the response to oxygen and bilevel ventilation are the same mechanisms the model represents. The sleep-stage ventilation and NIV comparisons in this chapter therefore use cystic fibrosis studies [16, 17, 18]; the demographics, preset settings, and clinical course come from non-cystic fibrosis bronchiectasis [2, 4, 5, 12, 13]. Where an effect is taken from cystic fibrosis, the text says so.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ct__ct_bx.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\emph{CT Plate~\thechapter.1. Bronchiectasis: dilated bronchi that do not taper, with signet-ring and tram-track appearances.}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ct__ct_bx_types.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\emph{CT Plate~\thechapter.2. Cylindrical, varicose and diffuse bilateral bronchiectasis.}
+
+\setcounter{section}{1}\section{The Model at a Glance}\label{sec:Bronchiectasis:2}
+
+The equations are the same for every disease and are derived in Parts II–IV of the book. This section lists what makes the bronchiectasis patient, the evidence for each setting, and where it is explained. The VentiVerse bronchiectasis example has no disease-duration clock; its severity is fixed by these settings.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.846\hsize}L>{\hsize=1.523\hsize}L>{\hsize=1.198\hsize}L>{\hsize=0.433\hsize}L@{}}
+\toprule
+\textbf{Pathology} & \textbf{Measurement} & \textbf{Simulator setting} & \textbf{Explained in}\\
+\midrule\endhead
+Patient & Home-NIV cohort: 12 of 16 women, age 57 ± 11 y [12]; BMI about 20 in advanced disease [16, 18] & Woman, 57 y, 160 cm, 52 kg & §21.1\\
+Airway obstruction, small airways & Pulmonary resistance increased [2]; small-airway abnormality [3] & Airway resistance 12 cmH₂O/L/s (2.4× the adult value) & §6.1\\
+Reduced dynamic compliance, restriction & Dynamic compliance decreased [2] & Lung compliance 111 mL/cmH₂O (0.75× the size-scaled adult value) & §6.1\\
+Tidal expiratory flow limitation & 9 of 23 patients, more supine [4] & Expiratory flow-limitation gain 1.5 & §6.3\\
+V/Q maldistribution & Main cause of the A–a gradient [2] & 30\% of perfusion at V/Q 0.25 & §9.2\\
+True shunt & Present, up to 13.6\% of cardiac output in patients studied in detail [2] & 4\% shunt & §9.2\\
+Respiratory muscle weakness & MIP 76–79 cmH₂O, lower in women [5, 6] & Maximal inspiratory pressure 64 cmH₂O & §7.2\\
+Chronic hypercapnia, renal compensation & PaCO₂ 52 ± 4 mmHg in hypercapnic cystic fibrosis [18] & HCO₃⁻ 30 mmol/L & §21.5\\
+Sleep & REM hypoventilation [15, 16] & Standard VentiVerse sleep model, no upper-airway collapse & Chapter 11\\
+\bottomrule
+\end{xltabular}}
+
+\begin{dzquote}
+\textbf{Essentials: thick, narrowed airways} (§6.1, §6.3). Resistance is 12 cmH₂O/L/s, 2.4 times the adult value; lung compliance is 111 mL/cmH₂O, 0.75 of the size-scaled value; the flow-limitation gain is 1.5, and external PEEP up to 7 cmH₂O partly stents the airways. Secretions are a fixed average included in the resistance and V/Q settings.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: low-V/Q units, a small shunt and the cost of breathing} (§9.2). Thirty percent of perfusion goes to units with V/Q 0.25, and 4\% is shunted. Oxygen consumption includes the cost of the respiratory muscles, so a high load raises CO₂ production.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: oxygen and CO₂} (§9.4, §21.5). HCO₃⁻ 30 mmol/L holds awake PaCO₂ near 52 mmHg. Nasal oxygen corrects saturation but raises sleep PaCO₂ by about 4 mmHg; awake, 50\% oxygen for 30 minutes changes it by less than 1 mmHg.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: sleep} (Chapter 11). REM periods are drawn from a gamma distribution fitted to healthy-adult nights (mean 21.1 minutes). Ventilation falls 19\% from NREM to REM, and bilevel S/T removes that fall. Sleep staging is random, so every simulated night differs.
+\end{dzquote}
+
+\setcounter{subsection}{0}\subsection{Which mechanisms are modeled, and which are left as limitations}\label{sec:Bronchiectasis:2.1}
+
+A mechanism was included only if it is measured, can be calibrated, is bounded, and matters for validation (§2.7).
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.136\hsize}L>{\hsize=0.933\hsize}L>{\hsize=0.493\hsize}L>{\hsize=1.438\hsize}L@{}}
+\toprule
+\textbf{Mechanism} & \textbf{Physiological effect} & \textbf{In the model?} & \textbf{Reason}\\
+\midrule\endhead
+Airway resistance, compliance, flow limitation & Obstruction, intrinsic PEEP & Yes, preset settings & Set from the cohorts' lung function\\
+Low-V/Q units and shunt & Hypoxemia & Yes, fixed fractions & Measured PaO₂ in the cases\\
+Rapid shallow breathing, dead space, chronic hypercapnia & High VD/VT and PaCO₂ & Yes, emergent & Follows from the mechanics, muscle strength and ventilatory control\\
+Work and oxygen cost of breathing & More CO₂ production when breathing is hard & Yes & Respiratory-muscle oxygen consumption rises with breathing power\\
+Sleep stages and REM hypoventilation & Nocturnal CO₂ rise and desaturation & Yes & Standard sleep model\\
+Oxygen, high flow, CPAP, bilevel S/T & Treatment responses & Yes & Each has published bronchiectasis data\\
+Secretion volume and airway plugging & Resistance and V/Q that change over the night & No; limitation & Settings are a fixed average; accumulation and clearance are not represented\\
+Cough, mask leak and asynchrony from cough & Interrupted NIV & No; limitation & No cough model\\
+Infection, exacerbation and recovery & Acute changes in resistance, V/Q and VO₂ & No; limitation & Could be represented, but no published time course was available to validate it\\
+Airway clearance therapy & Lower resistance after clearance & No; limitation & No secretion model to act on\\
+Pulmonary hypertension from chronic hypoxemia & Raised pulmonary artery pressure & Partly & Computed from hypoxic vasoconstriction only; remodeling is not modeled [21, 22]\\
+Long-term effect of NIV on daytime blood gases & Lower daytime PaCO₂ & No; limitation & Each simulated night starts from the same renal compensation\\
+Obstructive sleep apnea & Upper-airway closure in sleep & No; not in this preset & Can be added through the upper-airway settings of the overlap model\\
+\bottomrule
+\end{xltabular}}
+
+A dynamic secretion state, cough-triggered leak, and infection progression would be realistic additions, but no published study gives the time courses needed to calibrate them, so they are left as limitations rather than added as unvalidated mechanisms.
+
+\setcounter{section}{2}\section{The Simulator in the Bronchiectasis Preset}\label{sec:Bronchiectasis:3}
+
+\setcounter{subsection}{0}\subsection{Airway wall, secretions and expiratory flow limitation}\label{sec:Bronchiectasis:3.1}
+
+\textbf{Physiology.} In bronchiectasis the bronchial walls are thickened and dilated, the small airways are narrowed by inflammation and mucus, and secretions are retained. Pulmonary resistance is increased and dynamic compliance is decreased [2], small-airway abnormality is common [3], and tidal expiratory flow limitation was present in 9 of 23 patients, more often supine [4]. Units behind plugged or narrowed airways remain perfused but poorly ventilated, the main cause of the A–a gradient [2] (Section~\ref{sec:Bronchiectasis:3.2}).
+
+\textbf{Mathematics.} Each breath is integrated with explicit Euler steps of 10 ms. Airway pressure, muscle pressure, and the elastic recoil of the lungs and chest wall drive flow through the airway resistance:
+
+\[ P_{aw}(t) + P_{mus}(t) = R\,\dot V(t) + \frac{V(t)}{C_{rs}} + PEEP_i \]
+
+where \(R\) is airway resistance, \(C_{rs}\) the respiratory system compliance (lungs and chest wall in series), and \(PEEP_i\) the intrinsic PEEP from incomplete emptying. During expiration a flow-limitation term caps expiratory flow in proportion to the flow-limitation gain; external PEEP up to 7 cmH₂O partly stents the airways open. Secretions are represented as a fixed average: their effect is included in the resistance and in the low-V/Q fraction, and their accumulation and clearance over the night are not modeled.
+
+\textbf{Worked example.} Airway resistance is 12 cmH₂O/L/s, 2.4 times the adult value; lung compliance is 111 mL/cmH₂O, 0.75 times the size-scaled adult value; and the flow-limitation gain is 1.5. The inspiratory muscles are a secondary factor: MIP is 64 cmH₂O, and the pressure they can generate falls with lung volume and inspiratory flow, as described in the ALS and DMD chapters.
+
+\setcounter{subsection}{1}\subsection{Gas exchange}\label{sec:Bronchiectasis:3.2}
+
+Alveolar ventilation is computed per breath from tidal volume and physiological dead space (anatomic, mask, and alveolar):
+
+\[ \dot V_A = f\,(V_T - V_{D,phys}) \]
+
+PaCO₂ relaxes toward the value set by metabolic CO₂ production and alveolar ventilation:
+
+\[ P_{a}CO_2^{ss} = \frac{0.863\,\dot V CO_2}{\dot V_A}, \qquad P_aCO_2(t+T) = P_aCO_2(t) + \left(1 - e^{-T/\tau}\right)\left(P_aCO_2^{ss} - P_aCO_2(t)\right) \]
+
+with \(\dot VCO_2 = RQ \cdot \dot VO_2\). Total oxygen consumption is the resting value plus the oxygen cost of the respiratory muscles, which is the breathing power divided by muscle efficiency. A patient breathing against a high load therefore produces more CO₂, and when the drive and work of breathing fall, CO₂ production falls with them. Arterial oxygenation is computed from three compartments: normal units, low-V/Q units (30\% of perfusion at V/Q 0.25), and shunt (4\%). The kidneys adjust bicarbonate slowly toward a normal pH, so a chronic hypercapnic patient starts each night with HCO₃⁻ near 30 mmol/L.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_bx__bx_ai_vq.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\textbf{Figure~\thechapter.4.} Ventilation–perfusion mismatch: a well-ventilated unit (V/Q about 1.0) beside a unit poorly ventilated because of mucus, airway narrowing and inflammation (V/Q about 0.2–0.3). The simulator represents the second group as low-V/Q units: 30\% of perfusion at V/Q 0.25. Alveolar size is not to scale.
+
+\setcounter{subsection}{2}\subsection{Sleep}\label{sec:Bronchiectasis:3.3}
+
+Sleep stages advance every 30 s from age-dependent transition probabilities. Each 90-minute cycle contains one REM period. Its REM time is drawn from a gamma distribution (shape 2.7) fitted to 603 REM periods from 153 healthy-adult nights in the Sleep-EDF database (mean 21.1 minutes, SD 12.7, 95th percentile 44.9, 99th percentile 55.5), with an age-dependent mean (21.9 minutes at 57 years) and a 60-minute cap [23, 24]. Brief arousals inside the period count toward its duration. An arousal that interrupts REM ends the REM episode with probability 0.005, after which REM may resume after at least 2.5 minutes of NREM using only the time left in the period; this reproduces the shorter, more fragmented REM of patients with frequent respiratory arousals [25]. Ventilatory drive and accessory muscle activity fall from wake to NREM and further in REM. The bronchiectasis preset has no collapsible upper airway, so the apnea–hypopnea index (AHI) measures hypoventilation events with an open airway.
+
+\setcounter{subsection}{3}\subsection{Simulations and scoring}\label{sec:Bronchiectasis:3.4}
+
+Each night ran 8 simulated hours: 2 hours awake followed by 6 hours of sleep, with stochastic sleep stages, so every night is a single realization rather than an average. The therapies were:
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item Room air.
+\item Nasal oxygen 1.5 L/min.
+\item Nasal high-flow 30 L/min with FiO₂ 28\%.
+\item Bilevel S/T 13/5 cmH₂O (pressure support 8), backup rate 12, inspiratory time 1.2 s, full face mask.
+\item Bilevel S/T 15/5 cmH₂O (pressure support 10), same settings.
+\item Bilevel S/T 15/5 with FiO₂ 28\%.
+\end{enumerate}
+
+The awake oxygen challenge of Pilcher et al. [26] was reproduced with five pairs of 1-hour awake runs on FiO₂ 21\% and 50\%, comparing mean PaCO₂ at 30 minutes; repeated pairs were used because breath-to-breath variation in a single awake run is of the same size as the published change.
+
+Awake values are means over the second awake hour on room air. In the NIV nights the ventilator ran from the start, so the awake values of those nights are on NIV and are not compared with room-air blood gases. Sleep values are means over all sleep epochs. Overnight SaO₂ is the 8-second averaged signal; T90 is the percentage of sleep time below 90\%. Minute ventilation by stage is the mean of all breaths in each stage after sleep onset. A comparison was counted as agreeing when the simulated value was within 10\% of the published value or within 2 units, whichever was larger.
+
+\setcounter{section}{3}\section{Validation Against Published Studies}\label{sec:Bronchiectasis:4}
+
+\setcounter{subsection}{0}\subsection{Awake patient on room air}\label{sec:Bronchiectasis:4.1}
+
+On room air the patient breathed rapidly and shallowly (respiratory rate 24/min, tidal volume 275 mL, 5.3 mL/kg), with PaCO₂ 52.0 mmHg, PaO₂ 57 mmHg, SaO₂ 86\%, and mean pulmonary artery pressure 17 mmHg. The PaCO₂ matches the hypercapnic cystic fibrosis cohort of Young et al. (52 ± 4 mmHg) [18], and the PaO₂ is in the range for which long-term oxygen is prescribed, as in all patients of the French home-NIV series [12, 13].
+
+\setcounter{subsection}{1}\subsection{Overnight therapy comparison}\label{sec:Bronchiectasis:4.2}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=2.516\hsize}L>{\hsize=1.059\hsize}L>{\hsize=0.796\hsize}L>{\hsize=0.908\hsize}L>{\hsize=0.632\hsize}L>{\hsize=0.908\hsize}L>{\hsize=0.750\hsize}L>{\hsize=0.750\hsize}L>{\hsize=0.796\hsize}L>{\hsize=0.886\hsize}L@{}}
+\toprule
+\textbf{Therapy} & \textbf{Mean sleep PaCO₂} & \textbf{Peak sleep PaCO₂} & \textbf{Mean sleep SaO₂} & \textbf{T90} & \textbf{Lowest 8-s SaO₂} & \textbf{REM SaO₂} & \textbf{AHI (/h)} & \textbf{REM (\% of sleep)} & \textbf{Sleep time (h)}\\
+\midrule\endhead
+Room air & 56.6 & 68 & 82\% & 100\% & 67\% & 77\% & 0.3 & 21 & 5.7\\
+Nasal O₂ 1.5 L/min & 60.6 & 76 & 94\% & 0\% & 89\% & 92\% & 0.0 & 20 & 5.9\\
+High-flow 30 L/min, FiO₂ 28\% & 55.3 & 70 & 95\% & 0\% & 90\% & 94\% & 0.7 & 13 & 5.7\\
+S/T 13/5, backup 12 & 51.7 & 65 & 87\% & 99\% & 76\% & 85\% & 0.0 & 14 & 5.8\\
+S/T 15/5, backup 12 & 49.5 & 57 & 89\% & 80\% & 82\% & 87\% & 0.0 & 33 & 5.9\\
+S/T 15/5 + FiO₂ 28\% & 49.2 & 58 & 96\% & 0\% & 94\% & 95\% & 0.0 & 21 & 5.8\\
+\bottomrule
+\end{xltabular}}
+
+\begin{wrapfigure}{r}{.5\linewidth}\vspace{-10pt}\centering\includegraphics[width=\linewidth]{dz/fig_bx__bx_trend.png}\par\smallskip{\footnotesize\itshape \par}\vspace{-8pt}\end{wrapfigure}
+
+\textbf{Figure~\thechapter.5.} Whole-night hypnogram, 8-second SaO₂, PaCO₂, and tidal volume on room air (left) and on bilevel S/T 15/5 cmH₂O with FiO₂ 28\% (right). The first 2 hours are awake.
+
+On room air sleep PaCO₂ averaged 56.6 mmHg and peaked at 68 mmHg, mean sleep SaO₂ was 82\%, and the lowest 8-second SaO₂ was 67\%. The patient spent the whole night below 90\%, which is why patients like this are on long-term oxygen.
+
+Nasal oxygen at 1.5 L/min raised mean sleep SaO₂ to 94\% and cut T90 to 0\%, but sleep PaCO₂ rose by 4.0 mmHg and the peak reached 76 mmHg, the same direction as in Gozal's cystic fibrosis patients on oxygen [17]. Nasal high-flow at 30 L/min with FiO₂ 28\% gave similar oxygenation (95\%) without a CO₂ rise (sleep PaCO₂ 55.3 mmHg), because the high flow washes out part of the anatomic dead space.
+
+Bilevel S/T 13/5 lowered sleep PaCO₂ to 51.7 mmHg but left T90 at 99\%. Raising the pressure support to 10 cmH₂O (S/T 15/5) lowered sleep PaCO₂ to 49.5 mmHg and the nightly peak by 11 mmHg compared with room air, inside the 95\% confidence interval (7–28 mmHg) of the 17 mmHg reduction in maximum nocturnal CO₂ in Young et al. [18]. The peak is the single highest value of one stochastic night, so it varies more from night to night than the mean. Adding FiO₂ 28\% gave mean sleep SaO₂ 96\%, T90 0\%, and sleep PaCO₂ 49.2 mmHg, which reproduces the NIV-plus-oxygen prescription of Gacouin et al. [12]. REM made up 21\% of sleep on NIV with oxygen and 21\% on room air.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_bx__bx_therapy.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\textbf{Figure~\thechapter.6.} Mean sleep SaO₂, T90, mean sleep PaCO₂, and peak sleep PaCO₂ for each therapy.
+
+\setcounter{subsection}{2}\subsection{Ventilation by sleep stage}\label{sec:Bronchiectasis:4.3}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.863\hsize}L>{\hsize=1.011\hsize}L>{\hsize=0.997\hsize}L>{\hsize=0.768\hsize}L>{\hsize=0.688\hsize}L>{\hsize=0.672\hsize}L@{}}
+\toprule
+\textbf{Therapy} & \textbf{NREM minute ventilation (L/min)} & \textbf{REM minute ventilation (L/min)} & \textbf{Change NREM → REM} & \textbf{NREM PaCO₂} & \textbf{REM PaCO₂}\\
+\midrule\endhead
+Room air & 5.67 & 4.58 & −19\% & 55.5 & 61.7\\
+Nasal O₂ 1.5 L/min & 4.83 & 4.35 & −10\% & 58.8 & 67.8\\
+High-flow 30 L/min, FiO₂ 28\% & 4.48 & 4.15 & −8\% & 54.6 & 59.0\\
+S/T 13/5, backup 12 & 5.25 & 5.02 & −4\% & 51.2 & 54.1\\
+S/T 15/5, backup 12 & 3.99 & 4.76 & +19\% & 47.8 & 52.1\\
+S/T 15/5 + FiO₂ 28\% & 3.95 & 4.46 & +13\% & 48.1 & 52.6\\
+\bottomrule
+\end{xltabular}}
+
+On room air, minute ventilation fell 19\% from NREM to REM and PaCO₂ was 6.2 mmHg higher in REM than in NREM. On oxygen the fall was 10\%, and the REM PaCO₂ was the highest of any therapy (67.8 mmHg). On bilevel S/T 15/5 the NREM-to-REM fall disappeared (change +19\%), and REM PaCO₂ was 52.1 mmHg. This is the pattern Milross et al. measured with a pneumotachograph in cystic fibrosis: ventilation fell from NREM to REM on room air and oxygen but not on bilevel support, which attenuated the REM rise in CO₂ [16].
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_bx__bx_stage_ve.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\textbf{Figure~\thechapter.7.} Minute ventilation (left) and PaCO₂ (right) in NREM and REM sleep for each therapy.
+
+In the model the backup rate and the set pressure support deliver a minimum tidal volume regardless of stage, so the REM loss of accessory muscle activity no longer reduces ventilation. Because REM still carries a lower drive, PaCO₂ rises a few mmHg in REM even on NIV, consistent with an attenuated, not abolished, REM CO₂ rise [16].
+
+\setcounter{subsection}{3}\subsection{Awake oxygen challenge}\label{sec:Bronchiectasis:4.4}
+
+Breathing 50\% oxygen for 30 minutes while awake raised mean PaCO₂ from 52.3 to 52.9 mmHg (+0.6 mmHg; range across the five pairs +0.0 to +1.9 mmHg); Pilcher et al. measured +0.5 mmHg in stable bronchiectasis [26]. Minute ventilation fell from 7.7 to 5.2 L/min as the hypoxic drive was removed, but the breathing power and the oxygen cost of breathing fell too, so CO₂ production fell and PaCO₂ rose only 0.6 mmHg. In the overnight runs, where sleep had already lowered drive, oxygen raised PaCO₂ by 4.0 mmHg.
+
+\setcounter{subsection}{4}\subsection{Published versus simulated values}\label{sec:Bronchiectasis:4.5}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.974\hsize}L>{\hsize=2.534\hsize}L>{\hsize=0.447\hsize}L>{\hsize=0.598\hsize}L>{\hsize=0.447\hsize}L@{}}
+\toprule
+\textbf{Study} & \textbf{Comparison} & \textbf{Published} & \textbf{VentiVerse} & \textbf{Within}\\
+\midrule\endhead
+Young 2008 & Awake PaCO₂ (mmHg) & 52 & 52.0 & yes\\
+Young 2008 & Fall in peak nocturnal CO₂ with NIV (mmHg) & 17 & 11.2 & no\\
+Pilcher 2020 & Change in awake PaCO₂, 50\% O₂ for 30 min (mmHg) & 0.5 & 0.6 & yes\\
+Yang 2024 & Fall in PaCO₂ with high-flow (mmHg) & 4 & −0.7 & no\\
+\bottomrule
+\end{xltabular}}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_bx__bx_identity3.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.8. Published versus VentiVerse values. Left: PaCO₂ on a 45° identity chart (mmHg; error bars, published SD where reported). Right: VentiVerse ÷ published for the other quantitative comparisons; changes are compared as the ratio of the changes, and points beyond the axis are labeled with their ratio. Dashed lines, identity; dotted lines, ±10\%. Filled, independent check; open, calibration target or input.\par}\end{figure}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.552\hsize}L>{\hsize=0.670\hsize}L>{\hsize=0.778\hsize}L@{}}
+\toprule
+\textbf{Published direction of effect} & \textbf{Study} & \textbf{VentiVerse}\\
+\midrule\endhead
+Ventilation falls from NREM to REM on room air & Milross [16] & 19\% fall\\
+Ventilation falls from NREM to REM on oxygen & Milross [16] & 10\% fall\\
+No NREM-to-REM fall on bilevel & Milross [16] & +19\% change\\
+Oxygen improves REM and NREM saturation & Milross, Gozal [16, 17] & REM SaO₂ 77 → 92\%\\
+Oxygen raises nocturnal CO₂ & Gozal [17] & +4.0 mmHg\\
+Bilevel improves ventilation in all stages & Gozal [17] & NREM and REM PaCO₂ both lower than room air\\
+Bilevel lowers maximum nocturnal CO₂ & Young [18] & −11 mmHg\\
+Sleep architecture unchanged by NIV & Gozal, Young [17, 18] & REM 21\% room air, 21\% NIV + O₂\\
+50\% oxygen hardly changes awake CO₂ & Pilcher [26] & +0.6 mmHg\\
+\bottomrule
+\end{xltabular}}
+
+Two of the four quantitative comparisons agreed within the tolerance, and all nine published directions were reproduced.
+
+\setcounter{section}{4}\section{Ventilation Strategies in Bronchiectasis: What the Literature Shows and What the Simulator Adds}\label{sec:Bronchiectasis:5}
+
+\setcounter{subsection}{0}\subsection{Titration in the simulator}\label{sec:Bronchiectasis:5.1}
+
+The results give a teaching sequence for nocturnal titration in hypercapnic bronchiectasis:
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item Room air shows chronic hypercapnia with REM-predominant hypoventilation and continuous hypoxemia.
+\item Oxygen alone corrects the saturation but raises sleep CO₂.
+\item Low pressure support (8 cmH₂O) lowers CO₂ only partly.
+\item Pressure support 10 cmH₂O with backup rate 12 corrects REM hypoventilation.
+\item Oxygen entrained into bilevel ventilation corrects the remaining hypoxemia.
+\end{enumerate}
+
+Because the patient's ventilation changes with sleep stage, the titration should be judged on a whole night: peak and mean sleep PaCO₂, REM PaCO₂, mean sleep SaO₂, and T90, rather than on a few minutes awake. In the awake hours on NIV, PaCO₂ fell well below the daytime value (37 mmHg on S/T 15/5), because the ventilator delivered a full breath at the backup rate while the patient was awake. A patient started on NIV during the day needs lower settings or a gradual increase.
+
+\setcounter{section}{5}\section{General Discussion}\label{sec:Bronchiectasis:6}
+
+\setcounter{subsection}{0}\subsection{What the model reproduces}\label{sec:Bronchiectasis:6.1}
+
+The preset reproduces the main physiology of advanced bronchiectasis with only lung mechanics and gas exchange settings taken from published measurements. Chronic hypercapnia is not imposed: it emerges because high resistance, stiff lungs, and weak inspiratory muscles drive a rapid, shallow pattern in which a large part of each breath is dead space. The hypoxemia comes from the low-V/Q units and is therefore responsive to oxygen.
+
+The sleep results show why nocturnal ventilation is the target in these patients. On room air the PaCO₂ rose through the night and peaked in REM, while the awake PaCO₂ was only moderately raised. Oxygen fixed the saturation but removed the hypoxic drive, so ventilation fell further and CO₂ rose. Bilevel ventilation with a backup rate supplied the ventilation that REM takes away, and oxygen added to bilevel ventilation corrected the remaining hypoxemia. This matches the prescription used in the published home-NIV series [12, 13].
+
+\setcounter{subsection}{1}\subsection{Where the model and the literature differ}\label{sec:Bronchiectasis:6.2}
+
+\textbf{Nasal high-flow.} In the model, high-flow 30 L/min with FiO₂ 28\% did not change awake PaCO₂ (+0.7 mmHg) and lowered mean sleep PaCO₂ by only 1.3 mmHg relative to room air. Yang et al. reported a fall of 4.0 ± 12.7 mmHg over 24 hours [10]. Their patients were mostly in acute hypercapnic failure, where part of the improvement comes from recovery of the exacerbation, and the wide standard deviation includes the simulated change. The model represents only the dead-space washout of high flow, not its effects on secretion clearance or work of breathing.
+
+\textbf{Shunt.} Pande et al. measured a true shunt of 13.6\% of cardiac output in the patients studied in detail [2]. The preset uses 4\%, with most of the oxygenation defect in low-V/Q units, because a larger fixed shunt would make the hypoxemia refractory to the low-flow oxygen that these patients use at home. The shunt in bronchiectasis varies with the extent of disease and with secretions, and can be raised for a patient with extensive consolidation or plugging.
+
+\textbf{Daytime blood gases after NIV.} Gacouin et al. found no significant improvement in room-air blood gases with long-term NIV, but PaCO₂ stopped rising [12]; Young et al. found no change in daytime PaCO₂ after 6 weeks [18]. The model runs single nights and starts each night from the same renal compensation, so it cannot show a long-term effect, positive or negative, on daytime gases.
+
+\setcounter{subsection}{2}\subsection{Limitations}\label{sec:Bronchiectasis:6.3}
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item \textbf{Secretions and mucus plugging.} Resistance and V/Q mismatch are fixed for the night, although secretion volume can be large: patients in acute respiratory failure on high-flow produced about 510 mL of airway secretions over 72 hours [27]. Secretions that accumulate during sleep and are cleared on waking, and sudden plugging of a lobar bronchus, are not represented.
+\item \textbf{Cough.} Cough, the leak and asynchrony it causes on a mask, and the effect of airway clearance therapy are not modeled.
+\item \textbf{Infection and exacerbation.} The preset is a stable patient. An exacerbation raises resistance, V/Q mismatch, and metabolic rate, but no published time course was available to validate a dynamic model.
+\item \textbf{Cystic fibrosis data.} The sleep-stage ventilation and NIV comparisons use cystic fibrosis studies, whose patients are younger and have more diffuse disease than the non-cystic fibrosis cohort the preset represents.
+\item \textbf{Abstract-level data.} The published values used for comparison come from the study abstracts. Mean blood gases of the French home-NIV cohorts were not available and were not used.
+\item \textbf{Pulmonary hypertension.} Pulmonary artery pressure reflects hypoxic vasoconstriction only. Patients with bronchiectasis and established pulmonary hypertension have higher pressures (mean 41.5 mmHg in one series) [22] and worse survival [21].
+\item \textbf{Obstructive sleep apnea.} About 40\% of non-cystic fibrosis bronchiectasis patients have OSA [20]. The preset does not include it; combining the bronchiectasis lung with the overlap upper-airway settings would represent such a patient.
+\item \textbf{Single nights.} Each night is one stochastic realization. Values such as REM percentage and peak PaCO₂ vary from night to night.
+\item \textbf{Long-term outcomes.} Hospitalization, survival, and quality of life [12, 13, 19] are outside the scope of a physiological simulator.
+\end{enumerate}
+
+\setcounter{section}{6}\section{Conclusions}\label{sec:Bronchiectasis:7}
+
+The VentiVerse bronchiectasis preset represents a patient with chronic hypercapnic respiratory failure using published lung mechanics, gas exchange, and muscle strength. It reproduces the daytime PaCO₂ of hypercapnic patients, the fall in ventilation from NREM to REM sleep, the CO₂ rise with oxygen alone, the correction of nocturnal hypoventilation by bilevel ventilation of the size reported in a randomized trial, and the oxygenation achieved by NIV with entrained oxygen. Secretions, cough, infection, and long-term effects of NIV are outside the current model and are stated as limitations.
+
+\clearpage\section*{References}
+
+{\footnotesize\raggedright
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item Hurst JR, Elborn JS, De Soyza A et al. COPD-bronchiectasis overlap syndrome. Eur Respir J. 2015;45(2):310-3. PMID 25653262.
+\item Pande JN, Jain BP, Gupta RG et al. Pulmonary ventilation and gas exchange in bronchiectasis. Thorax. 1971;26(6):727-33. PMID 5144652.
+\item Guan WJ, Yuan JJ, Gao YH et al. Impulse Oscillometry and Spirometry Small-Airway Parameters in Mild to Moderate Bronchiectasis. Respir Care. 2016;61(11):1513-1522. PMID 27484107.
+\item Koulouris NG, Retsou S, Kosmas E et al. Tidal expiratory flow limitation, dyspnoea and exercise capacity in patients with bilateral bronchiectasis. Eur Respir J. 2003;21(5):743-8. PMID 12765414.
+\item Moran F, Piper A, Elborn JS et al. Respiratory muscle pressures in non-CF bronchiectasis: repeatability and reliability. Chron Respir Dis. 2010;7(3):165-71. PMID 20688894.
+\item Wang X, Balaña-Corberó A, Martínez-Llorens J et al. Respiratory and Peripheral Muscle Weakness and Body Composition Abnormalities in Non-Cystic Fibrosis Bronchiectasis Patients: Gender Differences. Biomedicines. 2022;10(2):. PMID 35203543.
+\item Dupont M, Gacouin A, Lena H et al. Survival of patients with bronchiectasis after the first ICU stay for respiratory failure. Chest. 2004;125(5):1815-20. PMID 15136395.
+\item Phua J, Ang YL, See KC et al. Noninvasive and invasive ventilation in acute respiratory failure associated with bronchiectasis. Intensive Care Med. 2010;36(4):638-47. PMID 20052456.
+\item Hadda V, Chawla G, Tiwari P et al. Noninvasive Ventilation for Acute Respiratory Failure due to Noncystic Fibrosis Bronchiectasis. Indian J Crit Care Med. 2018;22(5):326-331. PMID 29910541.
+\item Yang J, Chen L, Yu H et al. Effects of high-flow nasal cannula oxygen therapy in bronchiectasis and hypercapnia: a retrospective observational study. BMC Pulm Med. 2024;24(1):217. PMID 38698379.
+\item Crimi C, Noto A, Cortegiani A et al. High Flow Nasal Therapy Use in Patients with Acute Exacerbation of COPD and Bronchiectasis: A Feasibility Study. COPD. 2020;17(2):184-190. PMID 32088995.
+\item Gacouin A, Desrues B, Léna H et al. Long-term nasal intermittent positive pressure ventilation (NIPPV) in sixteen consecutive patients with bronchiectasis: a retrospective study. Eur Respir J. 1996;9(6):1246-50. PMID 8804945.
+\item Benhamou D, Muir JF, Raspaud C et al. Long-term efficiency of home nasal mask ventilation in patients with diffuse bronchiectasis and severe chronic respiratory failure: a case-control study. Chest. 1997;112(5):1259-66. PMID 9367466.
+\item Wedzicha JA, Muir JF. Noninvasive ventilation in chronic obstructive pulmonary disease, bronchiectasis and cystic fibrosis. Eur Respir J. 2002;20(3):777-84. PMID 12358358.
+\item Tepper RS, Skatrud JB, Dempsey JA. Ventilation and oxygenation changes during sleep in cystic fibrosis. Chest. 1983;84(4):388-93. PMID 6617273.
+\item Milross MA, Piper AJ, Norman M et al. Low-flow oxygen and bilevel ventilatory support: effects on ventilation during sleep in cystic fibrosis. Am J Respir Crit Care Med. 2001;163(1):129-34. PMID 11208637.
+\item Gozal D. Nocturnal ventilatory support in patients with cystic fibrosis: comparison with supplemental oxygen. Eur Respir J. 1997;10(9):1999-2003. PMID 9311492.
+\item Young AC, Wilson JW, Kotsimbos TC et al. Randomised placebo controlled trial of non-invasive ventilation for hypercapnia in cystic fibrosis. Thorax. 2008;63(1):72-7. PMID 17675317.
+\item Milross MA, Piper AJ, Dwyer TJ et al. Non-invasive ventilation versus oxygen therapy in cystic fibrosis: A 12-month randomized trial. Respirology. 2019;24(12):1191-1197. PMID 31206975.
+\item Faria Júnior NS, Urbano JJ, Santos IR et al. Evaluation of obstructive sleep apnea in non-cystic fibrosis bronchiectasis: A cross-sectional study. PLoS One. 2017;12(10):e0185413. PMID 28972989.
+\item Öcal S, Portakal O, Öcal A et al. Factors associated with pulmonary hypertension and long-term survival in bronchiectasis subjects. Respir Med. 2016;119():109-114. PMID 27692130.
+\item Wang L, Jiang S, Shi J et al. Clinical characteristics of pulmonary hypertension in bronchiectasis. Front Med. 2016;10(3):336-44. PMID 27527360.
+\item Kemp B, Zwinderman AH, Tuk B, Kamphuisen HA, Oberyé JJ. Analysis of a sleep-dependent neuronal feedback loop: the slow-wave microcontinuity of the EEG. IEEE Trans Biomed Eng. 2000;47(9):1185-94. PMID 11008419.
+\item Goldberger AL, Amaral LA, Glass L, Hausdorff JM, Ivanov PC, Mark RG, et al. PhysioBank, PhysioToolkit, and PhysioNet: components of a new research resource for complex physiologic signals. Circulation. 2000;101(23):e215-20. PMID 10851218.
+\item Bianchi MT, Cash SS, Mietus J et al. Obstructive sleep apnea alters sleep stage transition dynamics. PLoS One. 2010;5(6):e11356. PMID 20596541.
+\item Pilcher J, Thayabaran D, Ebmeier S et al. The effect of 50\% oxygen on PtCO(2) in patients with stable COPD, bronchiectasis, and neuromuscular disease or kyphoscoliosis: randomised cross-over trials. BMC Pulm Med. 2020;20(1):125. PMID 32380988.
+\item Colaianni-Alfonso N, Montiel G, Siroti C et al. Airway Secretion Volume and Physiological Effects of High-Flow Nasal Cannula in Acute Respiratory Failure Caused by Bronchiectasis. Respir Care. 2026;71(10):1095-1101. PMID 42024583.
+\end{enumerate}
+\par}

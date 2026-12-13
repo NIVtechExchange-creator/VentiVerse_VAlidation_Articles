@@ -50,9 +50,9 @@ T = \min\bigl(t_{\mathrm{neural}},\;60/f_{\mathrm{backup}}\bigr),
 \end{equation}
 where $t_{\mathrm{neural}}$ is the time to the next neural onset from the oscillator of \cref{ch:ch08} and $f_{\mathrm{backup}}$ the backup rate (none in high-flow therapy and the neural mode). How a patient-triggered breath is detected is set by the trigger selector in S/T, PSV, VAPS and iVAPS; timed breaths and the time-cycled modes are not affected.
 \begin{description}[leftmargin=*,style=nextline]
-\item[PLL neural] Support starts at the neural onset, with no trigger delay and no missed efforts. The disease presets were calibrated with this setting; in 8-hour runs of four calibrated diseases, changing to Auto moved sleep PaCO\textsubscript{2} by at most \SI{0.5}{\mmHg}.
-\item[Flow trigger] Support starts when patient inspiratory flow reaches the flow trigger (0.5--\SI{9}{\liter\per\minute}, default 2) and the trigger delay (10--\SI{60}{\milli\second}, default 30) has passed. These breaths are flow-cycled at a set percentage of peak flow (\cref{sec:modes-cycle}).
-\item[Auto (default)] Support starts when the volume inspired since the end of expiration exceeds \SI{6}{\milli\liter}, a volume trigger of the Auto-Trak type. Cycling follows \cref{eq:modes-set}.
+\item[Flow trigger] The conventional trigger of ICU and home ventilators, and the one most clinicians set by hand. Support starts when patient inspiratory flow reaches the flow trigger (0.5--\SI{9}{\liter\per\minute}, default 2) and the trigger delay (10--\SI{60}{\milli\second}, default 30) has passed. These breaths are flow-cycled at a set percentage of peak flow (\cref{sec:modes-cycle}).
+\item[Auto (default)] Support starts when the volume inspired since the end of expiration exceeds \SI{6}{\milli\liter}, a volume trigger of the Auto-Trak type, which adapts to leak and needs no sensitivity setting. Cycling follows \cref{eq:modes-set}.
+\item[PLL neural] Support starts at the neural onset, with no trigger delay and no missed efforts. It has no clinical equivalent except NAVA and is used to separate the effect of the support from the effect of the trigger. The disease presets were calibrated with this setting; in 8-hour runs of four calibrated diseases, changing to Auto moved sleep PaCO\textsubscript{2} by at most \SI{0.5}{\mmHg}.
 \end{description}
 With the flow and auto triggers, an effort that never reaches the threshold receives no support. It is an ineffective effort, shown as MISSED TRIGGER and not counted as patient-triggered. The trigger is armed only after patient flow has gone negative, both after a cycle and at the start of the next effort, so that residual inspiratory flow cannot start a second breath.
 
@@ -66,19 +66,21 @@ with $\dot V_{\mathrm{trig}} = 0.5$--\SI{9}{\liter\per\minute} and $\tau_{\mathr
 
 \section{Cycling}
 \label{sec:modes-cycle}
-Timed breaths and all breaths in pressure control and volume control end at the set inspiratory time $T_I$, limited to 90\% of the breath: timed breaths are mandatory and patient-triggered breaths in these two modes are assisted. Patient-triggered breaths in S/T, PSV and the volume-assured modes are flow-cycled, and so are spontaneous breaths. Support ends when, after at least \SI{0.25}{\second}, inspiratory flow falls below the inspired volume divided by \SI{3}{\second}:
-\begin{equation}
-\dot V(t) \le \frac{V(t) - V_{\mathrm{EE}}}{\SI{3}{\second}},\qquad t \ge \SI{0.25}{\second},
-\label{eq:modes-set}
-\end{equation}
-where $V_{\mathrm{EE}}$ is the end-expiratory volume. Unlike a fixed percentage of peak flow, this criterion scales with breath size. Patient effort is not stopped by cycling. If the effort is still present \SI{80}{\milli\second} after an early cycle and generates inspiratory flow above \SI{1.2}{\liter\per\minute}, the device triggers once more, which reproduces double triggering from premature cycling~\citep{thille2006}. The fixed \SI{0.25}{\second} acts as a Ti min. VentiVerse has no adjustable Ti min or Ti max and no machine-triggered, patient-cycled breath of the AVAPS-AE type.
+Timed breaths and all breaths in pressure control and volume control end at the set inspiratory time $T_I$, limited to 90\% of the breath: timed breaths are mandatory and patient-triggered breaths in these two modes are assisted. Patient-triggered breaths in S/T, PSV and the volume-assured modes are flow-cycled, and so are spontaneous breaths. VentiVerse offers two flow-cycle rules, chosen with the trigger.
 
-With the flow trigger, the cycle criterion is a fixed fraction $c$ of peak flow instead of \cref{eq:modes-set}. Support ends once flow has passed its peak and fallen to
+\paragraph{Flow cycle at a percentage of peak flow.} The first flow-cycle criterion, introduced with pressure support (\cref{sec:modes-history}), and still the most widely used, is a fixed fraction $c$ of peak flow set by the clinician. It is used with the flow trigger. Support ends once flow has passed its peak and fallen to
 \begin{equation}
 \dot V(t) \le c\,\dot V_{\mathrm{peak}},\qquad c = 0.1\text{--}0.9 \ (\text{default } 0.2),\quad t - t_{\mathrm{trig}} \ge \SI{0.25}{\second},
 \label{eq:modes-flowcycle}
 \end{equation}
-or after \SI{3}{\second} (or 90\% of the breath) at the latest, and the airway pressure falls to EPAP. A high $c$ cycles early and shortens the delivered $T_I$; a low $c$ prolongs it. A second trigger within the same effort is allowed once, and only after flow has gone negative.
+or after \SI{3}{\second} (or 90\% of the breath) at the latest, and the airway pressure falls to EPAP. A high $c$ cycles early and shortens the delivered $T_I$, which suits obstructive disease with its long time constants; a low $c$ prolongs it. A second trigger within the same effort is allowed once, and only after flow has gone negative.
+
+\paragraph{Automatic flow cycle.} With the Auto and PLL triggers, support ends when, after at least \SI{0.25}{\second}, inspiratory flow falls below the inspired volume divided by \SI{3}{\second}:
+\begin{equation}
+\dot V(t) \le \frac{V(t) - V_{\mathrm{EE}}}{\SI{3}{\second}},\qquad t \ge \SI{0.25}{\second},
+\label{eq:modes-set}
+\end{equation}
+where $V_{\mathrm{EE}}$ is the end-expiratory volume. Unlike a fixed percentage of peak flow, this criterion scales with breath size and needs no setting. Patient effort is not stopped by cycling. If the effort is still present \SI{80}{\milli\second} after an early cycle and generates inspiratory flow above \SI{1.2}{\liter\per\minute}, the device triggers once more, which reproduces double triggering from premature cycling~\citep{thille2006}. The fixed \SI{0.25}{\second} acts as a Ti min. VentiVerse has no adjustable Ti min or Ti max and no machine-triggered, patient-cycled breath of the AVAPS-AE type.
 
 
 \section{Comparing the mode families}
@@ -96,7 +98,7 @@ Family & Feedback & Load rises & Capacity falls & Demand rises & VT variability 
 \midrule
 Fixed pressure (PC, PS, S/T) & None & Support fixed; VT falls unless the patient works harder & Support fixed; the patient breathes faster & The patient must increase effort & Preserved & Yes \\
 Volume control & Set flow program & Airway pressure rises; VT delivered & The ventilator does the work & VT fixed; flow starvation if demand exceeds the set flow & Lost & Yes \\
-IMV, SIMV, MMV & Total VE (MMV) & Mandatory breaths only when VE falls below the floor & Mandatory breaths at the backup rate & Spontaneous breaths receive only PS & Partly preserved & Yes \\
+IMV, SIMV, MMV & Total VE (MMV) & Mandatory breaths only when VE falls below the floor & Mandatory breaths at the backup rate & Spontaneous breaths receive only PS & Partly preserved & Need-based form only \\
 Volume-assured PS & Measured VT, averaged & PS rises slowly toward its maximum & PS rises slowly toward its maximum & PS falls if VT exceeds the target & Preserved & Yes \\
 VA-targeted PS (iVAPS) & Estimated VA & PS and backup rate adapt & PS and backup rate adapt & Support falls when VA exceeds the target & Preserved & Yes \\
 Proportional (PAV, NAVA) & Effort magnitude & Support rises with effort & Support falls with effort & Support rises with effort & Preserved & No \\
@@ -107,9 +109,38 @@ Proportional (PAV, NAVA) & Effort magnitude & Support rises with effort & Suppor
 The table makes one point that recurs through the disease chapters. Only the modes with a feedback variable transfer work to the ventilator automatically as capacity falls, and only the volume-assured and alveolar-ventilation-targeted modes do so while keeping the breath-to-breath variability of spontaneous breathing. Proportional modes preserve variability but cannot compensate for an effort that is no longer there.
 
 \section{Settings and adjustable parameters}
+\label{sec:modes-settings}
+The VentiVerse mode menu offers the 13 modes of \cref{tab:modes-app}. Every mode has an FiO\textsubscript{2} setting (21--100\%, default 21\%, and 40\% on entering a high-flow mode). The pressure modes share an end-expiratory pressure (PEEP or EPAP, at least \SI{3}{\cmH}, default 5), and the modes with timed breaths share a backup rate (0--60/min, default 10) and an inspiratory time (0.1--\SI{5}{\second}, default 1.0), which in S/T applies to backup breaths and in pressure control to all breaths. The rise setting (0--6, default 1) sets $\tau_{\mathrm{rise}}$ of \cref{eq:modes-cmd}. The trigger selector of \cref{sec:modes-trigger} appears in S/T, PSV, VAPS and iVAPS. \Cref{tab:modes-params} then lists the device parameters that are fixed in the code.
+
+\begin{table}[!htbp]
+\centering
+\caption{Modes in the VentiVerse mode menu and their settings, as range (default). Shared: PEEP or EPAP; R, backup rate; $T_I$, inspiratory time; rise; Trig., trigger selector.}
+\label{tab:modes-app}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.2\linewidth}@{}}
+\toprule
+Mode & Mode-specific settings & Shared settings shown\\
+\midrule
+S/T & Pressure support, IPAP $-$ EPAP (15 cmH$_2$O) & EPAP, R, $T_I$ (backup breaths), rise, Trig.\\
+HOT-HMV & Base mode S/T or PC; O$_2$ entrained at the mask 0--15 L/min (1); unintentional leak 0--60 L/min (0); ventilator gas is room air and the delivered FiO$_2$ is computed & As the base mode\\
+PSV & Pressure support (15 cmH$_2$O) & PEEP, rise, Trig.\\
+PC & Inspiratory pressure above PEEP (15 cmH$_2$O) & PEEP, R, $T_I$ (all breaths), rise\\
+VAPS & PS min and max 0--40 cmH$_2$O (5 and 11); target $V_T$ 200--1000 mL (500); adjustment speed 0.5--10 cmH$_2$O/min (2.5) & EPAP, R, $T_I$, rise, Trig.\\
+ASV & Algorithm: minute-ventilation target (ResMed type) or in-breath peak-flow target (Philips type); PS min 0--20 (3) and max 0--30 cmH$_2$O (10); target 50--110\% of the recent mean ventilation or peak flow (90\%) & EPAP, R, $T_I$, rise\\
+VC & Tidal volume 200--2000 mL (500); flow waveform square or descending ramp (square) & PEEP, R, $T_I$, rise\\
+CPAP & CPAP level (5 cmH$_2$O) & --\\
+KPAP & KPAP level (5 cmH$_2$O); first reduction from inspiratory onset 0--5 (2) and second from peak inspiratory flow 0--5 cmH$_2$O (3) & --\\
+iVAPS & Height 130--215 cm (170), which sets the anatomic dead space; alveolar-ventilation target 1--20 L/min (4.5); PS min 0--30 (3) and max 0--40 cmH$_2$O (20) & EPAP, R, $T_I$, rise, Trig.\\
+NewPS & Gain, PS per unit $P_{\mathrm{mus}}$, 0.01--10 (1.0); maximum pressure above PEEP 1--50 cmH$_2$O (20); rise fixed at 40 ms; no backup rate & PEEP\\
+HFNT & Flow 10--90 L/min (40); device OH-70C, AIRVO 2, bellavista 1000 or ideal; breathing route nasal, partly open mouth or mouth breathing; nasal cannula only & --\\
+BiLevel High Flow & Inspiratory flow 10--90 L/min (40); expiratory flow 10--80 L/min (20); nasal cannula only & --\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 \begin{table}[ht]
 \centering
-\caption{Device parameters and defaults. Class as in \cref{tab:mech-params}.}
+\caption{Device parameters and defaults. Class as in \cref{tab:mech-params}; S, user setting.}
 \label{tab:modes-params}
 \small
 \begin{tabularx}{\linewidth}{@{}l X l c@{}}

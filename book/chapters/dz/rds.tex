@@ -1,0 +1,220 @@
+\chapter{Neonatal Respiratory Distress Syndrome}\label{ch:RDS}
+
+\begin{keypoints}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Neonatal respiratory distress syndrome (RDS) is surfactant deficiency in the immature lung. Saccules collapse at end-expiration, compliance falls to about 0.3–0.4 mL/cmH₂O/kg, and blood flowing past unventilated units produces shunt [1, 5, 15].
+\item The VentiVerse RDS preset is a 1.0-kg infant at 28 weeks on the Preterm category baseline. Its fully recruited respiratory-system compliance is 0.41 mL/cmH₂O/kg, the static value measured before surfactant [1]. Below a lower opening pressure of 8 cmH₂O, compliance falls and recruitable shunt opens, using the app's existing recruitment model.
+\item Unsupported on room air the preset breathes at 67/min with VT 3.6 mL/kg, PaCO₂ 47 mmHg and SaO₂ 89\%. FiO₂ 0.30 raises SaO₂ to 92\% but leaves VT and PaCO₂ unchanged.
+\item Nasal CPAP raised VT by 40\% from 0 to 8 cmH₂O (Elgellab: +43\% [9]) and lowered PaCO₂ from 48 to 40 mmHg, RR from 62 to 56/min and effort from 26\% to 17\% of maximum.
+\item Surfactant on CPAP 6 raised VT by 12\% and SaO₂ from 93\% to 95\%. In spontaneously breathing infants on CPAP, Davis measured VT +32\% [2]. The model response is smaller, although the app's Surfactant adjunct raises lung compliance by 60\%, more than the 29–34\% published [1, 2]. Both mismatches are reported, not tuned.
+\item Sleep raised PaCO₂ by 10–15 mmHg in every unsupported scenario. No published sleep-state data for acute RDS were found, so these values are not validated.
+\end{itemize}
+\end{keypoints}
+
+\setcounter{section}{0}\section{Introduction}\label{sec:RDS:1}
+
+\setcounter{subsection}{0}\subsection{The disease}\label{sec:RDS:1.1}
+
+RDS is the commonest cause of respiratory failure in preterm infants. Type II pneumocytes of the immature lung produce too little surfactant, so the surface tension of the saccular lining stays high. By the Laplace relation, a small saccule with high surface tension needs a high pressure to stay open, and at end-expiration many saccules collapse (Plate~\thechapter.1). Protein-rich fluid leaks into the airspaces and forms hyaline membranes on the walls of the terminal airways (Plate~\thechapter.2).
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/plates__plateA_saccule.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.1. Surfactant-sufficient versus surfactant-deficient saccules.\par}\end{minipage}\hfill\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/plates__plateB_hyaline.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.2. Hyaline membranes, protein-rich edema and atelectasis in RDS.\par}\end{minipage}
+\end{figure}
+
+The chest radiograph shows low lung volumes, a diffuse fine granular (ground-glass) opacity and air bronchograms (Plate~\thechapter.3).
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/plates__plateD_cxr.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.3. Normal aeration versus neonatal RDS on a frontal chest radiograph.\par}\end{figure}
+
+\setcounter{subsection}{1}\subsection{Respiratory mechanics and gas exchange}\label{sec:RDS:1.2}
+
+Static respiratory-system compliance (Crs) before surfactant was 0.41 ± 0.02 mL/cmH₂O/kg in 22 preterm infants and rose to 0.55 ± 0.04 after bovine surfactant, still below normal [1]. Dynamic compliance in ventilated infants with hyaline membrane disease rose from 0.28 at the start of ventilation to 0.52 mL/cmH₂O/kg by 48–61 hours [5]. In ventilated infants of 25 weeks who had already received surfactant, compliance was 0.37 ± 0.17 mL/cmH₂O/kg at the start of conventional ventilation and 0.46 ± 0.17 at 24 hours [23].
+
+Lung volume is the variable that moves most. Functional residual capacity (FRC) rose from 18.4 ± 4.7 to 26.2 ± 6.2 mL/kg as PEEP increased from 2 to 5 cmH₂O [8], and rose by 56–330\% after surfactant [3]; in ventilated infants it rose from 7.1 ± 2.8 to 11.5 ± 3.3 mL/kg [7]. Several studies found that dynamic compliance did not change, or even fell, when FRC rose after surfactant [3, 4, 7]: the new volume came partly from distention of open units.
+
+Hypoxemia comes mainly from right-to-left shunt through collapsed, perfused lung. In seven infants on 40–70\% oxygen, continuous positive pressure lowered true shunt by 0.19 and the alveolar–arterial oxygen difference by 44 mmHg [15]. About 40\% of ventilated lung areas had little or no perfusion in the acute phase, so high ventilation–perfusion units also exist [16]. In 75 infants of median 26 weeks, the ventilation–perfusion ratio fell from 0.66 to 0.24 as PaCO₂ rose from 5 to 8 kPa (37.5 to 60 mmHg) [17].
+
+\setcounter{subsection}{2}\subsection{Breathing pattern and work of breathing}\label{sec:RDS:1.3}
+
+Infants with RDS breathe rapidly and shallowly, with grunting, recession and thoracoabdominal asynchrony. In 10 infants of 27–32 weeks, CPAP from 0 to 8 cmH₂O raised end-expiratory lung volume by 2.1 ± 0.3 × VT, raised VT by 43\%, and lowered the thoracoabdominal phase angle from 76 ± 21° to 30 ± 15° [9]. In infants under 1500 g with mild RDS, nasal CPAP 4–8 lowered inspiratory work of breathing compared with CPAP 0 [12]. Bubble and ventilator-derived CPAP gave the same work of breathing when the delivered prong pressure was the same [11]. CPAP 5 also lowered supraglottic resistance in healthy preterm infants from 46 ± 29 to 17 ± 16 cmH₂O/L/s [14].
+
+\setcounter{subsection}{3}\subsection{Treatment}\label{sec:RDS:1.4}
+
+Current management starts with nasal CPAP from birth and gives surfactant to infants whose oxygen need rises. In the COIN trial (610 infants of 25–28 weeks), CPAP at 5 minutes and intubation gave similar rates of death or BPD (33.9\% versus 38.9\%); 46\% of the CPAP group were intubated within 5 days and pneumothorax was more frequent with CPAP (9\% versus 3\%) [18]. The SUPPORT trial (1316 infants) found death or BPD in 47.8\% with early CPAP and 51.0\% with intubation and surfactant [19]. CPAP fails in about a quarter of infants: 22\% of 297 infants in Dargaville's cohort, predicted by FiO₂ ≥ 0.30 in the first hours [21], and 27.8\% of 389 infants in Gulczyńska's, with a threshold of FiO₂ 0.29 at the second hour [22]. When ventilation is needed, volume-targeted modes lowered death or BPD (RR 0.73), hypocarbia (RR 0.49) and pneumothorax (RR 0.52) compared with pressure-limited ventilation [20]. These are trial outcomes, used here as context only.
+
+\setcounter{section}{1}\section{The Model at a Glance}\label{sec:RDS:2}
+
+The equations are the same for every disease and are derived in Parts II–IV of the book. RDS changes the lung compliance, the shunt and the pressure dependence of both, on the Preterm category baseline with the preterm CO₂ response described in the BPD chapter.
+
+The pressure dependence uses the recruitment model already used by the ARDS and post-operative atelectasis presets. Below a lower opening pressure (LIP), lung compliance is reduced in proportion to (LIP − PEEP)/LIP, and a recruitable part of the shunt is open. Recruitment follows a sigmoid centred midway between LIP and the upper pressure (UIP); units open quickly (time constant 0.15 s) and close slowly (10 s). Above UIP, compliance falls again from overdistension.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.741\hsize}L>{\hsize=0.655\hsize}L>{\hsize=1.604\hsize}L@{}}
+\toprule
+\textbf{Setting} & \textbf{RDS preset} & \textbf{Evidence}\\
+\midrule\endhead
+Gestation; weight & 28 weeks (0.01 y); 1.0 kg & Typical RDS cohorts: 28.3 ± 2.8 weeks, 1168 ± 441 g [8]; 27–32 weeks, 1300 ± 460 g [9]\\
+Fully recruited Crs (mL/cmH₂O/kg) & 0.41 (lung 0.47, chest wall 3.5) & Static Crs before surfactant 0.41 ± 0.02 [1]\\
+Compliance at CPAP 0 & 0.18 (40\% of the recruited lung value) & Dynamic Crs 0.28 at the start of ventilation [5]; assumption within the severe range\\
+Lower opening pressure; upper pressure & 8; 22 cmH₂O & Assumption; CPAP 0–8 range of Elgellab [9] and the FRC–PEEP curve of da Silva [8]\\
+Shunt; recruitable fraction & 0.50; up to 0.60 of it recruited & Fitted to SaO₂ on FiO₂ 0.30 near the CPAP-failure threshold [21, 22]; shunt reduction 0.19 with CPAP [15]\\
+Low V/Q fraction & 0.15 & Assumption; high and low V/Q units both present [16, 17]\\
+Airway resistance & 1.35 × preterm baseline & Existing preset\\
+VO₂ (× normal) & 1.10 & Assumption (work of breathing)\\
+Default HCO₃⁻ (mmol/L) & 18 & Metabolic acidosis of the sick preterm infant\\
+\bottomrule
+\end{xltabular}}
+
+The previous preset had compliance 0.40 × baseline and no recruitable lung. On room air it gave SaO₂ 96\% and PaCO₂ 43 mmHg, and CPAP 6 changed neither VT (5.3 mL) nor gas exchange. It was replaced because it could not show the defining response of RDS to distending pressure. The Neonate-category RDS entry (3.0 kg) is unchanged.
+
+\setcounter{subsection}{0}\subsection{Which mechanisms are modeled, and which are left as limitations}\label{sec:RDS:2.1}
+
+Modeled: low compliance, pressure-dependent recruitment and derecruitment, recruitable shunt, chemoreflex drive with the preterm CO₂ gain, sleep-stage changes in drive, and the surfactant adjunct as a step change in compliance and shunt. Not modeled: progressive surfactant inactivation by protein leak, the time course of endogenous surfactant production over 48–72 hours, apnea of prematurity, glottic braking (grunting), chest-wall distortion, and pneumothorax.
+
+\setcounter{section}{2}\section{The Simulator in the RDS Preset}\label{sec:RDS:3}
+
+All results come from 3-hour runs: 1 hour awake, then 2 hours of sleep with NREM and REM cycles, at a fixed 2-ms step. Values are time-weighted means over each state.
+
+\setcounter{subsection}{0}\subsection{Unsupported breathing and oxygen}\label{sec:RDS:3.1}
+
+On room air the preset breathed at 67.4/min with VT 3.6 mL/kg, effort 26\% of maximum, PaCO₂ 47.1 mmHg and SaO₂ 88.6\% awake (Figure~\thechapter.1). In sleep PaCO₂ rose to 57.2 (NREM) and 62.0 mmHg (REM) and SaO₂ fell to 79\%. FiO₂ 0.30 raised awake SaO₂ to 92.2\% but left VT (3.5 mL/kg) and PaCO₂ (47.8) unchanged; in REM PaCO₂ rose to 67.4 mmHg, because the oxygen removed part of the hypoxic drive.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_rds__rds_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. PaCO₂ and SaO₂ over 3 hours on room air, FiO₂ 0.30, CPAP 6 with FiO₂ 0.30, CPAP 6 with surfactant, and pressure control. Sleep starts at 1 hour.\par}\end{figure}
+
+Figure~\thechapter.2 shows 4 seconds of awake breathing without and with CPAP 8. With CPAP the esophageal swing is smaller and the tidal flow larger.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_rds__rds_waveforms.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. Airway pressure, flow and esophageal pressure, awake, FiO₂ 0.30 without CPAP and with CPAP 8.\par}\end{figure}
+
+\setcounter{section}{3}\section{Validation Against Published Studies}\label{sec:RDS:4}
+
+\setcounter{subsection}{0}\subsection{Calibration targets and independent checks}\label{sec:RDS:4.1}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.691\hsize}L>{\hsize=1.374\hsize}L>{\hsize=0.935\hsize}L@{}}
+\toprule
+\textbf{Study} & \textbf{Data} & \textbf{Use}\\
+\midrule\endhead
+Kelly 1993 [1] & Static Crs 0.41 ± 0.02 before and 0.55 ± 0.04 mL/cmH₂O/kg after surfactant, n = 22 & Calibration (Crs); independent (surfactant)\\
+Elgellab 2001 [9] & CPAP 0 → 8: VT +43\%, EELV +2.1 × VT, n = 10 & Calibration (opening pressure, recruitable fraction)\\
+Dargaville 2013 [21]; Gulczyńska 2019 [22] & CPAP failure predicted by FiO₂ ≥ 0.29–0.30 early & Calibration (shunt: SaO₂ about 90–93\% on CPAP with FiO₂ 0.30)\\
+Davis 1988 [2] & Surfactant on identical CPAP, n = 25: VT +32\%, VE +38\%, Cdyn +29\% & Independent\\
+Liptsen 2005 [12] & CPAP 4–8 lowers inspiratory work of breathing & Independent (direction)\\
+Corbet 1975 [15] & Positive pressure lowers true shunt by 0.19 & Independent (direction)\\
+Pfenninger 1992 [5]; Reiss 2025 [23] & Ventilated Crs 0.28–0.52 and 0.37–0.46 mL/cmH₂O/kg & Independent (range)\\
+\bottomrule
+\end{xltabular}}
+
+Figure~\thechapter.3 compares each quantitative target with the model, and Figure~\thechapter.4 plots the same comparisons against the line of identity. Minute ventilation rose only 2\% with surfactant (published 38\% [2]).
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.582\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_rds__rds_model_vs_pub.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. Model divided by published value. Blue: calibration targets; orange: independent checks.\par}\end{minipage}\hfill\begin{minipage}[t]{0.388\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_rds__rds_identity.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.4. Identity chart: model against published value. Left, percentage responses to CPAP and surfactant; right, compliance before and after surfactant. Points on the dashed line match exactly. Blue: calibration targets; orange: independent checks.\par}\end{minipage}
+\end{figure}
+
+Figure~\thechapter.5 plots Crs against the line of identity and gives every other quantitative comparison as VentiVerse ÷ published.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_rds__rds_identity3.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.5. Published versus VentiVerse values. Left: Crs on a 45° identity chart (mL/cmH₂O/kg; error bars, published SD where reported). Right: VentiVerse ÷ published for the other quantitative comparisons; changes are compared as the ratio of the changes, and points beyond the axis are labeled with their ratio. Dashed lines, identity; dotted lines, ±10\%. Filled, independent check; open, calibration target or input.\par}\end{figure}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.333\hsize}L>{\hsize=1.108\hsize}L>{\hsize=0.732\hsize}L>{\hsize=0.828\hsize}L@{}}
+\toprule
+\textbf{Measure} & \textbf{Published} & \textbf{Model} & \textbf{Result}\\
+\midrule\endhead
+Static Crs before surfactant & 0.41 ± 0.02 mL/cmH₂O/kg [1] & 0.41 (recruited) & Calibrated\\
+VT rise, CPAP 0 → 8 & +43\% [9] & +40\% & Match\\
+SaO₂ on CPAP with FiO₂ 0.30 & FiO₂ ≈ 0.30 at CPAP failure [21, 22] & 93.0\% on CPAP 6 & Consistent\\
+Work of breathing, CPAP 0 → 8 & Lower [12] & Effort 25.8\% → 17.4\% & Direction matches\\
+Crs rise with surfactant & +34\% static [1]; +29\% dynamic [2] & +49\% (adjunct) & \textbf{Larger than published}\\
+VT rise with surfactant on CPAP & +32\% [2] & +12\% & \textbf{Smaller than published}\\
+\bottomrule
+\end{xltabular}}
+
+The two surfactant mismatches pull in opposite directions. The adjunct raises lung compliance more than measured, but VT rises less, because the model's breathing controller lowers effort as PaCO₂ falls: effort fell from 18.5\% to 15.1\% and RR from 57 to 52/min. Davis's infants increased both VT and minute ventilation [2]. The adjunct is shared by other presets and was not changed.
+
+\setcounter{section}{4}\section{Ventilation Strategies in RDS: What the Literature Shows and What the Simulator Adds}\label{sec:RDS:5}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_rds__rds_strategies.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.6. PaCO₂ by sleep state (top) and awake effort and VT (bottom) for each strategy.\par}\end{figure}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.748\hsize}L>{\hsize=1.884\hsize}L>{\hsize=0.656\hsize}L>{\hsize=0.593\hsize}L>{\hsize=0.514\hsize}L>{\hsize=0.605\hsize}L@{}}
+\toprule
+\textbf{Strategy} & \textbf{PaCO₂ awake / NREM / REM (mmHg)} & \textbf{SaO₂ awake (\%)} & \textbf{RR (/min)} & \textbf{VT (mL/kg)} & \textbf{Effort (\%)}\\
+\midrule\endhead
+Room air & 47.1 / 57.2 / 62.0 & 88.6 & 67.4 & 3.6 & 26.4\\
+FiO₂ 0.30 & 47.8 / 59.3 / 67.4 & 92.2 & 62.0 & 3.5 & 25.8\\
+CPAP 4, FiO₂ 0.30 & 42.6 / 50.8 / 55.9 & 92.9 & 58.3 & 4.4 & 20.2\\
+CPAP 6, FiO₂ 0.30 & 41.1 / 48.0 / 52.8 & 93.0 & 57.3 & 4.6 & 18.5\\
+CPAP 8, FiO₂ 0.30 & 40.0 / 46.3 / 50.4 & 93.2 & 56.4 & 4.9 & 17.4\\
+CPAP 6 + surfactant & 38.6 / 44.8 / 49.5 & 95.4 & 52.2 & 5.2 & 15.1\\
+PC 12 above PEEP 6, rate 40, Ti 0.3 s, FiO₂ 0.40 & 36.0 / 41.8 / 46.0 & 97.2 & 48.3 & 5.6 & 11.6\\
+\bottomrule
+\end{xltabular}}
+
+\setcounter{subsection}{0}\subsection{Oxygen}\label{sec:RDS:5.1}
+
+Oxygen corrects saturation but does not reopen collapsed lung. In the model it left VT unchanged and raised REM PaCO₂ by 5 mmHg.
+
+\setcounter{subsection}{1}\subsection{Nasal CPAP}\label{sec:RDS:5.2}
+
+Each step of CPAP recruited lung, raised VT and lowered PaCO₂, RR and effort. The largest step was from 0 to 4 cmH₂O, where the PEEP crosses half the opening pressure. SaO₂ improved little above CPAP 4 (92.9\% to 93.2\%), because the remaining shunt is not recruitable below 8 cmH₂O in this preset. An infant who still needs FiO₂ 0.30 on CPAP 6–8 matches the published picture of impending CPAP failure [21, 22].
+
+\setcounter{subsection}{2}\subsection{Surfactant}\label{sec:RDS:5.3}
+
+Surfactant on CPAP 6 lowered PaCO₂ by 2.5 mmHg awake and 3.3 mmHg in REM, raised SaO₂ by 2.4 points and lowered effort further (Plate~\thechapter.4). Published infants showed larger increases in VT and minute ventilation [2]; the model shows the improvement mainly as less effort.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/plates__plateC_cpap_surf.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.4. Untreated RDS, CPAP recruitment and surfactant replacement.\par}\end{figure}
+
+\setcounter{subsection}{3}\subsection{Invasive ventilation}\label{sec:RDS:5.4}
+
+Pressure control 12 above PEEP 6, rate 40 and Ti 0.3 s with FiO₂ 0.40 gave VT 5.6 mL/kg, PaCO₂ 36.0 mmHg and SaO₂ 97.2\%, with auto-PEEP 1.2 cmH₂O. The infant still triggered at 48/min. With a fixed inspiratory pressure, VT rises as compliance improves after surfactant, which is the mechanism of hypocarbia that volume targeting reduces [20].
+
+\setcounter{section}{5}\section{General Discussion}\label{sec:RDS:6}
+
+The RDS preset shows the defining physiology of the disease: a collapsed, low-compliance lung that oxygen cannot fix and distending pressure partly reverses. The CPAP response matches the only direct published measurement of VT across CPAP levels [9], and the residual oxygen need on CPAP sits at the published failure threshold [21, 22].
+
+The preset uses no new mechanics. The recruitment model built for ARDS and post-operative atelectasis was reused with preterm parameters, which keeps the code shared and the RDS behavior consistent with those chapters.
+
+\setcounter{subsection}{0}\subsection{Limitations}\label{sec:RDS:6.1}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Surfactant response:} the shared adjunct raises lung compliance by 60\% (Crs +49\%), more than the 29–34\% published [1, 2], yet VT rises only 12\% against the published 32\% [2]. The model controller converts the improvement into less effort rather than more ventilation.
+\item \textbf{FRC versus compliance:} published FRC rose 56–330\% after surfactant while dynamic compliance often did not change [3, 4, 7]. The single-compartment model links volume and compliance and cannot show distention without a compliance change.
+\item \textbf{Opening pressures and shunt:} the opening pressure (8 cmH₂O), upper pressure (22) and shunt (0.50) are assumptions fitted to the CPAP and oxygenation targets, not measured values.
+\item \textbf{Time course:} RDS evolves over 48–72 hours as endogenous surfactant appears [5, 13]; the preset is a single early snapshot.
+\item \textbf{Sleep:} sleep-state PaCO₂ values are not validated against published RDS data.
+\item \textbf{Not modeled:} apnea of prematurity, grunting, chest-wall distortion, pneumothorax and surfactant inactivation.
+\item \textbf{Run length:} the runs are 3 hours, shorter than the 8-hour runs of most chapters.
+\item \textbf{Heterogeneity:} RDS ranges from mild to severe, and one preset represents a moderate-to-severe infant.
+\end{itemize}
+
+\setcounter{section}{6}\section{Conclusions}\label{sec:RDS:7}
+
+The revised VentiVerse RDS preset reproduces the published CPAP response of the preterm lung (VT +40\% against +43\%) and the oxygen need that predicts CPAP failure. Oxygen alone corrects saturation but not volume or CO₂. Surfactant improves gas exchange, but the model's VT response is smaller than published while its compliance response is larger, and both mismatches are reported. The preset supports teaching the sequence of CPAP, surfactant and ventilation in the preterm infant.
+
+\clearpage\section*{References}
+
+{\footnotesize\raggedright
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item Kelly E, Bryan H, Possmayer F, Frndova H, Bryan C. Compliance of the respiratory system in newborn infants pre- and postsurfactant replacement therapy. Pediatr Pulmonol. 1993;15(4):225-230. PMID 8469575.
+\item Davis JM, Veness-Meehan K, Notter RH, et al. Changes in pulmonary mechanics after the administration of surfactant to infants with respiratory distress syndrome. N Engl J Med. 1988;319(8):476-479. PMID 3405254.
+\item Goldsmith LS, Greenspan JS, Rubenstein SD, Wolfson MR, Shaffer TH. Immediate improvement in lung volume after exogenous surfactant: alveolar recruitment versus increased distention. J Pediatr. 1991;119(3):424-428. PMID 1880658.
+\item Edberg KE, Ekström-Jodal B, Hallman M, et al. Immediate effects on lung function of instilled human surfactant in mechanically ventilated newborn infants with IRDS. Acta Paediatr Scand. 1990;79(8-9):750-755. PMID 2239268.
+\item Pfenninger J, Aebi C, Bachmann D, Wagner BP. Lung mechanics and gas exchange in ventilated preterm infants during treatment of hyaline membrane disease with multiple doses of artificial surfactant (Exosurf). Pediatr Pulmonol. 1992;14(1):10-15. PMID 1437337.
+\item Baraldi E, Pettenazzo A, Filippone M, et al. Rapid improvement of static compliance after surfactant treatment in preterm infants with respiratory distress syndrome. Pediatr Pulmonol. 1993;15(3):157-162. PMID 8327278.
+\item Farstad T, Bratlid D. Pulmonary effects after surfactant treatment in premature infants with severe respiratory distress syndrome. Biol Neonate. 1995;68(4):246-253. PMID 8580215.
+\item da Silva WJ, Abbasi S, Pereira G, Bhutani VK. Role of positive end-expiratory pressure changes on functional residual capacity in surfactant treated preterm infants. Pediatr Pulmonol. 1994;18(2):89-92. PMID 7970924.
+\item Elgellab A, Riou Y, Abbazine A, et al. Effects of nasal continuous positive airway pressure (NCPAP) on breathing pattern in spontaneously breathing premature newborn infants. Intensive Care Med. 2001;27(11):1782-1787. PMID 11810123.
+\item Magnenant E, Rakza T, Riou Y, et al. Dynamic behavior of respiratory system during nasal continuous positive airway pressure in spontaneously breathing premature newborn infants. Pediatr Pulmonol. 2004;37(6):485-491. PMID 15114548.
+\item Courtney SE, Kahn DJ, Singh R, Habib RH. Bubble and ventilator-derived nasal continuous positive airway pressure in premature infants: work of breathing and gas exchange. J Perinatol. 2011;31(1):44-50. PMID 20393478.
+\item Liptsen E, Aghai ZH, Pyon KH, et al. Work of breathing during nasal continuous positive airway pressure in preterm infants: a comparison of bubble vs variable-flow devices. J Perinatol. 2005;25(7):453-458. PMID 15858606.
+\item Bhutani VK, Bowen FW, Sivieri EM. Postnatal changes in pulmonary mechanics and energetics of infants with respiratory distress syndrome following surfactant treatment. Biol Neonate. 2005;87(4):323-331. PMID 15985755.
+\item Miller MJ, DiFiore JM, Strohl KP, Martin RJ. Effects of nasal CPAP on supraglottic and total pulmonary resistance in preterm infants. J Appl Physiol. 1990;68(1):141-146. PMID 2179206.
+\item Corbet AJ, Ross JA, Beaudry PH, Stern L. Effect of positive-pressure breathing on aADN2 in hyaline membrane disease. J Appl Physiol. 1975;38(1):33-38. PMID 234124.
+\item Hernandorena X, Dehan M, Boulley AM, Ropert JC, et al. [A study of the perfusion of the ventilated alveolar areas in hyaline membrane disease]. Arch Fr Pediatr. 1982;39(8):595-600. PMID 7159157.
+\item Dassios T, Williams EE, Kaltsogianni O, Greenough A. Permissive hypercapnia and oxygenation impairment in premature ventilated infants. Respir Physiol Neurobiol. 2023;317:104144. PMID 37647975.
+\item Morley CJ, Davis PG, Doyle LW, et al. Nasal CPAP or intubation at birth for very preterm infants. N Engl J Med. 2008;358(7):700-708. PMID 18272893.
+\item SUPPORT Study Group of the Eunice Kennedy Shriver NICHD Neonatal Research Network. Early CPAP versus surfactant in extremely preterm infants. N Engl J Med. 2010;362(21):1970-1979. PMID 20472939.
+\item Klingenberg C, Wheeler KI, McCallion N, Morley CJ, Davis PG. Volume-targeted versus pressure-limited ventilation in neonates. Cochrane Database Syst Rev. 2017;10:CD003666. PMID 29039883.
+\item Dargaville PA, Aiyappan A, De Paoli AG, et al. Continuous positive airway pressure failure in preterm infants: incidence, predictors and consequences. Neonatology. 2013;104(1):8-14. PMID 23595061.
+\item Gulczyńska E, Szczapa T, Hożejowski R, Borszewska-Kornacka MK, Rutkowska M. Fraction of inspired oxygen as a predictor of CPAP failure in preterm infants with respiratory distress syndrome: a prospective multicenter study. Neonatology. 2019;116(2):171-178. PMID 31112987.
+\item Reiss A, Lauth W, Wald M. Premature infants show consistently good lung compliance during conventional mechanical ventilation. Pediatr Pulmonol. 2025;60(1):e27419. PMID 39620379.
+\end{enumerate}
+\par}

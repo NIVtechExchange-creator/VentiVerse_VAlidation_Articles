@@ -4,7 +4,7 @@
 \section{Pressure-targeted modes}
 \label{sec:modes-pressure}
 \begin{description}[leftmargin=*,style=nextline]
-\item[CPAP] \Cref{eq:modes-cmd} with PS $= 0$. The airway pressure stays at the set level, and its effects come from raising $\Paw$ above the upper-airway closing pressure (\cref{sec:mech-ua}) and above flow-limiting pressures in the lower airways.
+\item[CPAP] \Cref{eq:modes-cmd} with PS $= 0$. The airway pressure stays at the set level. In the model it acts by raising $\Paw$ above the upper-airway closing pressure (\cref{sec:mech-ua}) and by opposing expiratory flow limitation in the lower airways.
 \item[PSV and S/T] PSV gives only spontaneous breaths: patient-triggered, pressure-targeted and flow-cycled. S/T is a mix of these spontaneous breaths and mandatory breaths, timed at the backup rate and time-cycled at $T_I$.
 \item[Pressure control] All breaths are time-cycled at $T_I$: timed breaths are mandatory and patient-triggered breaths are assisted. No breath is spontaneous.
 \item[HOT-HMV] S/T or pressure control with oxygen entrained at the mask and a room-air ventilator gas source~\citep{murphy2017}. The inspired oxygen fraction is estimated as
@@ -21,6 +21,7 @@ with $\dot Q_{\mathrm{O_2}}$ the oxygen flow, $\dot V_E$ minute ventilation and 
 \caption{High-pressure NIV with home oxygen (HOT-HMV): a bilevel ventilator on room air, with oxygen from a concentrator entrained at the oronasal mask. High pressure support lowers PaCO$_2$.}
 \label{plate:modes-M12}
 \end{plate}
+\FloatBarrier
 
 \input{chapters/modes/cpap}
 
@@ -36,7 +37,7 @@ and the airway pressure that produces this flow is found from the two-compartmen
 \Paw = \mathrm{PEEP} + P_{\mathrm{mus}} + \frac{\dot V_{\mathrm{cmd}} + V_1/(R_1C_1) + V_2/(R_2C_2)}{1/R_1 + 1/R_2},
 \label{eq:modes-vcp}
 \end{equation}
-where $V_i$ are the compartment volumes above end-expiration and $P_{\mathrm{mus}}$ (negative during inspiratory effort) is the muscle pressure. An inspiring patient therefore lowers the airway pressure during the breath, the scooped pressure waveform of flow starvation. If the computed pressure exceeds \SI{60}{\cmH} (\SI{90}{\cmH} in the status asthmaticus phenotype) the device limits it. Expiration is a decay from the peak pressure to PEEP with $\tau_{\mathrm{fall}}$.
+where $V_i$ are the compartment volumes above end-expiration and $P_{\mathrm{mus}}$ (negative during inspiratory effort) is the muscle pressure. A patient who inspires during the breath therefore lowers the airway pressure; when the effort is strong this produces the scooped pressure waveform of flow starvation. If the computed pressure exceeds \SI{60}{\cmH} (\SI{90}{\cmH} in the status asthmaticus phenotype) the device limits it. Expiration is a decay from the peak pressure to PEEP with $\tau_{\mathrm{fall}}$.
 
 \input{chapters/modes/vcpc}
 

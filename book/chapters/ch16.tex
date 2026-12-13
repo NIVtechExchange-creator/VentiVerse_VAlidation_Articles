@@ -22,6 +22,8 @@ This chapter collects the model's limitations, its strengths and the development
 
 \paragraph{Adjuncts.} Therapies are fixed fractional effects, without dose--response, delivery-route or tolerance effects (\cref{ch:adjunct}).
 
+\paragraph{Leak.} Unintentional leak is not simulated; trigger and cycle act on the flow into the lungs as if leak compensation were perfect, so leak-driven asynchrony is absent (\cref{ch:leak,sec:async-model}).
+
 \paragraph{Phenotypes.} Each phenotype is one median patient at one time point, except where a progression time line exists. Pediatric and neonatal values rest on few measurements (\cref{sec:par-lib}).
 
 \paragraph{Validation.} The obstructive diseases agree well with published PaCO\textsubscript{2}: 15 pairs, bias \SI{-0.5}{\mmHg}, correlation 0.94. The neuromuscular diseases agree less well: 11 pairs, bias \SI{+5.6}{\mmHg}, correlation 0.17, with the model reading high in unsupported patients. Three treatment responses go in the opposite direction to the published ones and are not accepted (\cref{ch:ch14}). Restrictive, pediatric, neonatal and central-hypoventilation phenotypes have not yet been validated.
@@ -49,7 +51,7 @@ This chapter collects the model's limitations, its strengths and the development
 \label{tab:app-fut}
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.48\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}@{}}
 \toprule Priority & Development & Limitation addressed\\\midrule
-High & Trigger threshold, delay and trigger work & Ineffective efforts, trigger settings\\
+High & Stochastic unintentional leak and leak compensation & Leak-driven auto-triggering, ineffective efforts and delayed cycling\\
 High & Validation of restrictive and pediatric phenotypes & Untested phenotypes\\
 High & Recalibrate neuromuscular unsupported PaCO\textsubscript{2} & Neuromuscular bias\\
 Medium & Expiratory muscle effort and post-inspiratory braking & Breath stacking, expiratory loading\\
@@ -63,3 +65,8 @@ Low & Body temperature input & Dissociation curve, metabolic rate\\
 Low & Unmodeled modes (to be chosen) & Mode coverage\\\bottomrule
 \end{tabular}
 \end{table}
+
+\clearpage
+\renewcommand{\bibsection}{\section*{References}}
+\bibliographystyle{unsrtnat}
+\bibliography{references,refs_article,refs_modes}

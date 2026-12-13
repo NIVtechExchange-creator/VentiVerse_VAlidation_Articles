@@ -1,4 +1,56 @@
 \chapter{Preface}
-\emph{Draft pending.}
+
+\section*{The Origins of VentiVerse}
+
+My inspiration for developing the mathematical models in this book can be traced to the pioneering work of Jere Mead, who can arguably be considered the father of modern pulmonary mechanics. His work transformed our understanding of the respiratory system by establishing quantitative relationships between pressure, volume, airflow, resistance and compliance. In 1959 Mary Ellen Avery, working with Mead at Harvard, brought the clinical significance of pulmonary mechanics into sharp focus by showing that extracts from the lungs of infants who died of hyaline membrane disease could not lower surface tension the way normal lung extracts do, pointing to a deficiency of pulmonary surfactant. That work showed how the principles of physics could explain the mechanism of a disease, and it ultimately transformed the care of the newborn with respiratory distress syndrome.
+
+John B.\ West expanded our understanding further through his mathematical and experimental studies of gas exchange, pulmonary blood flow and ventilation--perfusion relationships. Fred S.\ Grodins and the other pioneers of respiratory control theory added an essential dimension: human respiration understood as a dynamic, self-regulating feedback system.
+
+Throughout my career designing and testing mechanical ventilators, mathematical modeling has been an indispensable engineering tool. From adaptive ventilation algorithms such as AVAPS to techniques for estimating static respiratory mechanics during ongoing ventilation, mathematical models have repeatedly provided the foundation for innovation.
+
+In 2002 Hsing-Hua Fan and Michael C.\ K.\ Khoo introduced PNEUMA, a comprehensive model integrating the respiratory, cardiovascular and neural control systems. My colleagues and I spent considerable time transcribing and adapting models of this kind for epidemiological and predictive studies of chronic obstructive pulmonary disease.
+
+At the time, building and integrating such models was extraordinarily labor-intensive. Today, advances in computational methods and AI-assisted software development have greatly expanded what is possible. Building on the foundations laid by these pioneers, we can now construct flexible, physiologically rich virtual respiratory systems that represent a wide spectrum of diseases, each treated with an equally wide range of mechanical respiratory support.
+
+VentiVerse is the culmination of these scientific influences, decades of engineering experience, and a desire to make respiratory physiology accessible through experimentation.
+
+\section*{A Model Grounded in Science and Clinical Data}
+
+A fundamental principle in developing VentiVerse was that mathematical sophistication alone does not establish physiological credibility.
+
+The models in this book are built from established principles of respiratory mechanics, gas exchange, metabolic demand, acid--base regulation, neural respiratory control, and the interaction between the patient and the ventilator. Where the available science does not fully describe an interaction, a physiologically reasonable assumption is introduced, and the chapter says so.
+
+Every model parameter is informed by data. Published clinical case studies, physiological measurements and experimental results, many from the most respected peer-reviewed journals in respiratory medicine, are the basis for parameter selection, tuning and calibration. Each disease model is then run against published cases that were not used to calibrate it, and the comparison, including where the model falls short, is reported in its chapter.
+
+The objective is not simply to reproduce the appearance of pressure, flow and volume waveforms, but to reproduce the physiological behavior that generates them. A change in ventilator settings must change gas exchange, respiratory drive, muscular effort and the breaths that follow in a physiologically meaningful way.
+
+No mathematical model can fully reproduce the complexity or variability of human physiology. Grounding the models in established science and measured clinical data nevertheless gives a rational foundation on which their behavior can be explored, evaluated and continually refined. Throughout the book the code is the reference: when the text and the software disagree, the software is the truth, and the text is corrected to match it.
+
+\section*{From Simulation to Discovery}
+
+VentiVerse was conceived not only as an educational tool for understanding mechanical ventilation and respiratory physiology, but also as an experimental sandbox for exploring new approaches to the care of patients with respiratory failure.
+
+Mechanical test lungs have played an essential role in the development and evaluation of ventilators. They provide controlled, reproducible conditions for measuring mechanical performance and verifying engineering requirements. Even sophisticated test lungs, however, leave out much of what makes mechanical ventilation so complex: the physiological and neural feedback of the patient. A test lung responds to a change in delivered pressure, but not to the resulting change in arterial carbon dioxide, oxygenation, respiratory muscle load or neural respiratory drive.
+
+The human respiratory system does.
+
+Mechanical ventilation is the interaction of two control systems, one biological and one engineered. Neither can be fully understood without the response of the other. By joining the two in a single computational environment, VentiVerse makes it possible to study patient--ventilator interactions that would be difficult, impractical or unethical to explore in patients. The reader can examine the physiological consequences of a therapeutic decision, try unconventional ventilation strategies, challenge established assumptions, and form new hypotheses for experimental and clinical study.
+
+\section*{How This Book Is Organized}
+
+The book moves from the broad to the detailed. Part~I tells the story of VentiVerse and gives an overview of the whole system before any part of it is examined closely. Part~II describes the mathematical methods that make high-speed simulation possible, including fixed-step Euler integration and how it compares with the variable-step solvers of Simulink and similar tools. Part~III builds the patient: respiratory mechanics, gas exchange and circulation, and the neural control of breathing. Part~IV builds the ventilator, mode by mode. Part~V brings patient and ventilator together, covering the monitored parameters, leak and patient--ventilator asynchrony.
+
+Part~VI is the core of the book. Each chapter takes one disease from adults, children or newborns, explains how its pathology sets the model parameters, and compares VentiVerse simulations with published case studies. Part~VII draws the results together and gives a critical appraisal of what the models can and cannot do. The chapters can be read in order or consulted individually; the index points to the place where each topic is discussed in the most depth.
+
+\section*{Acknowledgments}
+
+This book rests on the work of others. I am grateful to the physiologists and engineers whose discoveries are its foundation, and to the clinicians and investigators whose carefully reported measurements and case studies made it possible to test every model against real patients. I am grateful above all to those patients and their families, whose participation in that research is the source of nearly every number in these pages.
+
+It is my hope that this book, together with VentiVerse, will encourage clinicians, engineers, researchers and students not merely to learn the principles of mechanical ventilation, but to explore them actively.
+
+The ultimate purpose of a mathematical model is not simply to reproduce what we already know, but to help us discover what we have yet to understand.
+
+\medskip
+\noindent\hfill William Truschel
 
 \paragraph{A note on the plates.} The illustrations labeled as plates are AI-generated schematics prepared for teaching. They are not clinical images and do not show quantitative data; every chart of data in the book is labeled as a figure and is drawn from published measurements or from VentiVerse output.

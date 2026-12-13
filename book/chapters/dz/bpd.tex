@@ -1,0 +1,269 @@
+\chapter{Bronchopulmonary Dysplasia}\label{ch:BPD}
+
+\begin{keypoints}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Bronchopulmonary dysplasia (BPD) is the chronic lung disease of preterm birth: arrested alveolar and vascular development gives a small lung with low compliance, high resistance and raised dead space [1, 2, 5].
+\item The model's Preterm, Neonate and Infant baselines were first recalibrated so that their CO₂ response matches published values (24.7, 39.1 and 35.0 mL/kg/min/mmHg against 21.6 ± 6.6, 38.7 ± 3.0 and 44.3 ± 22.9) [14, 16, 22]. Pediatric and Adult presets were unchanged (24 of 24 regression runs identical).
+\item Evolving BPD was calibrated to McEvoy's compliance (0.80 mL/cmH₂O/kg) and resistance (90 against 89 ± 41 cmH₂O/L/s) [5]. Its rate, 52.9/min, is within 1 SD of severe BPD at 44 weeks (58 ± 17) [6].
+\item Unsupported, the three BPD presets are hypercapnic awake (52–57 mmHg), worse in NREM (58–64) and worst in REM sleep (64–72).
+\item Home AVAPS at VT 60 mL brought awake PaCO₂ to 47.8 mmHg, inside the published 40–50 [8]. CPAP 7–9 did not lower PaCO₂ or effort, unlike in Khirani's infants [7], because the BPD presets have no airway collapse or obstruction. This is reported as a mismatch.
+\item Minute ventilation per kilogram is about a third below the published values [6], and obstructive, restrictive and mixed phenotypes [4] need a two-compartment model, which is not yet in VentiVerse.
+\end{itemize}
+\end{keypoints}
+
+\setcounter{section}{0}\section{Introduction}\label{sec:BPD:1}
+
+\setcounter{subsection}{0}\subsection{The disease}\label{sec:BPD:1.1}
+
+Bronchopulmonary dysplasia (BPD) is the chronic lung disease of preterm birth. It is defined by the need for respiratory support at 36 weeks postmenstrual age (PMA), and the Jensen classification grades it by the support used at that time: none, nasal cannula ≤ 2 L/min, nasal cannula > 2 L/min or noninvasive positive pressure, and invasive ventilation [1, 3]. In the support-based grading, the risk of death or serious respiratory morbidity rises with each grade [3].
+
+The lung of an infant born at 23–28 weeks is in the canalicular or saccular stage. Ventilation, oxygen, infection and inflammation interrupt alveolar and vascular development, so the "new" BPD seen since surfactant and gentler ventilation is mainly a disease of arrested development: fewer and larger alveoli, fewer small vessels and variable small-airway disease [1, 2]. The older "classic" BPD of the pre-surfactant era added fibrosis, airway smooth-muscle hypertrophy and alternating areas of collapse and overinflation [2].
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.447\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_bpd__bpd_plate_a.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.1. Alveolar simplification. Normal saccules and alveoli (left) against fewer, larger, simplified airspaces in BPD (right).\par}\end{minipage}\hfill\begin{minipage}[t]{0.523\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_bpd__bpd_plate_e.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.2. Schematic chest radiographs (drawings, not patient films): a normal term infant, the diffuse haze of "new" BPD, and the hyperinflation, streaky densities and cystic lucencies of "classic" BPD.\par}\end{minipage}
+\end{figure}
+
+\setcounter{subsection}{1}\subsection{Respiratory mechanics and airway behavior}\label{sec:BPD:1.2}
+
+Before discharge, extremely low birth weight infants with BPD have low compliance and high resistance. At 34–36 weeks PMA, 20 infants with BPD had a respiratory-system compliance of 0.80 ± 0.23 mL/cmH₂O/kg against 1.29 ± 0.26 in 20 healthy late-preterm infants, a resistance of 89 ± 41 against 52 ± 13 cmH₂O/L/s, and an FRC of 18.9 ± 3.0 against 26.2 ± 4.4 mL/kg. Specific compliance (compliance per unit FRC) and tidal volume (7.09 ± 2.6 against 7.12 ± 1.3 mL/kg) did not differ: the BPD lung is small rather than stiff [5].
+
+By about 44 weeks, FRC per kilogram and tidal volume per kilogram are close to those of term infants. In 127 infants with BPD, 58 preterm infants without BPD and 239 term infants studied in natural sleep, FRC was 21.3–23.4 mL/kg and VT 7.3–7.6 mL/kg in every group, but the respiratory rate rose with severity, from 45 ± 11/min in term infants to 50 ± 9 in mild, 53 ± 14 in moderate and 58 ± 17 in severe BPD, and the time to peak expiratory flow fell [6]. Over the first 15 months, compliance in infants with BPD rises toward that of infants without BPD [10].
+
+Severe BPD is not one disease. Of 110 infants with severe BPD tested at a median of 52 weeks PMA, 51\% had an obstructive pattern, 40\% a mixed pattern and 9\% a restrictive pattern [4]. A two-compartment description captures this: a fast compartment of relatively normal lung in parallel with a slow compartment of narrowed airways and overinflated airspaces. With a slow-compartment time constant several times that of the fast one, the slow compartment fills incompletely at short inspiratory times and does not empty at high rates, which is the rationale for the slow-rate, long-inspiration strategies proposed for established severe BPD [11, 12, 13].
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_bpd__bpd_plate_b.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.3. Heterogeneous aeration in established BPD: overinflated and collapsed regions in an infant chest, with a narrowed peripheral bronchiole (inset).\par}\end{figure}
+
+\setcounter{subsection}{2}\subsection{Pulmonary vessels, oxygen and the control of breathing}\label{sec:BPD:1.3}
+
+The same arrest of development reduces the number of small pulmonary arteries, and the remaining arterioles develop medial thickening; pulmonary hypertension complicates a substantial fraction of severe BPD [1, 2, 9].
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_bpd__bpd_plate_c.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.4. Vascular rarefaction. The pulmonary arterial tree from the right ventricle, with fewer distal branches and medial thickening of the pulmonary arterioles in BPD.\par}\end{figure}
+
+The ventilatory response to CO₂ matures over the first weeks of life. In infants of 29–32 weeks gestation it doubled from 10.8 ± 5.6 to 21.6 ± 6.6 mL/kg/min/mmHg between 3–4 and 7–10 days, and in infants of 33–36 weeks it was 53.5 ± 10.8 to 58.4 ± 10.6 [16]. In term newborns it was 38.7 ± 3.0 in quiet sleep and 12.2 ± 3.0 in REM sleep [14]. Sleep studies of infants with BPD on home oxygen show frequent desaturation: a median oxygen desaturation index of 15.7/h and nadir SpO₂ 81\% in 127 infants [17].
+
+\setcounter{subsection}{3}\subsection{Airway malacia}\label{sec:BPD:1.4}
+
+Tracheomalacia and bronchomalacia are common in severe BPD. The airway collapses in expiration, and PEEP or CPAP holds it open; in infants with BPD and nocturnal hypoventilation, CPAP set by esophageal pressure was 9 ± 1 cmH₂O, about 2 cmH₂O above the clinically chosen level [7].
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_bpd__bpd_plate_d.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.5. Malacic trachea: inspiration, expiration, and expiration with PEEP.\par}\end{figure}
+
+\setcounter{subsection}{4}\subsection{Treatment}\label{sec:BPD:1.5}
+
+Infants with evolving BPD receive CPAP or heated humidified high-flow nasal cannula, and the two impose a similar work of breathing [18]. Infants with established BPD are weaned to low-flow oxygen, often with home oxygen and sleep studies. Infants with severe BPD who cannot be weaned may need tracheostomy and long-term ventilation; pCO₂ 76–85 mmHg, FiO₂ above 0.6, PEEP 9–11 and rates of 61–70/min have been reported before tracheostomy [13]. Proposed settings for established severe BPD use tidal volumes of 10–15 mL/kg, rates of 12–20/min, inspiratory times of 0.6–0.8 s and PEEP 7–12 cmH₂O [11, 12, 13]. The evidence for these settings is limited and has been criticized [19]. Home noninvasive ventilation with average volume-assured pressure support (AVAPS) has been reported in a single infant with severe BPD [8].
+
+\setcounter{section}{1}\section{The Model at a Glance}\label{sec:BPD:2}
+
+The equations are the same for every disease and are derived in Parts II–IV of the book; the control-of-breathing model is in Chapter 8. BPD changes the mechanics (low compliance, high resistance), the dead space and the metabolic rate of the shared single-compartment model. The BPD presets run on the Preterm, Neonate and Infant category baselines, so their CO₂ response is the maturational baseline of those categories (Section~\ref{sec:BPD:3.1}).
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.425\hsize}L>{\hsize=0.888\hsize}L>{\hsize=0.698\hsize}L>{\hsize=0.819\hsize}L>{\hsize=1.171\hsize}L@{}}
+\toprule
+\textbf{Setting} & \textbf{Evolving BPD (Preterm)} & \textbf{BPD (Neonate)} & \textbf{BPD, former preterm (Infant)} & \textbf{Evidence}\\
+\midrule\endhead
+Age; weight & 10 wk (about 35 wk PMA); 2.2 kg & 10 wk; 4.5 kg & 9 mo; 7 kg & [5]; typical\\
+Resistance (cmH₂O/L/s) & 90 & 81 & 50 & 89 ± 41 [5]\\
+Crs (mL/cmH₂O/kg) & 0.80 & 0.81 & 0.97 & 0.80 ± 0.23 [5]; catch-up [10]\\
+CL; Ccw (× category) & 1.14; 1.15 & 0.70; 1.10 & 0.72; 0.95 & Ccw ≈ 3 × CL [15]\\
+Anatomic; alveolar dead space (mL/kg) & 2.2; 1.0 & 2.1; 1.0 & category; 0.8 & Raised in BPD [20]\\
+VO₂ (× normal) & 1.10 & 1.10 & 1.05 & Assumption\\
+Muscle strength (× normal) & 1.10 & 1.05 & 0.90 & Assumption\\
+CO₂ response & Category baseline & Category baseline & Category baseline & [14, 16]\\
+Default HCO₃⁻ (mmol/L) & 26 & 28 & 29 & Compensated hypercapnia\\
+\bottomrule
+\end{xltabular}}
+
+\setcounter{subsection}{0}\subsection{Which mechanisms are modeled, and which are left as limitations}\label{sec:BPD:2.1}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.037\hsize}L>{\hsize=1.097\hsize}L>{\hsize=1.435\hsize}L>{\hsize=0.431\hsize}L@{}}
+\toprule
+\textbf{Mechanism} & \textbf{Physiological effect} & \textbf{In the model?} & \textbf{Reason}\\
+\midrule\endhead
+Small lung (low compliance, normal specific compliance) & Low VT reserve, fast shallow breathing & Yes, CL scaled so Crs is 0.80 mL/cmH₂O/kg & [5, 6]\\
+Raised airway resistance & Higher resistive work, longer time constant & Yes, single resistance & [5]\\
+Raised dead space & Higher VE for the same PaCO₂ & Yes, anatomic plus alveolar dead space & [20]\\
+Maturation of the CO₂ response & Low response in early preterm life & Yes, category baseline (Section~\ref{sec:BPD:3.1}) & [14, 16, 21]\\
+Sleep-stage drive & Hypoventilation in NREM and REM sleep & Yes, shared sleep model & Chapter 8\\
+Obstructive, restrictive and mixed phenotypes & Different time constants in parallel lung units & No; single compartment. Discussed with the two-compartment equations in Section~\ref{sec:BPD:5.5} & [4]\\
+Tracheomalacia and bronchomalacia & Expiratory collapse relieved by CPAP & No in the BPD presets; collapse model exists for TBM & [7]\\
+Pulmonary hypertension and vascular rarefaction & Shunt, desaturation, right-heart load & Partly, through the shared shunt and V/Q settings; no pulmonary-vascular model & [1, 9]\\
+Growth and catch-up of compliance & Compliance rises over months & No continuous clock; the three presets are snapshots at about 35 wk PMA, 10 wk and 9 mo & [10]\\
+Hyperoxia injury and inflammation & Cause of the disease & No; the model starts from the injured lung & [1, 2]\\
+\bottomrule
+\end{xltabular}}
+
+\setcounter{section}{2}\section{The Simulator in the BPD Presets}\label{sec:BPD:3}
+
+All runs last 3 h: 1 h awake, then 2 h of simulated sleep, with the preset HCO₃⁻ and reverse triggering off. Awake values are time-weighted means from 10 min to 1 h; NREM and REM values are time-weighted means over the sleep period.
+
+\setcounter{subsection}{0}\subsection{The maturational CO₂ response}\label{sec:BPD:3.1}
+
+Before the BPD presets could be calibrated, the shared infant baseline had to be. In the earlier version of the model, the CO₂ drive gain was the adult value at every age. Clamped at PaO₂ 150 mmHg, the normal neonatal preset increased ventilation by 15.4 mL/kg/min for each mmHg of PaCO₂, against 38.7 ± 3.0 in quiet sleep in term newborns [14]. Raising the pressure gain alone did not correct this, because tidal volume reached a plateau at about 11 mL/kg and the respiratory rate barely rose. The Preterm, Neonate and Infant categories now multiply both the CO₂ pressure gain (× 2.5, 3.5 and 3.5) and the CO₂ frequency gain (× 3, 6 and 6). The pressure multipliers were fitted to the published slopes. No separate published target was found for the rate component, so the frequency multipliers are an assumption. The Pediatric and Adult categories are unchanged; in a seeded regression of 12 Pediatric and Adult presets in two modes, all 24 runs were identical.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.738\hsize}L>{\hsize=1.075\hsize}L>{\hsize=1.406\hsize}L>{\hsize=0.781\hsize}L@{}}
+\toprule
+\textbf{Normal preset} & \textbf{CO₂ response, old → new (mL/kg/min/mmHg, PaCO₂ 40 → 50)} & \textbf{Published} & \textbf{Awake PaCO₂, old → new (mmHg)}\\
+\midrule\endhead
+Preterm, 1.5 kg & 12.7 → 24.7 & 21.6 ± 6.6 at 29–32 wk, day 7–10 [16]; 27 in room air at 32–36 wk [21] & 46.8 → 43.4\\
+Neonate, 3.5 kg & 15.4 → 39.1 & 38.7 ± 3.0, quiet sleep [14] & 45.7 → 41.2\\
+Infant, 8 kg & 13.3 → 35.0 & 44.3 ± 22.9 [22] & — → 44.5\\
+\bottomrule
+\end{xltabular}}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_bpd__bpd_hcvr.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. Awake VE per kilogram against clamped PaCO₂ at PaO₂ 150 mmHg, normal and BPD presets of each category.\par}\end{figure}
+
+Above PaCO₂ 50 the normal neonate's slope falls to 16 mL/kg/min/mmHg because tidal volume reaches its ceiling, about 12 mL/kg. The BPD presets are apneic when clamped at 40 mmHg, because their raised HCO₃⁻ (26–29 mmol/L) raises the CO₂ set point; from 50 to 60 mmHg their slopes are 21–23 mL/kg/min/mmHg.
+
+The CCHS presets in the Preterm, Neonate and Infant categories share this baseline. Rerun, their awake PaCO₂ fell by 0.1–1.4 mmHg and their sleep PaCO₂ by 1.6–2.2 mmHg, and the CCHS chapter now reports the new values.
+
+\setcounter{subsection}{1}\subsection{Unsupported breathing}\label{sec:BPD:3.2}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.682\hsize}L>{\hsize=0.611\hsize}L>{\hsize=0.711\hsize}L>{\hsize=0.632\hsize}L>{\hsize=0.750\hsize}L>{\hsize=0.731\hsize}L>{\hsize=0.711\hsize}L>{\hsize=2.171\hsize}L@{}}
+\toprule
+\textbf{Preset} & \textbf{FiO₂} & \textbf{RR (/min)} & \textbf{VT (mL/kg)} & \textbf{Awake PaCO₂} & \textbf{NREM PaCO₂} & \textbf{REM PaCO₂} & \textbf{SaO₂ awake / NREM / REM (\%)}\\
+\midrule\endhead
+Normal neonate & 0.21 & 44.7 & 5.9 & 41.2 & 46.1 & 50.3 & 97.0 / 95.8 / 94.4\\
+Evolving BPD & 0.21 & 52.9 & 4.9 & 52.0 & 58.1 & 64.1 & 94.6 / 91.7 / 87.6\\
+Evolving BPD & 0.30 & 49.8 & 4.9 & 53.0 & 61.2 & 69.5 & 98.8 / 98.1 / 97.1\\
+BPD (Neonate) & 0.21 & 56.1 & 4.7 & 56.2 & 64.3 & 70.9 & 93.2 / 88.1 / 79.9\\
+BPD, former preterm (Infant) & 0.21 & 44.4 & 6.4 & 56.6 & 64.1 & 72.0 & 93.2 / 88.5 / 79.0\\
+\bottomrule
+\end{xltabular}}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_bpd__bpd_trend_presets.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. Three-hour runs of the BPD presets and the normal neonate, unsupported. The dotted line marks sleep onset. Evolving BPD is in room air.\par}\end{figure}
+
+All three presets breathe faster and shallower than the normal neonate and are hypercapnic awake, with partly compensated pH (7.31–7.32). Sleep adds 6–8 mmHg in NREM and 12–16 mmHg in REM. Oxygen corrects the saturation but raises sleep PaCO₂: in Evolving BPD, FiO₂ 0.30 raised NREM PaCO₂ from 58.1 to 61.2 and REM PaCO₂ from 64.1 to 69.5 mmHg, because the hypoxic drive is withdrawn.
+
+\setcounter{section}{3}\section{Validation Against Published Studies}\label{sec:BPD:4}
+
+\setcounter{subsection}{0}\subsection{Calibration targets and independent checks}\label{sec:BPD:4.1}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.549\hsize}L>{\hsize=1.928\hsize}L>{\hsize=0.524\hsize}L@{}}
+\toprule
+\textbf{Study} & \textbf{Data} & \textbf{Use}\\
+\midrule\endhead
+McEvoy 2021 [5] & 20 ELBW infants with BPD at 34–36 wk PMA: Crs 0.80 ± 0.23 mL/cmH₂O/kg, Rrs 89 ± 41 cmH₂O/L/s, VT 7.09 ± 2.6 mL/kg & Calibration (Crs, Rrs); independent (VT)\\
+Frantz 1976 [16]; Cohen 1991 [14]; 1983 infant series [22] & CO₂ response in preterm infants, term newborns and infants & Calibration of the category baseline\\
+Latzin 2009 [6] & 127 BPD infants at 44 wk: RR 50 ± 9 (mild) to 58 ± 17 (severe); VT 7.3–7.5 mL/kg; VE 365–404 mL/kg/min & Independent\\
+Khirani 2013 [7] & 5 hypercapnic BPD infants, 10 ± 8 mo: RR 54 ± 6; CPAP 7 ± 1 (clinical) and 9 ± 1 (effort-guided) normalized night gas exchange; esophageal swing 31 → 21 → 11 cmH₂O (whole cohort of 12) & Independent\\
+Williams 2022 [20] & Ventilated BPD infants: physiological dead space 6.4 (5.1–7.5) mL/kg, including apparatus & Independent (context)\\
+Saddi 2020 [8] & One infant with severe BPD: PCO₂ 70–126 on low-flow oxygen, PtcCO₂ 40–50 on home AVAPS (IPAP 12–20, VT 60 mL, rate 30, Ti 0.5 s) & Independent\\
+\bottomrule
+\end{xltabular}}
+
+Only the McEvoy compliance and resistance and the CO₂-response slopes were used to fit the model. Everything else was compared after fitting.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.214\hsize}L>{\hsize=1.158\hsize}L>{\hsize=1.002\hsize}L>{\hsize=0.653\hsize}L>{\hsize=0.974\hsize}L@{}}
+\toprule
+\textbf{Measure} & \textbf{Published} & \textbf{Model} & \textbf{Type} & \textbf{Agreement}\\
+\midrule\endhead
+Crs, 34–36 wk PMA & 0.80 ± 0.23 mL/cmH₂O/kg [5] & 0.80 (Evolving BPD) & Calibration & Match\\
+Rrs, 34–36 wk PMA & 89 ± 41 cmH₂O/L/s [5] & 90 & Calibration & Match\\
+CO₂ response, preterm; neonate; infant & 21.6 ± 6.6; 38.7 ± 3.0; 44.3 ± 22.9 [14, 16, 22] & 24.7; 39.1; 35.0 & Calibration & Within 1 SD\\
+VT, 34–36 wk PMA & 7.09 ± 2.6 mL/kg [5] & 4.9 & Independent & Within 1 SD, 2.2 mL/kg low\\
+VT, normal term infant & 7.5 mL/kg [6] & 5.9 (normal neonate) & Independent & \textbf{Mismatch}, 21\% low\\
+RR, severe BPD at 44 wk & 58 ± 17 /min [6] & 52.9 (Evolving), 56.1 (Neonate) & Independent & Within 1 SD\\
+VE, severe BPD at 44 wk & 404 mL/kg/min [6] & 258–282 & Independent & \textbf{Mismatch}, about 33\% low\\
+RR, hypercapnic BPD, 10 mo & 54 ± 6 /min [7] & 44.4 awake, 51.4 NREM (Infant) & Independent & NREM within 1 SD; awake 1.7 SD low\\
+Night PtcCO₂ on effort-guided CPAP & < 50 mmHg [7] & NREM 65.0 on CPAP 9 & Independent & \textbf{Mismatch}\\
+Fall in effort on CPAP & Esophageal swing 31 → 11 cmH₂O [7] & Pmus 14.3 → 14.5 cmH₂O & Independent & \textbf{Mismatch}, no effect\\
+Gas exchange on home AVAPS & PtcCO₂ 40–50 [8] & 47.8 awake; 56.7 NREM; 59.2 REM & Independent & Awake within; sleep 7–9 mmHg high\\
+Physiological dead space & 6.4 mL/kg with apparatus [20] & 3.2 mL/kg without apparatus & Independent & Not directly comparable\\
+\bottomrule
+\end{xltabular}}
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.599\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_bpd__bpd_strategies.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. PaCO₂ awake, in NREM and in REM, BPD former-preterm (Infant) preset, 3-h runs. The band marks night PtcCO₂ below 50 mmHg, reached on effort-guided CPAP [7].\par}\end{minipage}\hfill\begin{minipage}[t]{0.371\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_bpd__bpd_model_vs_pub.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.4. Model value divided by published value for the numeric calibration targets (blue) and independent checks (orange) in the comparison table. Each bar is labeled with the model and published values.\par}\end{minipage}
+\end{figure}
+
+Figure~\thechapter.5 plots PtcCO₂ against the line of identity and gives every other quantitative comparison as VentiVerse ÷ published.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_bpd__bpd_identity3.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.5. Published versus VentiVerse values. Left: PtcCO₂ on a 45° identity chart (mmHg; horizontal bar, published range). Right: VentiVerse ÷ published for the other quantitative comparisons; changes are compared as the ratio of the changes, and points beyond the axis are labeled with their ratio. Dashed lines, identity; dotted lines, ±10\%. Filled, independent check; open, calibration target or input.\par}\end{figure}
+
+The model reproduces the small lung of BPD, its raised rate and its hypercapnia. It under-ventilates: minute ventilation per kilogram is about a third lower than Latzin's sleeping infants, and the normal neonate's tidal volume is a fifth lower than measured in term infants [6]. Both point to the shared infant mechanics (dead space 3.0 mL/kg, chest-wall split) rather than to BPD, and were not tuned.
+
+\setcounter{section}{4}\section{Ventilation Strategies in BPD: What the Literature Shows and What the Simulator Adds}\label{sec:BPD:5}
+
+\setcounter{subsection}{0}\subsection{CPAP and high-flow nasal cannula}\label{sec:BPD:5.1}
+
+In Khirani's infants, CPAP lowered the esophageal-pressure swing from 31 to 21 cmH₂O at the clinical setting and to 11 at the effort-guided setting, and normalized night gas exchange [7]. In the model, CPAP 7 and 9 changed neither effort nor PaCO₂ (NREM 65.4 and 65.0 mmHg against 64.1 unsupported). The model's BPD lung has no expiratory airway collapse, no intrinsic PEEP at these rates and no upper-airway obstruction, the three mechanisms by which CPAP unloads these infants; seven of Khirani's 12 infants had upper-airway obstruction. The mismatch is reported, not tuned. The TBM collapse model (Chapter on tracheobronchomalacia) could be added to a BPD-with-malacia preset in future. CPAP and high-flow nasal cannula were not compared: their similar work of breathing [18] depends on high-flow leak and nasopharyngeal pressure, which the BPD runs did not test.
+
+\setcounter{subsection}{1}\subsection{Bilevel ventilation: slow against fast backup rate}\label{sec:BPD:5.2}
+
+On S/T 18/8, a backup rate of 15/min gave lower PaCO₂ than a backup rate of 40/min: 51.3 against 53.7 awake and 58.3 against 61.3 in NREM. At rate 40 the backup breaths took over (patient effort 5\% of capacity awake) and the shorter breaths delivered less volume (47 against 55 mL). REM PaCO₂ was 69 mmHg with either setting. This is the direction claimed for slow-rate strategies in established BPD [11, 12, 13], but in a single-compartment lung; the evidence for the clinical strategy is limited [19].
+
+\setcounter{subsection}{2}\subsection{Home AVAPS in severe BPD}\label{sec:BPD:5.3}
+
+The published infant had PCO₂ 70–126 mmHg before ventilation, more than the Infant preset's 56.6 awake [8]. With AVAPS at VT 60 mL, IPAP 12–20, rate 30 and Ti 0.5 s (EPAP 6, an assumption, because it was not reported), the preset reached the target volume awake (60.3 mL) with PaCO₂ 47.8, inside the published 40–50. In sleep the pressure support rose to its maximum (14 cmH₂O above EPAP), VT fell to 46 mL in NREM and 34 mL in REM, and PaCO₂ rose to 56.7 and 59.2. The model's sleep-related loss of drive is larger than the published infant's, or the published IPAP maximum was not reached in that infant.
+
+\setcounter{subsection}{3}\subsection{Oxygen}\label{sec:BPD:5.4}
+
+Oxygen corrects desaturation but not hypoventilation. In the Infant preset, FiO₂ 0.25 raised awake SaO₂ from 93.2 to 96.8\% and NREM PaCO₂ from 64.1 to 67.4 mmHg.
+
+\setcounter{subsection}{4}\subsection{Obstructive, restrictive and mixed BPD: the two-compartment picture}\label{sec:BPD:5.5}
+
+The single-compartment model cannot represent parallel lung units with different time constants. For two units sharing a proximal resistance \(R_0\), with junction pressure \(P_j = P_{aw} - R_0 \dot V_{total}\), each unit fills as \( \dot V_i = (P_j + P_{mus} - V_i/C_i)/R_i \), with time constant \( \tau_i = R_i C_i \). In an illustrative obstructive preset (3 kg; \(\tau_1\) 0.12 s, \(\tau_2\) 0.72 s), an inspiratory time of 0.35 s fills the fast unit 94.6\% and the slow unit 38.5\%. At rate 40/min (expiratory time 1.15 s), 20.2\% of the slow unit's excess volume is left at end-expiration; at Ti 0.8 s and rate 15/min, the slow unit fills 67.1\% and only 1.2\% is left. Restrictive BPD (\(\tau_2\) 0.135 s) fills and empties at any rate.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_bpd__bpd_two_compartment.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.6. Filling of the slow compartment against inspiratory time, and the excess volume left at end-expiration against rate (I:E 1:2), for illustrative RDS, obstructive (BPD-O), restrictive (BPD-R) and mixed (BPD-M) time constants. Calculated from the equations, not simulated.\par}\end{figure}
+
+This is the physiological basis for long inspiratory times and slow rates in obstructive and mixed BPD [11, 12, 13] and against them in restrictive BPD. VentiVerse does not yet simulate two compartments; the figure is calculated.
+
+\setcounter{section}{5}\section{General Discussion}\label{sec:BPD:6}
+
+BPD in the model is a small lung with high resistance, raised dead space and a maturing control of breathing. Calibrated to McEvoy's compliance and resistance and to the published infant CO₂ response, the presets breathe at the published rates and are hypercapnic in the published range, with the largest rise in REM sleep. Correcting the infant baseline was a precondition: with the adult CO₂ gain, every BPD preset was 15–25 mmHg too hypercapnic, and no setting within the published BPD ranges corrected it.
+
+The main mismatches are the response to CPAP and the low minute ventilation. The CPAP mismatch is structural: the published benefit comes from relieving airway collapse and obstruction, which the BPD presets do not contain. The ventilation mismatch is shared with the normal neonate and points to the infant dead space and chest-wall settings.
+
+\setcounter{subsection}{0}\subsection{Limitations}\label{sec:BPD:6.1}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Single compartment.} Obstructive, restrictive and mixed phenotypes [4] are not separated, so gas trapping in slow units and the benefit of long inspiratory times are not simulated.
+\item \textbf{No airway malacia or upper-airway obstruction in the BPD presets.} CPAP therefore does not unload the infant (Section~\ref{sec:BPD:5.1}).
+\item \textbf{Low minute ventilation.} VE per kilogram is about a third below Latzin's values, and normal neonatal VT is 21\% low.
+\item \textbf{Frequency gain.} The infant frequency multipliers are fitted to the total CO₂ response, not to a published rate response.
+\item \textbf{No pulmonary-vascular model.} Pulmonary hypertension and vascular rarefaction are not represented.
+\item \textbf{Snapshots, not progression.} The three presets are separate snapshots; there is no growth clock from 35 weeks PMA to 9 months.
+\end{itemize}
+
+\setcounter{section}{6}\section{Conclusions}\label{sec:BPD:7}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The Preterm, Neonate and Infant baselines now have CO₂ responses within 1 SD of the published values, and the Pediatric and Adult presets are unchanged.
+\item The Evolving BPD preset matches McEvoy's compliance (0.80 mL/cmH₂O/kg) and resistance (90 cmH₂O/L/s), and its rate is within 1 SD of Latzin's severe BPD.
+\item Unsupported BPD presets are hypercapnic awake (52–57 mmHg) and worse in REM sleep (64–72 mmHg).
+\item Bilevel ventilation and AVAPS lower PaCO₂, with AVAPS reaching the published awake range; CPAP does not, unlike in Khirani's infants.
+\item Two-compartment mechanics and airway malacia are the next model extensions for BPD.
+\end{itemize}
+
+\clearpage\section*{References}
+
+{\footnotesize\raggedright
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item Thébaud B, Goss KN, Laughon M, et al. Bronchopulmonary dysplasia. Nat Rev Dis Primers. 2019;5(1):77. PMID 31727885.
+\item Kalikkot Thekkeveedu R, Guaman MC, Shivanna B. Bronchopulmonary dysplasia: A review of pathogenesis and pathophysiology. Respir Med. 2017;132:170-177. PMID 29229093.
+\item Jensen EA, Dysart K, Gantz MG, et al. The diagnosis of bronchopulmonary dysplasia in very preterm infants. An evidence-based approach. Am J Respir Crit Care Med. 2019;200(6):751-759. PMID 30995069.
+\item Shepherd EG, Clouse BJ, Hasenstab KA, et al. Infant pulmonary function testing and phenotypes in severe bronchopulmonary dysplasia. Pediatrics. 2018;141(5):e20173350. PMID 29622720.
+\item McEvoy CT, Schilling D, Go MD, et al. Pulmonary function in extremely low birth weight infants with bronchopulmonary dysplasia before hospital discharge. J Perinatol. 2021;41(1):77-83. PMID 33041327.
+\item Latzin P, Roth S, Thamrin C, et al. Lung volume, breathing pattern and ventilation inhomogeneity in preterm and term infants. PLoS One. 2009;4(2):e4635. PMID 19247491.
+\item Khirani S, Ramirez A, Aloui S, et al. Continuous positive airway pressure titration in infants with severe upper airway obstruction or bronchopulmonary dysplasia. Crit Care. 2013;17(4):R167. PMID 23889768.
+\item Saddi V, Thambipillay G, Teng A. Non-invasive home ventilation using the average volume assured pressure support feature in an infant with severe bronchopulmonary dysplasia and chronic respiratory failure. Pediatr Investig. 2020;4(3):222-224. PMID 33150318.
+\item Abman SH, Collaco JM, Shepherd EG, et al. Interdisciplinary care of children with severe bronchopulmonary dysplasia. J Pediatr. 2017;181:12-28.e1. PMID 27908648.
+\item Schmalisch G, Wilitzki S, Roehr CC, et al. Development of lung function in very low birth weight infants with or without bronchopulmonary dysplasia: longitudinal assessment during the first 15 months of corrected age. BMC Pediatr. 2012;12:37. PMID 22443188.
+\item Özkan H, Duman N, Tüzün F. Pathophysiologically based ventilatory management of severe bronchopulmonary dysplasia. Turk Arch Pediatr. 2022;57(4):385-390. PMID 35822469.
+\item Logan JW, Nath S, Shah SD, et al. Respiratory support strategies in the management of severe, longstanding bronchopulmonary dysplasia. Front Pediatr. 2022;10:1016204. PMID 36452354.
+\item Miller AN, Kielt MJ, El-Ferzli GT, et al. Optimizing ventilator support in severe bronchopulmonary dysplasia in the absence of conclusive evidence. Front Pediatr. 2022;10:1022743. PMID 36507124.
+\item Cohen G, Xu C, Henderson-Smart D. Ventilatory response of the sleeping newborn to CO2 during normoxic rebreathing. J Appl Physiol. 1991;71(1):168-74. PMID 1917739.
+\item Stoecklin B, Veneroni C, Choi YJ, et al. Respiratory and chest wall mechanics in very preterm infants. J Appl Physiol. 2024;136(6):1499-1506. PMID 38634505.
+\item Frantz ID 3rd, Adler SM, Thach BT, et al. Maturational effects on respiratory responses to carbon dioxide in premature infants. J Appl Physiol. 1976;41(1):41-5. PMID 972130.
+\item Flores-Fenlon N, Wright N, Lew C, et al. Retrospective analysis of inpatient polysomnogram characteristics and discharge outcomes in infants with bronchopulmonary dysplasia requiring home oxygen therapy. Pediatr Pulmonol. 2021;56(1):88-96. PMID 33107696.
+\item Shetty S, Hickey A, Rafferty GF, et al. Work of breathing during CPAP and heated humidified high-flow nasal cannula. Arch Dis Child Fetal Neonatal Ed. 2016;101(5):F404-7. PMID 26769758.
+\item Joffe AR, Lemke RP. Chronic phase ventilation strategy in established severe bronchopulmonary dysplasia: A critical evaluation of the evidence. SAGE Open Med. 2026;14:20503121261431454. PMID 41948201.
+\item Williams E, Dassios T, Dixon P, et al. Physiological dead space and alveolar ventilation in ventilated infants. Pediatr Res. 2022;91(1):218-222. PMID 33603211.
+\item Rigatto H, De La Torre Verduzco R, Gates DB. Effects of O2 on the ventilatory response to CO2 in preterm infants. J Appl Physiol. 1975;39(6):896-9. PMID 1213968.
+\item Coleman M, Kapsen T, Gordon M. CO2 responses in infants: on-line display and analysis using a microcomputer and waveform analyzer. Crit Care Med. 1983;11(3):196-8. PMID 6403291.
+\end{enumerate}
+\par}

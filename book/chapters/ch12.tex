@@ -44,7 +44,7 @@ A & Assumption & No published source; a modeling choice, stated as such. \\
 
 \paragraph{Design rules.}
 \begin{enumerate}[leftmargin=*]
-  \item In obstructive disease the neural CO\textsubscript{2} gain is not reduced. A low ventilatory response to CO\textsubscript{2} must arise from the mechanics: hyperinflation, intrinsic PEEP, muscle geometry, dead space and the rate ceiling.
+  \item In obstructive disease the neural CO\textsubscript{2} effort gain is not reduced. A low ventilatory response to CO\textsubscript{2} must arise mainly from the mechanics: hyperinflation, intrinsic PEEP, muscle geometry, dead space and the rate ceiling; only the frequency gain is lowered (\cref{sec:ctl-cal}).
   \item No value is placed outside its published range. If a target cannot be reached inside the range, the mismatch is reported.
   \item When studies disagree, the model is not forced to fit one at the expense of the other; both comparisons are reported.
   \item Values chosen to keep the controller stable are classed as assumptions.
@@ -78,14 +78,14 @@ C_L=C_{rs}\frac{1+\rho}{\rho},\quad C_{cw}=\rho\,C_L,
 \end{equation}
 where $a$ is age in years and $\rho$ the ratio. The infant chest wall is about three times as compliant as the lung, approaching equality by two years~\citep{papastamelos1995,davis1987}. A compliant chest wall gives little outward recoil, so the infant keeps end-expiratory volume by laryngeal braking, diaphragmatic tone and a high rate~\citep{muller1979}.
 
-\paragraph{Resistance.} Resistance falls from \SI{90}{\cmH\second\per\liter} in a \SI{1.5}{\kilo\gram} preterm infant to 5 in the adult, an 18-fold range. Poiseuille scaling with airway radius proportional to $w^{0.3}$ would predict $R\propto w^{-1.2}$, a 65-fold range. The smaller modeled range reflects the extra tissue resistance and compliant airway walls of the premature lung, which are not purely geometric.
+\paragraph{Resistance.} Resistance falls from \SI{90}{\cmH\second\per\liter} in a \SI{1.5}{\kilo\gram} preterm infant to 5 in the adult, an 18-fold range. Poiseuille scaling with airway radius proportional to $w^{0.3}$ would predict $R\propto w^{-1.2}$, about a 100-fold range. The smaller modeled range reflects the extra tissue resistance and compliant airway walls of the premature lung, which are not purely geometric.
 
 \paragraph{Metabolic rate.} Oxygen consumption per kilogram is about 7 in preterm and term neonates, 8 in infants, 5 in children and 3.5 in adults; it falls from about 7 at eight years to adult values near seventeen~\citep{schofield1985,harrell2005}. For adults the model can instead set $\dot V_{O_2}$ from resting energy expenditure (REE). REE comes from the Harris--Benedict equations~\citep{harris1918},
 \begin{equation}
 \mathrm{REE}=\begin{cases}66.5+13.75\,w+5.003\,h-6.755\,a & \text{men}\\ 655.1+9.563\,w+1.850\,h-4.676\,a & \text{women}\end{cases}\quad\si{kcal/day},
 \label{eq:par-ree}
 \end{equation}
-with weight $w$ in kg, height $h$ in cm and age $a$ in years. It is raised by a hypermetabolism setting of $-40$ to $+150\%$ and converted to oxygen consumption with the Weir relation~\citep{weir1949},
+with weight $w$ in kg, height $h$ in cm and age $a$ in years. It is raised by a hypermetabolism setting of $-40$ to $+150\%$ and converted to oxygen consumption with the caloric equivalent of oxygen, a linear function of RQ from 4.69~kcal/L at RQ 0.71 to 5.05~kcal/L at RQ 1.0~\citep{lusk1924},
 \begin{equation}
 \dot V_{O_2}=\frac{\mathrm{REE}\,(1+H/100)}{1.44\,(3.815+1.232\,\mathrm{RQ})}\quad\si{\milli\liter\per\minute},
 \label{eq:par-weir}
@@ -162,7 +162,7 @@ CCHS (adult, PHOX2B 20/27) & 53 & 85 & 30 & 7.37\\
 
 \section{The phenotype library}
 \label{sec:par-lib}
-The library has 92 phenotypes in five age categories, grouped by disease class (\crefrange{tab:par-lib-adult}{tab:par-lib-preterm}). All values are read from the current code. Selecting a phenotype applies its multipliers and resets the gas-exchange, PEEP, recruitment and drive inputs listed for it. The values are a median prototype patient for each disease. For a published case they are the starting point for calibration (\cref{sec:par-calib}), not a fit to that patient.
+The library tables list 91 phenotypes in five age categories, grouped by disease class (\crefrange{tab:par-lib-adult}{tab:par-lib-preterm}). They are informative, showing typical values for each disease class; they are not an exact copy of the code, which has more presets and may refine individual values. The disease chapters give the parameters used in each validation case. Selecting a phenotype applies its multipliers and resets the gas-exchange, PEEP, recruitment and drive inputs listed for it. The values are a median prototype patient for each disease. For a published case they are the starting point for calibration (\cref{sec:par-calib}), not a fit to that patient.
 
 \paragraph{Disease progression.} Eighteen phenotypes, among them ALS, DMD, GBS, the SCI levels, cystic fibrosis, tracheal stenosis, TBM, EDAC and the stable hypercapnic COPD phenotypes, have a disease time line. It is a list of knots, each giving parameter values and, where published, an untreated blood gas at a stated time since onset, in months, weeks or days. For a chosen time the model interpolates each parameter linearly between the two neighboring knots and holds the end values outside the range. The blood gas used to seed the simulation is interpolated the same way. Each time line carries its literature sources in the code.
 
@@ -238,3 +238,8 @@ COPD exacerbation & 4.0 & 1.20 & 0.82 & 4.0 & 0.45 & 10.0 & 4.5 & 0.20 & -- \\
 \begin{summarybox}
 A patient is a normal baseline scaled to age and weight, multiplied by disease factors that each refer to a measurable quantity. Every value carries a class, calibration targets are ranked with PaCO\textsubscript{2} first, sweeps stay inside published ranges, and comparisons used for calibration are not counted as validation.
 \end{summarybox}
+
+\clearpage
+\renewcommand{\bibsection}{\section*{References}}
+\bibliographystyle{unsrtnat}
+\bibliography{references,refs_article,refs_modes}

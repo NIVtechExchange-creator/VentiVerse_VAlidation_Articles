@@ -1,0 +1,47 @@
+\chapter{The Servo Lung Bridge: Bringing the Model to Life}
+\label{ch:slb}
+
+The patients in this book live inside a computer. Their drive, muscles, lungs and blood gases are solved in software, and the ventilator they breathe on is also simulated. A real ventilator cannot be connected to that patient: it senses pressure and flow at its own port, and it needs a lung that pushes back. The Servo Lung Bridge supplies that lung. It lets a real ventilator, delivering real breaths, ventilate a VentiVerse patient whose effort and flow response follow the mathematical model.
+
+\section{Three parts of one loop}
+
+The system has three parts (\cref{fig:slb-loop}).
+
+\begin{description}
+\item[The ventilator.] A real ventilator, set by the clinician, delivers its breaths into a piston lung simulator, the IngMar ASL~5000. It is the only source of airway pressure. VentiVerse has no ventilator settings in this mode; the mode, pressures, trigger and cycle settings are those of the real device.
+\item[The VentiVerse model.] The model, the digital twin of the patient, is the brain of the system. It holds the disease phenotype of Parts~III and VI: the neural drive and chemoreflex, sleep state, respiratory muscle capacity, the patient's muscle pressure (Pmus), the mechanics of the two-compartment lung with its resistance, compliance, flow limitation and airway collapse, and gas exchange.
+\item[The bridge.] The bridge is a small real-time controller between the two. A pressure sensor reads the airway pressure that the ventilator actually delivers. The bridge's processor computes, from that pressure and the patient's Pmus, the flow that the model's lung would take, and commands the ASL~5000's piston to move that flow.
+\end{description}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=9mm and 30mm,>=Stealth,
+  box/.style={draw,rounded corners,align=center,minimum height=13mm,text width=38mm,font=\small},
+  lab/.style={font=\footnotesize,align=center}]
+\node[box,fill=gray!10] (vent) {\textbf{Real ventilator}\\delivers breaths};
+\node[box,fill=blue!6,right=of vent] (asl) {\textbf{Piston lung}\\(ASL 5000)};
+\node[box,fill=orange!10,below=22mm of asl] (br) {\textbf{Servo Lung Bridge}\\pressure sensor and\\real-time processor};
+\node[box,fill=green!8,below=22mm of vent] (vv) {\textbf{VentiVerse model}\\digital twin: drive,\\Pmus, mechanics,\\gas exchange};
+\draw[->,thick] (vent) -- node[lab,above]{airway\\pressure} (asl);
+\draw[->,thick] ([xshift=-6mm]asl.south) -- node[lab,left]{delivered\\pressure} ([xshift=-6mm]br.north);
+\draw[->,thick] ([xshift=6mm]br.north) -- node[lab,right]{piston\\command} ([xshift=6mm]asl.north |- asl.south);
+\draw[<->,thick] (br) -- node[lab,above]{effort plan}node[lab,below]{measured breaths} (vv);
+\end{tikzpicture}
+\caption{The Servo Lung Bridge loop. The real ventilator sets the airway pressure; the bridge measures it; the VentiVerse model supplies the patient's effort and mechanics; the bridge drives the piston so that the flow into the lung is the flow the model predicts.}
+\label{fig:slb-loop}
+\end{figure}
+
+\section{How the patient comes to life}
+
+Within each breath the loop runs many times a second. The ventilator raises the pressure, the bridge senses it, and the piston answers with the flow that this patient's lung and muscles would produce. A patient with high resistance takes the pressure slowly; a stiff lung fills less; a patient who starts to breathe out early meets the ventilator's pressure with expiratory effort. The ventilator sees all of this at its own sensors, exactly as it would see a real patient.
+
+Between breaths the loop closes physiologically. The bridge reports each measured breath to VentiVerse, and the model computes the alveolar ventilation, the arterial PaCO\textsubscript{2} and PaO\textsubscript{2}, and, after the circulatory delay, the chemoreflex response that sets the effort of the next breath. If the ventilator under-ventilates the patient, CO\textsubscript{2} rises and the patient breathes harder; if it over-ventilates, drive falls and the patient may become apneic. During sleep the drive falls and the upper airway may collapse, as in \cref{ch:ch11}.
+
+Nothing about the interaction is scripted. Triggering delays, ineffective efforts, double triggering, premature or delayed cycling and intrinsic PEEP arise from the meeting of the real device's algorithms with the model's patient, as they do at the bedside (\cref{ch:ch13}).
+
+\section{What it is for}
+
+The bridge turns every validated phenotype in this book into a physical test patient. A clinician can practice setting a real home ventilator for a patient with motor neuron disease, COPD or obesity hypoventilation and watch the blood gases respond. A device can be tested against patients whose mechanics and drive are tied to published case data. The same model that is compared with published patients in Part~VI then drives the hardware, so the book and the bench describe one patient.
+
+\section{Status}
+
+The Servo Lung Bridge has been designed and tested in software, on a virtual bench and in a simulated loop that includes a model ventilator, the piston dynamics and the measurement delays. It has not yet been validated with a physical ASL~5000 and a real ventilator; that bench validation is the next step. The bridge is a laboratory and teaching tool and must never be connected to a person.

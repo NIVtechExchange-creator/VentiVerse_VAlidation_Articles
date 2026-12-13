@@ -1,0 +1,321 @@
+\chapter{Spinal Muscular Atrophy Types 0–4: Respiratory Weakness from Birth to Adulthood}\label{ch:SMA}
+
+\begin{keypoints}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item SMA weakens the respiratory muscles while sparing the lungs and drive. The intercostals are weaker than the diaphragm, and the infant chest wall is more compliant than normal [6, 17].
+\item VentiVerse has presets for types 0, 1, 2 (toddler and school-age) and 3 (non-ambulant adult). Type 4 is covered here only; with normal lung function [10] it would match the normal adult preset.
+\item Calibration changed infant chest-wall compliance (1.3 × normal) [17], the type 1 neural rate (55/min) [6] and the default blood gases. Inspiratory-time shortening was turned off in type 1 and the toddler. All 72 regression runs of 17 unrelated presets were unchanged.
+\item In 8-h runs every preset was worse asleep than awake and worst in REM, the pattern described in children [8, 12, 14]. Bilevel S/T brought sleep PaCO₂ into 35–50 mmHg in every type.
+\item Mismatches: unsupported type 1 fails in sleep (PaCO₂ 107 mmHg against a published 37–60 [8]); awake PaCO₂ in the type 2 toddler is 47 mmHg where most children are normal by day [14], against 44.7 mmHg in the model's normal infant. Type 0 and type 3 have no measured gases to check against.
+\end{itemize}
+\end{keypoints}
+
+\setcounter{section}{0}\section{Introduction}\label{sec:SMA:1}
+
+\setcounter{subsection}{0}\subsection{The disease}\label{sec:SMA:1.1}
+
+Spinal muscular atrophy (SMA) is an autosomal recessive loss of the anterior horn cells of the spinal cord and the motor nuclei of the lower brainstem. Almost all cases are caused by homozygous deletion or mutation of \emph{SMN1}. A paralogous gene, \emph{SMN2}, differs at one base in exon 7, so most of its transcripts skip exon 7 and only a small fraction produce full-length SMN protein. The number of \emph{SMN2} copies is the main modifier of severity: more copies generally mean milder disease, though not as a fixed rule [1, 2]. Sensation, cognition and the lungs themselves are spared. The respiratory problem is weakness.
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_sma__sma_plate1.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.1. Loss of anterior horn cells and denervation of skeletal muscle, with sensory pathways spared.\par}\end{minipage}\hfill\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_sma__sma_plate4.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.2. SMN1, SMN2 and the three disease-modifying therapies.\par}\end{minipage}
+\end{figure}
+
+\setcounter{subsection}{1}\subsection{The five types}\label{sec:SMA:1.2}
+
+The clinical types are defined by age at onset and the highest motor milestone reached [1, 2]. Table~\thechapter.1 gives the respiratory course of each, from untreated natural-history cohorts.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.409\hsize}L>{\hsize=0.622\hsize}L>{\hsize=2.559\hsize}L>{\hsize=0.409\hsize}L@{}}
+\toprule
+\textbf{Type} & \textbf{Onset; best milestone} & \textbf{Respiratory course (untreated)} & \textbf{Main sources}\\
+\midrule\endhead
+0 & Prenatal; none & Reduced fetal movement, apnea or absent respiratory effort at birth, intubation, aspiration & Case reports [3, 4]\\
+1 & < 6 months; never sits & Death or ≥ 16 h/day ventilation at median 13.5 months (IQR 8.1–22.0), n = 34 [5]. Rapid shallow breathing, RR 58–84/min (IQR), with paradoxical rib-cage motion and normal minute ventilation, n = 32 [6] & [5–9]\\
+2 & 6–18 months; sits, never walks & FVC 64\% (2a) to 85\% (2b) predicted, falling 1.3–1.4 points/year, n = 170 across types [10]. In 348 type 2 patients FVC fell 4.2 points/year from age 5 to 13; 39\% started NIV, at median 5.0 years (range 1.8–16.6) [11] & [10–14]\\
+3 & > 18 months; walks, may lose ambulation & FVC 97\% (3a) to 109\% (3b) predicted; 11.6\% (3a) and 2.9\% (3b) ever ventilated [10]. Non-ambulant type 3: FVC fell 6.3 points/year from age 8 to 13, 9\% used NIV [11] & [10, 11, 15]\\
+4 & Adult; walks & Normal lung function; none of 4 ventilated [10]. Respiratory failure is reported only as single cases [16] & [10, 16]\\
+\bottomrule
+\end{xltabular}}
+
+{\small\itshape Table~\thechapter.1. SMA types and their respiratory course. Values are as reported: medians with IQR or range, or model-estimated means.\par}\nopagebreak
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_sma__sma_plate5.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.3. Onset, best motor milestone and respiratory course of SMA types 0–4, untreated natural history.\par}\end{minipage}\hfill\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_sma__sma_plate2.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.4. Weak intercostal muscles with relative diaphragm sparing: inward rib-cage motion on inspiration and the bell-shaped chest.\par}\end{minipage}
+\end{figure}
+
+\setcounter{subsection}{2}\subsection{Respiratory mechanics in SMA}\label{sec:SMA:1.3}
+
+The weakness has a pattern. Intercostal and accessory muscles are weaker than the diaphragm, which is relatively spared [6, 24]. In 19 type 1 children aged median 2.3 years, the abdomen contributed 77\% of tidal volume (IQR 68–90) [24]. In an infant the chest wall is already compliant, and with weak intercostals it is pulled inward as the diaphragm descends: paradoxical breathing and, over months, a bell-shaped chest. Papastamelos measured chest-wall compliance in 18 infants and young children with neuromuscular disease, aged 3 months to 3.8 years: 5.2 ± 2.8 mL/cmH₂O/kg against 2.4 ± 0.8 in controls (mean ± SD), and 5.5 ± 3.2 times lung compliance against 1.9 ± 1.0 [17]. The chest wall in these infants is more compliant than normal, not stiffer. In older children, scoliosis and immobility stiffen it. No direct measurement in older SMA children was found.
+
+Respiratory muscle strength is reduced in every type that has been measured. In a prospective natural-history cohort of 80 patients, median sniff nasal inspiratory pressure (SNIP) was 33 cmH₂O in type 1c, 44 in 2a, 59 in 2b, 58 in 3a and 55 in 3b, all below the lower limit of normal of about 75 [18]. Lung function declines for years before chronic respiratory failure. In 38 patients who started ventilation, at median 18.8 years (IQR 13.2–30.1), FVC at the start was 28.8\% predicted (95\% CI 23.5–34.2) and had fallen 1.75 points/year [19].
+
+\setcounter{subsection}{3}\subsection{Sleep, cough and management}\label{sec:SMA:1.4}
+
+Breathing fails first in sleep. Seven of 12 children with types 1 and 2 had sleep-disordered breathing; nocturnal NIV eliminated it and normalized sleep architecture [12]. In 9 children with types 1 and 2, aged 7 months (range 2–33), the per-patient mean sleep tcPCO₂ was 46 mmHg (range 37–60), and NIV lowered it [8]. In REM, atonia removes the intercostal and accessory muscles, leaving the diaphragm alone [12]. In 46 children with neuromuscular disease and FVC below 60\%, 29 had nocturnal hypoventilation and 20 of those had normal daytime PaCO₂ [14].
+
+Cough fails when inspiratory, glottic and expiratory muscles are all weak. In 49 patients with neuromuscular ventilatory failure, all 15 extubation or decannulation attempts with peak cough flow below 160 L/min failed and all 43 above it succeeded [20]. Standards of care recommend airway clearance with mechanical insufflation–exsufflation, NIV for symptomatic or nocturnal hypoventilation, and a backup rate in weak patients [21]. In type 1, goal-directed NIV with mechanical insufflation–exsufflation was feasible in 13 infants [9]. Survival in type 1 is longer with ventilatory support in observational cohorts [7], but that is not evidence that the support caused it.
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_sma__sma_plate6.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.5. Sleep-related hypoventilation, worst in REM, corrected by NIV with a backup rate.\par}\end{minipage}\hfill\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_sma__sma_plate7.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.6. Cough phases, the effect of weakness on each, and peak cough flow thresholds.\par}\end{minipage}
+\end{figure}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_sma__sma_plate3.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.7. Noninvasive ventilation and mechanical insufflation–exsufflation.\par}\end{figure}
+
+Nusinersen, risdiplam and onasemnogene abeparvovec have changed these trajectories. Treated patients reach milestones that untreated patients never reach, and respiratory outcomes vary by type, age at treatment and \emph{SMN2} copy number [22, 23]. The presets in this chapter represent untreated natural history.
+
+\setcounter{section}{1}\section{The Model at a Glance}\label{sec:SMA:2}
+
+The equations are the same for every disease and are derived in Parts II–IV of the book. SMA is represented as weakness, not as a change in drive: the muscle-pressure ceiling is lowered, the chemoreflex gains are normal, and the lung mechanics are normal for age except where the published chest-wall data say otherwise. The chest wall, the sleep model and the ventilator are the shared components (Figure~\thechapter.1).
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_sma__sma_flow.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. How the parts of the model connect in SMA. Weakness lowers the muscle-pressure ceiling; the chemoreflex and sleep model are shared with every preset.\par}\end{figure}
+
+\begin{dzquote}
+\textbf{Essentials: the pressure ceiling.} Each breath's muscle pressure is \( P_{mus} = \min\big(P_{max},\; \text{drive}\big) \), with \( P_{max} = \text{MIP} \times \text{eff} \). When the ceiling binds, a rising PaCO₂ can raise the rate but not the depth, so alveolar ventilation \( \dot V_A = f\,(V_T - V_D) \) falls as VT approaches dead space and \( P_aCO_2 = 0.863\,\dot V CO_2/\dot V_A \) rises.
+\end{dzquote}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.569\hsize}L>{\hsize=0.619\hsize}L>{\hsize=0.508\hsize}L>{\hsize=0.610\hsize}L>{\hsize=0.716\hsize}L>{\hsize=0.573\hsize}L>{\hsize=2.404\hsize}L@{}}
+\toprule
+\textbf{Setting} & \textbf{Type 0} & \textbf{Type 1} & \textbf{Type 2 toddler} & \textbf{Type 2 school-age} & \textbf{Type 3} & \textbf{Evidence}\\
+\midrule\endhead
+Age; weight & Newborn; 3.5 kg & 9 mo; 7 kg & 18 mo; 10 kg & 7 y; 20 kg & 30 y; 60 kg & Typical ages [5, 6, 10]\\
+MIP (cmH₂O) & 10 & 23 & 38 & 34 & 55 & SNIP 33–59 [18]; type 0 and 1 assumed lower\\
+Lung compliance (× normal) & 0.70 & 0.72 & 0.82 & 0.72 & 0.95 & Microatelectasis; no SMA measurement (assumption)\\
+Chest-wall compliance (× normal) & 1.3 & 1.3 & 1.3 & 0.62 & 0.95 & Infants 2.2 × controls per kg [17]; older children assumption\\
+Neural base rate & Default & 55/min & Default & Default & Default & RR 58–84/min untreated [6]\\
+Inspiratory-time shortening & On (full) & Off & Off & Off (not set) & Partial & See Section~\ref{sec:SMA:3.1}\\
+Default ABG: PaCO₂; SaO₂ & 70; 80\% & 45; 95\% & 42; 96\% & 45; 95\% & 40; 97\% & Normal awake VE [6]; nocturnal first [12, 14]\\
+Default HCO₃⁻ (mmol/L) & 24 & 26 & 25 & 26 & 24 & Mild compensation in types 1–2\\
+\bottomrule
+\end{xltabular}}
+
+{\small\itshape Table~\thechapter.2. SMA presets. Type 4 has no preset: with normal lung function [10] it would be indistinguishable from the normal adult.\par}\nopagebreak
+
+\setcounter{subsection}{0}\subsection{Which mechanisms are modeled, and which are left as limitations}\label{sec:SMA:2.1}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.360\hsize}L>{\hsize=1.178\hsize}L>{\hsize=1.013\hsize}L>{\hsize=0.450\hsize}L@{}}
+\toprule
+\textbf{Mechanism} & \textbf{Physiological effect} & \textbf{In the model?} & \textbf{Reason}\\
+\midrule\endhead
+Inspiratory muscle weakness & Low VT, hypercapnia & Yes, MIP & [18]\\
+Compliant infant chest wall & Paradox, lost volume & Yes, as compliance only & [17]\\
+Rib-cage vs abdominal partition & Paradoxical motion & No; single chest wall & [6, 7]\\
+Loss of wake drive and REM atonia & Sleep hypoventilation, worst in REM & Yes, shared sleep model & [12]\\
+Expiratory and bulbar weakness, cough & Retained secretions, aspiration & No; MEP set but cough not simulated & [20]\\
+Scoliosis & Stiff chest wall & Partly, school-age chest wall & Assumption\\
+Upper-airway collapse in sleep & Pseudo-obstructive events & No & [13]\\
+Disease-modifying therapy & Slower decline & No & [22, 23]\\
+Progression over years & FVC decline & No; fixed presets & [10, 11, 19]\\
+\bottomrule
+\end{xltabular}}
+
+\setcounter{section}{2}\section{The Simulator in the SMA Presets}\label{sec:SMA:3}
+
+All runs were 8 h, 2 h awake then 6 h of simulated sleep, on room air unless stated, with the preset HCO₃⁻ (24–26 mmol/L). Unsupported runs had no mask. Each SMA preset is compared with the model's normal preset of the same age.
+
+\setcounter{subsection}{0}\subsection{Unsupported breathing}\label{sec:SMA:3.1}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.214\hsize}L>{\hsize=0.673\hsize}L>{\hsize=0.685\hsize}L>{\hsize=1.512\hsize}L>{\hsize=0.734\hsize}L>{\hsize=1.182\hsize}L@{}}
+\toprule
+\textbf{Preset} & \textbf{Awake PaCO₂} & \textbf{Sleep PaCO₂} & \textbf{N2; N3; REM} & \textbf{Sleep SaO₂} & \textbf{Awake VT; RR}\\
+\midrule\endhead
+Normal infant & 44.7 & 50.8 & 49.4; 51.9; 56.0 & 94.6\% & 57 mL; 35\\
+Type 0 & 116.3 & 120.0 & — & 0.4\% & 9.5 mL; 52\\
+Type 1 & 52.7 & 106.6 & 65.7; 68.6; — & 20.6\% & 35 mL; 78\\
+Type 2 toddler & 47.4 & 57.9 & 54.5; 59.3; 64.9 & 91.0\% & 63 mL; 38\\
+Normal child & 39.9 & 44.1 & 43.4; 45.0; 47.4 & 96.5\% & 175 mL; 19\\
+Type 2 school-age & 44.1 & 48.9 & 47.4; 49.1; 52.2 & 95.5\% & 118 mL; 22\\
+Normal adult & 41.7 & 45.8 & 45.0; 46.4; 48.4 & 95.9\% & 470 mL; 13\\
+Type 3 & 44.5 & 50.0 & 49.1; 50.9; 53.5 & 94.7\% & 394 mL; 13\\
+\bottomrule
+\end{xltabular}}
+
+{\small\itshape Table~\thechapter.3. Unsupported 8-h runs. PaCO₂ in mmHg.\par}\nopagebreak
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_sma__sma_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. Eight-hour runs for types 1–3: model normal of the same age, unassisted and nasal S/T (type 1: 14/4 backup 30; toddler: 14/4 backup 24; school-age: 15/5 backup 18). The dotted line marks sleep onset.\par}\end{figure}
+
+Type 0 cannot sustain ventilation: its tidal volume is barely above dead space, as in the case reports of absent respiratory effort at birth [3, 4]. Type 1 is awake-compensated by rate: it breathes at 78/min, inside the 58–84/min reported untreated [6], with about 40\% less tidal volume than the normal infant. In sleep, the loss of the wake drive is more than the weak muscles can make up, PaCO₂ climbs past 100 mmHg, and arousals keep the simulated infant awake for 92\% of the night. Type 2 and type 3 follow the pattern of the published children: near-normal awake gases with a larger rise in sleep than the normal preset, worst in REM [8, 12, 14]. The REM excess over the age-matched normal was 8.9 mmHg in the toddler, 4.8 in the school-age child and 5.1 in type 3.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_sma__sma_stages.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. PaCO₂ awake and in N2, N3 and REM. The band is 35–45 mmHg.\par}\end{figure}
+
+\setcounter{subsection}{1}\subsection{Chest infection in type 3}\label{sec:SMA:3.2}
+
+A chest infection was represented as shunt 12\% and metabolic rate × 1.25. Muscle strength was not changed.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.946\hsize}L>{\hsize=0.792\hsize}L>{\hsize=0.792\hsize}L>{\hsize=0.745\hsize}L>{\hsize=0.862\hsize}L>{\hsize=0.862\hsize}L@{}}
+\toprule
+\textbf{Setting} & \textbf{Awake PaCO₂} & \textbf{Sleep PaCO₂} & \textbf{REM PaCO₂} & \textbf{Awake SaO₂} & \textbf{Sleep SaO₂}\\
+\midrule\endhead
+Room air & 43.2 & 48.9 & 52.5 & 93.4\% & 92.0\%\\
+FiO₂ 0.28 & 45.8 & 53.7 & 58.9 & 96.3\% & 95.6\%\\
+S/T 9/5, backup 12, FiO₂ 0.28 & 41.0 & 47.0 & 50.9 & 96.1\% & 95.9\%\\
+S/T 15/5, backup 14, FiO₂ 0.28 & 25.1 & 25.6 & 27.7 & 96.9\% & 97.1\%\\
+\bottomrule
+\end{xltabular}}
+
+{\small\itshape Table~\thechapter.4. Type 3 chest infection, 8-h runs.\par}\nopagebreak
+
+Oxygen alone corrected the saturation and let sleep PaCO₂ rise by 4.8 mmHg. A low bilevel pressure with the same oxygen held sleep PaCO₂ below room-air values. Pressure support 10 (15/5) over-ventilated the model: with nearly normal lungs a type 3 adult needs little pressure.
+
+\setcounter{section}{3}\section{Validation Against Published Studies}\label{sec:SMA:4}
+
+\setcounter{subsection}{0}\subsection{Calibration targets and independent checks}\label{sec:SMA:4.1}
+
+Measured respiratory data in SMA are mostly lung function, muscle pressures and sleep studies in children. No study reports awake arterial gases by type, and none reports respiratory-system mechanics. Most results in Section~\ref{sec:SMA:3} are therefore model predictions.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.033\hsize}L>{\hsize=1.098\hsize}L>{\hsize=0.939\hsize}L>{\hsize=0.930\hsize}L@{}}
+\toprule
+\textbf{Quantity} & \textbf{Published} & \textbf{Model} & \textbf{Use}\\
+\midrule\endhead
+Infant chest-wall compliance & 5.2 ± 2.8 mL/cmH₂O/kg, 2.2 × controls [17] & 1.3 × normal for age & Calibration\\
+Inspiratory pressure, type 2 / 3 & SNIP median 44–59 / 55–58 cmH₂O [18] & MIP 34–38 / 55 & Calibration\\
+Type 1 awake RR & 58–84/min, IQR [6] & 68.7/min & Calibration (neural rate)\\
+Type 1 minute ventilation awake & Normal [6] & 2.7 L/min (normal infant 2.0) & Independent check, match\\
+Type 1 sleep CO₂, unsupported & tcPCO₂ 46 (37–60) [8] & 106.6 mmHg & \textbf{Mismatch}\\
+Type 2 awake PaCO₂ & Normal by day in 20 of 29 with nocturnal hypoventilation [14] & 47.4 mmHg toddler; 44.1 mmHg school-age & \textbf{Mismatch}, mild, in the toddler (normal infant 44.7); school-age 4 mmHg above the normal child (39.9)\\
+Sleep worse than wake, worst in REM & Yes [8, 12, 14] & Types 2–3: sleep +6 to +10, REM +9 to +19 mmHg above wake & Match\\
+NIV corrects sleep CO₂ & Yes [8, 9, 12] & Sleep PaCO₂ 43–50 on S/T & Direction matches\\
+Type 0 needs ventilation from birth & Yes [3, 4] & PaCO₂ 116 unsupported & Match (qualitative)\\
+Type 3 awake gases & Normal; 2.9–11.6\% ever ventilated [10] & PaCO₂ 44.5 & Within normal range\\
+Type 4 & Normal lung function [10] & No preset & —\\
+\bottomrule
+\end{xltabular}}
+
+{\small\itshape Table~\thechapter.5. Calibration targets and independent checks.\par}\nopagebreak
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.703\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_sma__sma_pubmodel.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.4. Published values against model values. Three of the seven comparisons are mismatches, all toward too much CO₂ (Figure~\thechapter.5). Error bars are the published IQR or range; for awake PaCO₂ the bar is the normal range 35–45 mmHg.\par}\end{minipage}\hfill\begin{minipage}[t]{0.267\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_sma__sma_identity.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.5. Identity plot: calibration targets, independent checks and mismatches.\par}\end{minipage}
+\end{figure}
+
+Figure~\thechapter.6 plots PCO₂ against the line of identity and gives every other quantitative comparison as VentiVerse ÷ published.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_sma__sma_identity3.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.6. Published versus VentiVerse values. Left: PCO₂ on a 45° identity chart (mmHg; error bars, published SD where reported). Right: VentiVerse ÷ published for the other quantitative comparisons; changes are compared as the ratio of the changes, and points beyond the axis are labeled with their ratio. Dashed lines, identity; dotted lines, ±10\%. Filled, independent check; open, calibration target or input.\par}\end{figure}
+
+\setcounter{subsection}{1}\subsection{Home NIV in children: Simonds 2000}\label{sec:SMA:4.2}
+
+Simonds and colleagues followed 40 children aged 9 months to 16 years with neuromuscular or skeletal disease (7 with DMD, 8 with SMA, 8 with congenital muscular dystrophy, the rest with other myopathies and scoliosis) on home mask ventilation [25]. Daytime PaCO₂ fell from 7.0 ± 1.6 to 5.9 ± 0.8 kPa (52.5 to 44.3 mmHg) and PaO₂ rose from 8.5 to 10.9 kPa. The paper reports group means, not settings per child, so the simulated S/T 14/4 with backup rate 16/min is an assumed setting. The runs lasted 3 hours: awake values are means of minutes 10–60, sleep values of hours 1–3.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.029\hsize}L>{\hsize=0.861\hsize}L>{\hsize=0.764\hsize}L>{\hsize=1.102\hsize}L>{\hsize=1.244\hsize}L@{}}
+\toprule
+\textbf{Measure} & \textbf{Simonds 2000, before NIV} & \textbf{Simonds 2000, on NIV} & \textbf{Model SMA type 2 (Pediatric), unsupported} & \textbf{Model SMA type 2 (Pediatric), S/T 14/4, backup 16}\\
+\midrule\endhead
+Daytime PaCO₂ (mmHg) & 52.5 ± 12.0 & 44.3 ± 6.0 & 47.0 & 44.5\\
+Sleep PaCO₂ (mmHg) & — & — & 52.2 & 47.0\\
+\bottomrule
+\end{xltabular}}
+
+{\small\itshape Table~\thechapter.4.2. Children with neuromuscular and skeletal disease before and on home NIV [25], and the Pediatric SMA type 2 preset.\par}\nopagebreak
+
+On S/T the simulated daytime PaCO₂ falls by 2.5 mmHg to 44.5 mmHg, against a fall of 8.2 mmHg to 44.3 mmHg in Simonds' group. The value on support matches, but the preset starts 5.5 mmHg below the group mean, so the fall is smaller; this is reported as a mismatch. This is an independent check: the preset was not tuned to it. Because the published values are means over a mixed group of diseases, the agreement shows the size of the effect is plausible, not that the SMA preset is correct.
+
+\setcounter{section}{4}\section{Ventilation Strategies: What the Literature Shows and What the Simulator Adds}\label{sec:SMA:5}
+
+\setcounter{subsection}{0}\subsection{Type 0: invasive ventilation from birth}\label{sec:SMA:5.1}
+
+Through a 3.0 mm endotracheal tube, PEEP 5, rate 40 and Ti 0.4 s:
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.169\hsize}L>{\hsize=1.030\hsize}L>{\hsize=0.943\hsize}L>{\hsize=0.943\hsize}L>{\hsize=0.914\hsize}L@{}}
+\toprule
+\textbf{Pressure control above PEEP} & \textbf{VT} & \textbf{Awake PaCO₂} & \textbf{Sleep PaCO₂} & \textbf{Awake SaO₂}\\
+\midrule\endhead
+8 & 9.7 mL & 116 & 120 & 4\%\\
+15 & 14.8 mL & 84.1 & 88.3 & 53\%\\
+20 & 24.0 mL & 38.3 & 48.8 & 97.7\%\\
+25 & 30.0 mL & 26.9 & 27.6 & 99.0\%\\
+\bottomrule
+\end{xltabular}}
+
+{\small\itshape Table~\thechapter.6. Type 0 pressure control, 8-h runs.\par}\nopagebreak
+
+The tube resistance takes most of a low pressure, so 8 cmH₂O did nothing. The useful window is narrow: 20 cmH₂O gave normal gases and 25 gave a pH of 7.56. All type 0 mechanics are assumptions; the table shows what the model does with them, not what a newborn would do. Decisions about long-term ventilation in type 0 are made with the family and are outside the model.
+
+\setcounter{subsection}{1}\subsection{Type 1: titrating nocturnal S/T}\label{sec:SMA:5.2}
+
+Nasal mask, EPAP 4, backup 30, Ti 0.6 s:
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.939\hsize}L>{\hsize=1.050\hsize}L>{\hsize=1.050\hsize}L>{\hsize=0.976\hsize}L>{\hsize=1.122\hsize}L>{\hsize=0.863\hsize}L@{}}
+\toprule
+\textbf{Pressure support} & \textbf{Awake PaCO₂} & \textbf{Sleep PaCO₂} & \textbf{REM PaCO₂} & \textbf{Sleep SaO₂} & \textbf{Night awake}\\
+\midrule\endhead
+6 & 43.7 & 58.1 & 58.4 & 91.3\% & 73\%\\
+8 & 42.0 & 49.7 & 53.9 & 95.2\% & 2\%\\
+10 & 31.7 & 37.1 & 42.1 & 98.0\% & 1\%\\
+\bottomrule
+\end{xltabular}}
+
+{\small\itshape Table~\thechapter.7. Type 1 bilevel S/T, 8-h runs.\par}\nopagebreak
+
+Awake on S/T the rate fell to about the backup rate (31.5/min at PS 8, 30/min at PS 10); in sleep at PS 8 the infant still breathed at 50/min. Pressure support 8 met the sleep target; 10 over-ventilated by day. Goal-directed NIV with mechanical insufflation–exsufflation has been used in type 1 [9], and survival is longer with ventilatory support in observational cohorts [7], which is not evidence that the support caused it.
+
+\setcounter{subsection}{2}\subsection{Type 2: starting nocturnal bilevel}\label{sec:SMA:5.3}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=2.460\hsize}L>{\hsize=0.631\hsize}L>{\hsize=0.631\hsize}L>{\hsize=0.593\hsize}L>{\hsize=0.686\hsize}L@{}}
+\toprule
+\textbf{Preset and setting} & \textbf{Awake PaCO₂} & \textbf{Sleep PaCO₂} & \textbf{REM PaCO₂} & \textbf{Sleep SaO₂}\\
+\midrule\endhead
+Toddler, unsupported & 47.4 & 57.9 & 64.9 & 91.0\%\\
+Toddler, nasal S/T 14/4, backup 24, Ti 0.7 & 33.7 & 42.7 & 44.7 & 97.0\%\\
+School-age, unsupported & 44.1 & 48.9 & 52.2 & 95.5\%\\
+School-age, nasal S/T 15/5, backup 18, Ti 0.9 & 42.0 & 43.0 & 44.0 & 97.0\%\\
+\bottomrule
+\end{xltabular}}
+
+{\small\itshape Table~\thechapter.8. Type 2 bilevel S/T, 8-h runs.\par}\nopagebreak
+
+In both presets S/T removed the REM excess, as NIV did in published children [8, 12]. The toddler setting over-ventilated by day (33.8 mmHg), so it is a night-only setting. Pseudo-obstructive events [13] and cough failure [20] are not simulated, so the model cannot show mask failure from upper-airway collapse or secretions.
+
+\setcounter{section}{5}\section{General Discussion}\label{sec:SMA:6}
+
+The SMA presets reproduce the main published pattern: weakness that is compensated awake and fails first in sleep, worst in REM, and is corrected by bilevel ventilation with a backup rate. The mismatches are reported rather than tuned away.
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Type 1 in sleep.} In the model, unsupported type 1 fails in sleep; Petrone measured a mean 46 mmHg (range 37–60) in 9 children aged 2–33 months [8]. Some of those children were type 2, and some may have had rib-cage and abdominal compensation that a single chest wall cannot represent. Changing alveolar dead space to 2.2 mL/kg would have rescued sleep but has no published support, so it was not applied.
+\item \textbf{Inspiratory-time shortening.} With the default rapid-shallow controller, inspiration in type 1 fell to the 0.15 s floor and dead space took 90\% of each breath (awake PaCO₂ 111 mmHg). The shortening was turned off in type 1 and the toddler, and the fast rate now comes from the neural base rate set from LoMauro [6].
+\item \textbf{Awake hypercapnia in type 2.} In the toddler, awake PaCO₂ of 47 mmHg is higher than in most published children [14]; the model's normal infant runs at 44.7 mmHg awake. The infant and Pediatric baselines were corrected after this chapter was first written, and all SMA runs were repeated: the normal child now runs at 39.9 mmHg awake and 47.4 mmHg in REM, inside published sleep data for healthy children, and the school-age preset at 44.1 mmHg awake.
+\item \textbf{What is not modeled.} Rib-cage and abdominal partition, cough and secretions, upper-airway collapse, scoliosis beyond a chest-wall factor, progression over years and disease-modifying treatment (Section~\ref{sec:SMA:2.1}).
+\item \textbf{Evidence.} Type 0 rests on case reports and type 3 has no published gases. The presets are educational engineering models, not clinically validated ones.
+\end{itemize}
+
+\setcounter{section}{6}\section{Conclusions}\label{sec:SMA:7}
+
+With weakness as the only lesion, a compliant infant chest wall and normal drive, the VentiVerse SMA presets show why breathing fails at night first, why REM is the worst stage, why a backup rate matters, and why oxygen alone hides hypoventilation. They also show how narrow the pressure window is in small or nearly normal lungs. The type 1 sleep and type 2 daytime results are too severe and are reported as such. Type 4 is described in the chapter only.
+
+\clearpage\section*{References}
+
+{\footnotesize\raggedright
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item Prior TW, Leach ME, Finanger E. Spinal Muscular Atrophy. In: Adam MP, et al., eds. GeneReviews. University of Washington, Seattle; 1993–. PMID 20301526.
+\item Mercuri E, Finkel RS, Muntoni F, et al. Diagnosis and management of spinal muscular atrophy: Part 1: Recommendations for diagnosis, rehabilitation, orthopedic and nutritional care. Neuromuscul Disord. 2018;28(2):103-115. PMID 29290580.
+\item Al Dakhoul S. Very severe spinal muscular atrophy (Type 0). Avicenna J Med. 2017;7(1):32-33. PMID 28182029.
+\item Okamoto K, Saito K, Sato T, et al. [A case of spinal muscular atrophy type 0 in Japan]. No To Hattatsu. 2012;44(5):387-91. PMID 23012868.
+\item Finkel RS, McDermott MP, Kaufmann P, et al. Observational study of spinal muscular atrophy type I and implications for clinical trials. Neurology. 2014;83(9):810-7. PMID 25080519.
+\item LoMauro A, Aliverti A, Mastella C, et al. Spontaneous breathing pattern as respiratory functional outcome in children with spinal muscular atrophy (SMA). PLoS One. 2016;11(11):e0165818. PMID 27820869.
+\item Gregoretti C, Ottonello G, Chiarini Testa MB, et al. Survival of patients with spinal muscular atrophy type 1. Pediatrics. 2013;131(5):e1509-14. PMID 23610208.
+\item Petrone A, Pavone M, Testa MB, et al. Noninvasive ventilation in children with spinal muscular atrophy types 1 and 2. Am J Phys Med Rehabil. 2007;86(3):216-21. PMID 17314706.
+\item Chatwin M, Bush A, Simonds AK. Outcome of goal-directed non-invasive ventilation and mechanical insufflation/exsufflation in spinal muscular atrophy type I. Arch Dis Child. 2011;96(5):426-32. PMID 20573738.
+\item Wijngaarde CA, Veldhoen ES, van Eijk RPA, et al. Natural history of lung function in spinal muscular atrophy. Orphanet J Rare Dis. 2020;15(1):88. PMID 32276635.
+\item Trucco F, Ridout D, Scoto M, et al. Respiratory trajectories in type 2 and 3 spinal muscular atrophy in the iSMAC cohort study. Neurology. 2021;96(4):e587-e599. PMID 33067401.
+\item Mellies U, Dohna-Schwake C, Stehling F, et al. Sleep disordered breathing in spinal muscular atrophy. Neuromuscul Disord. 2004;14(12):797-803. PMID 15564035.
+\item Trucco F, Dastagir S, Tan HL. Pseudo-obstructive sleep disordered breathing: definition and progression in spinal muscular atrophy. Sleep Med. 2024;115:61-65. PMID 38330697.
+\item Trucco F, Pedemonte M, Fiorillo C, et al. Detection of early nocturnal hypoventilation in neuromuscular disorders. J Int Med Res. 2018;46(3):1153-1161. PMID 29210305.
+\item Wurster CD, Uzelac Z, Dreyhaupt J, et al. Respiratory function in adult patients with spinal muscular atrophy treated with nusinersen: a monocenter observational study. Front Neurol. 2024;15:1372674. PMID 38633535.
+\item Barros GS, Chiminazzo APR, Ruggeri MLR, et al. Spinal muscular atrophy type 4 with respiratory involvement: a case report. Sao Paulo Med J. 2021:197. doi:10.5327/1516-3180.595.
+\item Papastamelos C, Panitch HB, Allen JL. Chest wall compliance in infants and children with neuromuscular disease. Am J Respir Crit Care Med. 1996;154(4 Pt 1):1045-8. PMID 8887605.
+\item Veldhoen ES, Wijngaarde CA, Hulzebos EHJ, et al. Natural history of respiratory muscle strength in spinal muscular atrophy: a prospective national cohort study. Orphanet J Rare Dis. 2022;17(1):70. PMID 35189949.
+\item Veldhoen ES, Wijngaarde CA, van Eijk RPA, et al. Lung function decline preceding chronic respiratory failure in spinal muscular atrophy: a national prospective cohort study. Orphanet J Rare Dis. 2023;18(1):40. PMID 36823666.
+\item Bach JR, Saporito LR. Criteria for extubation and tracheostomy tube removal for patients with ventilatory failure: a different approach to weaning. Chest. 1996;110(6):1566-71. PMID 8989078.
+\item Finkel RS, Mercuri E, Meyer OH, et al. Diagnosis and management of spinal muscular atrophy: Part 2: Pulmonary and acute care; medications, supplements and immunizations; other organ systems; and ethics. Neuromuscul Disord. 2018;28(3):197-207. PMID 29305137.
+\item Finkel RS, Mercuri E, Darras BT, et al. Nusinersen versus sham control in infantile-onset spinal muscular atrophy. N Engl J Med. 2017;377(18):1723-1732. PMID 29091570.
+\item Mendell JR, Al-Zaidy S, Shell R, et al. Single-dose gene-replacement therapy for spinal muscular atrophy. N Engl J Med. 2017;377(18):1713-1722. PMID 29091557.
+\item Brolatti N, Trucco F, Ferretti M, et al. Structured light plethysmography for non-invasive assessment of respiratory pattern in spinal muscular atrophy type 1. J Clin Med. 2023;12(24):7553. PMID 38137621.
+\item Simonds AK, Ward S, Heather S, et al. Outcome of paediatric domiciliary mask ventilation in neuromuscular and skeletal disease. Eur Respir J. 2000;16(3):476-81. PMID 11028663.
+\end{enumerate}
+\par}

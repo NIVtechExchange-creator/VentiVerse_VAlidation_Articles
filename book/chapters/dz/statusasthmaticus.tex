@@ -1,0 +1,450 @@
+\chapter{Status Asthmaticus in Adults and Children}\label{ch:Status_Asthmaticus}
+
+\begin{keypoints}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The intubated example (28-year-old woman, 62 kg; respiratory-system compliance 29.5 mL/cmH₂O; effective resistance 30.5 cmH₂O/L/s; a slow compartment) is ventilated passively on volume control, VT 613 mL and Ti 0.47 s.
+\item Lowering the rate from 18 to 12 to 6/min lowered plateau pressure from 24.6 to 22.9 to 21.7 cmH₂O (Leatherman 2004: 25.4, 23.3, 21.3); peak pressure stayed at 67–69 cmH₂O (published 66–68).
+\item At about 200 mL/kg/min, PaCO₂ was 65.5 mmHg (Tuxen 1992: 63 ± 17).
+\item Bronchodilators lowered resistance 56\% at 30 minutes and peak pressure from 67.6 to 49.1 cmH₂O, with almost no change in plateau pressure.
+\item External PEEP raised plateau pressure one-for-one: controlled hypoventilation with low rate and short Ti is the strategy the model supports.
+\item Children (Pediatric presets): untreated, the acute severe preset starts at PaCO₂ 53.5 mmHg (Akingbola 2002: 54.6). With bronchodilators and S/T 16/6 it falls to 36.3 mmHg at 3–4 hours (published 36.4), but the drugs do most of the work and the rate falls less than published. The moderate preset sleeps at a mean SaO₂ of 94.3\% (Panagiotou 2025: 93.7\%).
+\end{itemize}
+\end{keypoints}
+
+\setcounter{section}{0}\section{Introduction}\label{sec:Status_Asthmaticus:1}
+
+Acute severe asthma is usually reversible with medical therapy. In Mountain and Sahn's series of 229 episodes, 61 were hypercapnic at presentation, only 5 required mechanical ventilation, hypercapnia resolved in a mean of 5.9 hours, and no patient died [9]. The small group that does need invasive ventilation is nevertheless at high risk. In Williams et al., hypotension (20\%), barotrauma (14\%) and arrhythmia (10\%) occurred only in ventilated patients, and complications were predicted by the end-inspiratory lung volume above functional residual capacity (VEI): when VEI was at least 1.4 L, 65\% of patients had complications, and none did below that volume [4]. Darioli and Perret introduced controlled hypoventilation in 1984; in 34 episodes of status asthmaticus ventilated with low minute ventilation and accepted hypercapnia, there were no deaths [5]. Ventilator management since then has been organized around the same principle: limit dynamic hyperinflation first, and treat hypercapnia as a tolerable consequence [6, 7].
+
+This chapter describes how VentiVerse represents intubated status asthmaticus, compares its simulated examples with published measurements, and uses them to show why rate, tidal volume, inspiratory flow, external PEEP and bronchodilators each change hyperinflation differently.
+
+\setcounter{subsection}{0}\subsection{Airway pathology}\label{sec:Status_Asthmaticus:1.1}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_sa__sa_ai_mechanism.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. Status asthmaticus airway: a normal airway with relaxed smooth muscle (top left); an airway in status asthmaticus with smooth-muscle contraction, wall edema, thick mucus and a markedly narrowed lumen (bottom left); and the inflamed airway wall with epithelial injury, goblet-cell mucus hypersecretion, impaired mucociliary clearance, eosinophils and mast-cell mediators (right).\par}\end{figure}
+
+Figure~\thechapter.1 shows the three processes that raise airway resistance in status asthmaticus: smooth-muscle contraction, inflammatory wall thickening and intraluminal mucus. Because resistance in a tube rises steeply as the radius falls, modest wall thickening greatly amplifies the effect of smooth-muscle shortening. Bronchodilators act mainly on the smooth muscle. Edema and mucus respond more slowly, to corticosteroids and to time, which is why early improvement after bronchodilators is often partial.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_sa__sa_ai_consequences.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. Clinical and physiologic consequences of status asthmaticus: dyspnea with accessory-muscle use, widespread airway narrowing, dynamic hyperinflation with intrinsic PEEP, ventilation–perfusion mismatch and respiratory-muscle fatigue. The diaphragm is drawn domed; in dynamic hyperinflation it is flattened and shortened.\par}\end{figure}
+
+\setcounter{subsection}{1}\subsection{Heterogeneous emptying}\label{sec:Status_Asthmaticus:1.2}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_sa__sa_ai_regions.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. Conceptual illustration of regional heterogeneity in intubated status asthmaticus. Relatively normal, moderately obstructed and severely obstructed regions empty at different rates, and plugged regions trap gas. The colors are schematic. This is not a patient image, and lung size and shape are not quantitative.\par}\end{figure}
+
+Obstruction is patchy (Figure~\thechapter.3). Units with mild obstruction empty within a second or two, while plugged units may empty over tens of seconds. When expiratory time is shorter than the slow units need, the trapped gas raises the end-expiratory lung volume above the relaxation volume. The elastic recoil of that trapped volume is the intrinsic PEEP.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ct__ct_asth.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\emph{CT Plate~\thechapter.1. Asthma: bronchial wall thickening, mucus plugging and mosaic attenuation.}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ct__ct_asth_air.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\emph{CT Plate~\thechapter.2. Inspiratory and expiratory CT with expiratory air trapping, and the mosaic attenuation pattern.}
+
+\setcounter{section}{1}\section{The Model at a Glance}\label{sec:Status_Asthmaticus:2}
+
+The equations are the same for every disease and are derived in Parts II–IV of the book. This section lists the settings of the intubated status asthmaticus example, the evidence for each, and where it is explained. The example has no disease-duration clock: it represents one sedated, passive patient, and only the ventilator settings and drugs change.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.155\hsize}L>{\hsize=0.666\hsize}L>{\hsize=1.744\hsize}L>{\hsize=0.436\hsize}L@{}}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Published basis} & \textbf{Explained in}\\
+\midrule\endhead
+Age, sex, weight, height & 28 years, female, 62 kg, 163 cm (PBW 55 kg) & Typical adult status asthmaticus & §21.1\\
+Respiratory-system compliance & 29.5 mL/cmH₂O & Leatherman 2004: Pplat 21–25 cmH₂O at VT 613 mL with modest PEEPi [1] & §6.1\\
+Effective airway resistance (with ETT) & 30.5 cmH₂O/L/s & Peak minus plateau pressure about 43 cmH₂O at 79 L/min [1] & §6.1\\
+Slow-compartment compliance fraction; time-constant ratio & 0.30; 40 & Heterogeneous emptying [2, 8] & §6.6\\
+Alveolar dead space & 5.9 mL/kg & PaCO₂ about 63 mmHg at about 200 mL/kg/min [3] & §10.4\\
+Oxygen consumption & 1.15 × predicted & Increased metabolic rate in acute asthma & §21.1\\
+Low-V/Q fraction; V/Q ratio & 0.30; 0.25 & Asthma hypoxemia is mainly low V/Q and responds to O₂ & §9.2\\
+Ventilator peak-pressure limit & 90 cmH₂O & Peak pressures of 60–70 cmH₂O are expected under passive VC ventilation [1, 2] & §13.3\\
+\bottomrule
+\end{xltabular}}
+
+\begin{dzquote}
+\textbf{Essentials: plateau follows trapped volume, peak follows flow} (§6.1, §6.6). The end-expiratory volume above relaxation volume gives intrinsic PEEP, and plateau pressure adds the elastic pressure of the tidal volume. Peak pressure adds the resistive pressure, \(P_{peak}\approx P_{plat}+R\,\dot V_I\): bronchodilators lower peak pressure, while only a longer expiratory time lowers plateau pressure.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: two compartments with very different emptying} (§6.6). The fast compartment holds 70\% of the compliance and the slow one 30\%, with an emptying-time ratio of 40, so each shortening of expiratory time traps more gas in the slow compartment.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: a large alveolar dead space} (§10.4). Alveolar dead space is 5.9 mL/kg, representing ventilation of overdistended, poorly perfused units; it is set from the mean PaCO₂ at about 200 mL/kg/min of ventilation [3].
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: drugs act on resistance} (§13.3). Salbutamol, ipratropium, IV magnesium and corticosteroids lower resistance multiplicatively with published onset and duration; salbutamol peaks at about 17 minutes.
+\end{dzquote}
+
+\setcounter{subsection}{0}\subsection{Which mechanisms are modeled, and which are left as limitations}\label{sec:Status_Asthmaticus:2.1}
+
+A mechanism was included only if it is measured, can be calibrated, is bounded, and matters for validation (§2.7).
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.395\hsize}L>{\hsize=0.910\hsize}L>{\hsize=0.523\hsize}L>{\hsize=1.172\hsize}L@{}}
+\toprule
+\textbf{Mechanism} & \textbf{Physiological effect} & \textbf{In the model?} & \textbf{Reason}\\
+\midrule\endhead
+Two parallel compartments with unequal time constants behind a shared resistance & Uneven emptying and air trapping & Yes & The simplest structure that gives dynamic hyperinflation\\
+Intrinsic PEEP, plateau and peak pressure, end-inspiratory volume above FRC & Hyperinflation measured at the bedside & Yes & These are the values reported in ventilated asthma\\
+Whole-body CO₂ balance with anatomical, tube and alveolar dead space & Hypercapnia and permissive hypercapnia & Yes & Needed for the low-rate ventilation strategy\\
+Low-V/Q units & Hypoxemia that responds to oxygen & Yes & Asthma hypoxemia is mainly low V/Q, with little shunt\\
+Bronchodilator, magnesium and corticosteroid timing & Resistance falls over hours & Yes, population-average profiles & Only the average time course is published\\
+Circulatory effects of hyperinflation & Hypotension, pulsus paradoxus & No; limitation & The model has no venous-return effect of intrinsic PEEP\\
+Flow- and volume-dependent airway resistance, flow limitation, PEEP waterfall & External PEEP effect in active patients & No; limitation & Resistance is constant within a breath\\
+Continuous distribution of time constants & Gradual emptying & Partly; two compartments & Two compartments reproduce the measured trapped volume\\
+Dead space varying with lung volume & Higher dead space at hyperinflation & No; fixed value & No data to calibrate the change\\
+Body CO₂ store size & Speed of PaCO₂ change & Partly; smaller than in patients & PaCO₂ changes faster than in patients\\
+Mucus plugging, edema resolution, heliox, ketamine, anesthetics, ECCO₂R & Other treatment effects & No; limitation & Not part of the model\\
+Between-patient variation in bronchodilator response & Range of outcomes & No; limitation & One average profile\\
+\bottomrule
+\end{xltabular}}
+
+\setcounter{section}{2}\section{The Simulator in the Status Asthmaticus Preset}\label{sec:Status_Asthmaticus:3}
+
+\setcounter{subsection}{0}\subsection{Respiratory mechanics}\label{sec:Status_Asthmaticus:3.1}
+
+VentiVerse represents the respiratory system as two parallel compliant compartments behind a shared airway resistance, integrated with a fixed-step Euler method. For this simulated example, the fast compartment holds 70\% of the compliance and the slow compartment 30\%, with an emptying-time ratio of 40. With an effective airway resistance R = 30.5 cmH₂O/L/s and respiratory-system compliance Crs = 29.5 mL/cmH₂O, the fast and slow time constants are about 0.64 s and 25 s. During passive expiration, each compartment empties exponentially toward the external PEEP:
+
+\[ V_i(t)=V_{i,0}\,e^{-t/\tau_i} \]
+
+At the end of expiration, the volume still held above the relaxation volume, \(V_{EE}\), produces intrinsic PEEP, and the plateau pressure adds the elastic pressure of the delivered tidal volume:
+
+\[ PEEP_i=\frac{V_{EE}}{C_{rs}},\qquad P_{plat}=PEEP_{ext}+PEEP_i+\frac{V_T}{C_{rs}} \]
+
+The end-inspiratory lung volume above FRC is reported in the same terms as Tuxen's apnea measurement:
+
+\[ V_{EI}=V_T+PEEP_i\cdot C_{rs} \]
+
+Peak airway pressure adds the resistive pressure of the inspiratory flow, \(P_{peak}\approx P_{plat}+R\,\dot V_I\). This is why peak pressure follows inspiratory flow and bronchodilation, while plateau pressure follows trapped volume.
+
+\setcounter{subsection}{1}\subsection{Gas exchange}\label{sec:Status_Asthmaticus:3.2}
+
+PaCO₂ follows a whole-body CO₂ balance with alveolar ventilation \(\dot V_A=f\,(V_T-V_{D})\). In status asthmaticus, the physiological dead space includes the anatomical dead space, the endotracheal tube and a large alveolar component. That component represents ventilation of overdistended, poorly perfused units and the CO₂ inefficiency of the low-V/Q regions. Oxygenation is set by a 30\% low-V/Q fraction (V/Q 0.25) and a small shunt, so hypoxemia corrects with modest supplemental oxygen, as is typical of asthma.
+
+\setcounter{subsection}{2}\subsection{Medications}\label{sec:Status_Asthmaticus:3.3}
+
+Inhaled salbutamol, ipratropium, intravenous magnesium sulfate and systemic corticosteroids lower airway resistance multiplicatively. In the physiological timing used for these simulated examples, each drug follows an absorption–elimination profile in simulated time. Salbutamol acts within minutes and peaks at about 17 minutes. Ipratropium peaks at about 1 hour. Corticosteroid effects build over hours.
+
+\setcounter{subsection}{3}\subsection{Parameters}\label{sec:Status_Asthmaticus:3.4}
+
+The parameters of the simulated example and their published basis are listed in Section~\ref{sec:Status_Asthmaticus:2}.
+
+\setcounter{subsection}{4}\subsection{Simulated examples}\label{sec:Status_Asthmaticus:3.5}
+
+All simulated examples start with the patient intubated (8.0 mm ETT), deeply sedated and passive, on volume-controlled ventilation with zero external PEEP and FiO₂ 0.50. Each example was run three times, and the tables report the mean of the three runs. The mechanics settle within about 1 minute; the values reported are averaged over a later steady window.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.821\hsize}L>{\hsize=1.753\hsize}L>{\hsize=0.446\hsize}L>{\hsize=0.980\hsize}L@{}}
+\toprule
+\textbf{Simulated example} & \textbf{Settings} & \textbf{Duration} & \textbf{Comparison}\\
+\midrule\endhead
+Rate series & VT 613 mL, Ti 0.47 s, RR 18, 12 and 6/min & 15 min each & Leatherman 2004 [1]\\
+Initial ventilation & VT 620 mL, RR 20/min (12.4 L/min, 200 mL/kg/min) & 1 h & Tuxen 1992 [3]\\
+Higher ventilation & VT 613 mL, RR 26/min (15.9 L/min) & 15 min & Tuxen \& Lane 1987 [2]\\
+Bronchodilators & RR 12/min; salbutamol, ipratropium, MgSO₄ and corticosteroid at 10 min & 2.2 h & Kondili 2011; Mouloudi 2001 [10, 11]\\
+External PEEP & RR 12/min; PEEP 0, then 5, then 10 cmH₂O & 30 min & Caramez 2005 [8]\\
+\bottomrule
+\end{xltabular}}
+
+\setcounter{section}{3}\section{Validation Against Published Studies}\label{sec:Status_Asthmaticus:4}
+
+\setcounter{subsection}{0}\subsection{Development of hyperinflation after intubation}\label{sec:Status_Asthmaticus:4.1}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_sa__sa_buildup.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.4. VentiVerse simulated example: intrinsic PEEP (A) and end-inspiratory lung volume above FRC (B) breath by breath over the first 2 minutes of passive ventilation at 18, 12 and 6 breaths/min (VT 613 mL). The trapped volume builds over the first several breaths and then reaches a plateau whose height depends on the expiratory time.\par}\end{figure}
+
+Hyperinflation develops over the first breaths after intubation and stabilizes within about a minute (Figure~\thechapter.4). The stable level is set by the expiratory time relative to the slow time constant.
+
+\setcounter{subsection}{1}\subsection{Rate series compared with Leatherman 2004}\label{sec:Status_Asthmaticus:4.2}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.590\hsize}L>{\hsize=0.722\hsize}L>{\hsize=0.785\hsize}L>{\hsize=1.028\hsize}L>{\hsize=1.057\hsize}L>{\hsize=1.028\hsize}L>{\hsize=1.057\hsize}L>{\hsize=0.969\hsize}L>{\hsize=1.764\hsize}L@{}}
+\toprule
+\textbf{RR (/min)} & \textbf{Te (s)} & \textbf{VE (L/min)} & \textbf{Pplat, published} & \textbf{Pplat, VentiVerse} & \textbf{Ppeak, published} & \textbf{Ppeak, VentiVerse} & \textbf{PEEPi, VentiVerse} & \textbf{VEI above FRC, mL (mL/kg)}\\
+\midrule\endhead
+18 & 2.86 & 11.0 & 25.4 & 24.6 & 66.8 & 68.6 & 3.8 & 725 (11.7)\\
+12 & 4.53 & 7.4 & 23.3 & 22.9 & 66.4 & 67.6 & 2.1 & 675 (10.9)\\
+6 & 9.53 & 3.7 & 21.3 & 21.7 & 67.8 & 67.4 & 0.9 & 640 (10.3)\\
+\bottomrule
+\end{xltabular}}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_sa__sa_rate.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.5. Plateau pressure (A) and peak airway pressure (B) at set rates of 18, 12 and 6/min with VT 613 mL. Gray squares: published means from Leatherman et al. (2004, n = 12). Blue circles: VentiVerse simulated example (mean ± SD of 3 runs).\par}\end{figure}
+
+Leatherman et al. found that lowering the rate from 18 to 12 to 6 breaths/min (expiratory time about 2.9, 4.5 and 9.5 s) lowered plateau pressure by only about 2 cmH₂O per step once minute ventilation was 10 L/min or less, while peak pressure did not change [1]. The simulated example shows the same pattern (Figure~\thechapter.5): plateau pressure falls by 1.7 and 1.2 cmH₂O, and peak pressure stays near 67–69 cmH₂O because the inspiratory flow is unchanged.
+
+\setcounter{subsection}{2}\subsection{Identity charts}\label{sec:Status_Asthmaticus:4.3}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_sa__sa_identity4.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.6. Published versus VentiVerse values, adults and children (section 4.7). Left: PaCO₂ on a 45° identity chart (mmHg; error bars, published SD where reported). Right: VentiVerse ÷ published for the other quantitative comparisons; changes are compared as the ratio of the changes, and points beyond the axis are labeled with their ratio. Dashed lines, identity; dotted lines, ±10\%. Filled, independent check; open, calibration target or input.\par}\end{figure}
+
+{\small\itshape Table~\thechapter.1. Points plotted in Figure~\thechapter.6.\par}\nopagebreak
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.442\hsize}L>{\hsize=1.404\hsize}L>{\hsize=2.214\hsize}L>{\hsize=0.459\hsize}L>{\hsize=0.480\hsize}L@{}}
+\toprule
+\textbf{\#} & \textbf{Panel} & \textbf{Comparison} & \textbf{Published} & \textbf{VentiVerse}\\
+\midrule\endhead
+1 & Plateau pressure (cmH₂O) & RR 18, Leatherman 2004 & 25.4 & 24.6\\
+2 & Plateau pressure (cmH₂O) & RR 12, Leatherman 2004 & 23.3 & 22.9\\
+3 & Plateau pressure (cmH₂O) & RR 6, Leatherman 2004 & 21.3 & 21.7\\
+1 & Peak pressure (cmH₂O) & RR 18, Leatherman 2004 & 66.8 & 68.6\\
+2 & Peak pressure (cmH₂O) & RR 12, Leatherman 2004 & 66.4 & 67.6\\
+3 & Peak pressure (cmH₂O) & RR 6, Leatherman 2004 & 67.8 & 67.4\\
+1 & PaCO₂ (mmHg) & VE \textasciitilde{}200 mL/kg/min, Tuxen 1992 & 63 & 65.5\\
+1 & ΔPlateau pressure (cmH₂O) & RR 18→12, Leatherman 2004 & −2.1 & −1.7\\
+2 & ΔPlateau pressure (cmH₂O) & RR 12→6, Leatherman 2004 & −2.0 & −1.2\\
+2 & PaCO₂ (mmHg) & Child before NIV, no drugs, Akingbola 2002 (calibration) & 54.6 & 53.5\\
+3 & PaCO₂ (mmHg) & Child at 3–4 h on S/T 12/5 with drugs, Akingbola 2002 & 36.4 & 37.8\\
+1 & RR (/min) & Child before NIV, Akingbola 2002 & 31.7 & 33.5\\
+2 & RR (/min) & Child at 3–4 h on S/T 12/5, Akingbola 2002 & 24 & 32.5\\
+3 & RR (/min) & Child before NIV, Mayordomo-Colunga 2011 & 49.5 & 33.5\\
+1 & ΔRR on BiPAP (\%) & Children, Beers 2007 & −23.6 & −3.0\\
+1 & Sleep SpO₂ (\%) & Moderate asthma, child, Panagiotou 2025 & 93.7 & 94.3\\
+\bottomrule
+\end{xltabular}}
+
+The plateau and peak pressures lie within about 1 and 2 cmH₂O of identity. The simulated PaCO₂ lies within the published standard deviation (63 ± 17 mmHg). Lowering the rate reduces plateau pressure slightly less in the simulated example than in Leatherman's patients, particularly from 12 to 6/min. At the longest expiratory times, the slow compartment empties more completely in the model than it did in the published patients.
+
+The pediatric points are discussed in section 4.7. Both pediatric PaCO₂ values lie within 1.4 mmHg of identity, but the rate on NIV and the fall in rate are below the published values.
+
+\setcounter{subsection}{3}\subsection{Ventilation versus hyperinflation}\label{sec:Status_Asthmaticus:4.4}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.721\hsize}L>{\hsize=0.736\hsize}L>{\hsize=0.562\hsize}L>{\hsize=0.672\hsize}L>{\hsize=1.619\hsize}L>{\hsize=0.672\hsize}L>{\hsize=1.018\hsize}L@{}}
+\toprule
+\textbf{Simulated example} & \textbf{VE (L/min)} & \textbf{PEEPi} & \textbf{Pplat} & \textbf{VEI above FRC, mL (mL/kg)} & \textbf{Ppeak} & \textbf{Cardiac output (L/min)}\\
+\midrule\endhead
+RR 6, VT 613 & 3.7 & 0.9 & 21.7 & 640 (10.3) & 67.4 & 4.86\\
+RR 12, VT 613 & 7.4 & 2.1 & 22.9 & 675 (10.9) & 67.6 & 4.83\\
+RR 18, VT 613 & 11.0 & 3.8 & 24.6 & 725 (11.7) & 68.6 & 4.67\\
+RR 20, VT 620 & 12.4 & 4.6 & 25.6 & 756 (12.2) & 70.0 & 4.65\\
+RR 26, VT 613 & 15.9 & 7.8 & 28.6 & 843 (13.6) & 72.1 & 4.63\\
+\bottomrule
+\end{xltabular}}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_sa__sa_vent.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.7. Effect of minute ventilation and external PEEP in the simulated example. A: plateau pressure (blue, left axis) and VEI above FRC in mL/kg (light blue, right axis) as minute ventilation rises; the dashed line is the 30 cmH₂O plateau limit and the dash-dot line is Tuxen's 20 mL/kg VEI limit. B: plateau pressure and total PEEP as external PEEP is raised from 0 to 10 cmH₂O at RR 12/min.\par}\end{figure}
+
+Raising minute ventilation from 3.7 to 15.9 L/min raises plateau pressure from 21.7 to 28.6 cmH₂O, approaching the 30 cmH₂O limit (Figure~\thechapter.7A). Tuxen and Lane found that the ventilation needed for normocapnia before paralysis (15.7 L/min) caused hypotension in 7 of 9 patients [2]. In this simulated example, the VEI at 15.9 L/min is 13.6 mL/kg, below the 20 mL/kg threshold Tuxen used to reduce ventilation [3]. That is because the low compliance limits how much volume a given PEEPi can hold. In this example, plateau pressure is therefore the more sensitive limit. PaCO₂ is the cost: at 12.4 L/min, PaCO₂ is 65.5 mmHg with pH 7.14. Lower ventilation produces progressively more severe hypercapnia, and in practice that is accepted only as far as pH and the circulation allow.
+
+\setcounter{subsection}{4}\subsection{External PEEP}\label{sec:Status_Asthmaticus:4.5}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.855\hsize}L>{\hsize=0.732\hsize}L>{\hsize=0.974\hsize}L>{\hsize=0.855\hsize}L>{\hsize=0.855\hsize}L>{\hsize=1.238\hsize}L>{\hsize=1.489\hsize}L@{}}
+\toprule
+\textbf{External PEEP} & \textbf{PEEPi} & \textbf{Total PEEP} & \textbf{Pplat} & \textbf{Ppeak} & \textbf{VEI above FRC (mL)} & \textbf{Cardiac output (L/min)}\\
+\midrule\endhead
+0 & 2.1 & 2.1 & 22.9 & 67.6 & 675 & 4.83\\
+5 & 2.1 & 7.1 & 27.9 & 72.6 & 823 & 4.83\\
+10 & 2.1 & 12.1 & 32.9 & 77.6 & 970 & 4.83\\
+\bottomrule
+\end{xltabular}}
+
+With PEEPi of about 2 cmH₂O at RR 12/min, external PEEP adds directly to total PEEP and plateau pressure (Figure~\thechapter.7B). This corresponds to the overinflation response described by Caramez et al., who found that external PEEP in passively ventilated patients with airway obstruction could produce a biphasic response, overinflation, or occasionally a paradoxical fall in lung volume [8]. The model has no flow-limiting airway segment (no "waterfall"), so the biphasic and paradoxical responses cannot appear. The model supports the published advice: in a passive patient, start with low or zero external PEEP, and test any increase by measuring plateau pressure.
+
+\setcounter{subsection}{5}\subsection{Bronchodilators}\label{sec:Status_Asthmaticus:4.6}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.967\hsize}L>{\hsize=1.195\hsize}L>{\hsize=0.967\hsize}L>{\hsize=0.967\hsize}L>{\hsize=0.799\hsize}L>{\hsize=1.105\hsize}L@{}}
+\toprule
+\textbf{Minutes after dosing} & \textbf{Raw (cmH₂O/L/s)} & \textbf{Ppeak} & \textbf{Pplat} & \textbf{PEEPi} & \textbf{VEI above FRC (mL)}\\
+\midrule\endhead
+0 & 30.5 & 67.6 & 22.9 & 2.1 & 675\\
+5 & 20.6 & 56.8 & 22.3 & 1.6 & 659\\
+15 & 14.2 & 50.0 & 22.1 & 1.3 & 651\\
+30 & 13.4 & 49.1 & 22.1 & 1.3 & 651\\
+60 & 15.3 & 51.2 & 22.1 & 1.3 & 651\\
+90 & 17.5 & 53.6 & 22.2 & 1.4 & 654\\
+118 & 19.3 & 55.5 & 22.3 & 1.5 & 657\\
+\bottomrule
+\end{xltabular}}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_sa__sa_med.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.8. Simulated response to salbutamol, ipratropium, intravenous MgSO₄ and corticosteroid at RR 12/min and VT 613 mL, with physiological drug timing. A: airway resistance; B: peak pressure; C: plateau pressure; D: intrinsic PEEP. The dotted line marks dosing.\par}\end{figure}
+
+Airway resistance falls within minutes, reaches its lowest value at about 30 minutes (56\% lower) and drifts back as the inhaled drugs are eliminated (Figure~\thechapter.8). Peak pressure follows resistance closely. Plateau pressure and PEEPi change much less, because at RR 12/min the expiratory time already allows most of the trapped volume to escape. The same pattern is seen in ventilated patients: bronchodilators lower inspiratory resistance and peak pressure quickly, while reductions in PEEPi are smaller and depend on how much hyperinflation is present [10, 11]. Dosing should therefore be judged by repeated plateau-pressure and PEEPi measurements, not by peak pressure alone.
+
+\setcounter{subsection}{6}\subsection{Children: acute severe and moderate asthma}\label{sec:Status_Asthmaticus:4.7}
+
+The Pediatric category has two asthma presets on the corrected Pediatric baseline (normal child: awake PaCO₂ 39.9 mmHg). Both were recalibrated for this section. A child's airways are narrower than an adult's, so the same bronchospasm, edema and mucus remove a larger share of the lumen (Plate A).
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_sa__sa_ped_airway.jpg}\par\smallskip{\footnotesize\itshape Plate A. A normal and an acutely asthmatic bronchiole: contracted smooth muscle, mucosal edema and a mucus plug. Because resistance varies with the inverse fourth power of the radius, halving the radius raises resistance about 16-fold, and the same wall swelling closes a larger share of a child's narrower lumen.\par}\end{figure}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.386\hsize}L>{\hsize=0.923\hsize}L>{\hsize=0.691\hsize}L@{}}
+\toprule
+\textbf{Setting} & \textbf{Asthma (stable / moderate)} & \textbf{Acute severe asthma}\\
+\midrule\endhead
+Age; weight & 8 y; 28 kg & 9 y; 30 kg\\
+Airway resistance (× category baseline) & 1.8 (was 2.8) & 5.0 (was 4.0)\\
+Low-V/Q fraction & 0.30 (was 0.15) & 0.25\\
+Slow-compartment time constant (× baseline) & 4.5 (was 7.0) & 12.0\\
+Starting blood gas (PaCO₂, SaO₂) & 41 mmHg, 96\% & 53 mmHg, 87\%\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{Pediatric rate limit.} The controller cannot raise the rate above \(60/(T_i + k\,R\,C)\), so that the lungs can empty between breaths. For every category \(k\) was 1.2. Children with status asthmaticus breathe at 49.5 ± 10/min before NIV [21], which this limit did not allow, so \(k\) was lowered to 0.6 for the Pediatric category only. Adult, infant, neonatal and preterm presets are unchanged. The value 0.6 is a calibration choice, not a measured quantity.
+
+\textbf{Acute severe asthma.} Akingbola and colleagues gave bilevel NIV to three children aged 9, 11 and 15 years, at a mean IPAP of 12 and EPAP of 5 cmH₂O, together with inhaled β-agonist, ipratropium, corticosteroids and magnesium [20]. We ran the acute severe preset awake for 4 hours on FiO₂ 0.30, without drugs and with the same four drugs, unsupported and on S/T 12/5 and 16/6 (Figure~\thechapter.9).
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.150\hsize}L>{\hsize=0.928\hsize}L>{\hsize=0.928\hsize}L>{\hsize=1.077\hsize}L>{\hsize=1.022\hsize}L>{\hsize=1.003\hsize}L>{\hsize=0.947\hsize}L>{\hsize=0.947\hsize}L@{}}
+\toprule
+\textbf{Measure} & \textbf{Published, before NIV [20]} & \textbf{Published, 3–4 h on NIV [20]} & \textbf{No drugs, unsupported, 0–10 min} & \textbf{No drugs, unsupported, 3–4 h} & \textbf{4 drugs, unsupported, 3–4 h} & \textbf{4 drugs, S/T 12/5, 3–4 h} & \textbf{4 drugs, S/T 16/6, 3–4 h}\\
+\midrule\endhead
+PaCO₂ (mmHg) & 54.6 & 36.4 & 53.5 & 70.0 & 42.4 & 37.8 & 36.3\\
+pH & 7.26 & 7.38* & 7.20 & 7.10 & 7.33 & 7.40 & 7.41\\
+RR (/min) & 31.7 & 24 & 33.5 & 33.7 & 34.8 & 32.5 & 28.3\\
+Effort (\% of maximum) & — & — & 37.6 & 55.9 & 24.4 & 16.3 & 13.8\\
+\bottomrule
+\end{xltabular}}
+
+{\small\itshape Table~4.7a. Pediatric acute severe asthma, FiO₂ 0.30: published values (n = 3) and simulated values. \textbackslash{}*In the published series pH reached 7.38 after more than 12 hours.\par}\nopagebreak
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_sa__sa_ped.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.9. (A) PaCO₂ in the acute severe preset over 4 hours, with Akingbola's values before NIV and at 3–4 hours [20]. (B) The moderate preset on room air for 8 hours, awake for 2 hours and then asleep; grey bands are REM sleep. The dashed line is the nocturnal SpO₂ of children before discharge after an exacerbation [28].\par}\end{figure}
+
+Without drugs the preset starts at Akingbola's PaCO₂ (53.5 against 54.6 mmHg); this was the calibration target. Left untreated it keeps rising to 70 mmHg at 3–4 hours. With the four drugs and S/T 12/5, PaCO₂ at 3–4 hours is 37.8 mmHg; with S/T 16/6 it is 36.3 mmHg, against the published 36.4. These on-NIV values are independent checks. The published children had already received bronchodilators when NIV was started, but they were still hypercapnic. In the model the drugs work fully within minutes: with the four drugs and no support PaCO₂ is 42.4 mmHg, so most of the fall in the model comes from the drugs, not from NIV. NIV lowers PaCO₂ a further 4.6 mmHg on 12/5 and 6.1 mmHg on 16/6.
+
+We tested two other ways to keep the treated child hypercapnic. Raising resistance to 6–8 × with the four drugs gave an unsupported PaCO₂ of 44–50 mmHg, but then NIV lowered it only to 40–44 mmHg. Weakening all drug effects to 50\% or 25\% gave 45.6 and 49.7 mmHg unsupported and 40.9 and 44.8 mmHg on S/T 12/5. Neither reproduced both the published starting value and the published fall on NIV, so neither was adopted, and drug effects stay at full strength.
+
+The rate falls less than published. On S/T 12/5 it falls 3\% (34.8 to 32.5/min with drugs) and on 16/6 by 19\% (to 28.3/min). Akingbola's children fell from 31.7 to 24/min [20], Beers found an average fall of 23.6\% in 77\% of 83 children [22], and Mayordomo-Colunga a fall of 9.8 ± 10/min in the first hour [21]. The model's rate before NIV (33.5/min) is close to Akingbola's but below Mayordomo-Colunga's 49.5/min, whose children were younger [21].
+
+\textbf{Moderate asthma.} The stable/moderate preset was too severe: on room air its REM PaCO₂ was 62.3 mmHg and sleep SaO₂ fell to 80.8\%. After recalibration, an 8-hour room-air run gives:
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.446\hsize}L>{\hsize=0.626\hsize}L>{\hsize=1.089\hsize}L>{\hsize=0.600\hsize}L>{\hsize=1.239\hsize}L@{}}
+\toprule
+\textbf{Measure} & \textbf{Wake} & \textbf{NREM} & \textbf{REM} & \textbf{Published}\\
+\midrule\endhead
+PaCO₂ (mmHg) & 41.4 & 47.2 & 53.7 & —\\
+SaO₂ (\%) & 96.5 & 94.3 (all sleep) & 87.9 (nadir) & Sleep SpO₂ 93.7; controls 96.4 [28]\\
+RR (/min) & 22.0 & 25.0 (all sleep) &  & —\\
+Effort (\% of maximum) & 22.1 &  &  & —\\
+\bottomrule
+\end{xltabular}}
+
+{\small\itshape Table~4.7b. Pediatric moderate asthma on room air for 8 hours.\par}\nopagebreak
+
+The mean sleep SaO₂ is within 1 point of Panagiotou's children at discharge after an exacerbation [28]. No published PaCO₂ during sleep in children with asthma was found. The REM PaCO₂ of 53.7 mmHg is well above the peak sleep end-tidal CO₂ of healthy children (46 ± 4 mmHg) and is probably too high.
+
+Plate D sketches the published nocturnal pattern.
+
+\begin{wrapfigure}{r}{.44\linewidth}\vspace{-10pt}\centering\includegraphics[width=\linewidth]{dz/fig_sa__sa_ped_night.jpg}\par\smallskip{\footnotesize\itshape Plate D. Illustrative overnight oximetry in a child with moderate asthma: lower SpO₂ through the night after an exacerbation [28], with deeper dips in REM sleep when the accessory muscles relax. Not simulated data; the simulated values are in Table~4.7b.\par}\vspace{-8pt}\end{wrapfigure}
+
+\textbf{Other Pediatric presets.} The lower rate limit applies to every Pediatric preset. We reran the other obstructive Pediatric presets for 8 hours (cystic fibrosis unsupported and on S/T 10/4; bronchiolitis obliterans at FEV₁ 25, 35 and 45\% on room air, oxygen, CPAP 5 and S/T; tracheomalacia on CPAP 0 and 8) and compared them with the same runs before the change. Awake and sleeping PaCO₂ and SaO₂ changed by 1.6 mmHg and 1.2 points or less. The rate rose, mainly during sleep: in unsupported cystic fibrosis from 29.6 to 32.5/min awake, from 22.7 to 34.5/min in NREM and from 17.9 to 28.8/min in REM, and in severe bronchiolitis obliterans from 20 to 31/min in REM. The extra breaths are shallow and add little alveolar ventilation, so blood gases barely change. The cystic fibrosis chapter was updated with the new values; the values quoted in the tracheomalacia and bronchiolitis obliterans chapters still hold to within these margins.
+
+\textbf{Teaching cases in the app.} Two teaching cases ("Pediatric Acute Severe Asthma: Drugs, Then Bilevel NIV" and "Moderate Pediatric Asthma: Awake, Then Asleep") and three skill-practice cases ("Pediatric Asthma: Untreated Hypercapnic Attack", "Pediatric Asthma: Bilevel After Bronchodilators" and "Pediatric Asthma: Not Enough Pressure") use these presets. All five load the right patient and settings with no page errors.
+
+\setcounter{section}{4}\section{Ventilation Strategies in Status Asthmaticus: What the Literature Shows and What the Simulator Adds}\label{sec:Status_Asthmaticus:5}
+
+Most attacks that end in status asthmaticus develop over days; a minority reach respiratory failure within hours (Figure~\thechapter.10).
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_sa__sa_progression.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.10. Published course from acute exacerbation to status asthmaticus. (A) BTS/SIGN severity stages by peak expiratory flow [19]. PaCO₂ is low in moderate and acute severe asthma; a "normal" PaCO₂ (4.6–6.0 kPa, 34–45 mmHg) is a life-threatening sign, and a raised PaCO₂ defines near-fatal asthma. In 102 emergency department episodes, PaCO₂ >42 mmHg or PaO₂ <60 mmHg occurred almost only when PEF was below 200 L/min or FEV₁ below 1.0 L [18]. (B) Time from symptom onset to intubation in 34 ventilated patients (mean ± SD) [15], and the share of rapid-onset attacks among 220 fatal or near-fatal attacks (≤2 h) [16] and 403 emergency department attacks (<6 h) [17]. (C) Duration of mechanical ventilation after rapid-onset and gradual-onset attacks [15, 16]. Without intubation, hypercapnia at presentation resolved in a mean of 5.9 hours [9]. The stages in A are guideline thresholds, not a measured time course.\par}\end{figure}
+
+Most hypercapnic asthma reverses with inhaled short-acting β₂-agonists, inhaled ipratropium, systemic corticosteroids, controlled oxygen and, in severe attacks, intravenous magnesium sulfate [9, 12, 13]. Noninvasive ventilation has a weaker evidence base in asthma than in COPD exacerbations. It may be tried in an alert, cooperative patient in a monitored setting, but it must not delay intubation. The published indications for intubation are clinical rather than a single PaCO₂ threshold [6, 7, 13]:
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.023\hsize}L>{\hsize=0.977\hsize}L@{}}
+\toprule
+\textbf{Indication} & \textbf{Rationale}\\
+\midrule\endhead
+Cardiac or respiratory arrest, or impending arrest & No time for a trial of therapy\\
+Declining consciousness, confusion or exhaustion & Loss of airway protection and fatigue of the respiratory muscles\\
+PaCO₂ rising despite maximal medical therapy, with worsening acidemia & Ventilatory failure progressing in spite of treatment\\
+Refractory hypoxemia & Low-V/Q units, plugging and possible pneumothorax\\
+Inability to speak, silent chest, paradoxical breathing & Markers of near-fatal obstruction\\
+\bottomrule
+\end{xltabular}}
+
+An isolated high PaCO₂ is not an indication for intubation if the patient is alert and improving [9]. After intubation, the published strategy is consistent across reviews [6, 7]:
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.506\hsize}L>{\hsize=1.072\hsize}L>{\hsize=1.422\hsize}L@{}}
+\toprule
+\textbf{Setting} & \textbf{Typical recommendation} & \textbf{Physiological purpose}\\
+\midrule\endhead
+Tidal volume & 6–8 mL/kg predicted body weight & Limits end-inspiratory volume\\
+Rate & 8–12/min initially & Lengthens expiratory time\\
+Inspiratory flow & 60–100 L/min & Shortens inspiratory time, so expiratory time is longer\\
+I:E & 1:3 to 1:5 or longer & Allows the lungs to empty\\
+Plateau pressure & Below 30 cmH₂O & Limits overdistension and barotrauma\\
+External PEEP & Low or zero in passive patients & Avoids adding to the trapped volume\\
+PaCO₂ & Accepted if pH is tolerable & Hypercapnia is safer than hyperinflation\\
+Sedation & Deep, sometimes with paralysis initially & Removes active expiration and asynchrony\\
+\bottomrule
+\end{xltabular}}
+
+Peak pressure is a poor guide in this condition. It is dominated by inspiratory flow and airway resistance, not by lung volume [2].
+
+\subsection*{Children: noninvasive ventilation}
+
+In children, bilevel NIV is used much more often than intubation. In 10,083 pediatric critical-asthma encounters in a multicenter registry, the first support was HFNC in 69.7\%, BPAP in 27.2\% and CPAP in 3.1\%; HFNC failed more often than BPAP [26]. In a single-center series of 39 children aged 5–17 years, outcomes with BiPAP and HFNC did not differ significantly [27]. Plate C places NIV in the escalation of care.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_sa__sa_ped_escalation.jpg}\par\smallskip{\footnotesize\itshape Plate C. Escalation of care in pediatric acute severe asthma, with the warning signs that move a child to the next step. Initial noninvasive support in 125 PICUs: HFNC 69.7\%, BPAP 27.2\% [26].\par}\end{figure}
+
+The physiological effects are consistent but come mostly from uncontrolled series. In a randomized crossover study of children with lower-airway obstruction, two hours of NIV lowered the respiratory rate, accessory-muscle use and dyspnea [24]. In 83 children treated with BiPAP in the emergency department, 88\% tolerated it, the rate fell in 77\% by an average of 23.6\%, and SpO₂ rose in 88\% by an average of 6.6 points, with no adverse events [22]. In a randomized pilot study of 20 children aged 1–18 years, early NIV improved the clinical asthma score and lowered the rate and oxygen requirement; 9 of 10 tolerated it [23]. In a prospective series of 72 episodes, the modified Wood clinical asthma score fell by 2.3 ± 1.5, the heart rate by 13.5 ± 14/min and the rate by 9.8 ± 10/min within the first hour; 5 children were intubated and one had massive subcutaneous emphysema [21]. A Cochrane review of 3 randomized trials in 120 children rated the evidence as very low certainty; one trial reported a risk ratio for intubation of 0.47 [25].
+
+The simulator adds the mechanism. In the model, EPAP offsets intrinsic PEEP and lowers the threshold load, and the pressure support raises tidal volume and lowers effort, but only after bronchodilators have lowered resistance does NIV bring PaCO₂ to normal (Table~4.7a). Higher inspiratory pressure (16/6) gives a larger fall in rate and PaCO₂ than 12/5. Plate B shows the mechanism.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_sa__sa_ped_niv.jpg}\par\smallskip{\footnotesize\itshape Plate B. Dynamic hyperinflation and intrinsic PEEP in a child breathing unsupported, and the same child on bilevel NIV with an oronasal mask. The IPAP 12–16 and EPAP 5–6 cmH₂O shown are illustrative; they bracket Akingbola's mean 12/5 [20] and the simulated 12/5 and 16/6, and are not treatment recommendations.\par}\end{figure}
+
+\setcounter{section}{5}\section{General Discussion}\label{sec:Status_Asthmaticus:6}
+
+The simulated example reproduces the central quantitative finding of Leatherman et al. Once minute ventilation is already low, further lengthening of expiratory time gives only small reductions in hyperinflation. The practical consequence is that lowering the rate below about 10–12/min buys little extra safety and costs a great deal of CO₂ clearance. This is the reasoning behind the published combination of a rate of 8–12/min, short inspiratory time with high inspiratory flow, a tidal volume of 6–8 mL/kg PBW and permissive hypercapnia [6, 7].
+
+The examples also show why peak pressure misleads. Peak pressure in the 60s and 70s cmH₂O reflects the resistive pressure across narrowed airways at high flow; it falls sharply with bronchodilators while plateau pressure barely moves. The quantities linked to barotrauma and hypotension are the trapped volume and the plateau pressure [2, 4]. VentiVerse reports both directly, and the VEI it reports corresponds to Tuxen's apnea measurement, so students can practice the bedside maneuver.
+
+Controlled hypoventilation produces marked hypercapnia in this simulated example: PaCO₂ is about 65 mmHg at 12.4 L/min, and higher at lower ventilation. Darioli and Perret, and later Tuxen, showed that this degree of hypercapnia is well tolerated when oxygenation is maintained and the hyperinflation is controlled [3, 5]. In teaching practice, the simulated example lets students choose ventilator settings with pH, plateau pressure and VEI all in view.
+
+\setcounter{subsection}{0}\subsection{Limitations}\label{sec:Status_Asthmaticus:6.1}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Circulation:} cardiac output in the model barely falls with hyperinflation. The hypotension and pulsus paradoxus that Tuxen and Lane described at high lung volumes [2] are therefore not reproduced.
+\item \textbf{Linear airways:} airway resistance does not change with flow or lung volume within a breath. Expiratory flow limitation, the PEEP waterfall and paradoxical PEEP responses [8] are not represented.
+\item \textbf{Two compartments:} two compartments approximate the continuous distribution of time constants. At very long expiratory times, the slow compartment empties more completely than in patients.
+\item \textbf{Dead space:} alveolar dead space is set from the mean PaCO₂ of one cohort [3]. Individual patients vary widely (SD 17 mmHg), and the value is fixed rather than varying with lung volume.
+\item \textbf{CO₂ kinetics:} body CO₂ stores are smaller than in real patients, so PaCO₂ reaches a new steady state faster than it would at the bedside.
+\item \textbf{Disease processes not modeled:} mucus plugging, its clearance, airway-wall edema resolution over days, heliox, ketamine, inhaled anesthetics and extracorporeal CO₂ removal.
+\item \textbf{Medication effects:} drug effects are simplified, with population-average profiles. Bronchodilator response in near-fatal asthma varies widely between patients.
+\item \textbf{Children: drug timing.} Drugs reach full effect within minutes, so the treated child is near-normocapnic without support. Akingbola's children were still hypercapnic after bronchodilators [20]. The preset reaches the published starting PaCO₂ only without drugs.
+\item \textbf{Children: rate.} The Pediatric rate limit (k = 0.6) is a calibration choice. Even with it, NIV lowers the rate less than published [20, 22], and the rate before NIV is below that of younger children [21].
+\item \textbf{Children: sleep.} REM PaCO₂ in the moderate preset (53.7 mmHg) is probably too high, and the Pediatric CO₂ response slope (about 0.5 L/min/mmHg) is lower than measured in healthy children.
+\item \textbf{Not for clinical use:} VentiVerse is a teaching and research simulator, not a clinical decision tool.
+\end{itemize}
+
+\setcounter{section}{6}\section{Conclusions}\label{sec:Status_Asthmaticus:7}
+
+With sedation and passive volume-controlled ventilation, the VentiVerse adult status asthmaticus example reproduces published plateau and peak pressures across a threefold range of rates, the small gain from lengthening expiratory time once ventilation is low, and the hypercapnia of initial ventilation. It also reproduces the different effects of bronchodilators on peak and plateau pressure, and the additive effect of external PEEP in a passive patient. The simulations support controlled hypoventilation, with plateau pressure and end-inspiratory volume as the primary safety targets and hypercapnia accepted.
+
+In children, bronchodilators and bilevel NIV together bring the acute severe preset from Akingbola's hypercapnia to his PaCO₂ at 3–4 hours, and the moderate preset reproduces the lower nocturnal SpO₂ of children after an exacerbation. The model attributes most of the fall in PaCO₂ to the drugs and underestimates the fall in rate on NIV.
+
+\clearpage\section*{References}
+
+{\footnotesize\raggedright
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item Leatherman JW, McArthur C, Shapiro RS. Effect of prolongation of expiratory time on dynamic hyperinflation in mechanically ventilated patients with severe asthma. Crit Care Med. 2004;32(7):1542-1545. PMID 15241099.
+\item Tuxen DV, Lane S. The effects of ventilatory pattern on hyperinflation, airway pressures, and circulation in mechanical ventilation of patients with severe air-flow obstruction. Am Rev Respir Dis. 1987;136(4):872-879. PMID 3662241.
+\item Tuxen DV, Williams TJ, Scheinkestel CD, Czarny D, Bowes G. Use of a measurement of pulmonary hyperinflation to control the level of mechanical ventilation in patients with acute severe asthma. Am Rev Respir Dis. 1992;146(5 Pt 1):1136-1142. PMID 1443862.
+\item Williams TJ, Tuxen DV, Scheinkestel CD, Czarny D, Bowes G. Risk factors for morbidity in mechanically ventilated patients with acute severe asthma. Am Rev Respir Dis. 1992;146(3):607-615. PMID 1519836.
+\item Darioli R, Perret C. Mechanical controlled hypoventilation in status asthmaticus. Am Rev Respir Dis. 1984;129(3):385-387. PMID 6703497.
+\item Oddo M, Feihl F, Schaller MD, Perret C. Management of mechanical ventilation in acute severe asthma: practical aspects. Intensive Care Med. 2006;32(4):501-510. PMID 16552615.
+\item Stather DR, Stewart TE. Clinical review: mechanical ventilation in severe asthma. Crit Care. 2005;9(6):581-587. PMC1414026.
+\item Caramez MP, Borges JB, Tucci MR, et al. Paradoxical responses to positive end-expiratory pressure in patients with airway obstruction during controlled ventilation. Crit Care Med. 2005;33(7):1519-1528. PMID 16003057.
+\item Mountain RD, Sahn SA. Clinical features and outcome in patients with acute asthma presenting with hypercapnia. Am Rev Respir Dis. 1988;138(3):535-539. PMID 3202409.
+\item Kondili E, Alexopoulou C, Prinianakis G, et al. Effect of albuterol on expiratory resistance in mechanically ventilated COPD patients. Respir Care. 2011. PMID 21276320.
+\item Mouloudi E, Maliotakis C, Kondili E, Kafetzakis A, Georgopoulos D. Duration of salbutamol-induced bronchodilation delivered by metered-dose inhaler in mechanically ventilated COPD patients. Monaldi Arch Chest Dis. 2001;56(3):189-194. PMID 11665496.
+\item Rovsing AH, et al. Magnesium sulfate treatment for acute severe asthma in adults — a systematic review and meta-analysis. Front Allergy. 2023. PMC10420062.
+\item Global Initiative for Asthma (GINA). Global Strategy for Asthma Management and Prevention, 2024 update (management of exacerbations).
+\item Truschel W. Status Asthmaticus VentiVerse Revised Illustrated Report (source of the conceptual illustrations).
+\item Wasserfallen JB, Schaller MD, Feihl F, Perret CH. Sudden asphyxic asthma: a distinct entity? Am Rev Respir Dis. 1990;142(1):108-111. PMID 2368957.
+\item Plaza V, Serrano J, Picado C, Sanchis J; High Risk Asthma Research Group. Frequency and clinical characteristics of rapid-onset fatal and near-fatal asthma. Eur Respir J. 2002;19(5):846-852. PMID 12030723.
+\item Rodrigo GJ, Rodrigo C. Rapid-onset asthma attack: a prospective cohort study about characteristics and response to emergency department treatment. Chest. 2000;118(6):1547-1552. PMID 11115438.
+\item Nowak RM, Tomlanovich MC, Sarkar DD, Kvale PA, Anderson JA. Arterial blood gases and pulmonary function testing in acute bronchial asthma. Predicting patient outcomes. JAMA. 1983;249(15):2043-2046. PMID 6403719.
+\item British Thoracic Society/Scottish Intercollegiate Guidelines Network. British guideline on the management of asthma (SIGN 158). 2019.
+\item Akingbola OA, Simakajornboon N, Hadley EF Jr, et al. Noninvasive positive-pressure ventilation in pediatric status asthmaticus. Pediatr Crit Care Med. 2002;3(2):181-184. PMID 12780991.
+\item Mayordomo-Colunga J, Medina A, Rey C, et al. Non-invasive ventilation in pediatric status asthmaticus: a prospective observational study. Pediatr Pulmonol. 2011;46(10):949-955. PMID 21520437.
+\item Beers SL, Abramo TJ, Bracken A, et al. Bilevel positive airway pressure in the treatment of status asthmaticus in pediatrics. Am J Emerg Med. 2007;25(1):6-9. PMID 17157675.
+\item Basnet S, Mander G, Andoh J, et al. Safety, efficacy, and tolerability of early initiation of noninvasive positive pressure ventilation in pediatric patients admitted with status asthmaticus: a pilot study. Pediatr Crit Care Med. 2012;13(4):393-398. PMID 22067982.
+\item Thill PJ, McGuire JK, Baden HP, et al. Noninvasive positive-pressure ventilation in children with lower airway obstruction. Pediatr Crit Care Med. 2004;5(4):337-342. PMID 15215002.
+\item Korang SK, Baker M, Feinberg J, et al. Non-invasive positive pressure ventilation for acute asthma in children. Cochrane Database Syst Rev. 2024;10:CD012067. PMID 39356050.
+\item Russi BW, Roberts AR, Nievas IF, et al. Noninvasive respiratory support for pediatric critical asthma: a multicenter cohort study. Respir Care. 2024;69(5):534-540. PMID 38290751.
+\item Russi BW, Lew A, McKinley SD, et al. High-flow nasal cannula and bilevel positive airway pressure for pediatric status asthmaticus: a single center, retrospective descriptive and comparative cohort study. J Asthma. 2022;59(4):757-764. PMID 33401990.
+\item Panagiotou P, Chantzaras AP, Sergentanis TN, et al. Nocturnal oximetry profile in hospitalized children with asthma exacerbation upon hospital discharge. Sleep Med. 2025;134:106668. PMID 40651311.
+\end{enumerate}
+\par}

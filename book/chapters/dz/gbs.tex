@@ -1,0 +1,416 @@
+\chapter{Guillain–Barré Syndrome}\label{ch:GBS}
+
+\begin{keypoints}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The GBS example (man, 40 y, 70 kg) uses the respiratory-muscle model with a clock in days since onset of weakness that moves strength, compliance, shunt and neural rate through decline, nadir and recovery.
+\item VentiVerse VC was 28 mL/kg at day 5 and 16 mL/kg at day 7 (published about 25 at ICU entry and 15.2 at intubation).
+\item Through day 7 the awake patient held PaCO₂ at 43.5–44.5 mmHg by raising rate from 16 to 27/min, while sleep failed first (74\% of the night below 90\% at day 7).
+\item S/T 11/5 corrected awake and sleep ventilation; pressure control 6–7 above PEEP 5 was needed at the nadir.
+\item A T-piece trial failed at day 28 (VC 14 mL/kg) and passed at days 35 and 42; published unaided patients hyperventilated (PaCO₂ 30–37 mmHg), the model did not.
+\end{itemize}
+\end{keypoints}
+
+\setcounter{section}{0}\section{Introduction}\label{sec:GBS:1}
+
+Guillain–Barré syndrome (GBS) is an acute, immune-mediated polyradiculoneuropathy. It usually follows an infection by days to weeks, produces rapidly progressive, roughly symmetric weakness with reduced or absent reflexes, and is usually monophasic: weakness reaches its worst point (the nadir) and then plateaus and recovers [1, 2]. The main forms are acute inflammatory demyelinating polyradiculoneuropathy (AIDP), in which the myelin sheath is the target, and the axonal forms, acute motor axonal neuropathy (AMAN) and acute motor and sensory axonal neuropathy (AMSAN). Miller Fisher syndrome and its overlap forms are rarer variants [1].
+
+In the International GBS Outcome Study (IGOS), patients entered the study a median of 6 days after onset of weakness, 96\% had reached their nadir within 2 weeks and 99.8\% within 4 weeks, and 19\% needed mechanical ventilation [3]. In a Dutch cohort of 552 patients, 27\% were ventilated, for a median of 28 days [8]. Progression beyond 8 weeks suggests acute-onset chronic inflammatory demyelinating polyradiculoneuropathy rather than GBS [2].
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_gbs__fig_gbs_concept1.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. A, the phrenic nerves (C3–C5) descending through the mediastinum along the pericardium to the diaphragm. B, the three main nerve injury patterns in GBS: demyelination with conduction block (AIDP), motor axonal injury (AMAN) and motor and sensory axonal injury (AMSAN).\par}\end{figure}
+
+\setcounter{subsection}{0}\subsection{Why ventilation fails}\label{sec:GBS:1.1}
+
+The phrenic, intercostal and abdominal nerves are peripheral nerves, so GBS can weaken the diaphragm and the expiratory muscles as it weakens the limbs. Inspiratory weakness makes each breath smaller; expiratory weakness reduces cough; bulbar weakness impairs swallowing and airway protection. Small breaths lead to microatelectasis, lower lung compliance and shunt, so that the work of each breath rises as strength falls [1, 4].
+
+Blood gases are a late warning. Patients keep PaCO₂ normal, or even low, by breathing faster while vital capacity (VC), maximal inspiratory pressure (MIP) and maximal expiratory pressure (MEP) are falling. In the Thorax case of a 14.5-year-old girl, peak expiratory flow fell below 25\% of predicted by the third week while PaCO₂ stayed normal and she never complained of dyspnea [11]. For this reason, monitoring relies on serial VC, MIP and MEP rather than on oximetry or blood gases [1, 2, 4].
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_gbs__fig_gbs_concept2.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. A, the C3, C4 and C5 roots joining to form the phrenic nerve, which descends on the anterior scalene muscle. B, skeletal muscle in cross-section: normal polygonal fibers with peripheral nuclei, and denervation atrophy with small angular fibers.\par}\end{figure}
+
+\setcounter{subsection}{1}\subsection{What this chapter adds}\label{sec:GBS:1.2}
+
+The VentiVerse respiratory-muscle model was introduced in the ALS and Duchenne muscular dystrophy chapters and extended for myasthenic crisis. GBS differs from those diseases in ways that matter for modeling:
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.683\hsize}L>{\hsize=1.351\hsize}L>{\hsize=1.048\hsize}L>{\hsize=0.919\hsize}L@{}}
+\toprule
+\textbf{Feature} & \textbf{GBS} & \textbf{ALS / DMD} & \textbf{Myasthenia gravis}\\
+\midrule\endhead
+Lesion & Peripheral nerve and roots & Motor neuron / muscle fiber & Neuromuscular junction\\
+Time course & Days to nadir, weeks to months to recover & Progressive over months to years & Fluctuating over minutes to days\\
+Natural history & Monophasic: decline, plateau, recovery & One direction & Relapsing\\
+Clock in VentiVerse & Days since onset of weakness & Months since onset & None\\
+\bottomrule
+\end{xltabular}}
+
+This chapter adds a GBS simulated example calibrated to published serial measurements, a clock in days since onset of weakness that moves the patient through decline, nadir and recovery, and comparisons of unsupported breathing, noninvasive ventilation (NIV) and invasive ventilation with published series and case reports.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ct__ct_gbs.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\emph{CT Plate~\thechapter.1. Guillain–Barré syndrome: bilateral elevated hemidiaphragms and dependent basal atelectasis on axial and coronal CT; the parenchyma is normal.}
+
+\setcounter{section}{1}\section{The Model at a Glance}\label{sec:GBS:2}
+
+The equations are the same for every disease and are derived in Parts II–IV of the book. This section lists the settings of the GBS example at day 7, the evidence for each, and where each is explained. The day clock that moves them is explained in Section~\ref{sec:GBS:3.2}.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.753\hsize}L>{\hsize=1.191\hsize}L>{\hsize=1.609\hsize}L>{\hsize=0.447\hsize}L@{}}
+\toprule
+\textbf{Input} & \textbf{Day 7 value} & \textbf{Basis} & \textbf{Explained in}\\
+\midrule\endhead
+MIP & 20 cmH₂O (19\% of predicted) & Lawn 2001, ventilated group minimum [4] & §7.2\\
+MEP & about 25 cmH₂O (18\% of predicted) & Lawn 2001 [4] & §7.2\\
+Lung compliance & 55\% of normal & Microatelectasis from small breaths & §6.1\\
+Chest-wall compliance & 90\% of normal & Little change in an acute disease & §6.1\\
+Shunt & 10\% & Atelectasis & §9.2\\
+Resulting VC & 16.4 mL/kg & Intubation at 15.2 ± 3.7 mL/kg (Chevrolet) [5] & §7.2\\
+Starting blood gases & PaCO₂ 44 mmHg, SaO₂ 92\%, HCO₃ 24 mmol/L & Gases near normal until late [1, 5] & §21.5\\
+\bottomrule
+\end{xltabular}}
+
+\begin{dzquote}
+\textbf{Essentials: vital capacity emerges from strength and compliance} (§7.2). MIP 20 and MEP about 25 cmH₂O with lung compliance at 55\% give a VC of 16.4 mL/kg, the value at which published patients were intubated. VC is not an input.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: the awake patient compensates, sleep fails first} (§8.6, Chapter 11). Neural drive is intact, as Borel measured; the patient keeps PaCO₂ normal awake by breathing faster. In sleep, when drive and accessory muscle activity fall, ventilation and saturation fall first.
+\end{dzquote}
+
+\begin{dzquote}
+\textbf{Essentials: breathing through a tube} (§13.3). A 7.0-mm tube adds about 5 cmH₂O/L/s but bypasses the upper airway, which carries about 40\% of resting resistance and half of the anatomic dead space. The model applies the net change when the airway is invasive.
+\end{dzquote}
+
+\setcounter{subsection}{0}\subsection{Which mechanisms are modeled, and which are left as limitations}\label{sec:GBS:2.1}
+
+A mechanism was included only if it is measured, can be calibrated, is bounded, and matters for validation (§2.7).
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.105\hsize}L>{\hsize=0.945\hsize}L>{\hsize=0.486\hsize}L>{\hsize=1.464\hsize}L@{}}
+\toprule
+\textbf{Mechanism} & \textbf{Physiological effect} & \textbf{In the model?} & \textbf{Reason}\\
+\midrule\endhead
+Pressure-capacity muscle model with emergent vital capacity & VC and MIP fall with weakness & Yes & VC is the measured trigger for intubation in GBS\\
+Day clock for strength, compliance, shunt and neural rate & Weakness progresses to a nadir and recovers & Yes & Fitted to the published population course of VC\\
+Rapid shallow breathing and sleep hypoventilation & Small tidal volume, nocturnal CO₂ rise & Yes & Follows from weakness and the shared sleep model\\
+Net effect of a tube on resistance and dead space & Changed load once intubated & Yes & Needed for the invasive comparisons\\
+Bulbar weakness, cough and dysautonomia & Aspiration, secretion retention and sudden NIV failure & No; limitation & Not represented, so the sudden NIV failures in Wijdicks' cases cannot emerge\\
+Non-chemical drive that causes hyperventilation & PaCO₂ 30–37 mmHg in published patients & No; limitation & The model has only chemical drive and stays near 40–50 mmHg\\
+Coexisting COPD in Pearse's patient & Extra airway resistance & Partly; assumed value & With the assumed resistance the model fails without support, whereas the patient was hypocapnic\\
+Tidal volume on BiPAP 14/8 & Delivered volume on NIV & Partly; under-predicted & The model gives 420 mL against a published 700 mL\\
+IVIG and plasma exchange & Faster recovery & No; position on the clock only & No published day-scale kinetics to calibrate\\
+Individual course & Timing of nadir and recovery & No; population clock & The day is a position on a population curve, not a prediction for one patient\\
+\bottomrule
+\end{xltabular}}
+
+\setcounter{section}{2}\section{The Simulator in the Guillain–Barré Syndrome Preset}\label{sec:GBS:3}
+
+\setcounter{subsection}{0}\subsection{The simulated example}\label{sec:GBS:3.1}
+
+The GBS simulated example is a 40-year-old, 70-kg man, 175 cm tall, at day 7 after onset of weakness, the median time to peak disability in Lawn's ventilated patients [4]. The model uses the respiratory-muscle model introduced in the ALS and Duchenne chapters: each breath is limited by the pressure the inspiratory muscles can produce at the current lung volume, and VC is not entered but emerges from MIP, MEP and the compliance of the lungs and chest wall.
+
+The day-7 inputs are listed in Section~\ref{sec:GBS:2}.
+
+Neural drive is left intact, as Borel measured [6]. Bulbar weakness, secretions, aspiration and dysautonomia are not represented.
+
+\setcounter{subsection}{1}\subsection{A clock in days since onset of weakness}\label{sec:GBS:3.2}
+
+Chronic neuromuscular diseases in VentiVerse use a clock in months since onset. GBS changes over days and then recovers, so its clock runs in days since onset of weakness. Changing the day moves MIP, MEP, lung and chest-wall compliance, shunt and the starting blood gases along a typical course of GBS with respiratory failure. The day is a position on a population curve built from published group values, not a forecast for an individual patient.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.437\hsize}L>{\hsize=0.846\hsize}L>{\hsize=0.437\hsize}L>{\hsize=2.281\hsize}L@{}}
+\toprule
+\textbf{Day} & \textbf{Phase} & \textbf{VentiVerse VC (mL/kg)} & \textbf{Published anchor}\\
+\midrule\endhead
+0 & Onset & 73 & Normal strength\\
+5 & Decline & 28 & VC about 25 mL/kg at ICU entry in ventilated patients [4]\\
+7 & Intubation (reference day) & 16 & 15.2 ± 3.7 mL/kg at intubation [5]; peak disability median 7 days [4]\\
+14 & Nadir & 8 & Nadir within 2 weeks in 96\% [3]\\
+35 & Extubation & 17 & Extubation above 15 mL/kg [5]; median ventilation 28 days [8]\\
+90 & Recovery & 51 & Recovery over months [1]\\
+180 & Late recovery & 66 & \\
+\bottomrule
+\end{xltabular}}
+
+\textbf{What the clock changes.} The day input sets seven settings and the starting blood gases; the app interpolates linearly between the points below, and day 7 is the validated example.
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.616\hsize}L>{\hsize=0.911\hsize}L>{\hsize=1.025\hsize}L>{\hsize=1.514\hsize}L>{\hsize=0.653\hsize}L>{\hsize=0.653\hsize}L>{\hsize=0.911\hsize}L>{\hsize=0.616\hsize}L>{\hsize=2.101\hsize}L@{}}
+\toprule
+\textbf{Day} & \textbf{Lung compliance (\% normal)} & \textbf{Chest-wall compliance (\% normal)} & \textbf{Available inspiratory pressure (fraction of normal)} & \textbf{MIP (\% pred.)} & \textbf{MEP (\% pred.)} & \textbf{Neural breathing rate (/min)} & \textbf{Shunt (\%)} & \textbf{Starting PaCO₂ / SaO₂ / HCO₃⁻}\\
+\midrule\endhead
+0 & 100 & 100 & 1.00 & 100 & 100 & 14 & 2 & 40 / 97 / 24\\
+3 & 90 & 100 & 0.60 & 60 & 55 & 15 & 3 & 39 / 97 / 24\\
+5 & 65 & 95 & 0.39 & 39 & 28 & 17 & 6 & 40 / 95 / 24\\
+\textbf{7 (anchor)} & \textbf{55} & \textbf{90} & \textbf{0.19} & \textbf{19} & \textbf{18} & \textbf{20} & \textbf{10} & \textbf{44 / 92 / 24}\\
+14 & 50 & 85 & 0.08 & 8 & 8 & 22 & 15 & 48 / 90 / 25\\
+35 & 60 & 90 & 0.17 & 17 & 17 & 18 & 6 & 42 / 95 / 25\\
+90 & 90 & 95 & 0.60 & 60 & 55 & 14 & 3 & 40 / 97 / 24\\
+180 & 100 & 100 & 0.80 & 80 & 75 & 14 & 2 & 40 / 97 / 24\\
+\bottomrule
+\end{xltabular}}
+
+Strength falls to its nadir at day 14 and recovers over months; available inspiratory pressure tracks MIP, and the neural rate rises as strength falls. Lung compliance and shunt follow the small breaths of the weak patient (microatelectasis). Not on the clock: airway resistance, alveolar dead space, tonic drive, CO₂ gain, metabolic rate and body size. After day 180 the day-180 values are held.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_gbs__gbs_clock.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. The GBS clock. A, VentiVerse vital capacity (blue) against days since onset of weakness, with published values in dark gray. B, VentiVerse MIP and MEP with Lawn's group values. C, VentiVerse unsupported breathing on room air from day 0 to day 14: awake and sleep PaCO₂ and awake breathing rate. Lines are model output; dark-gray symbols are published measurements; dotted lines are published bedside thresholds.\par}\end{figure}
+
+\setcounter{subsection}{2}\subsection{Breathing through a tube}\label{sec:GBS:3.3}
+
+An endotracheal tube adds its own resistance (about 5 cmH₂O/L/s for a 7.0-mm tube) but bypasses the nose, mouth, pharynx and larynx. The upper airway carries roughly 40\% of resting airway resistance [12] and about half of the anatomic dead space [13]; net of the tube's internal volume, dead space falls by about one third. In the GBS and myasthenia gravis models, VentiVerse therefore lowers the patient's own airway resistance to 60\% and the anatomic dead space to 67\% whenever the airway is a tube. Without this correction, the tube's resistance was added on top of the full upper-airway resistance, and every unassisted breathing trial failed, even at day 42. The other disease chapters were validated before this correction and keep their published invasive results.
+
+\setcounter{subsection}{3}\subsection{Simulated examples}\label{sec:GBS:3.4}
+
+Each run is a blind run (the simulator advances in simulated time without the display). Sleep runs last 8 hours: 2 hours awake, then 6 hours of sleep, with sleep stages advancing by probability every 30 s, so each result is a single night. T-piece trials last 45 minutes. All runs completed with no page errors.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.428\hsize}L>{\hsize=0.673\hsize}L>{\hsize=1.572\hsize}L>{\hsize=1.326\hsize}L@{}}
+\toprule
+\textbf{Group} & \textbf{Day on the clock} & \textbf{Support} & \textbf{Purpose}\\
+\midrule\endhead
+A & 0, 5, 7, 10 & None (room air) & Unsupported breathing along the clock\\
+B & 7, 10 & S/T 11/5 backup 12; S/T 15/5 backup 14 & Noninvasive ventilation\\
+C & Patient-specific & Unsupported, then the published BiPAP settings & Wijdicks cases 1 and 2, Pearse\\
+D & 14 & Pressure control 5, 6, 7 and 10 above PEEP 5, backup 14 & Invasive ventilation at the nadir\\
+E & 14, 21, 28, 35, 42 & Endotracheal tube, CPAP 0, 45 min & Unassisted T-piece trials (Borel)\\
+F & 28, 35, 42 & Pressure support 5, PEEP 5, 8 h & Low-support weaning\\
+\bottomrule
+\end{xltabular}}
+
+\setcounter{section}{3}\section{Validation Against Published Studies}\label{sec:GBS:4}
+
+All runs used the GBS simulated example with its clock. Unsupported runs are on room air with no mask; sleep runs are 8 hours with 2 hours awake followed by 6 hours of sleep. Values are VentiVerse output unless marked as published.
+
+\setcounter{subsection}{0}\subsection{Unsupported breathing along the clock}\label{sec:GBS:4.1}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.609\hsize}L>{\hsize=0.705\hsize}L>{\hsize=1.145\hsize}L>{\hsize=0.917\hsize}L>{\hsize=1.672\hsize}L>{\hsize=1.061\hsize}L>{\hsize=0.946\hsize}L>{\hsize=0.946\hsize}L@{}}
+\toprule
+\textbf{Day} & \textbf{VC (mL/kg)} & \textbf{Awake rate (/min)} & \textbf{Awake VT (mL)} & \textbf{Awake PaCO₂ (mmHg)} & \textbf{Effort (\% of capacity)} & \textbf{Sleep PaCO₂ (mmHg)} & \textbf{Sleep time below 90\%}\\
+\midrule\endhead
+0 & 73 & 15.7 & 420 & 44.5 & 9 &  & \\
+5 & 28 & 19.5 & 372 & 44.3 & 25 & 53.2 & 20\%\\
+7 & 16 & 26.9 & 316 & 43.5 & 48 & 64.7 & 74\%\\
+10 & 13 & 36.9 & 236 & rises to 120 within 2 h & 456 &  & \\
+\bottomrule
+\end{xltabular}}
+
+Through day 7 the awake patient keeps PaCO₂ normal by breathing faster and harder, as published patients do [4, 5, 11]: rate rises from 16 to 27/min and effort from 9\% to 48\% of capacity. Sleep fails first; by day 7 the patient spends 74\% of the night below 90\% saturation. By day 10, effort exceeds capacity, and PaCO₂ rises to the simulator's ceiling of 120 mmHg within 2 hours. The gases stay normal until the patient is close to failure, which is why bedside guidance relies on VC, MIP and MEP [1, 4].
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_gbs__gbs_trend_unsup.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.4. Unsupported 8-hour runs at day 5 (light blue dashed) and day 7 (dark blue). Top, hypnogram; REM sleep is the red bar, and the gray band is the sleep period. Lines are 15-breath moving averages. At day 7, awake PaCO₂ stays normal at a rate of 27/min, and breathing fails during the night as effort exceeds capacity.\par}\end{figure}
+
+\setcounter{subsection}{1}\subsection{Noninvasive ventilation}\label{sec:GBS:4.2}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=2.065\hsize}L>{\hsize=0.541\hsize}L>{\hsize=0.879\hsize}L>{\hsize=0.879\hsize}L>{\hsize=0.911\hsize}L>{\hsize=0.782\hsize}L>{\hsize=0.942\hsize}L@{}}
+\toprule
+\textbf{Setting} & \textbf{Day} & \textbf{Awake rate} & \textbf{Awake VT (mL)} & \textbf{Awake PaCO₂} & \textbf{Sleep PaCO₂} & \textbf{Sleep time below 90\%}\\
+\midrule\endhead
+S/T 11/5, backup 12 & 7 & 14.6 & 496 & 38.6 & 42.5 & 0\%\\
+S/T 11/5, backup 12 & 10 & 15.8 & 482 & 39.2 & 43.1 & 0\%\\
+S/T 15/5, backup 14 & 7 & 14.0 & 655 & 22.9 &  & \\
+\bottomrule
+\end{xltabular}}
+
+Modest bilevel support corrects both awake and sleep ventilation at days 7 and 10. Higher support with a backup rate above the patient's need makes the patient passive and drives PaCO₂ to about 23 mmHg. NIV in the model succeeds because the model has no bulbar weakness or secretions, the usual reasons NIV fails in GBS [1, 9].
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_gbs__gbs_trend_niv.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.5. Day 7, unsupported (dark blue) and on S/T 11/5 with backup rate 12 (navy dotted).\par}\end{figure}
+
+\setcounter{subsection}{2}\subsection{Published cases}\label{sec:GBS:4.3}
+
+Each case was run with the patient's published age, sex, weight, MIP and MEP, and with lung compliance fitted so that the model's VC matches the published VC.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.519\hsize}L>{\hsize=1.052\hsize}L>{\hsize=1.195\hsize}L>{\hsize=1.234\hsize}L@{}}
+\toprule
+\textbf{Case} & \textbf{Condition} & \textbf{Published} & \textbf{VentiVerse}\\
+\midrule\endhead
+Wijdicks 1 [9] & Unsupported & RR 22, PaCO₂ 45 & RR 26, PaCO₂ 51\\
+ & BiPAP 14/8 + O₂ 5 L/min & VT about 700 mL, PaCO₂ 37 & VT 420 mL, PaCO₂ 45, PaO₂ 112\\
+Wijdicks 2 [9] & Unsupported & RR about 20 & RR 23, PaCO₂ 42\\
+ & BiPAP 8/4, room air & PaCO₂ 30, PaO₂ 86 & PaCO₂ 40, PaO₂ 82\\
+Pearse [10] & Unsupported, room air & RR 28, PaCO₂ 31, PaO₂ 68 & RR 34, PaCO₂ 72, PaO₂ 55\\
+ & BiPAP 15/5 & Supported for 2 weeks & PaCO₂ 41, PaO₂ 79\\
+\bottomrule
+\end{xltabular}}
+
+BiPAP supports all three patients in the model, and oxygenation is close to the published values. Unsupported breathing is less well matched: published patients hyperventilated to PaCO₂ 30–37 mmHg, whereas the model stays near or above 40, and in Pearse's patient, who also had COPD, the model fails outright. With the patient's airway resistance at the normal value instead of the COPD value, the model's PaCO₂ falls to 46.5 mmHg at 27 breaths/min, so the airway resistance assumed for his COPD drives the mismatch.
+
+\setcounter{subsection}{3}\subsection{Invasive ventilation at the nadir}\label{sec:GBS:4.4}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=2.362\hsize}L>{\hsize=0.660\hsize}L>{\hsize=0.620\hsize}L>{\hsize=0.660\hsize}L>{\hsize=0.698\hsize}L@{}}
+\toprule
+\textbf{Setting at day 14 (FiO₂ 0.30, PEEP 5, backup 14)} & \textbf{Awake PaCO₂} & \textbf{Awake SaO₂} & \textbf{Sleep PaCO₂} & \textbf{Sleep time below 90\%}\\
+\midrule\endhead
+Pressure control 5 & 40.7 & 96.5\% & 67.5 & 19\%\\
+Pressure control 6 & 40.1 & 96.6\% & 42.7 & 0\%\\
+Pressure control 7 & 39.4 & 96.6\% & 41.3 & 0\%\\
+Pressure control 10 (FiO₂ 0.21) & 25.3 &  & 26.0 & 0\%\\
+\bottomrule
+\end{xltabular}}
+
+At the nadir the patient needs 6–7 cmH₂O of pressure control above PEEP. Pressure control 5 is enough while awake but not during sleep, when the patient's own contribution falls.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_gbs__gbs_trend_pc.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.6. Day 14 (nadir), pressure control 5 (light blue dashed) and 7 (dark blue) above PEEP 5, FiO₂ 0.30. On pressure control 5, breathing is adequate awake but fails in sleep with periodic swings in PaCO₂ and rate.\par}\end{figure}
+
+\setcounter{subsection}{4}\subsection{Weaning}\label{sec:GBS:4.5}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.950\hsize}L>{\hsize=0.838\hsize}L>{\hsize=0.996\hsize}L>{\hsize=1.216\hsize}L@{}}
+\toprule
+\textbf{Day (VC, mL/kg)} & \textbf{End-tidal CO₂, start → 27 min} & \textbf{Rate, start → 27 min} & \textbf{Outcome at 45 min}\\
+\midrule\endhead
+14 (8) & 39 → 97 & 34 → 33 (at maximum) & Fails\\
+21 (11) & 39 → 96 & 32 → 33 (at maximum) & Fails\\
+28 (14) & 42 → 44 & 23 → 37 & Fails after about 30 min (PaCO₂ 57)\\
+35 (17) & 43 → 42 & 23 → 27 & Passes, PaCO₂ 47\\
+42 (21) & 44 → 43 & 18 → 24 & Passes, PaCO₂ 46\\
+Published: Borel failed trials [6] & 41 → 44 & 31 → 35 & Ended at 27 ± 5 min\\
+\bottomrule
+\end{xltabular}}
+
+At day 28, with VC 14 mL/kg, the model reproduces Borel's failed trial: end-tidal CO₂ rises only 2.5 mmHg while breathing rate climbs, and the trial fails by rate and effort rather than by gases. Trials at VC 8–11 mL/kg fail quickly, and trials at VC 17–21 mL/kg succeed, consistent with Chevrolet's thresholds of 7 and 15 mL/kg [5].
+
+On pressure support 5 with PEEP 5, the patient at days 28, 35 and 42 keeps awake PaCO₂ at 42 mmHg and sleep PaCO₂ at 44 mmHg, with less than 1\% of the night below 90\%. Low pressure support therefore hides weakness that a T-piece trial exposes at day 28.
+
+\setcounter{subsection}{5}\subsection{Comparison with published values and identity charts}\label{sec:GBS:4.6}
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{0.522\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_gbs__gbs_bars.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.8. Published (dark gray) and VentiVerse (blue) values for each quantitative comparison.\par}\end{minipage}\hfill\begin{minipage}[t]{0.448\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_gbs__gbs_identity3.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.9. Published versus VentiVerse values. Left: PaCO₂ on a 45° identity chart (mmHg; error bars, published SD where reported). Right: VentiVerse ÷ published for the other quantitative comparisons; changes are compared as the ratio of the changes, and points beyond the axis are labeled with their ratio. Dashed lines, identity; dotted lines, ±10\%. Filled, independent check; open, calibration target or input.\par}\end{minipage}
+\end{figure}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.212\hsize}L>{\hsize=0.488\hsize}L>{\hsize=2.246\hsize}L>{\hsize=0.488\hsize}L>{\hsize=0.607\hsize}L>{\hsize=0.621\hsize}L>{\hsize=1.338\hsize}L@{}}
+\toprule
+\textbf{Panel} & \textbf{No.} & \textbf{Comparison} & \textbf{Published} & \textbf{VentiVerse} & \textbf{Difference} & \textbf{Type}\\
+\midrule\endhead
+VC (mL/kg) & 1 & ICU entry, day 5 [4] & 25 & 28 & +12\% & Calibration\\
+ & 2 & At intubation, day 7 [5] & 15.2 & 16.4 & +8\% & Calibration\\
+Breathing rate, unsupported (/min) & 1 & Wijdicks case 1 [9] & 22 & 26.2 & +19\% & Independent\\
+ & 2 & Wijdicks case 2 [9] & 20 & 22.7 & +14\% & Independent\\
+ & 3 & Pearse [10] & 28 & 34.3 & +23\% & Independent\\
+ & 4 & End of Borel's failed trial, day 28 [6] & 35 & 37 & +6\% & Independent\\
+PaCO₂ (mmHg) & 1 & Wijdicks 1, unsupported [9] & 45 & 50.7 & +13\% & Independent\\
+ & 2 & Wijdicks 1, BiPAP 14/8 [9] & 37 & 45.1 & +22\% & Independent\\
+ & 3 & Wijdicks 2, BiPAP 8/4 [9] & 30 & 40.1 & +34\% & Independent\\
+ & 4 & Pearse, unsupported [10] & 31 & 71.5 & +131\% & Independent\\
+PaO₂ (mmHg) & 1 & Wijdicks 2, BiPAP 8/4 [9] & 86 & 82.0 & −5\% & Independent\\
+ & 2 & Pearse, unsupported [10] & 68 & 54.7 & −20\% & Independent\\
+End-tidal CO₂, failed trial (mmHg) & 1 & Start [6] & 41 & 41.8 & +2\% & Independent\\
+ & 2 & End [6] & 44 & 43.8 & 0\% & Independent\\
+Tidal volume on BiPAP (mL) & 1 & Wijdicks 1, BiPAP 14/8 [9] & 700 & 420 & −40\% & Independent\\
+Failed-trial duration (min) & 1 & Borel [6] & 27 & 30 & +11\% & Independent\\
+\bottomrule
+\end{xltabular}}
+
+"Calibration" marks values the clock was set to match; these are not independent validations. The model matches oxygenation, the weaning trial and the VC thresholds. It does not match the hyperventilation of published patients breathing unaided or on BiPAP: VentiVerse PaCO₂ is 6–10 mmHg higher in the Wijdicks cases, and the Pearse patient (GBS with COPD) fails without support in the model.
+
+\setcounter{section}{4}\section{Ventilation Strategies in Guillain–Barré Syndrome: What the Literature Shows and What the Simulator Adds}\label{sec:GBS:5}
+
+\setcounter{subsection}{0}\subsection{When to support ventilation}\label{sec:GBS:5.1}
+
+Lawn and colleagues studied 114 patients with severe GBS in intensive care, 60 of whom were ventilated [4]. Ventilated patients reached peak disability sooner (median 7 vs 10 days) and had lower values at entry and at their worst:
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.469\hsize}L>{\hsize=0.714\hsize}L>{\hsize=0.968\hsize}L>{\hsize=0.801\hsize}L>{\hsize=1.048\hsize}L@{}}
+\toprule
+\textbf{Measurement} & \textbf{Ventilated: entry} & \textbf{Ventilated: minimum} & \textbf{Not ventilated: entry} & \textbf{Not ventilated: minimum}\\
+\midrule\endhead
+VC (mL/kg) & 25 & below 20 in 70\% & 36 & below 20 in 17\%\\
+MIP (cmH₂O) & 40 & 20 & 45 & 40\\
+MEP (cmH₂O) & 40 & 25 & 45 & 40\\
+Fall in VC from entry & 46\% &  & 13\% & \\
+\bottomrule
+\end{xltabular}}
+
+From these data came the 20/30/40 rule: VC below 20 mL/kg, MIP weaker than 30 cmH₂O, MEP below 40 cmH₂O, or a fall of more than 30\% in any of them, predicts the need for ventilation [4]. Rapid progression, bulbar dysfunction, bilateral facial weakness and dysautonomia were further predictors [4]. The Erasmus GBS Respiratory Insufficiency Score (EGRIS) combines days from onset to admission, facial or bulbar weakness and the Medical Research Council sum score to estimate the risk of ventilation within a week, from 1\% to 91\% [7].
+
+Chevrolet and Deleamont measured VC and blood gases serially in 10 patients. The five who needed intubation were intubated at a VC of 15.2 ± 3.7 mL/kg after a fall over about 48 hours, while blood gases were still acceptable; the others kept VC above 40 mL/kg [5]. Weaning was not possible while VC was below 7 mL/kg, and extubation succeeded once VC exceeded 15 mL/kg [5].
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.013\hsize}L>{\hsize=0.987\hsize}L@{}}
+\toprule
+\textbf{Finding} & \textbf{Interpretation}\\
+\midrule\endhead
+VC <20 mL/kg, MIP weaker than 30, MEP <40 cmH₂O, or >30\% fall & High risk of ventilatory failure (20/30/40 rule) [4]\\
+VC about 15 mL/kg and falling & Typical VC at intubation [5]\\
+Bulbar or bilateral facial weakness, dysautonomia, rapid progression & Higher risk; NIV less likely to succeed [4, 9]\\
+Normal PaCO₂ and SpO₂ & Do not exclude impending failure [1, 11]\\
+\bottomrule
+\end{xltabular}}
+
+\setcounter{subsection}{1}\subsection{Noninvasive ventilation}\label{sec:GBS:5.2}
+
+Guidelines generally favor early elective intubation over NIV in progressing GBS, because bulbar weakness, secretions and dysautonomia are common and deterioration can be abrupt [1, 2]. Wijdicks and Roy described two patients in whom BiPAP failed suddenly [9]:
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.446\hsize}L>{\hsize=1.291\hsize}L>{\hsize=1.264\hsize}L@{}}
+\toprule
+\textbf{} & \textbf{Case 1} & \textbf{Case 2}\\
+\midrule\endhead
+Patient & 52-year-old man & 79-year-old woman (Miller Fisher overlap)\\
+Before BiPAP & MIP 62, MEP 60 cmH₂O, VC 0.8–1.2 L, RR 22, PaCO₂ 45, HCO₃ 27 & MIP 24 cmH₂O, VC 1.0 L, RR about 20\\
+BiPAP & 14/8 cmH₂O with 5 L/min O₂: VT about 700 mL, PaCO₂ 37 & 8/4 cmH₂O on room air for 10 h: PaCO₂ 30, PaO₂ 86\\
+Outcome & Sudden hypoxemia at 5 h, intubated & Sudden hypoxemia, RR 30, intubated\\
+After intubation & VC 0.5 L, MIP 10, MEP 15 & VC 0.7 L, MIP 5, MEP 5\\
+\bottomrule
+\end{xltabular}}
+
+In both, BiPAP improved the blood gases for hours while weakness continued to progress, so the gases gave false reassurance [9].
+
+NIV can succeed in selected patients. Pearse and colleagues treated a 72-year-old man with GBS and chronic obstructive pulmonary disease (FEV₁ 1.4 L, FVC 2.6 L) [10]. By hospital day 3 his VC had fallen to 0.7 L (about 15\% of predicted), limb power was 1/5 and he breathed at 28/min with paradoxical abdominal motion; on room air, PaO₂ was 68 mmHg, PaCO₂ 31 mmHg and pH 7.47. He had no bulbar weakness. BiPAP 15/5 cmH₂O, at first continuous and later intermittent, supported him for about 2 weeks, and he recovered without intubation [10].
+
+\setcounter{subsection}{2}\subsection{Invasive ventilation, weaning and extubation}\label{sec:GBS:5.3}
+
+Patients who are intubated often need prolonged ventilation. In the Dutch cohort, median ventilation was 28 days, and 71\% of ventilated patients were ventilated for 14 days or more; inability to lift the arms from the bed one week after intubation predicted prolonged ventilation and supported early tracheostomy [8]. Weaning follows recovery of strength: VC above 15 mL/kg supported extubation in Chevrolet's series [5].
+
+Borel and colleagues studied 73 unsupported breathing trials in intubated patients with GBS or myasthenia gravis [6]. Failed trials ended after 27 ± 5 minutes. End-tidal CO₂ rose only from 41 to 44 mmHg and respiratory rate from 31 to 35/min, while P0.1, a measure of neural drive, rose from 3.7 to 4.9 cmH₂O. Drive was intact and responsive to CO₂; the muscles could not deliver it.
+
+\setcounter{subsection}{3}\subsection{Disease-specific treatment}\label{sec:GBS:5.4}
+
+Intravenous immunoglobulin (IVIG, 0.4 g/kg/day for 5 days) and plasma exchange are equally effective when started within 2 weeks of onset in patients who cannot walk unaided; a second IVIG course is not recommended, and corticosteroids alone are ineffective [2]. Treatment shortens the course but does not stop progression immediately, so ventilatory monitoring continues after it starts [1, 2]. VentiVerse does not model treatment directly; its effect appears through the position on the clock.
+
+\setcounter{subsection}{4}\subsection{What the simulator adds}\label{sec:GBS:5.5}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Measure strength, not gases.} The model keeps PaCO₂ normal until day 7 while VC falls from 73 to 16 mL/kg.
+\item \textbf{Sleep fails before wakefulness.} At day 7 the awake PaCO₂ is 44 mmHg, but the patient spends 74\% of the night below 90\% saturation.
+\item \textbf{Rapid breathing is the warning sign.} Rate rises from 16 to 27/min before the gases change.
+\item \textbf{Low pressure support is not a T-piece.} At day 28 the patient passes on pressure support 5 but fails a T-piece trial.
+\item \textbf{NIV succeeds in the model because the model has no bulbar weakness.} In patients, bulbar weakness, secretions and dysautonomia decide NIV failure [1, 9].
+\end{itemize}
+
+\setcounter{section}{5}\section{General Discussion}\label{sec:GBS:6}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{No bulbar, cough or autonomic model:} VentiVerse does not represent dysphagia, aspiration, secretion retention, peak cough flow or dysautonomia. The sudden NIV failures in Wijdicks' cases cannot emerge from the simulation.
+\item \textbf{Hyperventilation in published cases:} published patients breathing on their own had PaCO₂ 30–37 mmHg; the model stays near 40–50.
+\item \textbf{Pearse's patient:} with the airway resistance assumed for his COPD, the model fails without support, whereas the patient was hypocapnic.
+\item \textbf{Tidal volume on BiPAP 14/8:} the model gives 420 mL against a published 700 mL.
+\item \textbf{Tube correction is limited to GBS and myasthenia gravis:} the other chapters keep their published invasive results.
+\item \textbf{Treatment:} IVIG and plasma exchange act only through the position on the clock.
+\item \textbf{Population clock:} the day is a position on a population curve, not a prediction for an individual patient.
+\item \textbf{Not for clinical use:} VentiVerse is a teaching and research simulator, not a clinical decision tool.
+\end{itemize}
+
+\setcounter{section}{6}\section{Conclusions}\label{sec:GBS:7}
+
+With MIP, MEP and compliance set from published group values and a clock in days since onset of weakness, VentiVerse reproduces the course of VC in GBS with respiratory failure, normal gases with rising breathing rate before failure, earlier failure in sleep, correction by modest bilevel support, and T-piece trials that fail below and succeed above Chevrolet's VC thresholds, with a day-28 trial that matches Borel's published failed trials. The model does not reproduce the hyperventilation of published patients breathing on their own, and it cannot represent bulbar failure, which remains a clinical judgment.
+
+\clearpage\section*{References}
+
+{\footnotesize\raggedright
+\begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
+\item Leonhard SE, Mandarakas MR, Gondim FAA, et al. Diagnosis and management of Guillain–Barré syndrome in ten steps. Nat Rev Neurol. 2019;15(11):671–683. doi:10.1038/s41582-019-0250-9
+\item van Doorn PA, Van den Bergh PYK, Hadden RDM, et al. European Academy of Neurology/Peripheral Nerve Society guideline on diagnosis and treatment of Guillain–Barré syndrome. J Peripher Nerv Syst. 2023;28(4):535–563. doi:10.1111/jns.12594
+\item Doets AY, Verboon C, van den Berg B, et al. Regional variation of Guillain–Barré syndrome. Brain. 2018;141(10):2866–2877. doi:10.1093/brain/awy232
+\item Lawn ND, Fletcher DD, Henderson RD, Wolter TD, Wijdicks EFM. Anticipating mechanical ventilation in Guillain-Barré syndrome. Arch Neurol. 2001;58(6):893–898. doi:10.1001/archneur.58.6.893
+\item Chevrolet JC, Deléamont P. Repeated vital capacity measurements as predictive parameters for mechanical ventilation need and weaning success in the Guillain-Barré syndrome. Am Rev Respir Dis. 1991;144(4):814–818. doi:10.1164/ajrccm/144.4.814
+\item Borel CO, Teitelbaum JS, Hanley DF. Ventilatory drive and carbon dioxide response in ventilatory failure due to myasthenia gravis and Guillain-Barré syndrome. Crit Care Med. 1993;21(11):1717–1726. doi:10.1097/00003246-199311000-00022
+\item Walgaard C, Lingsma HF, Ruts L, et al. Prediction of respiratory insufficiency in Guillain-Barré syndrome. Ann Neurol. 2010;67(6):781–787. doi:10.1002/ana.21976
+\item Walgaard C, Lingsma HF, van Doorn PA, van der Jagt M, Steyerberg EW, Jacobs BC. Tracheostomy or not: prediction of prolonged mechanical ventilation in Guillain–Barré syndrome. Neurocrit Care. 2017;26(1):6–13. doi:10.1007/s12028-016-0311-5
+\item Wijdicks EFM, Roy TK. BiPAP in early Guillain-Barré syndrome may fail. Can J Neurol Sci. 2006;33(1):105–106. doi:10.1017/S0317167100004790
+\item Pearse RM, Draper A, Grounds RM. Non-invasive ventilation to avoid tracheal intubation in a patient with Guillain-Barré syndrome. Br J Anaesth. 2003;91(6):913–916. doi:10.1093/bja/aeg252
+\item Massam M, Jones RS. Ventilatory failure in the Guillain-Barré syndrome. Thorax. 1980;35(7):557–558. doi:10.1136/thx.35.7.557
+\item Ferris BG Jr, Mead J, Opie LH. Partitioning of respiratory flow resistance in man. J Appl Physiol. 1964;19:653–658. doi:10.1152/jappl.1964.19.4.653
+\item Nunn JF, Campbell EJM, Peckett BW. Anatomical subdivisions of the volume of respiratory dead space and effect of position of the jaw. J Appl Physiol. 1959;14:174–176. doi:10.1152/jappl.1959.14.2.174
+\end{enumerate}
+\par}

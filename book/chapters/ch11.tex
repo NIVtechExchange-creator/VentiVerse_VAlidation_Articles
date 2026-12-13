@@ -66,7 +66,7 @@ An arousal sets the stage to W and keeps it there for \SI{8}{\second} after the 
 
 \section{Upper-airway collapse}
 \label{sec:sl-ua}
-For overlap syndrome and obstructive sleep apnea, the upper airway is modeled as a Starling resistor (\cref{sec:mech-ua}): during sleep, inspiratory flow cannot exceed $(P_{\mathrm{nose}} - P_{\mathrm{crit}})/R_{us}$~\citep{gleadhill1991}. The critical pressure varies from epoch to epoch,
+For overlap syndrome and obstructive sleep apnea, the upper airway is modeled as a Starling resistor (\cref{sec:mech-ua}): during sleep, inspiratory flow cannot exceed $(P_{\mathrm{nose}} - P_{\mathrm{crit}})/R_{us}$~\citep{gleadhill1991}. In expiration the closing pressure rises by \SI{2}{\cmH} toward end-expiration; the airway closes if the pressure at the nose falls below it and reopens only \SI{4}{\cmH} above $P_{\mathrm{crit}}$ or at arousal (\cref{sec:mech-ua}). The critical pressure varies from epoch to epoch,
 \begin{equation}
 P_{\mathrm{crit},k} = P_{\mathrm{crit}} + \delta_s + \sigma\,z_k,
 \label{eq:sl-pcrit}

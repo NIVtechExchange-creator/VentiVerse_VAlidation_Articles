@@ -16,7 +16,7 @@ C_1 = (1-f_s)\,\Crs,\quad C_2 = f_s\,\Crs,\qquad
 \label{eq:mech-split}
 \end{equation}
 \end{keyequation}
-With these choices the two resistances in parallel always equal the measured $R$ and the two compliances add to $\Crs$, so the bedside values are preserved whatever the inequality. With $\kappa = 1$ the model reduces exactly to the single compartment. The default for a normal adult is $f_s = 0.35$, $\kappa = 1.5$, consistent with the roughly 65:35 distribution of inspired gas between dependent and non-dependent zones~\citep{milicemili1966} and with a modest spread of regional time constants. Obstructive phenotypes use $\kappa$ up to about 7.
+With these choices the two resistances in parallel always equal the measured $R$ and the two compliances add to $\Crs$, so the bedside values are preserved whatever the inequality. With $\kappa = 1$ the model reduces exactly to the single compartment. The default for a normal adult is $f_s = 0.35$, $\kappa = 1.5$, consistent with the roughly 65:35 distribution of inspired gas between dependent and non-dependent zones~\citep{milicemili1966} and with a modest spread of regional time constants. Obstructive phenotypes use $\kappa$ of 8 to 12 in the presets, and the intubated status asthmaticus preset uses 40; the panel below shows $\kappa=7$ to illustrate the effect.
 
 \subsection{Compliance of lung and chest wall}
 Total compliance is the series combination of the lung, $C_L$, and the chest wall, $C_{cw}$~\citep{agostoni1964}:
@@ -56,12 +56,44 @@ where $\mathrm{EELV}_i$ is the end-expiratory volume of compartment $i$ above it
 
 \section{Stiffening near total lung capacity}
 \label{sec:mech-pv}
-The pressure--volume curve of the respiratory system is nearly linear over the tidal range but flattens as volume approaches total lung capacity~\citep{agostoni1964}. Where the patient's inspiratory capacity $IC$ is known, the model multiplies the elastic recoil of both compartments by a stiffening factor that begins at 60\% of $IC$ above end-expiratory volume:
+The pressure--volume curve of the respiratory system is nearly linear over the tidal range but flattens as volume approaches total lung capacity~\citep{agostoni1964}. Where the patient's inspiratory capacity $IC$ is known, the model multiplies the elastic recoil of both compartments by a stiffening factor that begins once the volume above the relaxed volume of the respiratory system, including any trapped gas, exceeds 60\% of $IC$:
 \begin{equation}
 s(V) = \begin{cases} 1, & V \le 0.6\,IC,\\[2pt] 1 + 4\left(\dfrac{V - 0.6\,IC}{0.4\,IC}\right)^{2}, & V > 0.6\,IC,\end{cases}
 \label{eq:mech-stiff}
 \end{equation}
-so that compliance at $V = IC$ is one fifth of its tidal value. This term matters in dynamic hyperinflation, where tidal breathing moves onto the flat upper part of the curve and each extra milliliter of trapped gas costs more pressure (\cref{fig:mech-curves}, left).
+At $V = IC$ the factor is 5: holding that volume takes five times the pressure of a linear lung, and the slope of the curve, the compliance met by one more milliliter, has fallen to 1/25 of its tidal value (\cref{fig:mech-stiff}, left). This term matters in dynamic hyperinflation, where tidal breathing moves onto the flat upper part of the curve and each extra milliliter of trapped gas costs more pressure. In the example of \cref{fig:mech-stiff} (right), a \SI{500}{\milli\liter} breath costs \SI{5}{\cmH} of elastic pressure whether it starts at the relaxed volume or on top of \SI{1}{\liter} of trapped gas, but the same breath taken on top of \SI{1.5}{\liter} of trapped gas costs \SI{25}{\cmH}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.6cm},width=0.47\linewidth,height=6cm,grid=major,grid style={gray!20},
+  legend style={font=\scriptsize,draw=none,fill=white,fill opacity=0.85,text opacity=1},title style={font=\small},label style={font=\small},tick label style={font=\scriptsize}]
+\nextgroupplot[title={Compliance relative to the linear lung},xlabel={$V/IC$},ylabel={Fraction of tidal compliance},xmin=0,xmax=1,ymin=0,ymax=1.08,legend pos=south west]
+\addplot[bkblue,thick,domain=0:0.6]{1};\addlegendentry{chord, $V/P = 1/s$}
+\addplot[bkblue,thick,domain=0.6:1,samples=60,forget plot]{1/(1+25*(x-0.6)^2)};
+\addplot[bkorange,thick,dashed,domain=0:0.6]{1};\addlegendentry{slope, $dV/dP$}
+\addplot[bkorange,thick,dashed,domain=0.6:1,samples=60,forget plot]{1/(1+25*(x-0.6)^2+50*x*(x-0.6))};
+\draw[gray,densely dotted] (axis cs:0.6,0) -- (axis cs:0.6,1.08);
+\node[font=\scriptsize,anchor=south west,gray!60!black] at (axis cs:0.61,0.55) {$0.6\,IC$};
+\node[font=\scriptsize,anchor=south east] at (axis cs:0.99,0.27) {1/5};
+\node[font=\scriptsize,anchor=east] at (axis cs:0.99,0.08) {1/25};
+\nextgroupplot[title={Pressure--volume curve},xlabel={Elastic recoil pressure (\si{\cmH})},ylabel={Volume above relaxation (L)},xmin=0,xmax=130,ymin=0,ymax=2.6,legend pos=south east]
+\addplot[gray,dashed,domain=0:2.5]({x/0.1},{x});\addlegendentry{linear lung}
+\addplot[black,thick,domain=0:1.5]({x/0.1},{x});\addlegendentry{with stiffening}
+\addplot[black,thick,domain=1.5:2.5,samples=60,forget plot]({x/0.1*(1+4*((x-1.5)/1.0)^2)},{x});
+\addplot[bkteal,line width=3pt,domain=0:0.5,forget plot]({x/0.1},{x});
+\addplot[bkteal,line width=3pt,domain=1.0:1.5,forget plot]({x/0.1},{x});
+\addplot[bkorange,line width=3pt,domain=1.5:2.0,samples=30,forget plot]({x/0.1*(1+4*((x-1.5)/1.0)^2)},{x});
+\node[font=\scriptsize,anchor=west] at (axis cs:8,0.25) {$\Delta P = 5$};
+\node[font=\scriptsize,anchor=west] at (axis cs:16,1.2) {$\Delta P = 5$};
+\node[font=\scriptsize,anchor=west] at (axis cs:42,1.8) {$\Delta P = 25$};
+\draw[gray,densely dotted] (axis cs:0,1.5) -- (axis cs:130,1.5);
+\node[font=\scriptsize,anchor=south,gray!60!black] at (axis cs:105,1.5) {$0.6\,IC$};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Stiffening near total lung capacity, plotted from \cref{eq:mech-stiff}. Left: compliance as a fraction of its tidal value. The chord compliance, the volume divided by the pressure that holds it, falls to 1/5 at $V = IC$; the slope of the curve, the compliance met by the next milliliter, falls to 1/25. Right: example respiratory system with $C_{rs} = \SI{100}{\milli\liter\per\cmH}$ and $IC = \SI{2.5}{\liter}$, so stiffening begins at \SI{1.5}{\liter}. Each thick segment is a \SI{500}{\milli\liter} breath: from the relaxed volume and from \SI{1}{\liter} of trapped gas it costs \SI{5}{\cmH} (teal); from \SI{1.5}{\liter} of trapped gas it costs \SI{25}{\cmH} (orange).}
+\label{fig:mech-stiff}
+\end{figure}
 
 \section{Expiratory flow limitation}
 \label{sec:mech-efl}
@@ -79,7 +111,33 @@ External PEEP acts as a pneumatic stent~\citep{tobin1989}. The model expresses t
 G_{\mathrm{eff}} = \frac{G_{\mathrm{EFL}}}{1 + \exp\!\bigl[(\PEEP - P_{\mathrm{stent}})/\sigma\bigr]},\qquad \sigma = \max(0.5,\;0.15\,P_{\mathrm{stent}}),
 \label{eq:mech-stent}
 \end{equation}
-where $G_{\mathrm{EFL}}$ is the severity of flow limitation and $P_{\mathrm{stent}}$ represents the critical closing pressure of the intrathoracic airways. \Cref{fig:mech-curves} (center) plots the resistance multiplier at several levels of PEEP.
+where $G_{\mathrm{EFL}}$ is the severity of flow limitation and $P_{\mathrm{stent}}$ represents the critical closing pressure of the intrathoracic airways. \Cref{fig:mech-curves} (left) plots the resistance multiplier at several levels of PEEP.
+
+\Cref{fig:mech-efl} shows the result in the model's acute exacerbation of COPD patient ($G_{\mathrm{EFL}} = 4.5$, $P_{\mathrm{stent}} = \SI{9}{\cmH}$, $R = \SI{20}{\cmH\per\liter\per\second}$) breathing without support, beside the normal adult. In the normal lung expiratory flow peaks early and decays smoothly to zero. In flow limitation the peak is brief, flow then sits on a low plateau as resistance rises late in expiration, and the next breath starts while gas is still leaving the lung, about \SI{0.08}{\liter\per\second} at 80\% of expiration against almost none in the normal lung; the unexhaled gas is the source of intrinsic PEEP. The Mead--Whittenberger plot~\citep{mead1953} shows the same thing as pressure against flow. In a linear lung the resistive pressure is proportional to flow, so both phases lie on one straight line through the origin whose slope is the resistance. In flow limitation the expiratory limb bends toward the pressure axis: the pressure driving expiration stays high while flow falls, which is the signature of a Starling resistor. The reduced effective compliance in \cref{eq:mech-efl} represents lung units that are cut off behind collapsed airways and no longer take part in the oscillation; its effect on reactance is taken up in \cref{sec:mech-fot}.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1,horizontal sep=1.5cm},width=0.38\linewidth,height=5cm,grid=major,grid style={gray!20},
+  legend style={font=\tiny,draw=none,fill=white,fill opacity=0.8,text opacity=1},title style={font=\small},tick label style={font=\scriptsize},label style={font=\small}]
+\nextgroupplot[title={Flow},xlabel={Time (s)},ylabel={Flow (L/s)},xmin=0,xmax=4.6,ymin=-0.9,ymax=0.95,legend pos=north east]
+\addplot[bkblue,thick] table[x=t,y=q]{figures/ch06/efl_N.dat};\addlegendentry{Normal}
+\addplot[bkorange,thick] table[x=t,y=q]{figures/ch06/efl_C0.dat};\addlegendentry{AECOPD, EFL}
+\addplot[gray,thin] coordinates {(0,0) (4.6,0)};
+\nextgroupplot[title={Mead--Whittenberger},xlabel={Flow (L/s)},ylabel={Resistive pressure (\si{\cmH})},xmin=-0.9,xmax=0.95,ymin=-11,ymax=11,legend pos=north west]
+\addplot[bkblue,thick] table[x=q,y=pres]{figures/ch06/efl_N.dat};\addlegendentry{Normal}
+\addplot[bkorange,thick] table[x=q,y=pres]{figures/ch06/efl_C0.dat};\addlegendentry{AECOPD, EFL}
+\addplot[bkorange,dashed,domain=-0.4:0.4] {20*x};\addlegendentry{$R\dot V$, $R=20$}
+\nextgroupplot[title={Reactance at \SI{5}{\hertz}},xlabel={Time (s)},ylabel={$X_{rs}$ (\si{\cmH\second\per\liter})},xmin=0,xmax=4.6,ymin=-1.1,ymax=0,legend pos=south east]
+\addplot[bkblue,thick] table[x=t,y=X]{figures/ch06/efl_N.dat};\addlegendentry{Normal}
+\addplot[bkorange,thick] table[x=t,y=X]{figures/ch06/efl_C0.dat};\addlegendentry{AECOPD, PEEP 0}
+\addplot[bkteal,thick] table[x=t,y=X]{figures/ch06/efl_C9.dat};\addlegendentry{AECOPD, CPAP 9}
+\end{groupplot}
+\end{tikzpicture}}
+\caption{Expiratory flow limitation in the model: one unsupported breath at steady state of the normal adult (blue, $V_T$ \SI{480}{\milli\liter}) and of the acute exacerbation of COPD patient (orange, $V_T$ \SI{196}{\milli\liter}, 24 breaths/min). Left: flow, inspiration positive. Center: Mead--Whittenberger plot, resistive pressure (airway pressure minus muscle pressure minus elastic recoil) against flow; the dashed line is the linear $R\dot V$. Right: respiratory reactance at \SI{5}{\hertz} computed from the impedance of the two compartments, $X_{rs} = \omega I_{aw} + \mathrm{Im}\bigl[(Z_1^{-1} + Z_2^{-1})^{-1}\bigr]$ with $Z_i = R_i(1+G_{\mathrm{eff}}f_V^2) + 1/(j\omega C_{i,\mathrm{exp}})$, along the same breaths; teal is the same patient on CPAP \SI{9}{\cmH}, where stenting halves $G_{\mathrm{eff}}$. Model output for one illustrative patient, not clinical thresholds.}
+\label{fig:mech-efl}
+\end{figure}
 
 \section{The upper airway}
 \label{sec:mech-ua}
@@ -88,7 +146,7 @@ During sleep, the pharynx behaves as a collapsible tube characterized by its cri
 \dot V_{\max} = \frac{\max\bigl(0,\;\Paw - P_{\mathrm{crit}}\bigr)}{R_{us}},
 \label{eq:mech-ua}
 \end{equation}
-and both compartments' flows are scaled down together when the equation of motion asks for more. A $P_{\mathrm{crit}}$ above the applied pressure closes the airway completely (obstructive apnea); a $P_{\mathrm{crit}}$ a few \si{\cmH} below it limits flow (hypopnea). CPAP works in this model exactly as it does physiologically, by raising $\Paw$ above $P_{\mathrm{crit}}$ (\cref{fig:mech-curves}, right). \Cref{ch:ch11} describes how $P_{\mathrm{crit}}$ changes with sleep stage, and \cref{ch:ch12} how it is fitted to published apnea--hypopnea indices.
+and both compartments' flows are scaled down together when the equation of motion asks for more. A $P_{\mathrm{crit}}$ above the applied pressure closes the airway completely (obstructive apnea); a $P_{\mathrm{crit}}$ a few \si{\cmH} below it limits flow (hypopnea). CPAP works in this model exactly as it does physiologically, by raising $\Paw$ above $P_{\mathrm{crit}}$ (\cref{fig:mech-curves}, right). In expiration the dilator muscles relax and the pharynx narrows, most at end-expiration~\citep{morrell1998}. The model raises the closing pressure linearly from the end of inspiratory effort to the end of the breath, $P_{\mathrm{crit},E}=P_{\mathrm{crit}}+\Delta_E\min\bigl(1,(t-T_i)/(T-T_i)\bigr)$ with $\Delta_E=\SI{2}{\cmH}$. When $\Paw<P_{\mathrm{crit},E}$, expiratory flow is limited to $(P_A-P_{\mathrm{crit},E})/R_{us}$, where $P_A$ is alveolar pressure, and the airway closes when that limit reaches zero. A closed airway reopens only when $\Paw$ exceeds $P_{\mathrm{crit}}+\SI{4}{\cmH}$ or an arousal restores muscle tone, because opening the pharynx needs more pressure than closing it~\citep{kirkness2006}. Late-expiratory pressure therefore decides whether the next breath starts with an open airway. $\Delta_E$ and the opening margin are assumptions; the margin is smaller than the \SI{6.4}{\cmH} difference between the mean opening and closing pressures measured by \citet{kirkness2006}. \Cref{ch:ch11} describes how $P_{\mathrm{crit}}$ changes with sleep stage, and \cref{ch:ch12} how it is fitted to published apnea--hypopnea indices.
 
 \section{Fixed narrowing: stenosis and tubes}
 \label{sec:mech-stenosis}
@@ -100,7 +158,14 @@ k_1 = \frac{8\mu L}{\pi r^4},\quad
 k_2 = \frac{1.14\,\rho}{2A_s^2}\Bigl(1 - \frac{A_s}{A_0}\Bigr),
 \label{eq:mech-rohrer}
 \end{equation}
-where $\mu$ and $\rho$ are the viscosity and density of air, $L$ and $r$ are the length and radius of the narrow segment, $A_s$ its cross-section and $A_0$ that of the normal trachea. The model solves the resulting quadratic for the flow at each step, so the extra resistance grows with flow, as it does in the patient. Endotracheal and tracheostomy tubes are treated in \cref{ch:ch13}.
+where $\mu$ and $\rho$ are the viscosity and density of air, $L$ and $r$ are the length and radius of the narrow segment, $A_s$ its cross-section and $A_0$ that of the normal trachea. The model solves the resulting quadratic for the flow at each step, so the extra resistance grows with flow, as it does in the patient. Endotracheal and tracheostomy tubes are treated in \cref{ch:ch13}. \Cref{fig:mech-narrowing} contrasts a fixed narrowing with the two forms of dynamic collapse described next.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig_mech_central_airway_narrowing.jpg}
+\caption{Fixed and dynamic narrowing of the central airway. A fixed stenosis has the same cross-section in inspiration and expiration and flattens both limbs of the flow--volume loop. In tracheobronchomalacia the softened cartilage flattens, and in excessive dynamic airway collapse the posterior membrane bulges into the lumen, when pleural pressure exceeds luminal pressure in expiration; inspiration is preserved and expiratory flow falls early to a plateau. The flow--volume loops are illustrative.}
+\label{fig:mech-narrowing}
+\end{figure}
 
 \subsection{Dynamic central-airway collapse}
 \label{sec:mech-tbm}
@@ -111,7 +176,14 @@ A_{\mathrm{eq}}=1-\frac{c}{1+\exp\bigl[(P_{tm}-P_{50})/S\bigr]},\qquad
 P_{tm}=P_{\mathrm{lum}}-P_{pl},
 \label{eq:mech-tbm}
 \end{equation}
-where $c$ is the largest fractional loss of area, $P_{50}$ is the transmural pressure at half of that loss, $S$ sets how sharply the airway closes, and $\tau_A = \SI{0.1}{\second}$. Pleural pressure is $P_{pl}=-5+P_{el}\,C_L/(C_L+C_{cw})+P_{\mathrm{mus}}$, the resting value plus the transmitted elastic recoil and the muscle pressure. The luminal pressure is the alveolar-side airway pressure minus 30\% of the resistive drop across the peripheral airways, $P_{\mathrm{lum}}=P_{aw,L}-0.3\,R_p\dot V$, so the segment sees part of the expiratory pressure gradient. The narrowed segment then adds the viscous and orifice losses of \cref{eq:mech-rohrer} with $A_s=A\,A_0$ (minimum $A=0.03$), less the Poiseuille loss of the normal segment. An endotracheal or tracheostomy tube bypasses it.
+where $c$ is the largest fractional loss of area, $P_{50}$ is the transmural pressure at half of that loss, $S$ sets how sharply the airway closes, and $\tau_A = \SI{0.1}{\second}$. Pleural pressure is $P_{pl}=-5+P_{el}\,C_L/(C_L+C_{cw})+P_{\mathrm{mus}}$, the resting value plus the transmitted elastic recoil and the muscle pressure. The luminal pressure is the alveolar-side airway pressure minus 30\% of the resistive drop across the peripheral airways, $P_{\mathrm{lum}}=P_{aw,L}-0.3\,R_p\dot V$, so the segment sees part of the expiratory pressure gradient. The narrowed segment then adds the viscous and orifice losses of \cref{eq:mech-rohrer} with $A_s=A\,A_0$ (minimum $A=0.03$), less the Poiseuille loss of the normal segment. An endotracheal or tracheostomy tube bypasses it. \Cref{fig:mech-segment} shows the segment and the pressures that collapse it.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig_mech_central_airway_segment.jpg}
+\caption{The collapsible central-airway segment of \cref{eq:mech-tbm}: the trachea and main bronchi lumped into one segment of \SI{18}{\milli\meter} diameter and \SI{5}{\centi\meter} length. Top right: in forced expiration the pressure inside the airway falls along its length from alveolar pressure; downstream of the point where it equals pleural pressure the transmural pressure is negative and a compliant segment narrows. The pressure values are illustrative. Bottom right: an endotracheal or tracheostomy tube splints the segment open, which is why the model bypasses the collapse element when a tube is present.}
+\label{fig:mech-segment}
+\end{figure}
 
 The TBM curve ($c=0.90$, $P_{50}=\SI{6.2}{\cmH}$, $S=\SI{3}{\cmH}$) reproduces end-expiratory collapse of 29--36\% and dynamic collapse of 54--58\% measured by CT~\citep{baroni2005}. The EDAC curve ($P_{50}=\SI{1}{\cmH}$, $S=\SI{1.5}{\cmH}$) keeps the airway open in quiet breathing and collapses it only when transmural pressure turns negative. A rigid-normal curve ($P_{50}=\SI{2}{\cmH}$) gives forced-expiratory collapse near the 54\% measured in healthy volunteers~\citep{boiselle2009}. Collapse above 90\% is the usual threshold for intervention~\citep{buitrago2017}. The sigmoid form, the lag and the 30\% luminal-pressure split are assumptions, not measured constants. A months-since-onset setting moves the maximum collapse $c$ along the disease time line.
 
@@ -127,11 +199,8 @@ over the first 60\% of expiration. It raises pleural pressure and is the only ex
 \centering
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}
-\begin{groupplot}[group style={group size=3 by 1,horizontal sep=1.3cm},width=0.37\linewidth,height=5cm,grid=major,grid style={gray!20},
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.6cm},width=0.5\linewidth,height=5cm,grid=major,grid style={gray!20},
   legend style={font=\tiny,draw=none,fill=none},title style={font=\small}]
-\nextgroupplot[title={Stiffening, \cref{eq:mech-stiff}},xlabel={$V/IC$},ylabel={$s(V)$},xmin=0,xmax=1,ymin=0.8,ymax=5.2]
-\addplot[bkblue,thick,domain=0:0.6]{1};
-\addplot[bkblue,thick,domain=0.6:1,samples=60]{1+4*((x-0.6)/0.4)^2};
 \nextgroupplot[title={EFL, \cref{eq:mech-efl,eq:mech-stent}},xlabel={$f_V$},ylabel={$1+G_{\mathrm{eff}}f_V^2$},xmin=0,xmax=1,ymin=1,ymax=6.2,legend pos=north west]
 \addplot[red!70!black,thick,domain=0:1,samples=40]{1+(5/(1+exp((0-8)/1.2)))*x^2};\addlegendentry{PEEP 0}
 \addplot[bkorange,thick,domain=0:1,samples=40]{1+(5/(1+exp((4-8)/1.2)))*x^2};\addlegendentry{PEEP 4}
@@ -142,7 +211,7 @@ over the first 60\% of expiration. It raises pleural pressure and is the only ex
 \addplot[bkorange,thick,domain=-2:10,samples=80]{max(0,(x-0)/12)};\addlegendentry{$P_{\mathrm{crit}}=0$}
 \end{groupplot}
 \end{tikzpicture}}
-\caption{Nonlinear mechanical terms, plotted from the model's equations. Left: recoil multiplier near total lung capacity. Center: expiratory resistance multiplier for $G_{\mathrm{EFL}} = 5$ and $P_{\mathrm{stent}} = \SI{8}{\cmH}$; PEEP 4 lowers the gain by only 3\%, at PEEP 8 the gain is halved, and at PEEP 10 it is 16\% of its unstented value. Right: maximum inspiratory flow through a collapsible pharynx with $R_{us} = \SI{12}{\cmH\per\liter\per\second}$, the model default.}
+\caption{Nonlinear mechanical terms, plotted from the model's equations. Left: expiratory resistance multiplier for $G_{\mathrm{EFL}} = 5$ and $P_{\mathrm{stent}} = \SI{8}{\cmH}$; PEEP 4 lowers the gain by only 3\%, at PEEP 8 the gain is halved, and at PEEP 10 it is 16\% of its unstented value. Right: maximum inspiratory flow through a collapsible pharynx with $R_{us} = \SI{12}{\cmH\per\liter\per\second}$, the model default.}
 \label{fig:mech-curves}
 \end{figure}
 
@@ -189,7 +258,15 @@ Posture changes lung compliance, chest-wall compliance and the slow-compartment 
 C_{cw}'=C_{cw}\bigl[1+\delta_{cw}(1+o)\bigr],\qquad C_L'=C_L(1+\delta_L),\qquad f_s'=\min\bigl(0.50,\max(0.01,\,m_s f_s)\bigr),
 \label{eq:mech-pos}
 \end{equation}
-where $o=\min\bigl(1.5,\max(0,(w-70)/50)\bigr)$ amplifies the chest-wall effect with body weight $w$ (kg), because abdominal loading of the diaphragm is larger in obesity~\citep{pelosi1998a}. The factors are in \cref{tab:mech-pos}. In cervical spinal cord injury, upright posture leaves the compliances unchanged and multiplies MIP by 0.698, because the abdominal contents no longer support the flaccid diaphragm~\citep{brown2006}. These factors are model assumptions chosen to give the direction and approximate size of postural changes. They have not been fitted to a single data set.
+where $o=\min\bigl(1.5,\max(0,(w-70)/50)\bigr)$ amplifies the chest-wall effect with body weight $w$ (kg), because abdominal loading of the diaphragm is larger in obesity~\citep{pelosi1998a}. The factors are in \cref{tab:mech-pos}. In cervical spinal cord injury, upright posture leaves the compliances unchanged and multiplies MIP by 0.698, because the abdominal contents no longer support the flaccid diaphragm~\citep{brown2006}. These factors are model assumptions chosen to give the direction and approximate size of postural changes. They have not been fitted to a single data set. \Cref{fig:mech-posture-plate} shows the loads that the factors stand for.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig_mech_posture_plate.jpg}
+\caption{The postures of \cref{tab:mech-pos}. Supine, the abdominal contents push the diaphragm toward the head and the heart rests on the posterior, dependent lung; prone, the heart rests on the sternum and the dependent lung is anterior; upright, the abdominal load is smallest. In the lateral positions the heart and mediastinum lie on the dependent lung. Obesity enlarges the abdominal load, most of all supine. The esophageal balloon reads higher supine because of the weight of the mediastinum.}
+\label{fig:mech-posture-plate}
+\end{figure}
+
 
 \begin{table}[ht]
 \centering
@@ -207,6 +284,31 @@ Left lateral & $-0.05$ & $-0.03$ & 1.40\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\Cref{fig:mech-posture} shows what the factors do in the normal adult ($C_L = C_{cw} = \SI{200}{\milli\liter\per\cmH}$, $f_s = 0.35$) and in a \SI{120}{\kilo\gram} patient with the same lungs, for whom the chest-wall effect is doubled. Sitting up raises the compliance of the respiratory system by 15\% at \SI{70}{\kilo\gram} and by 26\% at \SI{120}{\kilo\gram}, mostly through the chest wall as the abdomen falls away from the diaphragm. Prone position raises it through the lung and evens out the emptying of the two compartments ($f_s$ falls from 0.35 to 0.20). The lateral positions lower compliance slightly and make the lung more uneven. The esophageal pressure that a balloon would read at end-expiration changes more with posture than the mechanics do, because of the mediastinal artifact in $P_{es,\mathrm{rel}}$.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1,horizontal sep=1.5cm},width=0.38\linewidth,height=5cm,ymajorgrids,grid style={gray!20},
+  symbolic x coords={supine,prone,upright,rightlateral,leftlateral},xtick=data,xticklabels={Supine,Prone,Upright,R lat.,L lat.},
+  x tick label style={font=\scriptsize,rotate=35,anchor=east},tick label style={font=\scriptsize},label style={font=\small},title style={font=\small},
+  legend style={font=\tiny,draw=none,fill=white,fill opacity=0.8,text opacity=1}]
+\nextgroupplot[title={Compliance},ybar,bar width=3pt,ylabel={Change from supine (\%)},ymin=-10,ymax=50,legend pos=north west,legend columns=2,enlarge x limits=0.15]
+\addplot[fill=bkblue,draw=none] table[x=pos,y=dCcw]{figures/ch06/posture.dat};\addlegendentry{$C_{cw}$}
+\addplot[fill=bkteal,draw=none] table[x=pos,y=dCL]{figures/ch06/posture.dat};\addlegendentry{$C_L$}
+\addplot[fill=bkorange,draw=none] table[x=pos,y=dCrs]{figures/ch06/posture.dat};\addlegendentry{$C_{rs}$, \SI{70}{\kilo\gram}}
+\addplot[fill=red!60!black,draw=none] table[x=pos,y=dCrs120]{figures/ch06/posture.dat};\addlegendentry{$C_{rs}$, \SI{120}{\kilo\gram}}
+\nextgroupplot[title={Slow-compartment fraction},ybar,bar width=8pt,ylabel={$f_s'$},ymin=0,ymax=0.55,enlarge x limits=0.15]
+\addplot[fill=bkteal,draw=none] table[x=pos,y=fs]{figures/ch06/posture.dat};
+\nextgroupplot[title={End-expiratory $P_{es}$, PEEP 5},ybar,bar width=8pt,ylabel={$P_{es}$ (\si{\cmH})},ymin=-3,ymax=7,enlarge x limits=0.15]
+\addplot[fill=bkblue,draw=none] table[x=pos,y=pes70]{figures/ch06/posture.dat};
+\end{groupplot}
+\end{tikzpicture}}
+\caption{Effect of the posture factors of \cref{tab:mech-pos}, computed from \cref{eq:mech-pos,eq:mech-pes}. Left: change in chest-wall, lung and respiratory-system compliance from supine for the normal adult, and in respiratory-system compliance for a \SI{120}{\kilo\gram} patient with the same lungs. Center: slow-compartment fraction. Right: end-expiratory esophageal pressure at PEEP \SI{5}{\cmH} for the normal adult.}
+\label{fig:mech-posture}
+\end{figure}
 
 \section{Forced oscillation}
 \label{sec:mech-fot}
@@ -227,6 +329,8 @@ X_{rs}=-\frac{A\hat C}{\hat B^2+\hat C^2}+\omega I_{aw},
 \end{equation}
 with $I_{aw}=0.001$~\si{\cmH\second\squared\per\liter} and at least two cycles per phase. With CPAP, which has no ventilator phase, inspiration and expiration are taken from the sign of patient flow averaged over one oscillation period, with a $\pm\SI{0.005}{\liter\per\second}$ hysteresis. When the oscillation is limited to one phase, each burst starts at zero phase and stops at the next zero crossing. A triangle waveform is also available; its impedance is taken from the first harmonic, $Z=P_1/\dot V_1$. Because the model's EFL is a nonlinear element, the impedance it returns is a linearization around the operating point. Artifacts such as swallowing and coughing are not modeled.
 
+\paragraph{What the model reproduces.} In the model, flow limitation lowers expiratory reactance only through the reduced compliance of \cref{eq:mech-efl}, which stands for lung units cut off behind collapsed airways (\cref{fig:mech-efl}, right). For the acute exacerbation of COPD patient breathing without support, reactance computed from the compartment impedances is \SI{-0.41}{\cmH\second\per\liter} in inspiration and falls through expiration to \SI{-0.96}{\cmH\second\per\liter} at end-expiration, a mean $\Delta X_{rs}$ of \SI{-0.24}{\cmH\second\per\liter}; on CPAP \SI{9}{\cmH} the mean is \SI{-0.07}{\cmH\second\per\liter}. The model therefore gives the direction of the index of \citet{dellaca2004} and its reversal by PEEP, but not its size: its reactance contains only the compartment compliances and a nominal inertance, and the loss of compliance is capped at 55\%, so the model's $\Delta X_{rs}$ should not be compared with the \SI{-1}{\cmH\second\per\liter} threshold.
+
 \section{Alternative mechanical models}
 \label{sec:mech-alt}
 Several other descriptions of respiratory mechanics were considered and not adopted.
@@ -240,9 +344,10 @@ Several other descriptions of respiratory mechanics were considered and not adop
 
 \section{Parameters}
 \label{sec:mech-params}
+\Cref{tab:mech-params} gives the values for the normal adult, the reference from which every phenotype starts. The class column says where each normal value comes from. Each disease model in Part~VI changes these values: resistance, compliance and intrinsic PEEP are taken from the case reports where they were measured, and the remaining parameters are fitted so that the simulation reproduces the published blood gases, breathing pattern and response to support. Each disease chapter describes how its preset was calibrated.
 \begin{table}[ht]
 \centering
-\caption{Mechanical parameters. Class: M, measured in the patient or study; R, set within a published range; F, fitted to a published outcome; A, model assumption.}
+\caption{Mechanical parameters of the normal adult. Class: M, measured in the patient or study; R, set within a published range; F, fitted to a published outcome; A, model assumption.}
 \label{tab:mech-params}
 \small
 \begin{tabularx}{\linewidth}{@{}l X l c@{}}
@@ -252,9 +357,9 @@ Symbol & Meaning & Normal adult & Class \\
 $R$ & Total airway resistance & \SI{5}{\cmH\per\liter\per\second} & M/R \\
 $C_L$, $C_{cw}$ & Lung and chest-wall compliance & set per phenotype & M/R \\
 $f_s$ & Slow-compartment fraction of compliance & 0.35 (supine) & R \\
-$\kappa$ & Time-constant ratio $\tau_2/\tau_1$ & 1.5 (obstructive up to 7) & R/F \\
+$\kappa$ & Time-constant ratio $\tau_2/\tau_1$ & 1.5 (obstructive 8--12; intubated status asthmaticus 40) & R/F \\
 $IC$ & Inspiratory capacity, onset of stiffening & measured when given & M \\
-$G_{\mathrm{EFL}}$, $P_{\mathrm{stent}}$ & Flow-limitation severity, stenting pressure & 0 (COPD/EFL: 5, \SI{8}{\cmH}) & F \\
+$G_{\mathrm{EFL}}$, $P_{\mathrm{stent}}$ & Flow-limitation severity, stenting pressure & 0 (COPD/EFL preset: 5, \SI{6.5}{\cmH}; AECOPD: 4.5, \SI{9}{\cmH}) & F \\
 $P_{\mathrm{crit}}$, $R_{us}$ & Pharyngeal critical pressure, upstream resistance & sleep only; $R_{us}$ \SI{12}{\cmH\per\liter\per\second} & F/A \\
 $\tau_{\mathrm{rise}}$, $\tau_{\mathrm{fall}}$ & Pressurization and release time constants & \SIrange{0.05}{0.6}{\second}, \SI{0.15}{\second} & A \\
 \bottomrule

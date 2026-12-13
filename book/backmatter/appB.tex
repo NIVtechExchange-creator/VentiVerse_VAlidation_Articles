@@ -13,7 +13,7 @@ Symbol & Meaning & Normal adult & Class \\
 $R$ & Total airway resistance & \SI{5}{\cmH\per\liter\per\second} & M/R \\
 $C_L$, $C_{cw}$ & Lung and chest-wall compliance & set per phenotype & M/R \\
 $f_s$ & Slow-compartment fraction of compliance & 0.35 (supine) & R \\
-$\kappa$ & Time-constant ratio $\tau_2/\tau_1$ & 1.5 (obstructive up to 7) & R/F \\
+$\kappa$ & Time-constant ratio $\tau_2/\tau_1$ & 1.5 (higher in obstruction, \cref{sec:par-lib}) & R/F \\
 $IC$ & Inspiratory capacity, onset of stiffening & measured when given & M \\
 $G_{\mathrm{EFL}}$, $P_{\mathrm{stent}}$ & Flow-limitation severity, stenting pressure & 0 (COPD/EFL: 5, \SI{8}{\cmH}) & F \\
 $P_{\mathrm{crit}}$, $R_{us}$ & Pharyngeal critical pressure, upstream resistance & sleep only; $R_{us}$ \SI{12}{\cmH\per\liter\per\second} & F/A \\
@@ -83,7 +83,7 @@ Symbol & Meaning & Default & Class \\
 $\tau_{\mathrm{CO_2}}$ & Lung store time constant at predicted FRC & \SI{30}{\second} & R \\
 $C_t$, $\tau_t$ & Tissue store capacity and time constant & 3.5 mL/mmHg/kg, 20 min & R/A~\citep{farhi1955} \\
 -- & Maximal apneic PaCO\textsubscript{2} rise & 10 mmHg (1st min), then 3.5 mmHg/min & R~\citep{stock1988} \\
-$V_{D,\mathrm{anat}}$ & Anatomic dead space & \SI{150}{\milli\liter} & R \\
+$V_{D,\mathrm{anat}}$ & Anatomic dead space & \SI{2.2}{\milli\liter\per\kilogram} (\SI{154}{\milli\liter} at \SI{70}{\kilo\gram}) & R \\
 $V_{D,\mathrm{mask}}$ & Interface dead space at $V_T = \SI{750}{\milli\liter}$ & 50--200 mL & R~\citep{fodil2011} \\
 $V_{D,\mathrm{alv}}$ & Alveolar dead space & 0 (phenotype) & F \\
 \end{longtable}}
@@ -104,3 +104,7 @@ $s$ & VAPS adjustment speed & \SI{2.5}{\cmH\per\minute} & R~\citep{storre2006} \
 $K_e$ & Nasopharyngeal resistance in high flow & 2.0 / 2.4 \si{\cmH\per(\liter\per\second)} & R~\citep{parke2009} \\
 \end{longtable}}
 
+\clearpage
+\renewcommand{\bibsection}{\section*{References}}
+\bibliographystyle{unsrtnat}
+\bibliography{references,refs_article,refs_modes}
