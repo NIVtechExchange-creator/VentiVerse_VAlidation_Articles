@@ -1,4 +1,4 @@
-\begin{thebibliography}{388}
+\begin{thebibliography}{407}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -1156,11 +1156,147 @@ P.~B. Murphy, S.~Rehal, G.~Arbane, et~al.
   exacerbation: a randomized clinical trial.
 \newblock \emph{JAMA}, 317\penalty0 (21):\penalty0 2177--2186, 2017.
 
+\bibitem[Barach(1925)]{barach1925}
+A.~L. Barach.
+\newblock A portable oxygen tent.
+\newblock \emph{JAMA}, 84:\penalty0 1495, 1925.
+\newblock \doi{10.1001/jama.1925.26710030002009a}.
+
+\bibitem[Barach et~al.(1938)Barach, Martin, and Eckman]{barach1938}
+A.~L. Barach, J.~Martin, and M.~Eckman.
+\newblock Positive pressure respiration and its application to the treatment of
+  acute pulmonary edema.
+\newblock \emph{Annals of Internal Medicine}, 12\penalty0 (6):\penalty0
+  754--795, 1938.
+\newblock \doi{10.7326/0003-4819-12-6-754}.
+
+\bibitem[Poulton(1936)]{poulton1936}
+E.~P. Poulton.
+\newblock Left-sided heart failure with pulmonary oedema: its treatment with
+  the ``pulmonary plus pressure machine''.
+\newblock \emph{Lancet}, 228\penalty0 (5904):\penalty0 981--983, 1936.
+\newblock \doi{10.1016/S0140-6736(00)47948-1}.
+
+\bibitem[{Air Force Historical Research Agency}(n.d.)]{afamrl}
+{Air Force Historical Research Agency}.
+\newblock Air force aerospace medical research laboratory: lineage and history.
+\newblock
+  \url{https://www.usafunithistory.com/PDF/A-E/AEROSPACE\%20MEDICAL\%20RESEARCH\%20LAB.pdf},
+  n.d.
+\newblock Accessed 14 December 2026.
+
+\bibitem[Gagge et~al.(1945)Gagge, Allen, and Marbarger]{gagge1945}
+A.~P. Gagge, S.~C. Allen, and J.~P. Marbarger.
+\newblock Pressure breathing.
+\newblock \emph{Journal of Aviation Medicine}, 16:\penalty0 2, 1945.
+
+\bibitem[Lauritzsen and Pfitzner(2003)]{lauritzsen2003}
+L.~P. Lauritzsen and J.~Pfitzner.
+\newblock Pressure breathing in fighter aircraft for {G} accelerations and loss
+  of cabin pressurization at altitude---a brief review.
+\newblock \emph{Canadian Journal of Anesthesia}, 50\penalty0 (4):\penalty0
+  415--419, 2003.
+\newblock \doi{10.1007/BF03021042}.
+
+\bibitem[Barach et~al.(1946)Barach, Eckman, Ginsburg, et~al.]{barach1946}
+A.~L. Barach, M.~Eckman, E.~Ginsburg, et~al.
+\newblock Studies on positive pressure respiration; general aspects and types
+  of pressure breathing; effects on respiration and circulation at sea level.
+\newblock \emph{Journal of Aviation Medicine}, 17:\penalty0 290--320, 1946.
+
+\bibitem[Sullivan and Lynch(1993)]{sullivan1993patent}
+C.~E. Sullivan and C.~Lynch.
+\newblock Device and method for monitoring breathing during sleep, control of
+  {CPAP} treatment, and preventing of apnea.
+\newblock US Patent 5,245,995, assigned to ResCare Ltd. (later ResMed);
+  priority 26 June 1987 (PCT/AU88/00215), 1993.
+
+\bibitem[Behbehani et~al.(1995)Behbehani, Yen, Burk, Lucas, and
+  Axe]{behbehani1995}
+K.~Behbehani, F.~C. Yen, J.~R. Burk, E.~A. Lucas, and J.~R. Axe.
+\newblock Automatic control of airway pressure for treatment of obstructive
+  sleep apnea.
+\newblock \emph{IEEE Transactions on Biomedical Engineering}, 42\penalty0
+  (10):\penalty0 1007--1016, 1995.
+\newblock \doi{10.1109/10.464375}.
+
+\bibitem[Axe et~al.(1993)Axe, Behbehani, Burk, Lucas, and Yen]{axe1993patent}
+J.~R. Axe, K.~Behbehani, J.~R. Burk, E.~A. Lucas, and F.~C. Yen.
+\newblock Method and apparatus for controlling sleep disorder breathing.
+\newblock US Patent 5,203,343, assigned to the Board of Regents, University of
+  Texas System; filed 1991, 1993.
+
+\bibitem[Axe et~al.(1995)Axe, Behbehani, Burk, Lucas, and Yen]{axe1995patent}
+J.~R. Axe, K.~Behbehani, J.~R. Burk, E.~A. Lucas, and F.~C. Yen.
+\newblock Method and apparatus for controlling sleep disorder breathing.
+\newblock US Patent 5,458,137, continuation-in-part of US 5,203,343; filed
+  1993; assigned to the Board of Regents, University of Texas System;
+  transferred to Respironics Inc., 1998, 1995.
+
+\bibitem[Rapoport and Norman(1996)]{rapoport1996patent}
+D.~M. Rapoport and R.~G. Norman.
+\newblock Method and apparatus for optimizing the continuous positive airway
+  pressure for treating obstructive sleep apnea.
+\newblock US Patent 5,490,502, assigned to New York University; filed 1994,
+  1996.
+
+\bibitem[Rapoport(1996)]{rapoport1996}
+D.~M. Rapoport.
+\newblock Methods to stabilize the upper airway using positive pressure.
+\newblock \emph{Sleep}, 19\penalty0 (9 Suppl):\penalty0 S123--S130, 1996.
+\newblock \doi{10.1093/sleep/19.suppl_9.s123}.
+
+\bibitem[Remmers and Feroah(1997)]{remmers1997patent}
+J.~E. Remmers and T.~R. Feroah.
+\newblock Auto {CPAP} system and method for preventing patient disturbance
+  using airflow profile information.
+\newblock US Patent 5,645,053, assigned to University Technologies
+  International Inc.; filed 1993, 1997.
+
+\bibitem[Berthon-Jones(1993)]{berthonjones1993}
+M.~Berthon-Jones.
+\newblock Feasibility of a self-setting {CPAP} machine.
+\newblock \emph{Sleep}, 16\penalty0 (8 Suppl):\penalty0 S120--S121, 1993.
+\newblock \doi{10.1093/sleep/16.suppl_8.s120}.
+
+\bibitem[Teschler et~al.(1996)Teschler, Berthon-Jones, Thompson, Henkel, Henry,
+  and Konietzko]{teschler1996}
+H.~Teschler, M.~Berthon-Jones, A.~B. Thompson, A.~Henkel, J.~Henry, and
+  N.~Konietzko.
+\newblock Automated continuous positive airway pressure titration for
+  obstructive sleep apnea syndrome.
+\newblock \emph{American Journal of Respiratory and Critical Care Medicine},
+  154\penalty0 (3):\penalty0 734--740, 1996.
+\newblock \doi{10.1164/ajrccm.154.3.8810613}.
+
+\bibitem[Estes and Fiore(1996)]{estes1996patent}
+M.~C. Estes and J.~H. Fiore.
+\newblock Method and apparatus for providing proportional positive airway
+  pressure to treat sleep disordered breathing.
+\newblock US Patent 5,535,738, assigned to Respironics Inc.; filed 1994, 1996.
+
+\bibitem[Juh{\'a}sz et~al.(2001)Juh{\'a}sz, Becker, Cassel, Rostig, and
+  Peter]{juhasz2001}
+J.~Juh{\'a}sz, H.~Becker, W.~Cassel, S.~Rostig, and J.~H. Peter.
+\newblock Proportional positive airway pressure: a new concept to treat
+  obstructive sleep apnoea.
+\newblock \emph{European Respiratory Journal}, 17\penalty0 (3):\penalty0
+  467--473, 2001.
+\newblock \doi{10.1183/09031936.01.17304670}.
+
 \bibitem[Messineo et~al.(2024)Messineo, White, and Noah]{messineo2024}
 L.~Messineo, D.~P. White, and W.~H. Noah.
 \newblock Positive airway pressure delivery: overcoming old hurdles, exploring
   new frontiers.
 \newblock \emph{Frontiers in Sleep}, 3:\penalty0 1522635, 2024.
+
+\bibitem[Aloia et~al.(2005)Aloia, Stanchina, Arnedt, Malhotra, and
+  Millman]{aloia2005}
+M.~S. Aloia, M.~Stanchina, J.~T. Arnedt, A.~Malhotra, and R.~P. Millman.
+\newblock Treatment adherence and outcomes in flexible vs standard continuous
+  positive airway pressure therapy.
+\newblock \emph{Chest}, 127\penalty0 (6):\penalty0 2085--2093, 2005.
+\newblock \doi{10.1378/chest.127.6.2085}.
 
 \bibitem[Masa et~al.(2019)Masa, Mokhlesi, Benítez, et~al.]{masa2019}
 J.~F. Masa, B.~Mokhlesi, I.~Benítez, et~al.
