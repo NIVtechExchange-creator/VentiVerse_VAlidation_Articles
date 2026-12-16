@@ -30,7 +30,7 @@ A fixed lesion limits both inspiration and expiration, which flattens both limbs
 
 The VentiVerse library had one tracheal stenosis example that raised airway resistance to 3.5 times normal. Its resistance did not depend on flow, so it could not show the defining behavior of a narrowing. This chapter replaces it with an orifice model set by the narrowest diameter, calibrates the pressure loss to published fluid-dynamics results, and compares the simulations with published blood gases, peak flow and exercise data.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ct__ct_ts.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ct__ct_ts.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
 
 \emph{CT Plate~\thechapter.1. Tracheal stenosis: narrowed lumen on axial CT and fixed narrowing on sagittal CT, with a normal distal trachea.}
 
@@ -137,7 +137,7 @@ In place of a time clock, the example has a stenosis diameter input (4–18 mm, 
 
 At 6 mm \(K_1=0.12\) cmH₂O/(L/s) and \(K_2=6.5\) cmH₂O/(L/s)²; at 4 mm they are 0.62 and 35, because the orifice term rises steeply as the area falls. Everything else is fixed: lungs, lower airways, muscles, drive, stenosis length (2 cm) and normal tracheal diameter (18 mm). In 8-hour runs awake PaCO₂ was 42.6 mmHg at 18 mm, 43.1 at 8 mm, 45.5 at 6 mm, 49.6 at 4.5 mm and 59.3 at 4 mm. Below 4 mm the input is not defined.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ts__ts_concept4.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. Flow through a normal and a narrowed trachea. The graphs are illustrative, not data.\par}\end{figure}
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ts__ts_concept4.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. Flow through a normal and a narrowed trachea. The graphs are illustrative, not data.\par}\end{figure}
 
 \setcounter{subsection}{4}\subsection{Simulated examples}\label{sec:TS:3.5}
 
@@ -163,7 +163,7 @@ D & 4–8 mm & Derived from the orifice equation & Peak expiratory flow\\
 
 Figure~\thechapter.4A shows the pressure drop against flow. At 8 mm the loss is under 2 cmH₂O at resting flows, but at 4 mm it reaches 10 cmH₂O at 32 L/min. At 30 L/min, the model gives 5, 46 and 205 Pa at 50\%, 80\% and 90\% area reduction, against 7, 46 and 235 Pa from Brouns et al. (Figure~\thechapter.4B) [11]. Because the orifice factor was chosen to match these values, this is a calibration, not an independent validation.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ts__ts_dp.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.4. A, VentiVerse pressure drop across the stenosis against flow for 8, 6, 5 and 4 mm, with a normal trachea for reference. B, pressure drop at 30 L/min, published (Brouns 2007, computational fluid dynamics) and VentiVerse.\par}\end{figure}
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ts__ts_dp.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.4. A, VentiVerse pressure drop across the stenosis against flow for 8, 6, 5 and 4 mm, with a normal trachea for reference. B, pressure drop at 30 L/min, published (Brouns 2007, computational fluid dynamics) and VentiVerse.\par}\end{figure}
 
 \setcounter{subsection}{1}\subsection{Unsupported breathing across diameters}\label{sec:TS:4.2}
 
@@ -185,7 +185,7 @@ Down to 6 mm, awake ventilation was nearly normal: PaCO₂ rose from 42.6 to 45.
 
 {\small\itshape Table~\thechapter.2. Unsupported 8-hour runs on room air.\par}\nopagebreak
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ts__ts_trend_diam.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.5. Unsupported 8-hour runs at 18 (normal), 6, 4.5 and 4 mm. Top, hypnogram; REM sleep is the red bar, and the gray band is the sleep period. Lines are 15-breath moving averages.\par}\end{figure}
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ts__ts_trend_diam.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.5. Unsupported 8-hour runs at 18 (normal), 6, 4.5 and 4 mm. Top, hypnogram; REM sleep is the red bar, and the gray band is the sleep period. Lines are 15-breath moving averages.\par}\end{figure}
 
 \setcounter{subsection}{2}\subsection{Support for severe stenosis}\label{sec:TS:4.3}
 
@@ -205,7 +205,7 @@ Tube past lesion, PC 8/5, rate 12 & 12.0 & 513 & 36.9 & 97.9 & 43.8 & 96.7 & 0\%
 
 {\small\itshape Table~\thechapter.3. Support at 4 mm (8-hour runs, PaCO₂ in mmHg, SaO₂ in \%).\par}\nopagebreak
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ts__ts_trend_support.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.6. The 4 mm stenosis unsupported, on CPAP 5, on S/T 15/5 and with a tube placed past the lesion.\par}\end{figure}
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ts__ts_trend_support.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.6. The 4 mm stenosis unsupported, on CPAP 5, on S/T 15/5 and with a tube placed past the lesion.\par}\end{figure}
 
 \setcounter{subsection}{3}\subsection{Blood gases before and after dilation}\label{sec:TS:4.4}
 
@@ -235,7 +235,7 @@ VentiVerse does not simulate a forced expiration, so peak flow was derived from 
 
 \setcounter{subsection}{6}\subsection{Comparison with published values and identity charts}\label{sec:TS:4.7}
 
-\begin{figure}[!htbp]\centering
+\begin{figure}[H]\centering
 \begin{minipage}[t]{0.444\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_ts__ts_bars.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.7. Published (dark gray) and VentiVerse (blue) values for each quantitative comparison.\par}\end{minipage}\hfill\begin{minipage}[t]{0.526\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_ts__ts_identity3.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.8. Published versus VentiVerse values. Left: PaCO₂ on a 45° identity chart (mmHg; error bars, published SD where reported). Right: VentiVerse ÷ published for the other quantitative comparisons; changes are compared as the ratio of the changes, and points beyond the axis are labeled with their ratio. Dashed lines, identity; dotted lines, ±10\%. Filled, independent check; open, calibration target or input.\par}\end{minipage}
 \end{figure}
 
@@ -266,7 +266,7 @@ The published exercise patients had a range of lesions that was not reported per
 
 Symptoms are exertional dyspnea, stridor and cough, and the wheeze can be mistaken for asthma. Symptoms often appear weeks after extubation, when granulation tissue matures into scar. A narrowing should be suspected when a patient fails extubation or NIV without another cause. In five patients with early post-intubation stenosis, reintubation and prolonged ventilation were needed, and hypercapnia and hypoxemia resolved after dilation and stenting in three [14]. In another patient extubated on day 16, progressive dyspnea four days later with hypercapnic acidosis was treated as pulmonary edema; NIV failed, and bronchoscopy found severe tracheal stenosis [15].
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ts__ts_concept3.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.9. Causes of tracheal narrowing.\par}\end{figure}
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ts__ts_concept3.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.9. Causes of tracheal narrowing.\par}\end{figure}
 
 \setcounter{subsection}{1}\subsection{Assessment}\label{sec:TS:5.2}
 

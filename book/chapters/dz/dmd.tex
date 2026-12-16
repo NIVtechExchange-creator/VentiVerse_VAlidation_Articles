@@ -59,7 +59,7 @@ Adults with DMD are short and light. In a French cohort of 90 adults (median age
 
 \textbf{How fast the measurements fall.} Figure~\thechapter.1 combines published natural-history data on vital capacity and respiratory muscle strength with age [15, 45–47].
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__dmd_progression.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. Respiratory decline with age in DMD, from published cohorts. FVC (orange line): annual changes of −0.3 points at 7–10 years and −8.5 points at 10–20 years in 162 patients followed for 10 years by McDonald et al. [45]; the line is drawn from 100\% predicted at age 10, a drawing convention rather than a published value. The shaded band extends to the slower, near-linear decline of about 5 points per year reported by Mayer et al. in 60 patients [46]. Diamond: FVC 21 ± 13\% predicted at the start of nocturnal home ventilation, at 19.8 ± 4.8 years (mean ± SD, 80 patients, Benning et al. [47]). MIP (blue) and MEP (green): mean ± SD in percent of normal at 7–14 years and after 14 years, and the regression of MEP on age after 14 years, in 52 patients (Hahn et al. [15]). Expiratory strength falls before FVC, and hypercapnia appeared when MIP fell below 30 cmH₂O [15].\par}\end{figure}
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig__dmd_progression.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. Respiratory decline with age in DMD, from published cohorts. FVC (orange line): annual changes of −0.3 points at 7–10 years and −8.5 points at 10–20 years in 162 patients followed for 10 years by McDonald et al. [45]; the line is drawn from 100\% predicted at age 10, a drawing convention rather than a published value. The shaded band extends to the slower, near-linear decline of about 5 points per year reported by Mayer et al. in 60 patients [46]. Diamond: FVC 21 ± 13\% predicted at the start of nocturnal home ventilation, at 19.8 ± 4.8 years (mean ± SD, 80 patients, Benning et al. [47]). MIP (blue) and MEP (green): mean ± SD in percent of normal at 7–14 years and after 14 years, and the regression of MEP on age after 14 years, in 52 patients (Hahn et al. [15]). Expiratory strength falls before FVC, and hypercapnia appeared when MIP fell below 30 cmH₂O [15].\par}\end{figure}
 
 \textbf{Disease duration in the simulator.} The adult DMD phenotype has a \emph{months since onset} input. In DMD the clock starts at birth, so the input is the patient's age in months. Between 216 months (18 years) and 360 months (30 years) it moves MIP, MEP, lung and chest-wall compliance and the starting blood gases along a population-average path. The path is built from the cohorts in Figure~\thechapter.1: MIP near 30\% of normal in older adolescents [15], FVC falling with age within the McDonald–Mayer range [45, 46], and daytime hypercapnia once MIP falls below about 30 cmH₂O [15]. The model's FVC on this path is 41\% at 18 years, 34\% at 21 years, 23\% at 25 years and 13\% at 30 years. The 25-year preset used throughout this chapter is the anchor (300 months), so its results are unchanged. The path describes an average patient for teaching; an individual patient is entered with measured values, as in Section~\ref{sec:DMD:4}.
 
@@ -171,11 +171,11 @@ S/T 12/4, backup 14 & 38.2 & 33.0 & 98.7\% (98.5) & 0\% & 0\% / 0\% & 14.0 /min,
 
 Unsupported, the preset breathes rapidly and shallowly and spends about an eighth of the night below 90\%, mostly in REM sleep. With the night shown (about 98 minutes of REM), these values are typical of advanced DMD before nocturnal ventilation [23, 28]. Bilevel ventilation at 10/4 removes the desaturation at a backup rate of 8, 10 or 12 (no time below 90\%). The backup rate decides who breathes: at 12 per minute the ventilator delivers most breaths (18\% triggered awake, 24\% asleep), at 10 he triggers more than half of the breaths asleep, and at 8 most of them, with almost no change in CO₂. S/T 12/4 with backup 14 over-ventilates this small patient to a PaCO₂ of 33–38 mmHg.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__D_preset_unsup_trend.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig__D_preset_unsup_trend.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
 
 \textbf{Figure~\thechapter.2.} Adult DMD preset, unsupported, 2 hours awake then 6 hours asleep. Top: hypnogram, with REM sleep marked by red bars. Below: 15-breath moving averages of PaCO₂, SaO₂, respiratory rate (with percentage of patient-triggered breaths, dashed), tidal volume, minute ventilation, and effort (muscle pressure as a percentage of available capacity). The gray band marks the sleep period. Each REM period brings hypopneas: tidal volume falls, rate rises, PaCO₂ climbs, and SaO₂ drops.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__D_preset_ST10_4_bur10_trend.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig__D_preset_ST10_4_bur10_trend.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
 
 \textbf{Figure~\thechapter.3.} The same patient on S/T 10/4 cmH₂O with a backup rate of 10 per minute and a nasal mask. The REM desaturations are gone, and the patient triggers about half of the breaths during sleep.
 
@@ -218,15 +218,15 @@ S/T 8/4, backup 12, nasal & 46.1 & 50.5 & 95.0\% (91.6) & 0\% & 94\% / 96\%\\
 
 \textbf{Where it differs, and why.} The model desaturates less than these patients (time below 90\%: 4–10\% across nights against 22.8\%) and its daytime oxygenation is better than the reported PaO₂ of 78 mmHg. The model does not represent the small resting lung volume, supine posture with scoliosis, or uneven ventilation of the lung bases that lower oxygen stores and widen the alveolar–arterial gradient in these patients. Desaturation also varies with the amount of REM sleep in a given night.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__cmp_Fanfulla1998.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig__cmp_Fanfulla1998.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
 
 \textbf{Figure~\thechapter.4.} Fanfulla et al. 1998: published (gray) and VentiVerse (blue) values.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__F_unsup_trend.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig__F_unsup_trend.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
 
 \textbf{Figure~\thechapter.5.} Fanfulla patient, unsupported. Daytime PaCO₂ is near normal; REM periods bring hypopneas and desaturation.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__F_ST_bur10_trend.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig__F_ST_bur10_trend.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
 
 \textbf{Figure~\thechapter.6.} Fanfulla patient on S/T 10/4 cmH₂O, backup 10 per minute, nasal mask. Nocturnal PaCO₂ falls and the REM desaturations are abolished while the patient continues to trigger most breaths.
 
@@ -236,7 +236,7 @@ S/T 8/4, backup 12, nasal & 46.1 & 50.5 & 95.0\% (91.6) & 0\% & 94\% / 96\%\\
 
 \textbf{Model.} This study was used to calibrate the REM hypopnea episodes (Chapter 11), so it is a calibration target, not an independent test. In the Fanfulla patient held in REM, the lowest SpO₂ was 72.8\% with about 94\% between episodes; over full nights the lowest values were 82–84\% and the oxygen desaturation index 9–14 per hour, overlapping the published range of 0.5–12.3 desaturations per hour.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__cmp_Smith1988.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig__cmp_Smith1988.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
 
 \textbf{Figure~\thechapter.7.} Smith et al. 1988: published (gray) and VentiVerse (blue) values. The published event rate counts hypopneas and apneas; the simulated rate counts desaturations of 3\% or more.
 
@@ -260,7 +260,7 @@ PS 9 / PEEP 5, backup 12 & 36.9 (34.1 asleep) & 99.9\% & 0\%\\
 
 \textbf{Interpretation.} Unsupported breathing lies between the immediate post-operative value, which includes the effects of anesthesia and opioids that the model does not represent, and the next-day value. On pressure support 9 cmH₂O, this small patient is either unstable (no backup rate: over-ventilated breaths drive PaCO₂ toward the apneic threshold, and central apneas follow, with mean PaCO₂ near normal) or over-ventilated and captured by the ventilator (backup 12). No blood gas on pressure support was published, so these runs are predictions rather than a validation.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__cmp_Kim2021.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig__cmp_Kim2021.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
 
 \textbf{Figure~\thechapter.8.} Kim et al. 2021: published (gray) and VentiVerse (blue) values.
 
@@ -284,7 +284,7 @@ S/T 10/4, backup 12 & 55.9 & 58.6 & 93.1\% (91.0)\\
 
 \textbf{Interpretation.} The model reproduces severe nocturnal failure that NIV corrects, but with less CO₂ retention and better oxygenation than published. With MIP 10\%, sleep is broken by repeated arousals from hypercapnia and hypoxemia, as in an untreated end-stage patient. NIV brings PaCO₂ to 56 rather than 43 because the model holds bicarbonate at its pretreatment value, whereas the published improvement occurred over months, during which bicarbonate would have normalized (Section~\ref{sec:DMD:6}).
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__cmp_Segall1988.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig__cmp_Segall1988.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
 
 \textbf{Figure~\thechapter.9.} Segall 1988: published (gray, transcutaneous) and VentiVerse (blue) values.
 
@@ -304,7 +304,7 @@ Toussaint et al. found that VC ≤ 680 mL and MIP ≤ 22 cmH₂O discriminated d
 
 \textbf{Model.} The unsupported adult preset, awake.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__cmp_Beck2006.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig__cmp_Beck2006.png}\par\smallskip{\footnotesize\itshape \par}\end{figure}
 
 \textbf{Figure~\thechapter.10.} Beck et al. 2006: published (gray) and VentiVerse (blue) values. The model's effort (requested pressure as a percentage of capacity) is compared with the published diaphragm activation as a percentage of maximum.
 
@@ -326,7 +326,7 @@ Toussaint et al. found that VC ≤ 680 mL and MIP ≤ 22 cmH₂O discriminated d
 
 Figure~\thechapter.12 places all 19 quantitative comparisons from Sections~\ref{sec:DMD:4.2}–\ref{sec:DMD:4.9} on one chart. Each point is a published value plotted against the VentiVerse value for the same variable and condition. Points on the solid line agree exactly, and the dotted lines mark ±10\%. The qualitative comparisons (Matsumura 1998, Toussaint 2007) are not plotted.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig__dmd_identity3.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.12. Published versus VentiVerse values. Left: PaCO₂ on a 45° identity chart (mmHg; error bars, published SD where reported). Right: VentiVerse ÷ published for the other quantitative comparisons; changes are compared as the ratio of the changes, and points beyond the axis are labeled with their ratio. Dashed lines, identity; dotted lines, ±10\%. Filled, independent check; open, calibration target or input.\par}\end{figure}
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig__dmd_identity3.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.12. Published versus VentiVerse values. Left: PaCO₂ on a 45° identity chart (mmHg; error bars, published SD where reported). Right: VentiVerse ÷ published for the other quantitative comparisons; changes are compared as the ratio of the changes, and points beyond the axis are labeled with their ratio. Dashed lines, identity; dotted lines, ±10\%. Filled, independent check; open, calibration target or input.\par}\end{figure}
 
 \textbf{Interpretation.} Nine of the 19 values lie within 10\% (or 2 units) of the published value.
 

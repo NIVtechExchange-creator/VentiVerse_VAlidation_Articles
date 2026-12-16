@@ -108,5 +108,11 @@
 \newcommand{\Ers}{E_{\mathrm{rs}}}
 \newcommand{\dd}{\,\mathrm{d}}
 \RequirePackage{longtable}
+\RequirePackage{float}
 \RequirePackage{placeins}
+% Keep figures and plates in the section that describes them
+\renewcommand{\topfraction}{0.85}\renewcommand{\bottomfraction}{0.7}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{3}\setcounter{totalnumber}{5}
+\RequirePackage{etoolbox}
+\pretocmd{\section}{\FloatBarrier}{}{\PackageWarning{bookstyle}{FloatBarrier patch failed}}
 \endinput
