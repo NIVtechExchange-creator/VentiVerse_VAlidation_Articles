@@ -17,15 +17,15 @@
 
 Every disease model in this book starts from the same normal adult. Each disease chapter changes a few settings of this patient, such as compliance, resistance, muscle strength or perfusion, and keeps the rest. This chapter describes the normal patient, shows how it keeps acid–base balance awake and asleep, and shows how it responds when a normal lung is challenged. It has no case studies to match and no treatment, but it is the baseline against which every disease is read.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ct__ct_normal.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ct__ct_normal.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
 
 \emph{CT Plate~\thechapter.1. Normal thoracic CT: axial section at the level of the main bronchi, and coronal reconstruction.}
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ct__ct_normal_levels.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ct__ct_normal_levels.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
 
 \emph{CT Plate~\thechapter.2. Normal axial levels: thoracic inlet, aortic arch, main bronchi and lung bases.}
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ct__ct_survey.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ct__ct_survey.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
 
 \emph{CT Plate~\thechapter.3. Comparative CT survey: the same axial level in the normal adult and in the diseases of this book.}
 
@@ -58,10 +58,10 @@ Normal lungs can fail when the environment or a toxin overwhelms them.
 The equations are the same for every patient and are derived in Parts II–IV of the book. The normal adult preset has no severity clock; every setting is constant.
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=1.089\hsize}L>{\hsize=0.942\hsize}L>{\hsize=0.969\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=1.089\hsize}L>{\hsize=0.942\hsize}L>{\hsize=0.969\hsize}L@{}}
 \toprule
 \textbf{Setting} & \textbf{Value} & \textbf{Explained in}\\
-\midrule\endhead
+\midrule
 Patient & 35 y, 70 kg, male & Part III\\
 Lung and chest-wall compliance; airway resistance & 1.0 × normal & Part III, mechanics\\
 MIP / MEP & 85 / 145 cmH₂O (predicted) & Part III, muscles\\
@@ -69,15 +69,15 @@ Alveolar dead space & 0.15 mL/kg & Part III, gas exchange\\
 Oxygen uptake & 1.0 × predicted (238 mL/min) & Part III, metabolism\\
 Starting PaCO₂ / SaO₂ / HCO₃⁻ & 40 / 98\% / 24 & Part III, control\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 \setcounter{subsection}{0}\subsection{Which mechanisms are modeled, and which are left as limitations}\label{sec:Normal:2.1}
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=1.056\hsize}L>{\hsize=1.175\hsize}L>{\hsize=0.471\hsize}L>{\hsize=1.298\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=1.056\hsize}L>{\hsize=1.175\hsize}L>{\hsize=0.471\hsize}L>{\hsize=1.298\hsize}L@{}}
 \toprule
 \textbf{Mechanism} & \textbf{Physiological effect} & \textbf{In the model?} & \textbf{Reason}\\
-\midrule\endhead
+\midrule
 Elastic and resistive load of lung and chest wall & Sets the pressure needed for each breath & Yes & Shared mechanics of Part III\\
 Muscle pressure capacity & Limits the breath the patient can take & Yes & Predicted MIP and MEP\\
 Chemical control (CO₂ and O₂) & Sets ventilation and PaCO₂ & Yes & Shared controller of Part III [9]\\
@@ -90,7 +90,7 @@ Carbon monoxide & Lower oxygen content at normal PaO₂ & No; limitation & No ca
 Altitude acclimatization & Renal bicarbonate loss over days & No; limitation & One-night simulations\\
 Airway and alveolar injury from toxins & Obstruction, edema & No; covered by the disease presets & Each disease chapter models the result\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 \setcounter{section}{2}\section{Simulations}\label{sec:Normal:3}
 
@@ -98,39 +98,39 @@ Each run lasts 8 hours: 2 hours awake, then 6 hours of sleep with the shared sle
 
 \setcounter{subsection}{0}\subsection{Acid–base balance awake and asleep at sea level}\label{sec:Normal:3.1}
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_normal__normal_trend_sea.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. Normal adult at sea level over 8 hours: hypnogram, PaCO₂, pH, bicarbonate, minute ventilation, tidal volume and SaO₂.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=.62\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_normal__normal_trend_sea.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. Normal adult at sea level over 8 hours: hypnogram, PaCO₂, pH, bicarbonate, minute ventilation, tidal volume and SaO₂.\par}\end{figure}
 
 {\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=0.720\hsize}L>{\hsize=1.141\hsize}L>{\hsize=0.845\hsize}L>{\hsize=1.198\hsize}L>{\hsize=1.112\hsize}L>{\hsize=1.112\hsize}L>{\hsize=0.845\hsize}L>{\hsize=1.025\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=0.720\hsize}L>{\hsize=1.141\hsize}L>{\hsize=0.845\hsize}L>{\hsize=1.198\hsize}L>{\hsize=1.112\hsize}L>{\hsize=1.112\hsize}L>{\hsize=0.845\hsize}L>{\hsize=1.025\hsize}L@{}}
 \toprule
 \textbf{Stage} & \textbf{PaCO₂ (mmHg)} & \textbf{pH} & \textbf{HCO₃⁻ (mmol/L)} & \textbf{\ensuremath{\dot{V}}E (L/min)} & \textbf{Rate (/min)} & \textbf{VT (mL)} & \textbf{SaO₂ (\%)}\\
-\midrule\endhead
+\midrule
 Wake & 41.5 & 7.37 & 24.0 & 6.27 & 13.0 & 482 & 96.9\\
 N1 & 43.3 & 7.36 & 24.1 & 5.63 & 12.4 & 450 & 96.5\\
 N2 & 45.3 & 7.34 & 24.1 & 5.39 & 12.6 & 425 & 96.1\\
 N3 & 47.0 & 7.32 & 24.2 & 5.23 & 12.8 & 408 & 95.6\\
 REM & 48.8 & 7.31 & 24.2 & 5.11 & 14.8 & 344 & 95.1\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_normal__normal_stages.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. PaCO₂, pH and minute ventilation by sleep stage in the normal adult.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_normal__normal_stages.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. PaCO₂, pH and minute ventilation by sleep stage in the normal adult.\par}\end{figure}
 
 Minute ventilation falls from 6.27 L/min awake to 5.23 L/min in N3 and 5.11 L/min in REM, mainly because tidal volume falls; rate is almost unchanged in NREM and rises in REM. PaCO₂ rises by 3.8 mmHg in N2 and 7.3 mmHg in REM. Because bicarbonate stays at 24 mmol/L, pH falls from 7.37 to 7.31. The direction of each change matches the published studies of normal sleep [1, 2]; the REM rise is at the upper end of the normal range. SaO₂ stays above 93\%.
 
 \setcounter{subsection}{1}\subsection{Altitude}\label{sec:Normal:3.2}
 
-\begin{figure}[H]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_normal__normal_trend_alt.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. The normal adult at sea level, 5,000 ft and 13,000 ft: PaO₂, SaO₂, PaCO₂ and minute ventilation.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_normal__normal_trend_alt.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. The normal adult at sea level, 5,000 ft and 13,000 ft: PaO₂, SaO₂, PaCO₂ and minute ventilation.\par}\end{figure}
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=1.528\hsize}L>{\hsize=0.929\hsize}L>{\hsize=0.852\hsize}L>{\hsize=0.955\hsize}L>{\hsize=0.929\hsize}L>{\hsize=0.904\hsize}L>{\hsize=0.904\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=1.528\hsize}L>{\hsize=0.929\hsize}L>{\hsize=0.852\hsize}L>{\hsize=0.955\hsize}L>{\hsize=0.929\hsize}L>{\hsize=0.904\hsize}L>{\hsize=0.904\hsize}L@{}}
 \toprule
 \textbf{Altitude} & \textbf{PaO₂ awake (mmHg)} & \textbf{SaO₂ awake (\%)} & \textbf{PaCO₂ awake (mmHg)} & \textbf{\ensuremath{\dot{V}}E awake (L/min)} & \textbf{Rate awake (/min)} & \textbf{SaO₂ REM (\%)}\\
-\midrule\endhead
+\midrule
 Sea level & 92.1 & 96.9 & 41.5 & 6.27 & 13.0 & 95.1\\
 5,000 ft (1,524 m) & 69.8 & 92.4 & 40.1 & 6.57 & 14.4 & 88.6\\
 13,000 ft (3,962 m) & 35.2 & 59.4 & 38.3 & 5.42 & 6.5 & no sleep\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 At 5,000 ft PaO₂ falls by about 22 mmHg and PaCO₂ by 1.4 mmHg, in line with the lower PaO₂ of reference values at 1,400 m [3]. In sleep SaO₂ falls below 90\% in REM.
 

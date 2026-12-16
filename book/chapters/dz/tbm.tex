@@ -23,13 +23,13 @@ Tracheobronchomalacia (TBM) is softening of the supporting cartilage of the trac
 
 \textbf{Expiratory central airway collapse (ECAC)} is the umbrella term for both [7, 13]. Malacia may be congenital, but adult disease is usually acquired. It is associated with COPD, chronic inflammation, prolonged intubation or tracheostomy, external compression, relapsing polychondritis and tracheobronchomegaly (Mounier–Kuhn syndrome) [1, 2, 14]. Central-airway collapse was found in 35\% of patients with stable COPD and 39\% during exacerbations [7].
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_tbm__tbm_concept1.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. Cross-section of the trachea in inspiration (C-shaped cartilage in front and at the sides, trachealis muscle in the posterior wall) and in forced expiration, with the posterior membrane displaced inward. Schematic; not patient imaging or measured anatomy.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_tbm__tbm_concept1.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. Cross-section of the trachea in inspiration (C-shaped cartilage in front and at the sides, trachealis muscle in the posterior wall) and in forced expiration, with the posterior membrane displaced inward. Schematic; not patient imaging or measured anatomy.\par}\end{figure}
 
 \setcounter{subsection}{1}\subsection{Why the airway collapses in expiration}\label{sec:TBM:1.2}
 
 The airway wall is loaded by its transmural pressure, the luminal pressure minus the pleural (or mediastinal) pressure around it. In quiet breathing, pleural pressure is below atmospheric pressure throughout the cycle, so the central airways stay distended. During forced expiration and cough, the expiratory muscles raise pleural pressure far above atmospheric pressure. Pressure inside the airway falls along its length as gas flows toward the mouth, and beyond the point where luminal pressure equals pleural pressure (the equal pressure point), the airway is compressed [18]. A compliant central airway narrows there. Collapse is therefore a property of the breathing maneuver as well as of the airway: the same patient can show little narrowing at quiet end-expiration and severe narrowing on forced expiration [8, 9].
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_tbm__tbm_concept2.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. TBM, with weakened cartilage and collapse of the front and side walls, and EDAC, with preserved cartilage and inward bowing of the redundant posterior membrane. Schematic; not patient imaging or measured anatomy.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_tbm__tbm_concept2.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. TBM, with weakened cartilage and collapse of the front and side walls, and EDAC, with preserved cartilage and inward bowing of the redundant posterior membrane. Schematic; not patient imaging or measured anatomy.\par}\end{figure}
 
 \setcounter{subsection}{2}\subsection{\texorpdfstring{The 50\% threshold}{The 50\% threshold}}\label{sec:TBM:1.3}
 
@@ -39,7 +39,7 @@ A reduction of airway area of 50\% or more on expiration has long been used to d
 
 This chapter replaces the fixed-resistance TBM example in VentiVerse with a pressure-dependent collapse model. It reports calibration and independent checks against primary studies.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ct__ct_tbm.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ct__ct_tbm.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
 
 \emph{CT Plate~\thechapter.1. Tracheobronchomalacia: patent trachea on inspiration and more than 50\% collapse of the lumen on expiration, with the matching bronchoscopic views.}
 
@@ -48,43 +48,43 @@ This chapter replaces the fixed-resistance TBM example in VentiVerse with a pres
 The equations are the same for every disease and are derived in Parts II–IV of the book. Only the central airway differs from normal (or from the stable COPD example); this section lists the inputs, the evidence for each, and where it is explained.
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=1.669\hsize}L>{\hsize=0.723\hsize}L>{\hsize=0.731\hsize}L>{\hsize=0.906\hsize}L>{\hsize=1.521\hsize}L>{\hsize=0.450\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=1.669\hsize}L>{\hsize=0.723\hsize}L>{\hsize=0.731\hsize}L>{\hsize=0.906\hsize}L>{\hsize=1.521\hsize}L>{\hsize=0.450\hsize}L@{}}
 \toprule
 \textbf{Input} & \textbf{TBM} & \textbf{EDAC} & \textbf{TBM with COPD} & \textbf{Basis} & \textbf{Explained in}\\
-\midrule\endhead
-Patient & 60 y, 80 kg & 60 y, 80 kg & 65 y, 70 kg & Typical adult & §21.1\\
-Lungs, lower airways, muscles, drive & Normal & Normal & Stable COPD/emphysema & Isolated central-airway disease, or with COPD [7] & §6.1\\
-Normal central-airway diameter, \(D_0\); length, \(L\) & 18 mm; 5 cm & 18 mm; 5 cm & 18 mm; 5 cm & Trachea and main bronchi lumped & §6.5\\
-Maximum collapse, \(c\) & 0–95\% (default 90) & 0–95\% (default 90) & 0–95\% (default 90) & Clinical input & §6.5\\
-Midpoint pressure, \(P_{50}\); slope, \(S\) & 6.2; 3 cmH₂O & 1; 1.5 cmH₂O & 6.2; 3 cmH₂O & Calibrated to [9]; EDAC assumption & §6.5\\
-Area time constant, \(\tau\) & 0.1 s & 0.1 s & 0.1 s & Engineering assumption & §6.5\\
-Starting PaCO₂, SaO₂, HCO₃⁻ & 41, 96\%, 25 & 41, 96\%, 25 & 46, 93\%, 28 & Normal; stable COPD example & §21.5\\
+\midrule
+Patient & 60 y, 80 kg & 60 y, 80 kg & 65 y, 70 kg & Typical adult & \S\ref{sec:dz-normal2patient}\\
+Lungs, lower airways, muscles, drive & Normal & Normal & Stable COPD/emphysema & Isolated central-airway disease, or with COPD [7] & \S\ref{sec:mech-two}\\
+Normal central-airway diameter, \(D_0\); length, \(L\) & 18 mm; 5 cm & 18 mm; 5 cm & 18 mm; 5 cm & Trachea and main bronchi lumped & \S\ref{sec:mech-stenosis}\\
+Maximum collapse, \(c\) & 0–95\% (default 90) & 0–95\% (default 90) & 0–95\% (default 90) & Clinical input & \S\ref{sec:mech-stenosis}\\
+Midpoint pressure, \(P_{50}\); slope, \(S\) & 6.2; 3 cmH₂O & 1; 1.5 cmH₂O & 6.2; 3 cmH₂O & Calibrated to [9]; EDAC assumption & \S\ref{sec:mech-stenosis}\\
+Area time constant, \(\tau\) & 0.1 s & 0.1 s & 0.1 s & Engineering assumption & \S\ref{sec:mech-stenosis}\\
+Starting PaCO₂, SaO₂, HCO₃⁻ & 41, 96\%, 25 & 41, 96\%, 25 & 46, 93\%, 28 & Normal; stable COPD example & \S\ref{sec:dz-hypercap-tol}\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 {\small\itshape Table~\thechapter.1. Model inputs.\par}\nopagebreak
 
 \begin{dzquote}
-\textbf{Essentials: collapse follows transmural pressure} (§6.5). The segment narrows when pleural pressure exceeds luminal pressure, mainly in forced expiration and cough. Area is a sigmoid function of transmural pressure with maximum collapse \(c\), midpoint \(P_{50}\) and slope \(S\), and it lags pressure by 0.1 s.
+\textbf{Essentials: collapse follows transmural pressure} (\S\ref{sec:mech-stenosis}). The segment narrows when pleural pressure exceeds luminal pressure, mainly in forced expiration and cough. Area is a sigmoid function of transmural pressure with maximum collapse \(c\), midpoint \(P_{50}\) and slope \(S\), and it lags pressure by 0.1 s.
 \end{dzquote}
 
 \begin{dzquote}
-\textbf{Essentials: the maneuver matters more than the lesion} (§6.5). Quiet breathing produces little collapse; active expiration (about 10 cmH₂O for exertion, 40 or more for cough) produces most of it. This is why tidal collapse does not raise PaCO₂ by itself.
+\textbf{Essentials: the maneuver matters more than the lesion} (\S\ref{sec:mech-stenosis}). Quiet breathing produces little collapse; active expiration (about 10 cmH₂O for exertion, 40 or more for cough) produces most of it. Tidal collapse therefore does not raise PaCO₂ by itself.
 \end{dzquote}
 
 \begin{dzquote}
-\textbf{Essentials: CPAP splints the segment} (§13.2). CPAP and EPAP raise luminal pressure; in active expiration 13.3 cmH₂O kept peak collapse below 50\%. An invasive airway passes the lesion and removes the segment, as a stent would.
+\textbf{Essentials: CPAP splints the segment} (\S\ref{sec:modes-cpapfull}). CPAP and EPAP raise luminal pressure; in active expiration 13.3 cmH₂O kept peak collapse below 50\%. An invasive airway passes the lesion and removes the segment, as a stent would.
 \end{dzquote}
 
 \setcounter{subsection}{0}\subsection{Which mechanisms are modeled, and which are left as limitations}\label{sec:TBM:2.1}
 
-A mechanism was included only if it is measured, can be calibrated, is bounded, and matters for validation (§2.7).
+A mechanism was included only if it is measured, can be calibrated, is bounded, and matters for validation (\S\ref{sec:overview-scope}).
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=1.233\hsize}L>{\hsize=1.034\hsize}L>{\hsize=0.442\hsize}L>{\hsize=1.291\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=1.233\hsize}L>{\hsize=1.034\hsize}L>{\hsize=0.442\hsize}L>{\hsize=1.291\hsize}L@{}}
 \toprule
 \textbf{Mechanism} & \textbf{Physiological effect} & \textbf{In the model?} & \textbf{Reason}\\
-\midrule\endhead
+\midrule
 Central-airway area as a function of transmural pressure & Airway narrows when pleural pressure exceeds luminal pressure & Yes & Maximum collapse, midpoint pressure and slope describe the published tube law\\
 0.1 s lag of area behind pressure & Wall viscoelasticity & Yes & Prevents instant collapse and oscillation\\
 Pressure loss across the narrowed segment & Expiratory flow limitation & Yes & Linear plus orifice term, solved with lower-airway resistance at each 2 ms step\\
@@ -97,7 +97,7 @@ Cough, secretion retention and recurrent infection & Many of the symptoms & No; 
 Forced spirometry and flow–volume loops & Diagnostic tests & No; limitation & The model breathes tidally\\
 Complete airway closure and gas trapping behind it & Sudden obstruction & No; limitation & Area is capped at the maximum collapse\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 \setcounter{section}{2}\section{The Simulator in the Tracheobronchomalacia Preset}\label{sec:TBM:3}
 
@@ -108,10 +108,10 @@ Three examples share the collapsible-segment model (Table~\thechapter.1). Only t
 The model inputs are listed in Section~\ref{sec:TBM:2}.
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=0.458\hsize}L>{\hsize=2.094\hsize}L>{\hsize=0.449\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=0.458\hsize}L>{\hsize=2.094\hsize}L>{\hsize=0.449\hsize}L@{}}
 \toprule
 \textbf{Symbol} & \textbf{Meaning} & \textbf{Units}\\
-\midrule\endhead
+\midrule
 \(A\) & Airway area as a fraction of normal area & —\\
 \(c\) & Maximum collapse: largest fractional loss of area & — (shown as \%)\\
 \(P_{tm}\) & Transmural pressure: luminal minus pleural pressure & cmH₂O\\
@@ -129,7 +129,7 @@ The model inputs are listed in Section~\ref{sec:TBM:2}.
 \(K_1, K_2\) & Linear and orifice (quadratic) loss coefficients of the narrowed segment & cmH₂O/(L/s), cmH₂O/(L/s)²\\
 \(P_{exp}\) & Peak added expiratory muscle pressure (active expiration) & cmH₂O\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 {\small\itshape Table~\thechapter.2. Symbols.\par}\nopagebreak
 
@@ -157,7 +157,7 @@ The equilibrium area falls from 1 at high transmural pressure to \(1-c\) at stro
 
 \textbf{Worked example.} For TBM at \(c\) = 90\% and \(P_{tm}\) = +4 cmH₂O, \(A_{eq} = 1 - 0.9/(1+e^{-0.73}) = 0.39\), a collapse of 61\% at equilibrium; the lagged collapse averaged 54\% at end-expiration (Table~\thechapter.4). CPAP 12 raises \(P_{tm}\) by about 6 cmH₂O, because half of the added pressure reaches the pleural space through the lung, and end-expiratory collapse falls to 14\%.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_tbm__tbm_area.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. VentiVerse collapse curves: loss of area against transmural pressure for the healthy reference, TBM at 55\% and 90\%, and EDAC at 90\%. The shaded band is the range of transmural pressure at quiet end-expiration. Curves are the model equation with the parameters in Table~\thechapter.1.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_tbm__tbm_area.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. VentiVerse collapse curves: loss of area against transmural pressure for the healthy reference, TBM at 55\% and 90\%, and EDAC at 90\%. The shaded band is the range of transmural pressure at quiet end-expiration. Curves are the model equation with the parameters in Table~\thechapter.1.\par}\end{figure}
 
 \setcounter{subsection}{3}\subsection{Pressure loss across the narrowed segment}\label{sec:TBM:3.4}
 
@@ -173,7 +173,7 @@ with \(r\) the radius of the narrowed segment, \(r_0\) the normal radius, gas vi
 
 where \(Q_{lin}\) is the flow without the narrowing.
 
-\textbf{Worked example.} At 84\% collapse the area equals that of a 7.2 mm lumen. At an expiratory flow of 0.5 L/s, \(K_2 Q^2\) is about 0.7 cmH₂O, small compared with the elastic recoil that drives quiet expiration. This is why tidal breathing changes little (Section~\ref{sec:TBM:4.2}).
+\textbf{Worked example.} At 84\% collapse the area equals that of a 7.2 mm lumen. At an expiratory flow of 0.5 L/s, \(K_2 Q^2\) is about 0.7 cmH₂O, small compared with the elastic recoil that drives quiet expiration. Tidal breathing therefore changes little (Section~\ref{sec:TBM:4.2}).
 
 \textbf{Expiratory choke.} A collapsible segment also limits flow as a Starling resistor. Once the luminal pressure at the segment falls to the pressure at which the segment closes, more expiratory effort raises alveolar and pleural pressure equally and cannot raise flow. The model limits expiratory flow at each step to
 
@@ -188,16 +188,16 @@ The example has an "Active expiratory effort" input: 0 for quiet breathing, abou
 \textbf{What the collapse input changes.} The maximum expiratory collapse is the severity scale of all three examples. It sets only \(c\), the largest fractional loss of central-airway area; the midpoint pressure, slope, lag, segment size, lungs, muscles, drive and starting blood gases do not change with it. The app interpolates linearly between the points below; 90\% is the validated default.
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=0.872\hsize}L>{\hsize=0.737\hsize}L>{\hsize=0.853\hsize}L>{\hsize=1.020\hsize}L>{\hsize=1.518\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=0.872\hsize}L>{\hsize=0.737\hsize}L>{\hsize=0.853\hsize}L>{\hsize=1.020\hsize}L>{\hsize=1.518\hsize}L@{}}
 \toprule
 \textbf{Maximum collapse (\%)} & \textbf{TBM} & \textbf{EDAC} & \textbf{TBM with COPD} & \textbf{Starting PaCO₂ / SaO₂ / HCO₃⁻}\\
-\midrule\endhead
+\midrule
 0 & Defined & Defined & Defined & 41 / 96 / 25 (COPD: 46 / 93 / 28)\\
 55 & Defined & Interpolated & Interpolated & Same\\
 \textbf{90 (default)} & \textbf{Anchor} & \textbf{Anchor} & \textbf{Anchor} & \textbf{Same}\\
 95 & Defined & Defined & Defined & Same\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 Because collapse up to 90\% did not change awake PaCO₂ (44.7 mmHg at every level), the starting blood gases are the same at every collapse level; with COPD they are those of the stable COPD example. The input stops at 95\%: complete closure and gas trapping behind it are not modeled.  The maximum collapse replaces the time clock as the progression input. 0\% represents a rigid airway or a stent, 55\% the healthy forced-expiratory value, and 90\% or more the severe disease considered for intervention [4, 10].
 
@@ -206,10 +206,10 @@ Because collapse up to 90\% did not change awake PaCO₂ (44.7 mmHg at every lev
 Each run is a blind run (the simulator advances in simulated time without the display). The 8-hour runs have 2 hours awake and then 6 hours of sleep, with sleep stages advancing by probability every 30 s, so each result is a single night. All runs completed with no page errors.
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=0.439\hsize}L>{\hsize=1.418\hsize}L>{\hsize=1.092\hsize}L>{\hsize=1.296\hsize}L>{\hsize=0.529\hsize}L>{\hsize=1.226\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=0.439\hsize}L>{\hsize=1.418\hsize}L>{\hsize=1.092\hsize}L>{\hsize=1.296\hsize}L>{\hsize=0.529\hsize}L>{\hsize=1.226\hsize}L@{}}
 \toprule
 \textbf{Group} & \textbf{Example and collapse} & \textbf{Expiration} & \textbf{Support} & \textbf{Duration} & \textbf{Purpose}\\
-\midrule\endhead
+\midrule
 A & TBM 0, 55, 70, 90\% & Quiet and active (10 cmH₂O) & None (room air) & 8 h & Effect of collapse level and maneuver\\
 B & EDAC 90\% & Quiet and active & None & 8 h & EDAC pattern\\
 C & TBM 90\% & Active & CPAP 12; S/T 16/12, backup 8; tube past lesion, PC 11/5, rate 12 & 8 h & Support\\
@@ -217,7 +217,7 @@ D & TBM with COPD 0 and 90\%; COPD exacerbation (AECOPD) 0 and 90\% & Active & N
 E & TBM 90\% & Active 10 and 20 cmH₂O & CPAP 0–16 & 15 min awake & CPAP titration\\
 F & TBM 55\%; healthy reference 55\% & Quiet, 10 and 40 cmH₂O & None & 15 min awake & Calibration of the collapse curves\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 {\small\itshape Table~\thechapter.3. Simulated examples. CPAP and bilevel runs used a full-face mask; unsupported runs used no interface. The AECOPD runs added the TBM segment to the "COPD exacerbation (AECOPD)" example.\par}\nopagebreak
 
@@ -232,10 +232,10 @@ The TBM curve (\(P_{50}\) 6.2 cmH₂O) at 55\% gave 33\% collapse at quiet end-e
 \setcounter{subsection}{1}\subsection{Collapse level and breathing maneuver}\label{sec:TBM:4.2}
 
 {\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=1.544\hsize}L>{\hsize=0.753\hsize}L>{\hsize=0.785\hsize}L>{\hsize=0.742\hsize}L>{\hsize=1.461\hsize}L>{\hsize=1.424\hsize}L>{\hsize=0.709\hsize}L>{\hsize=0.583\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=1.544\hsize}L>{\hsize=0.753\hsize}L>{\hsize=0.785\hsize}L>{\hsize=0.742\hsize}L>{\hsize=1.461\hsize}L>{\hsize=1.424\hsize}L>{\hsize=0.709\hsize}L>{\hsize=0.583\hsize}L@{}}
 \toprule
 \textbf{Run} & \textbf{Max. collapse awake (\%)} & \textbf{End-exp. collapse awake (\%)} & \textbf{Lowest \(P_{tm}\) (cmH₂O)} & \textbf{PaCO₂ awake / asleep (mmHg)} & \textbf{SaO₂ awake / asleep (\%)} & \textbf{RR awake (/min)} & \textbf{VT awake (mL)}\\
-\midrule\endhead
+\midrule
 TBM 0\%, active & 0 & 0 & −1.1 & 44.7 / 48.6 & 96.3 / 95.2 & 15.3 & 494\\
 TBM 55\%, quiet & 34.9 & 33.0 & 4.3 & 44.8 / 49.6 & 96.2 / 94.9 & 15.4 & 487\\
 TBM 55\%, active & 50.5 & 32.2 & −1.2 & 44.7 / 48.7 & 96.3 / 95.2 & 15.2 & 491\\
@@ -246,87 +246,87 @@ TBM 90\%, active & 84.2 & 52.8 & −2.1 & 44.7 / 48.7 & 96.3 / 95.2 & 15.3 & 490
 EDAC 90\%, quiet & 7.9 & 5.9 & 4.3 & 44.7 / 49.7 & 96.3 / 94.9 & 15.3 & 487\\
 EDAC 90\%, active & 73.6 & 5.3 & −1.4 & 44.7 / 48.6 & 96.3 / 95.2 & 15.3 & 491\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 {\small\itshape Table~\thechapter.4. Unsupported 8-hour runs. Values are duration-weighted means; collapse values are per-breath means over the awake period. Time below 90\% saturation was 0.1\% or less in every run.\par}\nopagebreak
 
 Peak collapse rose with the maximum-collapse setting and with active expiration, while end-expiratory collapse depended mainly on the setting. Blood gases, rate and tidal volume did not change with collapse level. Awake PaCO₂ was 44.7–44.8 mmHg, and sleep PaCO₂ 48.6–49.7 mmHg, in every run, including the rigid airway.
 
-\begin{figure}[!htbp]\centering
+\begin{figure}[!tbp]\centering
 \begin{minipage}[t]{0.348\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_tbm__tbm_trend_level.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.4. Unsupported TBM with active expiration at 0\%, 55\%, 70\% and 90\% maximum collapse over 8 hours. Lines are 15-breath moving averages. Collapse is set by the input, while PaCO₂, SaO₂, rate and tidal volume follow the sleep stages and not the collapse level.\par}\end{minipage}\hfill\begin{minipage}[t]{0.622\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_tbm__tbm_trend_effort.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.5. TBM and EDAC at 90\% maximum collapse, quiet and with active expiration. Lines are 15-breath moving averages. TBM is partly collapsed even at quiet end-expiration; EDAC collapses only with active expiration.\par}\end{minipage}
 \end{figure}
 
 \setcounter{subsection}{2}\subsection{CPAP titration}\label{sec:TBM:4.3}
 
 {\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=3.418\hsize}L>{\hsize=0.638\hsize}L>{\hsize=0.638\hsize}L>{\hsize=0.638\hsize}L>{\hsize=0.677\hsize}L>{\hsize=0.677\hsize}L>{\hsize=0.677\hsize}L>{\hsize=0.638\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=3.418\hsize}L>{\hsize=0.638\hsize}L>{\hsize=0.638\hsize}L>{\hsize=0.638\hsize}L>{\hsize=0.677\hsize}L>{\hsize=0.677\hsize}L>{\hsize=0.677\hsize}L>{\hsize=0.638\hsize}L@{}}
 \toprule
 \textbf{CPAP (cmH₂O)} & \textbf{0} & \textbf{4} & \textbf{8} & \textbf{10} & \textbf{12} & \textbf{14} & \textbf{16}\\
-\midrule\endhead
+\midrule
 Peak collapse, effort 10 (\%) & 84.4 & 78.6 & 68.7 & 62.1 & 55.1 & 47.3 & 39.7\\
 End-expiratory collapse, effort 10 (\%) & 52.7 & 37.8 & 24.3 & 18.9 & 14.3 & 10.8 & 8.0\\
 Peak collapse, effort 20 (\%) & 89.6 & 89.1 & 88.0 & 87.0 & 85.6 & 83.2 & 80.1\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 {\small\itshape Table~\thechapter.5. CPAP sweep, TBM 90\%, 15-minute awake runs.\par}\nopagebreak
 
 With active expiration of 10 cmH₂O, CPAP reduced collapse steadily. Peak collapse fell below 50\% at 13.3 cmH₂O (interpolated), within the published IQR of 10–14 cmH₂O around a median of 12 [13]. With expiratory effort of 20 cmH₂O, CPAP 16 still left 80\% collapse: CPAP splints tidal and moderate expiration, but not a strong forced expiration or cough.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_tbm__tbm_cpap.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.6. Collapse against CPAP in TBM at 90\% maximum collapse, 15-minute awake runs. The gray band and line are the published CPAP needed to keep the airway open during bronchoscopic titration [13].\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_tbm__tbm_cpap.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.6. Collapse against CPAP in TBM at 90\% maximum collapse, 15-minute awake runs. The gray band and line are the published CPAP needed to keep the airway open during bronchoscopic titration [13].\par}\end{figure}
 
 \setcounter{subsection}{3}\subsection{Support}\label{sec:TBM:4.4}
 
 {\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=1.330\hsize}L>{\hsize=0.829\hsize}L>{\hsize=0.902\hsize}L>{\hsize=1.428\hsize}L>{\hsize=1.363\hsize}L>{\hsize=0.736\hsize}L>{\hsize=0.619\hsize}L>{\hsize=0.792\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=1.330\hsize}L>{\hsize=0.829\hsize}L>{\hsize=0.902\hsize}L>{\hsize=1.428\hsize}L>{\hsize=1.363\hsize}L>{\hsize=0.736\hsize}L>{\hsize=0.619\hsize}L>{\hsize=0.792\hsize}L@{}}
 \toprule
 \textbf{Run} & \textbf{Max. collapse awake (\%)} & \textbf{End-exp. collapse awake (\%)} & \textbf{PaCO₂ awake / asleep (mmHg)} & \textbf{SaO₂ awake / asleep (\%)} & \textbf{RR awake (/min)} & \textbf{VT awake (mL)} & \textbf{Pmus awake (cmH₂O)}\\
-\midrule\endhead
+\midrule
 Unsupported & 84.2 & 52.8 & 44.7 / 48.7 & 96.3 / 95.2 & 15.3 & 490 & −7.1\\
 CPAP 12 & 54.6 & 14.4 & 44.7 / 48.9 & 96.3 / 95.1 & 15.4 & 497 & −7.1\\
-S/T 16/12, backup 8 & 43.2 & 14.9 & 43.0 / 45.4 & 96.6 / 96.1 & 11.5 & 641 & −4.4\\
-Tube past lesion, PC 11/5 & — & — & 42.5 / 46.3 & 96.8 / 95.9 & 13.4 & 519 & −3.7\\
+S/T 16/12, backup 8 & 45.5 & 14.8 & 44.8 / 46.5 & 96.0 / 95.8 & 13.5 & 686 & −5.2\\
+Tube past lesion, PC 11/5 & — & — & 43.2 / 47.0 & 96.6 / 95.6 & 14.2 & 523 & −3.9\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 {\small\itshape Table~\thechapter.6. TBM 90\% with active expiration, 8-hour runs.\par}\nopagebreak
 
-CPAP 12 cut end-expiratory collapse from 53\% to 14\% but did not change gas exchange, which was already normal. Bilevel S/T 16/12 also lowered collapse, and its inspiratory support lowered PaCO₂ by about 2 mmHg awake and 3 mmHg asleep. With the tube past the lesion, the collapsible segment is bypassed.
+CPAP 12 cut end-expiratory collapse from 53\% to 14\% but did not change gas exchange, which was already normal. Bilevel S/T 16/12 also lowered collapse, and its inspiratory support lowered sleep PaCO₂ by about 2 mmHg. Awake PaCO₂ did not change. With the tube past the lesion, the collapsible segment is bypassed.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_tbm__tbm_trend_support.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.7. TBM 90\% with active expiration, unsupported and on CPAP 12, S/T 16/12 and pressure control through a tube past the lesion. Lines are 15-breath moving averages.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=.62\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_tbm__tbm_trend_support.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.7. TBM 90\% with active expiration, unsupported and on CPAP 12, S/T 16/12 and pressure control through a tube past the lesion. Lines are 15-breath moving averages.\par}\end{figure}
 
 \setcounter{subsection}{4}\subsection{TBM with COPD}\label{sec:TBM:4.5}
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=1.359\hsize}L>{\hsize=0.650\hsize}L>{\hsize=0.706\hsize}L>{\hsize=1.229\hsize}L>{\hsize=1.181\hsize}L>{\hsize=1.253\hsize}L>{\hsize=0.622\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=1.359\hsize}L>{\hsize=0.650\hsize}L>{\hsize=0.706\hsize}L>{\hsize=1.229\hsize}L>{\hsize=1.181\hsize}L>{\hsize=1.253\hsize}L>{\hsize=0.622\hsize}L@{}}
 \toprule
 \textbf{Run} & \textbf{Max. collapse awake (\%)} & \textbf{End-exp. collapse awake (\%)} & \textbf{PaCO₂ awake / asleep (mmHg)} & \textbf{SaO₂ awake / asleep (\%)} & \textbf{Time below 90\% awake / asleep (\%)} & \textbf{RR awake (/min)}\\
-\midrule\endhead
+\midrule
 COPD, rigid airway & 0 & 0 & 58.9 / 67.1 & 91.4 / 83.7 & 12.8 / 84.1 & 21.7\\
 COPD + TBM 90\% & 86.7 & 55.1 & 59.1 / 66.8 & 91.3 / 84.3 & 15.2 / 83.7 & 21.8\\
 COPD + TBM 90\%, CPAP 8 & 74.2 & 26.5 & 59.2 / 67.0 & 91.2 / 84.1 & 14.5 / 85.5 & 21.8\\
 AECOPD, rigid airway & 0 & 0 & 65.8 / 71.9 & 82.7 / 75.3 & 100 / 100 & 31.2\\
 AECOPD + TBM 90\% & 87.8 & 69.3 & 66.3 / 72.5 & 82.2 / 74.3 & 100 / 100 & 31.2\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 {\small\itshape Table~\thechapter.7. COPD with and without TBM, active expiration 10 cmH₂O, 8-hour unsupported runs (CPAP 8 by full-face mask where stated).\par}\nopagebreak
 
 In COPD, the central-airway collapse was larger than in normal lungs (87\% peak, 55\% at end-expiration), because higher expiratory pressures are needed to empty the lungs. But PaCO₂ and saturation were the same with and without TBM. In the exacerbation, awake PaCO₂ was 66 mmHg with TBM and 66 mmHg without. Both are close to the 68 mmHg published before intubation in severe ICU tracheomalacia [11]. In the model, this PaCO₂ comes from the exacerbation, not from the airway collapse.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_tbm__tbm_trend_copd.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.8. COPD and COPD exacerbation with and without TBM at 90\% maximum collapse, active expiration 10 cmH₂O. Lines are 15-breath moving averages.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=.62\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_tbm__tbm_trend_copd.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.8. COPD and COPD exacerbation with and without TBM at 90\% maximum collapse, active expiration 10 cmH₂O. Lines are 15-breath moving averages.\par}\end{figure}
 
 \setcounter{subsection}{5}\subsection{Comparison with published values and identity charts}\label{sec:TBM:4.6}
 
-\begin{figure}[H]\centering
+\begin{figure}[!tbp]\centering
 \begin{minipage}[t]{0.568\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_tbm__tbm_bars.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.9. Published (dark gray) and VentiVerse (blue) values for each quantitative comparison.\par}\end{minipage}\hfill\begin{minipage}[t]{0.402\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_tbm__tbm_identity3.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.10. Published versus VentiVerse values. Left: PaCO₂ on a 45° identity chart (mmHg; error bars, published SD where reported). Right: VentiVerse ÷ published for the other quantitative comparisons; changes are compared as the ratio of the changes, and points beyond the axis are labeled with their ratio. Dashed lines, identity; dotted lines, ±10\%. Filled, independent check; open, calibration target or input.\par}\end{minipage}
 \end{figure}
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=1.708\hsize}L>{\hsize=0.445\hsize}L>{\hsize=1.991\hsize}L>{\hsize=0.445\hsize}L>{\hsize=0.579\hsize}L>{\hsize=0.517\hsize}L>{\hsize=1.315\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=1.708\hsize}L>{\hsize=0.445\hsize}L>{\hsize=1.991\hsize}L>{\hsize=0.445\hsize}L>{\hsize=0.579\hsize}L>{\hsize=0.517\hsize}L>{\hsize=1.315\hsize}L@{}}
 \toprule
 \textbf{Panel} & \textbf{No.} & \textbf{Comparison} & \textbf{Published} & \textbf{VentiVerse} & \textbf{Difference} & \textbf{Type}\\
-\midrule\endhead
+\midrule
 Forced-expiratory collapse, healthy (\%) & 1 & Boiselle 2009 [4] & 54 & 54.9 & +2\% & Calibration\\
  & 2 & O'Donnell 2012 [5] & 54 & 54.9 & +2\% & Calibration\\
 TBM collapse (\%) & 1 & End-expiratory, Baroni 2005 [9] & 31.7 & 33.0 & +4\% & Calibration\\
@@ -335,7 +335,7 @@ Quiet end-expiratory collapse (\%) & 1 & COPD, O'Donnell 2014 [8] & 17 & 14.9 & 
 CPAP for patency (cmH₂O) & 1 & Funes-Ferrada 2024 [13] & 12 & 13.3 & +11\% & Independent\\
 PaCO₂ before intubation (mmHg) & 1 & Kandaswamy 2013 [11] & 68 & 66.3 & −3\% & Independent, set by the exacerbation\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 {\small\itshape Table~\thechapter.8. Quantitative comparisons. "Calibration" marks values the collapse curves were set to match; these are not independent validations. The published Baroni values are means of the three airway levels reported (29–36\% and 54–58\%).\par}\nopagebreak
 
@@ -344,9 +344,9 @@ The O'Donnell 2014 COPD patients were not selected for TBM, so the healthy refer
 \textbf{Qualitative checks:}
 
 \begin{itemize}[leftmargin=*,itemsep=1pt]
-\item \textbf{CPAP and forced vital capacity [12].} Not tested: the model does not simulate forced spirometry.
+\item \textbf{CPAP and forced vital capacity [12].} Not tested, because the model does not simulate forced spirometry.
 \item \textbf{NIV failure and stent rescue [17].} Partly reproduced: the tube past the lesion removes the load, but the published patient's settings were not reported, and his failure probably reflected secretions and gas trapping, which are not modeled.
-\item \textbf{Symptomatic benefit of stents [15].} Outside the model, which reports physiology, not symptoms.
+\item \textbf{Symptomatic benefit of stents [15].} Outside the model, which reports physiology but not symptoms.
 \end{itemize}
 
 \setcounter{subsection}{6}\subsection{Children: Panitch 1994}\label{sec:TBM:4.7}
@@ -367,11 +367,11 @@ Diagnosis requires dynamic imaging. Dynamic expiratory CT, acquired during force
 
 \setcounter{subsection}{2}\subsection{Management}\label{sec:TBM:5.3}
 
-Coexisting disease (COPD, asthma, reflux, obesity) is treated first [2, 20]. CPAP acts as a pneumatic stent: it raises luminal pressure and so the transmural pressure. In three patients, nasal CPAP raised FVC, reduced the difference between slow and forced vital capacity and abolished the notch in the expiratory flow–volume curve [12]. In a bronchoscopic titration series of 33 patients, CPAP started at 6 cmH₂O and was raised in steps of 2; the median pressure that kept the airway open was 12 cmH₂O (IQR 10–14) [13]. CPAP also increased the expiratory lumen in Mounier–Kuhn syndrome [14].
+Coexisting disease (COPD, asthma, reflux, obesity) is treated first [2, 20]. CPAP acts as a pneumatic stent by raising luminal pressure and therefore transmural pressure. In three patients, nasal CPAP raised FVC, reduced the difference between slow and forced vital capacity and abolished the notch in the expiratory flow–volume curve [12]. In a bronchoscopic titration series of 33 patients, CPAP started at 6 cmH₂O and was raised in steps of 2; the median pressure that kept the airway open was 12 cmH₂O (IQR 10–14) [13]. CPAP also increased the expiratory lumen in Mounier–Kuhn syndrome [14].
 
 For severe, symptomatic disease, a silicone stent may be tried first. In a prospective study, 45 of 58 patients reported improvement, but complications were common [15]. Tracheobronchoplasty, which splints the posterior membrane with mesh, improved quality of life in 25 of 31 patients [16]. In a case of TBM with COPD and silicosis, NIV gave an inadequate response, and a Y-stent relieved the respiratory failure [17].
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_tbm__tbm_concept3.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.11. Collapse of the trachea and a main bronchus in unsupported expiration, and the airway held open by CPAP/EPAP. The label ">50\% area reduction" is illustrative; healthy people often exceed 50\% on forced expiration [4–6]. Schematic; not patient imaging or measured anatomy.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_tbm__tbm_concept3.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.11. Collapse of the trachea and a main bronchus in unsupported expiration, and the airway held open by CPAP/EPAP. The label ">50\% area reduction" is illustrative; healthy people often exceed 50\% on forced expiration [4–6]. Schematic; not patient imaging or measured anatomy.\par}\end{figure}
 
 \setcounter{subsection}{3}\subsection{What the simulator adds}\label{sec:TBM:5.4}
 

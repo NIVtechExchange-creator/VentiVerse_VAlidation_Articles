@@ -100,7 +100,7 @@ with CO\textsubscript{2} frequency gain $k_f = 0.18\,f_g$ per minute per mmHg ($
 
 \section{How the inputs combine: the model's hypoxic fan}
 \label{sec:ctl-fan}
-The classic description of the interaction is a family of ventilation--PCO\textsubscript{2} lines, one for each alveolar PO\textsubscript{2}: the lower the PO\textsubscript{2}, the steeper the line, and the lines converge near a common PCO\textsubscript{2} at low ventilation~\citep{nielsen1952,lloyd1958,west2012}. \Cref{fig:ctl-west} shows the same experiment performed on the model. The Normal adult was run breathing spontaneously without support; at each point the sensed PCO\textsubscript{2} was held at a fixed value and SaO\textsubscript{2} was held at the value given by the Severinghaus curve for the chosen PaO\textsubscript{2}~\citep{severinghaus1979}. Minute ventilation is the mean over the last 90~s of a 150~s run, including the effects of mechanics, muscle capacity and the rate ceiling. The figure is model output, not a sketch.
+The classic description of the interaction is a family of ventilation--PCO\textsubscript{2} lines, one for each alveolar PO\textsubscript{2}: the lower the PO\textsubscript{2}, the steeper the line, and the lines converge near a common PCO\textsubscript{2} at low ventilation~\citep{nielsen1952,lloyd1958,west2012}. \Cref{fig:ctl-west} shows the same experiment performed on the model. The Normal adult was run breathing spontaneously without support; at each point the sensed PCO\textsubscript{2} was held at a fixed value and SaO\textsubscript{2} was held at the value given by the Severinghaus curve for the chosen PaO\textsubscript{2}~\citep{severinghaus1979}. Minute ventilation is the mean over the last 90~s of a 150~s run, including the effects of mechanics, muscle capacity and the rate ceiling. The figure is model output.
 
 \begin{figure}[ht]
 \centering
@@ -118,7 +118,7 @@ Patients whose muscles work near capacity breathe rapidly and shallowly, and the
 m_H = 1 - 0.6\,\phi(x),\qquad \Delta f_{\mathrm{RSB}} = 12\,\phi(x)\ \text{per minute}.
 \label{eq:ctl-load}
 \end{equation}
-At a load below a quarter of capacity nothing changes; at 85\% of capacity the CO\textsubscript{2} gain is 40\% of normal and the rate is 12 breaths per minute faster. Neural inspiratory time is shortened in the same patients by a phenotype-specific susceptibility $s_{rs}$: $T_I^{n} = T_{I,0}\,f_{\mathrm{load}}\,\bigl[1 - s_{rs}\bigl(1 - \max(0.72,\,1 - 0.012\,(P_s - P_{\mathrm{set}}))\bigr)\bigr]$, limited to 0.15--0.45 of the breath period. The result is the falling tidal volume and rising rate that mark impending ventilatory failure.
+At a load below a quarter of capacity nothing changes; at 85\% of capacity the CO\textsubscript{2} gain is 40\% of normal and the rate is 12 breaths per minute faster. Neural inspiratory time is shortened in the same patients by a phenotype-specific susceptibility $s_{rs}$: $T_I^{n} = T_{I,0}\,f_{\mathrm{load}}\,\bigl[1 - s_{rs}\bigl(1 - \max(0.72,\,1 - 0.012\,(P_s - P_{\mathrm{set}}))\bigr)\bigr]$, limited to 0.15--0.45 of the breath period. This produces the falling tidal volume and rising rate that mark impending ventilatory failure.
 
 \section{Other inputs}
 \label{sec:ctl-other}
@@ -277,5 +277,5 @@ $L_0$, $L_1$ & Load range for blunting and rapid shallow breathing & 0.25, 0.85 
 \end{table}
 
 \begin{summarybox}
-The controller turns a delayed, filtered PaCO\textsubscript{2}, the saturation and the pH into an effort amplitude and a rhythm frequency at each breath. Most of the CO\textsubscript{2} response is in depth; hypoxia adds effort and steepens the rate response, giving a hypoxic fan close to the classic one; and the rhythm stops three mmHg below the setpoint at any PaO\textsubscript{2}. The gains were set from published CO\textsubscript{2} response slopes and circulation times and checked against blood gases and event rates from published case series; the remaining mismatches, such as the oxygen response in OHS and the partial treatment responses in Cheyne--Stokes respiration, are listed with the cases.
+The controller turns a delayed, filtered PaCO\textsubscript{2}, the saturation and the pH into an effort amplitude and a rhythm frequency at each breath. Most of the CO\textsubscript{2} response is in depth. Hypoxia adds effort and steepens the rate response, giving a hypoxic fan close to the classic one, and the rhythm stops three mmHg below the setpoint at any PaO\textsubscript{2}. The gains were set from published CO\textsubscript{2} response slopes and circulation times and checked against blood gases and event rates from published case series; the remaining mismatches, such as the oxygen response in OHS and the partial treatment responses in Cheyne--Stokes respiration, are listed with the cases.
 \end{summarybox}

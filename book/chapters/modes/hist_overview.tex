@@ -4,7 +4,7 @@ Each mode in this part is described under the same headings: its history, the va
 \begin{itemize}[leftmargin=*,nosep]
 \item \emph{Breath sequence:} continuous mandatory ventilation (CMV, every breath machine-cycled, either mandatory or assisted), intermittent mandatory ventilation (IMV, mandatory or assisted breaths with spontaneous breaths between them) or continuous spontaneous ventilation (CSV, every breath spontaneous). The breath types are defined in \cref{sec:modes-breaths}.
 \item \emph{Trigger and cycle:} whether the patient or the machine starts and ends each breath.
-\item \emph{Targeting scheme:} set-point (a fixed pressure or flow), dual (pressure-controlled with a volume target), servo (support proportional to effort), adaptive (the target is adjusted between breaths) or optimal (the device chooses the target).
+\item \emph{Targeting scheme:} setpoint (a fixed pressure or flow), dual (pressure-controlled with a volume target), servo (support proportional to effort), adaptive (the target is adjusted between breaths) or optimal (the device chooses the target).
 \end{itemize}
 
 \begin{plate}[!htbp]
@@ -24,7 +24,7 @@ Every breath is classified by who starts it (the trigger) and who ends it (the c
 \end{description}
 Two exceptions do not fit these types:
 \begin{itemize}[leftmargin=*,nosep]
-\item \emph{Machine-triggered, patient-cycled breaths.} In Philips AVAPS-AE, the auto-backup rate delivers timed breaths that are machine-triggered. If the patient's own effort is inflating the lungs, these breaths are then cycled by the patient's flow, like a spontaneous breath.
+\item \emph{Auto-backup breaths with a learned inspiratory time.} AVAPS-AE was invented by Truschel and Mahadevan in 2011 and granted as US Patent 9,895,081 in 2018~\citep{truschel2018patent}. Besides keeping the upper airway open with EPAP in bilevel ventilation, the mode has an auto-backup rate. It triggers mandatory breaths when the patient's breath rate falls below the wakeful spontaneous breath rate, to prevent hypoventilation. When an auto-backup breath is triggered but the lungs are not inflating, the breath ends early, near the mean inspiratory time measured during spontaneous breaths. The inflation pressure targets the tidal volume in the usual way described for AVAPS. Philips describes the auto-backup rate as targeted about 2 breaths/min below the average rate of the last 50 spontaneous breaths, near the patient\'s resting rate, with a maximum of 20 breaths/min; when it is selected, the device sets the inspiratory time of the backup breaths~\citep{hom2012avapsae,philips2021avapsae}.
 \item \emph{Time-limited spontaneous breaths.} Many recent home ventilators set a minimum and a maximum inspiratory time (Ti min and Ti max) for spontaneous breaths. The breath is patient-triggered and normally flow-cycled. Ti min prevents cycling before the set minimum, and Ti max ends the breath at the set maximum if the flow criterion has not been reached. A breath that reaches Ti max is patient-triggered and time-cycled.
 \end{itemize}
 Each mode is then described by its mix of breath types. For example, S/T is a mix of mandatory breaths (the timed backup breaths) and spontaneous breaths, and in many recent machines those spontaneous breaths are time-limited by Ti min and Ti max.
@@ -114,14 +114,14 @@ AVAPS also dates from 1999. Hill, Kissel and Frank of Respironics filed the pate
 \begin{plate}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/plate_M1d.png}
-\caption{Support that follows the patient. Proportional assist (1992) delivers pressure in proportion to the patient's flow and volume and to the estimated respiratory load. NAVA (1999) delivers pressure in proportion to the electrical activity of the diaphragm, measured by an esophageal catheter. AVAPS (patent 1999) averages the tidal volume over several breaths and adjusts the inspiratory pressure toward a target.}
+\caption{Support that follows the patient. Proportional assist (1992) delivers pressure in proportion to the patient's flow and volume and to the estimated respiratory load. NAVA (1999) scales pressure to the diaphragm's electrical activity, recorded with an esophageal catheter. AVAPS (patent 1999) averages the tidal volume over several breaths and adjusts the inspiratory pressure toward a target.}
 \label{plate:modes-M1d}
 \end{plate}
 
 In 2000 the ARDS Network trial showed that a lower tidal volume reduces mortality in acute lung injury~\citep{ards2000}. The trial changed the targets of existing modes, not the modes themselves. Teschler and colleagues described adaptive servo-ventilation for Cheyne--Stokes respiration in heart failure in 2001~\citep{teschler2001}; it shares an acronym with ICU adaptive support ventilation but is a different algorithm. In 2006 proportional assist with automatic estimation of resistance and elastance (PAV+) was evaluated clinically~\citep{kondili2006}, and Lellouche and colleagues tested a computer-driven weaning protocol that adjusts pressure support from measured breathing variables~\citep{lellouche2006}. INTELLiVENT-ASV added feedback from end-tidal carbon dioxide and pulse oximetry to adaptive support ventilation~\citep{arnal2012}, and intelligent volume-assured pressure support (iVAPS) targets an estimated alveolar ventilation rather than tidal volume~\citep{kelly2014}. In sleep medicine, automatic adjustment of the expiratory pressure was added to bilevel devices (auto-EPAP). In 2011 Truschel and Mahadevan of Philips Respironics patented a way to measure upper-airway resistance for this purpose: a small infrasonic pressure oscillation, 1--2~\si{\cmH} below \SI{20}{\hertz}, is superimposed at the end of expiration, and the ratio of oscillatory pressure to oscillatory flow gives the resistance of the upper airway, which falls as the expiratory pressure opens it~\citep{truschel2018patent}. The most recent addition is KPAP (2024), developed by David White and William Noah, which lowers the pressure during inspiration and restores the therapeutic pressure before late expiration, when the pharynx is most likely to close~\citep{white2024kpap}. The SleepRes patent application for the method, with priority from October 2021, names William Noah, Bernard Hete and Michael Knepper as inventors~\citep{noah2024patent}.
 
 \subsection{What the history means for classification}
-New commercial names usually combine existing control principles rather than create new breath types. A mode is best described by three questions~\citep{chatburn2014}: what is controlled, pressure or flow; who starts and ends each breath, the machine or the patient; and how the target is set, by a fixed setting, by adaptation over breaths, by a servo signal such as effort, or by a protocol. A volume target in PRVC or AVAPS does not make the breaths volume-controlled: they remain pressure breaths whose pressure is adjusted. The order of the history also suggests the order of a model: a pneumatic plant, a controller of gas delivery, a trigger and cycle detector, a breath sequence, an adaptive target and physiological feedback. VentiVerse is built in these layers, and each can be studied alone and then as part of the coupled system. This is an engineering reading of the history, not a historical claim. The chapters that follow take up each line of development.
+New commercial names usually combine existing control principles rather than create new breath types. A mode is best described by three questions~\citep{chatburn2014}: what is controlled, pressure or flow; who starts and ends each breath, the machine or the patient; and how the target is set, by a fixed setting, by adaptation over breaths, by a servo signal such as effort, or by a protocol. A volume target in PRVC or AVAPS does not make the breaths volume-controlled. They remain pressure breaths whose pressure is adjusted. The order of the history also suggests the order of a model: a pneumatic plant, a controller of gas delivery, a trigger and cycle detector, a breath sequence, an adaptive target and physiological feedback. VentiVerse is built in these layers, and each can be studied alone and then as part of the coupled system. This is an engineering reading of the history. The chapters that follow take up each line of development.
 
 \begin{table}[!htbp]
 \centering
@@ -150,16 +150,16 @@ Year & Evidence & Milestone\\
 1989 & P/Pat. & ICU BIPAP (Baum); bilevel S/T patent (Sanders and Zdrojkowski, granted 1992)\\
 1990 & P & Nasal bilevel pressure for OSA (Sanders and Kern)\\
 1991 & C/Pat. & PRVC and volume support (Servo 300); auto-CPAP patent (Axe, Behbehani and colleagues, University of Texas, granted 1993; continuation transferred to Respironics 1998)\\
-1992 & P & Proportional assist ventilation (Younes); within-breath VAPSV (Amato)\\
+1992 & P/Pat. & Proportional assist ventilation (Younes, University of Manitoba; patents 1991--92, licensed to Respironics); within-breath VAPSV (Amato)\\
 1993 & P/Pat. & Self-setting CPAP, AutoSet (Berthon-Jones); auto-CPAP from the airflow profile (Remmers and Feroah, granted 1997)\\
 1994 & P/Pat. & Automatic tube compensation (Fabry); adaptive lung ventilation controller (Laubscher); auto-CPAP from the inspiratory flow contour (Rapoport and Norman, granted 1996); proportional PAP (Estes and Fiore, Respironics, granted 1996)\\
 1995 & P & Randomized trial of NIV in COPD exacerbations (Brochard)\\
 1998 & C & Adaptive support ventilation, Europe\\
 1999 & P/Pat. & NAVA (Sinderby); AVAPS patent (Hill, Kissel and Frank; clinical trial 2006)\\
 2000 & P & Low tidal volume in ARDS (ARDS Network)\\
-2001 & P & Adaptive servo-ventilation for Cheyne--Stokes respiration (Teschler); proportional PAP against CPAP in OSA (Juh\'asz)\\
-2006 & P & PAV+ (Kondili); computer-driven weaning (Lellouche); AVAPS trial (Storre)\\
-2011 & Pat. & Bilevel auto-EPAP from upper-airway resistance measured by infrasonic oscillation (Truschel and Mahadevan, granted 2018)\\
+2001 & P & Adaptive servo-ventilation for Cheyne--Stokes respiration (Teschler); proportional PAP against CPAP in OSA (Juh\'asz); occlusion measurement of resistance and elastance during PAV (Younes)\\
+2006 & P & PAV+ cleared in the United States (Puritan Bennett 840; Kondili); computer-driven weaning (Lellouche); AVAPS trial (Storre)\\
+2011 & Pat. & AVAPS-AE: bilevel auto-EPAP from upper-airway resistance measured by infrasonic oscillation, with an auto-backup rate (Truschel and Mahadevan, granted 2018)\\
 2012 & P & INTELLiVENT-ASV with end-tidal CO$_2$ and SpO$_2$ feedback (Arnal)\\
 2014 & P & iVAPS targeting alveolar ventilation (Kelly)\\
 2021 & Pat. & KPAP patent application (Noah, Hete and Knepper; SleepRes)\\

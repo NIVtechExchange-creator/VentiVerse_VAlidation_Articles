@@ -2,7 +2,7 @@
 
 \begin{keypoints}
 \begin{itemize}[leftmargin=*,itemsep=1pt]
-\item Postoperative atelectasis is a reversible loss of aerated lung after anesthesia and abdominal surgery. Collapsed but perfused units cause shunt, and partly ventilated units cause low V/Q; the result is hypoxemia with a normal or slightly raised PaCO₂ [1, 2].
+\item Postoperative atelectasis is a reversible loss of aerated lung after anesthesia and abdominal surgery. Collapsed but perfused units cause shunt, and partly ventilated units cause low V/Q, and together they cause hypoxemia with a normal or slightly raised PaCO₂ [1, 2].
 \item The VentiVerse preset \emph{Post-op atelectasis (upper abdominal surgery)} was recalibrated: inspiratory muscle strength 0.45 × normal (MIP 38 cmH₂O), chest-wall compliance 0.55 × normal, shunt 13\% of which 60\% is recruitable, and a new per-preset setting that lowers lung compliance to 0.65 × normal below the opening pressure. No other preset changed.
 \item On room air the preset gives PaO₂ 71 mmHg (published 70.5–73.5) [3], a PaCO₂ rise of 4 mmHg (3.8) and FVC 55\% (56 ± 13\%) [4]. The A–a gradient, not used in fitting, is 23.5 mmHg against 27.8 [4].
 \item CPAP 10 at FiO₂ 0.40 raised PaO₂ from 111 to 122 mmHg; CPAP 7.5 did not, because the model's heart–lung coupling lowered cardiac output by 19\%. NIV 16/8 restored VT and gave sleep PaCO₂ 40.3 mmHg.
@@ -26,11 +26,11 @@ After cholecystectomy, vital capacity fell from 3900 ± 630 to 2060 ± 520 mL at
 
 Two hours after cholecystectomy, PaO₂ was 85\% of its preoperative value, PaCO₂ had risen by 0.5 kPa (3.8 mmHg) and the A–a gradient had widened by about 45\% to 3.7 kPa (27.8 mmHg) [4]. Perfused nonaerated units produce true shunt, which oxygen does not correct; partly ventilated units produce low V/Q, which oxygen does correct. Hypoxemia can therefore occur with a normal or low PaCO₂ if the remaining lung hyperventilates.
 
-\begin{figure}[!htbp]\centering
+\begin{figure}[!tbp]\centering
 \begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_poa__poa_plate1.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.1. Mechanisms of postoperative atelectasis after upper abdominal surgery: reduced FRC, small-airway closure, dependent basal atelectasis, shallow breathing, impaired cough and diaphragm dysfunction below an upper midline incision.\par}\end{minipage}\hfill\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_poa__poa_plate2.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.2. Synthetic CT appearance: dependent basal atelectasis and subsegmental collapse above the diaphragm domes, axial (left) and coronal (right). Not a clinical scan.\par}\end{minipage}
 \end{figure}
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_poa__poa_plate3.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.3. Gas exchange. A normal unit oxygenates its blood; a perfused nonaerated unit is a shunt; a partly ventilated unit is low V/Q and returns partly oxygenated blood. Shunt and low V/Q cause hypoxemia.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_poa__poa_plate3.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.3. Gas exchange. A normal unit oxygenates its blood; a perfused nonaerated unit is a shunt; a partly ventilated unit is low V/Q and returns partly oxygenated blood. Shunt and low V/Q cause hypoxemia.\par}\end{figure}
 
 \setcounter{subsection}{3}\subsection{Prevention and treatment}\label{sec:POA:1.4}
 
@@ -38,17 +38,17 @@ Intraoperative high PEEP (12 cmH₂O) with recruitment maneuvers did not reduce 
 
 For established hypoxemia, CPAP 7.5 cmH₂O plus oxygen lowered the intubation rate from 10\% to 1\% (n = 209) [10], and a meta-analysis found fewer complications with CPAP (risk ratio 0.66) [14]. Routine prophylactic CPAP in 4793 patients did not reduce pneumonia, reintubation or death (8.1\% vs 8.2\%) [13]. In hypoxemic respiratory failure after abdominal surgery, NIV (PS 5–15, PEEP 5–10 cmH₂O) lowered reintubation from 45.5\% to 33.1\% [11]. Positive pressure is unsuitable with vomiting, an unprotected airway, hemodynamic instability or some surgical complications.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_poa__poa_plate4.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.4. Before and after recruitment: dependent atelectasis with reduced EELV (left), and re-expanded dependent lung on CPAP/EPAP (right). The mask is a symbolic pressure input. Recruitment is not assured, and cough needs separate recovery.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_poa__poa_plate4.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.4. Before and after recruitment: dependent atelectasis with reduced EELV (left), and re-expanded dependent lung on CPAP/EPAP (right). The mask is a symbolic pressure input. Recruitment is not assured, and cough needs separate recovery.\par}\end{figure}
 
 \setcounter{section}{1}\section{The Model at a Glance}\label{sec:POA:2}
 
 The equations are the same for every disease and are derived in Parts II–IV of the book. This section lists the settings of the post-op preset, the evidence for each and what was changed. One setting is new; its default reproduces the previous behavior, so no other preset changed.
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=0.815\hsize}L>{\hsize=0.986\hsize}L>{\hsize=1.199\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=0.815\hsize}L>{\hsize=0.986\hsize}L>{\hsize=1.199\hsize}L@{}}
 \toprule
 \textbf{Setting} & \textbf{Post-op preset (was)} & \textbf{Evidence}\\
-\midrule\endhead
+\midrule
 Age; weight & 58 y; 82 kg & Typical abdominal-surgery patient [10, 11]\\
 Airway resistance & 1.1 × normal & No obstruction\\
 Lung compliance & 1.0 × normal when open; 0.65 × at zero PEEP (0.82) & Lost aerated volume [1, 3]\\
@@ -59,7 +59,7 @@ Recruitable share of shunt & 0.60 (none) & CPAP improves oxygenation [10, 14]\\
 Opening pressures (LIP–UIP) & 3–15 cmH₂O (none) & Low opening pressures of atelectatic units [1]\\
 Default ABG & PaCO₂ 44, SaO₂ 93\%, HCO₃⁻ 24 (42, 91) & [3, 4]\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 \begin{dzquote}
 \textbf{Essentials: compliance below the opening pressure.} For presets with a lower inflection pressure (LIP), lung compliance is scaled by \(c = \max(0.15,\ 1 - k\,\max(0, LIP - PEEP)/LIP)\). With the ARDS value k = 0.85, a patient at zero PEEP keeps only 15\% of lung compliance, which gave VT 298 mL, RR 33/min and PaCO₂ 54 mmHg on room air. The post-op preset uses k = 0.35, so at zero PEEP lung compliance is 0.65 × normal and returns to normal at CPAP ≥ 3 cmH₂O.
@@ -70,16 +70,16 @@ Default ABG & PaCO₂ 44, SaO₂ 93\%, HCO₃⁻ 24 (42, 91) & [3, 4]\\
 \end{dzquote}
 
 \begin{dzquote}
-\textbf{Essentials: heart–lung coupling.} Cardiac output falls by 2.5\% per cmH₂O of mean airway pressure (shared model). Lower cardiac output lowers mixed venous O₂, which lowers PaO₂ through the shunt. This is why CPAP 7.5 gained no PaO₂ over oxygen alone.
+\textbf{Essentials: heart–lung coupling.} Cardiac output falls by 2.5\% per cmH₂O of mean airway pressure (shared model). Lower cardiac output lowers mixed venous O₂, which lowers PaO₂ through the shunt. As a result, CPAP 7.5 gained no PaO₂ over oxygen alone.
 \end{dzquote}
 
 \setcounter{subsection}{0}\subsection{Which mechanisms are modeled, and which are left as limitations}\label{sec:POA:2.1}
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=1.339\hsize}L>{\hsize=1.103\hsize}L>{\hsize=0.534\hsize}L>{\hsize=1.024\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=1.339\hsize}L>{\hsize=1.103\hsize}L>{\hsize=0.534\hsize}L>{\hsize=1.024\hsize}L@{}}
 \toprule
 \textbf{Mechanism} & \textbf{Physiological effect} & \textbf{In the model?} & \textbf{Reason}\\
-\midrule\endhead
+\midrule
 Diaphragm and inspiratory muscle weakness & Small VT, low VC & Yes & [5, 6, 7]\\
 Chest-wall stiffening & Elastic load & Yes & Fitted to FVC [4]\\
 Dependent collapse with shunt and low V/Q & Hypoxemia & Yes & [1, 3]\\
@@ -91,7 +91,7 @@ Secretions, lobar collapse, cough & Sudden worsening & No; limitation & No secre
 Recovery over days & FRC and VC return by day 5–7 & No; limitation & Single-day preset [8]\\
 Posture & Upright raises FRC by 14–17\% [8] & Partly & Posture affects pleural pressure only\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 \setcounter{section}{2}\section{The Simulator in the Post-op Preset}\label{sec:POA:3}
 
@@ -100,10 +100,10 @@ All runs last 8 h: 2 h awake, then 6 h of sleep, with reverse triggering off. Aw
 \setcounter{subsection}{0}\subsection{Unsupported and supported breathing}\label{sec:POA:3.1}
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=2.191\hsize}L>{\hsize=0.757\hsize}L>{\hsize=0.777\hsize}L>{\hsize=0.834\hsize}L>{\hsize=0.678\hsize}L>{\hsize=0.834\hsize}L>{\hsize=0.928\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=2.191\hsize}L>{\hsize=0.757\hsize}L>{\hsize=0.777\hsize}L>{\hsize=0.834\hsize}L>{\hsize=0.678\hsize}L>{\hsize=0.834\hsize}L>{\hsize=0.928\hsize}L@{}}
 \toprule
 \textbf{Setting} & \textbf{Awake VT (mL)} & \textbf{Awake RR} & \textbf{Awake PaCO₂} & \textbf{Awake PaO₂} & \textbf{Sleep PaCO₂} & \textbf{Sleep SaO₂}\\
-\midrule\endhead
+\midrule
 Room air & 374 & 23.4 & 44.2 & 71 & 53.3 & 89.3\%\\
 O₂ 40\% & 386 & 19.7 & 47.7 & 111 & 58.9 & 97.3\%\\
 CPAP 7.5, FiO₂ 0.40 & 403 & 19.5 & 46.8 & 112 & 58.1 & 97.5\%\\
@@ -111,19 +111,19 @@ CPAP 10, FiO₂ 0.40 & 402 & 19.5 & 46.8 & 122 & 58.3 & 98.0\%\\
 S/T 16/8, backup 12, FiO₂ 0.40 & 614 & 12.0 & 37.9 & 132 & 40.3 & 99.1\%\\
 High-flow 50 L/min, FiO₂ 0.40 & 353 & 16.6 & 46.3 & 109 & 55.9 & 97.4\%\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_poa__poa_trend.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. 8-h trends of PaCO₂, PaO₂, VT and rate in the post-op preset on room air, oxygen, CPAP 10, NIV and high flow.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_poa__poa_trend.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. 8-h trends of PaCO₂, PaO₂, VT and rate in the post-op preset on room air, oxygen, CPAP 10, NIV and high flow.\par}\end{figure}
 
 On room air the preset breathes small, fast breaths and is hypoxemic with near-normal PaCO₂. Oxygen raises PaO₂ to 111 mmHg, but the rate falls from 23.4 to 19.7/min as the hypoxic drive is removed and PaCO₂ rises by 3.5 mmHg. NIV is the only setting that restores VT and normocapnia, because pressure support unloads the weakened inspiratory muscles.
 
 \setcounter{subsection}{1}\subsection{PEEP and oxygen}\label{sec:POA:3.2}
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_poa__poa_peep.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. PaO₂, cardiac output and O₂ delivery against CPAP at FiO₂ 0.40, awake.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_poa__poa_peep.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. PaO₂, cardiac output and O₂ delivery against CPAP at FiO₂ 0.40, awake.\par}\end{figure}
 
 PaO₂ is flat from 0 to 7.5 cmH₂O (111, 110, 108, 112 mmHg), because the opening pressures are centered at 9 cmH₂O while cardiac output falls from 5.0 to 4.1 L/min. It rises to 122, 131 and 134 mmHg at 10, 12 and 15 cmH₂O, while O₂ delivery falls from 937 to 706, 660 and 589 mL/min.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_poa__poa_fio2.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. PaO₂ against FiO₂ at zero PEEP, with CPAP 10 at FiO₂ 0.40 for comparison.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_poa__poa_fio2.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. PaO₂ against FiO₂ at zero PEEP, with CPAP 10 at FiO₂ 0.40 for comparison.\par}\end{figure}
 
 PaO₂ rises from 71 mmHg at FiO₂ 0.21 to 93, 111, 133, 165, 264 and 385 mmHg at 0.30–1.0. The low-V/Q fraction responds to modest oxygen, while the fixed shunt keeps PaO₂ at 385 mmHg on 100\% oxygen.
 
@@ -132,10 +132,10 @@ PaO₂ rises from 71 mmHg at FiO₂ 0.21 to 93, 111, 133, 165, 264 and 385 mmHg 
 \setcounter{subsection}{0}\subsection{Calibration targets and independent checks}\label{sec:POA:4.1}
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=1.058\hsize}L>{\hsize=1.341\hsize}L>{\hsize=0.768\hsize}L>{\hsize=0.833\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=1.058\hsize}L>{\hsize=1.341\hsize}L>{\hsize=0.768\hsize}L>{\hsize=0.833\hsize}L@{}}
 \toprule
 \textbf{Quantity} & \textbf{Published} & \textbf{Model} & \textbf{Use}\\
-\midrule\endhead
+\midrule
 Room-air PaO₂, day 1 (mmHg) & 70.5 (9.4 kPa × 7.5006), mean, n = 13 [3] & 71.0 & Calibration\\
 Room-air PaO₂, 2 h (mmHg) & 73.5 (9.8 kPa), mean [3] & 71.0 & Calibration\\
 PaCO₂ rise from pre-op (mmHg) & 3.8 (0.5 kPa), mean, n = 36 [4] & 4.2 (vs 40) & Calibration\\
@@ -145,15 +145,15 @@ VT and rate after surgery & VT falls, rate rises, VE unchanged [7, 9] & VT 374 m
 CPAP plus O₂ vs O₂ & Fewer intubations [10] & PaO₂ 122 vs 111 at CPAP 10; none at 7.5 & Independent (direction); mismatch at 7.5\\
 NIV in respiratory failure & Fewer reintubations [11] & Sleep PaCO₂ 40.3 vs 58.9 on O₂ & Independent (direction)\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
-\begin{figure}[!htbp]\centering
+\begin{figure}[!tbp]\centering
 \begin{minipage}[t]{0.681\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_poa__poa_bars.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.4. Published and model values. Blue: calibration targets; red: independent check.\par}\end{minipage}\hfill\begin{minipage}[t]{0.289\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_poa__poa_identity.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.5. Model against published values on log axes; the dashed line is identity.\par}\end{minipage}
 \end{figure}
 
 Figure~\thechapter.6 plots PaO₂ against the line of identity and gives every other quantitative comparison as VentiVerse ÷ published.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_poa__poa_identity3.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.6. Published versus VentiVerse values. Left: PaO₂ on a 45° identity chart (mmHg; error bars, published SD where reported). Right: VentiVerse ÷ published for the other quantitative comparisons; changes are compared as the ratio of the changes, and points beyond the axis are labeled with their ratio. Dashed lines, identity; dotted lines, ±10\%. Filled, independent check; open, calibration target or input.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_poa__poa_identity3.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.6. Published versus VentiVerse values. Left: PaO₂ on a 45° identity chart (mmHg; error bars, published SD where reported). Right: VentiVerse ÷ published for the other quantitative comparisons; changes are compared as the ratio of the changes, and points beyond the axis are labeled with their ratio. Dashed lines, identity; dotted lines, ±10\%. Filled, independent check; open, calibration target or input.\par}\end{figure}
 
 The model is 2.5 mmHg low on the 2-h PaO₂ and 4.3 mmHg low on the A–a gradient. The FVC comparison is approximate: the published value is a percentage of each patient's preoperative FVC, the model value a percentage of predicted.
 
@@ -161,7 +161,7 @@ The model is 2.5 mmHg low on the 2-h PaO₂ and 4.3 mmHg low on the A–a gradie
 
 \setcounter{subsection}{0}\subsection{Oxygen}\label{sec:POA:5.1}
 
-Oxygen is needed when the patient is hypoxemic, and in the model most of the room-air deficit is low V/Q that FiO₂ 0.30 corrects (SaO₂ 96.3\%). The simulator adds the cost: the rate falls and PaCO₂ rises by about 3.5 mmHg. It does not model absorption atelectasis, so it underestimates the harm of high FiO₂.
+Oxygen is needed when the patient is hypoxemic, and in the model most of the room-air deficit is low V/Q that FiO₂ 0.30 corrects (SaO₂ 96.3\%). The simulator also shows the cost, a lower rate and a PaCO₂ about 3.5 mmHg higher. It does not model absorption atelectasis, so it underestimates the harm of high FiO₂.
 
 \setcounter{subsection}{1}\subsection{CPAP}\label{sec:POA:5.2}
 

@@ -16,7 +16,7 @@
 
 Cystic fibrosis is an autosomal recessive disease caused by mutations in the CFTR gene, which encodes an epithelial anion channel that secretes chloride and bicarbonate [1]. In the airways, loss of CFTR function dehydrates the airway surface liquid and impairs mucociliary clearance. Thick mucus plugs the small airways, chronic bacterial infection and neutrophilic inflammation follow, and the airway walls are progressively destroyed, producing bronchiectasis (Figures~\thechapter.1 and \thechapter.2). Respiratory failure has been the main cause of death [1].
 
-\begin{figure}[!htbp]\centering
+\begin{figure}[!tbp]\centering
 \begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_cf__cf_img1.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. Advanced CF lung disease: dilated, thick-walled bronchi (bronchiectasis), mucus plugging and inflamed, narrowed small airways. In CF, bronchiectasis usually predominates in the upper lobes; the drawing places the plugged segments in the lower lobes.\par}\end{minipage}\hfill\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_cf__cf_img2.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. From CFTR dysfunction to hypercapnic failure. Top: CFTR secretes chloride into the airway surface liquid (left); in CF, a dehydrated mucus layer impairs mucociliary clearance (right). Center: bronchiectasis with mucus plugging, and heterogeneous ventilation with increased dead space. Right: the increased load on the respiratory muscles. Respiratory muscle strength is largely preserved in CF [9]; the "load-dependent fatigue" label refers to the load, not to measured weakness.\par}\end{minipage}
 \end{figure}
 
@@ -40,11 +40,11 @@ Evidence for NIV in CF is limited to small physiological studies and short trial
 
 This chapter adds an adult advanced-CF example to VentiVerse, indexed by FEV₁, calibrates it at one published severity and tests it against independent published blood gases, breathing patterns, sleep ventilation and NIV responses.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ct__ct_cf.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ct__ct_cf.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
 
 \emph{CT Plate~\thechapter.1. Cystic fibrosis: upper-lobe-predominant bronchiectasis, mucus plugging, airway wall thickening and mosaic attenuation from air trapping.}
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ct__ct_cf_views.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ct__ct_cf_views.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
 
 \emph{CT Plate~\thechapter.2. Cystic fibrosis at the lung bases, with coronal and sagittal views.}
 
@@ -53,43 +53,43 @@ This chapter adds an adult advanced-CF example to VentiVerse, indexed by FEV₁,
 The equations are the same for every disease and are derived in Parts II–IV of the book. This section lists the settings of the hypercapnic CF example at its anchor (FEV₁ 24\%), the evidence for each, and where it is explained. \textbf{FEV₁ is the primary marker and the example's severity input}; its knots are explained in Section~\ref{sec:CF:3.2}.
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=0.992\hsize}L>{\hsize=1.095\hsize}L>{\hsize=1.476\hsize}L>{\hsize=0.438\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=0.992\hsize}L>{\hsize=1.095\hsize}L>{\hsize=1.476\hsize}L>{\hsize=0.438\hsize}L@{}}
 \toprule
 \textbf{Parameter} & \textbf{Value at FEV₁ 24\% (anchor)} & \textbf{Basis} & \textbf{Explained in}\\
-\midrule\endhead
-Airway resistance & 2.4 × normal, constant & No correlation of resistance with FEV₁ [9] & §6.1\\
-Expiratory flow limitation gain & 1.5, constant & Bronchiectasis example; intrinsic PEEP did not change with FEV₁ [9] & §6.3\\
-Dynamic lung compliance & 0.65 × normal & Falls with FEV₁ [9] & §6.1\\
-Respiratory muscle strength & 0.85 × predicted, constant & Sniff esophageal pressure did not change with FEV₁ [9] & §7.2\\
-Resting oxygen uptake & 1.26 × predicted (240 mL/min) & REE 126\% of predicted [10] & §21.1\\
-Low V/Q fraction / shunt & 32\% of perfusion at V/Q 0.25 / 4\% & Hypoxemia of the calibration cohort [11] & §9.2\\
-Seed blood gases & PaCO₂ 50, SaO₂ 88\%, HCO₃⁻ 29 & Granton and Kesten [11] & §21.5\\
+\midrule
+Airway resistance & 2.4 × normal, constant & No correlation of resistance with FEV₁ [9] & \S\ref{sec:mech-two}\\
+Expiratory flow limitation gain & 1.5, constant & Bronchiectasis example; intrinsic PEEP did not change with FEV₁ [9] & \S\ref{sec:mech-efl}\\
+Dynamic lung compliance & 0.65 × normal & Falls with FEV₁ [9] & \S\ref{sec:mech-two}\\
+Respiratory muscle strength & 0.85 × predicted, constant & Sniff esophageal pressure did not change with FEV₁ [9] & \S\ref{sec:mus-cap}\\
+Resting oxygen uptake & 1.26 × predicted (240 mL/min) & REE 126\% of predicted [10] & \S\ref{sec:dz-normal2patient}\\
+Low V/Q fraction / shunt & 32\% of perfusion at V/Q 0.25 / 4\% & Hypoxemia of the calibration cohort [11] & \S\ref{sec:gx-vq}\\
+Seed blood gases & PaCO₂ 50, SaO₂ 88\%, HCO₃⁻ 29 & Granton and Kesten [11] & \S\ref{sec:dz-hypercap-tol}\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 {\small\itshape Table~\thechapter.1. Main parameters at the anchor severity. Seed gases set the initial state and renal compensation; the gases reported in this chapter are the values the simulation reaches.\par}\nopagebreak
 
 \begin{dzquote}
-\textbf{Essentials: an elastic load that rises as FEV₁ falls} (§6.1). Dynamic lung compliance falls from 1.00 × normal at FEV₁ 60\% to 0.52 at 15\%, while resistance stays at 2.4 × normal. The rise in PaCO₂ is not imposed: the controller defends ventilation with a faster, shallower pattern that wastes more of each breath on dead space.
+\textbf{Essentials: an elastic load that rises as FEV₁ falls} (\S\ref{sec:mech-two}). Dynamic lung compliance falls from 1.00 × normal at FEV₁ 60\% to 0.52 at 15\%, while resistance stays at 2.4 × normal. The rise in PaCO₂ is not imposed: the controller defends ventilation with a faster, shallower pattern that wastes more of each breath on dead space.
 \end{dzquote}
 
 \begin{dzquote}
-\textbf{Essentials: a high metabolic rate} (§21.1). Resting oxygen uptake is 126\% of predicted (240 mL/min), so more ventilation is needed for the same PaCO₂.
+\textbf{Essentials: a high metabolic rate} (\S\ref{sec:dz-normal2patient}). Resting oxygen uptake is 126\% of predicted (240 mL/min), so more ventilation is needed for the same PaCO₂.
 \end{dzquote}
 
 \begin{dzquote}
-\textbf{Essentials: sleep and oxygen} (Chapter 11, §9.4). The shared sleep model lowers accessory-muscle drive and chemoreflex gain in REM; no CF-specific sleep parameter was added. Oxygen corrects saturation but raises peak sleep PaCO₂ by about 9 mmHg; adequate bilevel support (16/5) prevents the REM fall in ventilation.
+\textbf{Essentials: sleep and oxygen} (Chapter 11, \S\ref{sec:gx-hpv}). The shared sleep model lowers accessory-muscle drive and chemoreflex gain in REM; no CF-specific sleep parameter was added. Oxygen corrects saturation but raises peak sleep PaCO₂ by about 9 mmHg; adequate bilevel support (16/5) prevents the REM fall in ventilation.
 \end{dzquote}
 
 \setcounter{subsection}{0}\subsection{Which mechanisms are modeled, and which are left as limitations}\label{sec:CF:2.1}
 
-A mechanism was included only if it is measured, can be calibrated, is bounded, and matters for validation (§2.7).
+A mechanism was included only if it is measured, can be calibrated, is bounded, and matters for validation (\S\ref{sec:overview-scope}).
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=1.320\hsize}L>{\hsize=0.969\hsize}L>{\hsize=0.491\hsize}L>{\hsize=1.220\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=1.320\hsize}L>{\hsize=0.969\hsize}L>{\hsize=0.491\hsize}L>{\hsize=1.220\hsize}L@{}}
 \toprule
 \textbf{Mechanism} & \textbf{Physiological effect} & \textbf{In the model?} & \textbf{Reason}\\
-\midrule\endhead
+\midrule
 FEV₁-indexed lung compliance, alveolar dead space and low-V/Q fraction & Restriction and gas-exchange loss that worsen with FEV₁ & Yes & FEV₁ is the measured severity index\\
 Constant resistance, flow limitation, intrinsic PEEP and strength & Obstruction and threshold load & Yes & Held constant so that FEV₁ effects come from lung damage\\
 Raised resting metabolic rate & More CO₂ to clear & Yes & Raised resting energy expenditure is measured in CF\\
@@ -102,7 +102,7 @@ Patient-to-patient spread at the same FEV₁ & Range of outcomes & No; one path 
 Carry-over effects of weeks of NIV & Lower daytime PaCO₂ after home NIV & No; limitation & Changes over weeks\\
 Pediatric and post-transplant physiology & Growth, transplanted lung & No; outside this chapter & Adult CF only\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 \setcounter{section}{2}\section{The Simulator in the Cystic Fibrosis Preset}\label{sec:CF:3}
 
@@ -119,16 +119,16 @@ x(F)=x_i+\frac{F-F_i}{F_{i+1}-F_i}\,(x_{i+1}-x_i),\qquad F_i\le F\le F_{i+1}
 \]
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=0.827\hsize}L>{\hsize=0.957\hsize}L>{\hsize=0.957\hsize}L>{\hsize=0.770\hsize}L>{\hsize=1.489\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=0.827\hsize}L>{\hsize=0.957\hsize}L>{\hsize=0.957\hsize}L>{\hsize=0.770\hsize}L>{\hsize=1.489\hsize}L@{}}
 \toprule
 \textbf{FEV₁ (\% predicted)} & \textbf{Lung compliance (× normal)} & \textbf{Alveolar dead-space factor} & \textbf{Low V/Q fraction} & \textbf{Seed PaCO₂ / SaO₂ / HCO₃⁻}\\
-\midrule\endhead
+\midrule
 15 & 0.52 & 0.25 & 0.33 & 65 / 84 / 40\\
 24 (anchor) & 0.65 & 0.20 & 0.32 & 50 / 88 / 29\\
 40 & 0.85 & 0.12 & 0.20 & 43 / 93 / 25\\
 60 & 1.00 & 0.08 & 0.10 & 40 / 95 / 24\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 {\small\itshape Table~\thechapter.2. Knots of the FEV₁ input. The FEV₁ 15\% seed gases are those of Hill et al. [15]. FEV₁ is an input, not the result of a simulated forced expiration.\par}\nopagebreak
 
@@ -142,18 +142,18 @@ Sleep uses the shared VentiVerse sleep model. Stages advance by probability ever
 
 \setcounter{subsection}{3}\subsection{Simulated examples}\label{sec:CF:3.4}
 
-Each run is a blind run: the simulator advances in simulated time without the display. The 8-hour runs have 2 hours awake and 6 hours of sleep, so each result is a single night. All runs completed with no page errors.
+Each run is a blind run, in which the simulator advances in simulated time without the display. The 8-hour runs have 2 hours awake and 6 hours of sleep, so each result is a single night. All runs completed with no page errors.
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=0.431\hsize}L>{\hsize=0.463\hsize}L>{\hsize=2.087\hsize}L>{\hsize=1.020\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=0.431\hsize}L>{\hsize=0.463\hsize}L>{\hsize=2.087\hsize}L>{\hsize=1.020\hsize}L@{}}
 \toprule
 \textbf{Group} & \textbf{FEV₁} & \textbf{Support} & \textbf{Purpose}\\
-\midrule\endhead
+\midrule
 A & 40, 30, 24, 15\% & None (room air, no interface) & Severity\\
 B & 24\% & Oxygen 1.5 L/min; CPAP 5; S/T 12/5 and 16/5, backup 12, full-face mask; S/T 16/5 with oxygen 1.5 L/min & Support at the calibration severity\\
 C & 15\% & Oxygen 1.5 L/min; S/T 16/5 & End-stage disease\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 {\small\itshape Table~\thechapter.3. Simulated examples (11 runs of 8 hours). S/T 12/5 matches the settings of Granton and Kesten [11]. Awake values are means of hour 2; sleep values are means of hours 2–8; peak sleep PaCO₂ is the maximum of a 15-breath moving mean.\par}\nopagebreak
 
@@ -166,16 +166,16 @@ At FEV₁ 24\% on room air the model reached PaCO₂ 50.1 mmHg, PaO₂ 55.6 mmHg
 \setcounter{subsection}{1}\subsection{Severity}\label{sec:CF:4.2}
 
 {\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=0.704\hsize}L>{\hsize=1.070\hsize}L>{\hsize=1.039\hsize}L>{\hsize=0.842\hsize}L>{\hsize=0.808\hsize}L>{\hsize=0.909\hsize}L>{\hsize=0.974\hsize}L>{\hsize=1.006\hsize}L>{\hsize=1.226\hsize}L>{\hsize=1.226\hsize}L>{\hsize=1.195\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=0.704\hsize}L>{\hsize=1.070\hsize}L>{\hsize=1.039\hsize}L>{\hsize=0.842\hsize}L>{\hsize=0.808\hsize}L>{\hsize=0.909\hsize}L>{\hsize=0.974\hsize}L>{\hsize=1.006\hsize}L>{\hsize=1.226\hsize}L>{\hsize=1.226\hsize}L>{\hsize=1.195\hsize}L@{}}
 \toprule
 \textbf{FEV₁} & \textbf{Awake PaCO₂} & \textbf{Awake SaO₂} & \textbf{Rate} & \textbf{VT (mL)} & \textbf{VE (L/min)} & \textbf{Rate/VT (/min/L)} & \textbf{Work (J/min)} & \textbf{Mean sleep PaCO₂} & \textbf{Peak sleep PaCO₂} & \textbf{Sleep SaO₂ < 90\%}\\
-\midrule\endhead
+\midrule
 40\% & 44.6 & 91.8 & 23.5 & 312 & 7.4 & 78 & 8.3 & 52.5 & 62.9 & 90\%\\
 30\% & 48.1 & 88.6 & 25.1 & 294 & 7.5 & 88 & 8.4 & 55.0 & 63.8 & 100\%\\
 24\% & 50.1 & 86.2 & 26.0 & 290 & 7.7 & 92 & 8.8 & 56.4 & 63.0 & 100\%\\
 15\% & 68.0 & 67.9 & 24.8 & 332 & 8.8 & 75 & 14.0 & 69.4 & 71.3 & 100\%\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 {\small\itshape Table~\thechapter.4. Unsupported runs on room air (group A).\par}\nopagebreak
 
@@ -183,51 +183,51 @@ From FEV₁ 40\% to 24\%, awake PaCO₂ rose from 44.6 to 50.1 mmHg, the rate-to
 
 Sleep was worse than wakefulness at every severity. At FEV₁ 40\%, awake PaCO₂ was normal or near normal, but mean sleep PaCO₂ was 52.5 mmHg and peaked at 62.9 mmHg in REM sleep, and saturation was below 90\% for 90\% of the night. Nocturnal hypoventilation therefore precedes daytime hypercapnia in the model, as described clinically [12, 14]. At FEV₁ 15\% on room air, awake SaO₂ was 67.9\% and the patient is in decompensated failure (Figure~\thechapter.4).
 
-\begin{figure}[!htbp]\centering
+\begin{figure}[!tbp]\centering
 \begin{minipage}[t]{0.615\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_cf__cf_severity.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. Awake PaCO₂ (room air) and peak sleep PaCO₂ against FEV₁, with published cohort means. Granton and Kesten [11] is the calibration point; Texereau et al. [16], Young et al. [12] and Hill et al. [15] are independent checks. Dash-dot lines mark FEV₁ 30\% and PaCO₂ 50 mmHg, the risk thresholds of Kerem et al. and Belkin et al. [6, 8].\par}\end{minipage}\hfill\begin{minipage}[t]{0.355\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_cf__cf_trend_severity.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.4. 8-hour trends at FEV₁ 40, 30, 24 and 15\% on room air: PaCO₂, SaO₂, rate, tidal volume and minute ventilation (15-breath moving means). REM periods (red) raise PaCO₂ and lower saturation at every severity.\par}\end{minipage}
 \end{figure}
 
 \setcounter{subsection}{2}\subsection{\texorpdfstring{Oxygen, CPAP and bilevel ventilation at FEV₁ 24\%}{Oxygen, CPAP and bilevel ventilation at FEV₁ 24\%}}\label{sec:CF:4.3}
 
 {\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=1.623\hsize}L>{\hsize=0.932\hsize}L>{\hsize=0.911\hsize}L>{\hsize=0.780\hsize}L>{\hsize=0.712\hsize}L>{\hsize=1.017\hsize}L>{\hsize=1.038\hsize}L>{\hsize=1.038\hsize}L>{\hsize=1.017\hsize}L>{\hsize=0.932\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=1.623\hsize}L>{\hsize=0.932\hsize}L>{\hsize=0.911\hsize}L>{\hsize=0.780\hsize}L>{\hsize=0.712\hsize}L>{\hsize=1.017\hsize}L>{\hsize=1.038\hsize}L>{\hsize=1.038\hsize}L>{\hsize=1.017\hsize}L>{\hsize=0.932\hsize}L@{}}
 \toprule
 \textbf{Support} & \textbf{Awake PaCO₂} & \textbf{Awake SaO₂} & \textbf{Rate} & \textbf{VT (mL)} & \textbf{Pmus (cmH₂O)} & \textbf{Mean sleep PaCO₂} & \textbf{Peak sleep PaCO₂} & \textbf{Mean sleep SaO₂} & \textbf{Sleep SaO₂ < 90\%}\\
-\midrule\endhead
+\midrule
 Room air & 50.1 & 86.2 & 26.0 & 290 & −13.4 & 56.4 & 63.0 & 80.4 & 100\%\\
 CPAP 5 & 50.1 & 86.2 & 26.0 & 291 & −13.4 & 56.9 & 63.1 & 79.9 & 100\%\\
 Oxygen 1.5 L/min & 52.1 & 94.7 & 21.5 & 302 & −13.2 & 59.6 & 72.4 & 93.1 & 6\%\\
-S/T 12/5 & 49.3 & 86.8 & 21.2 & 408 & −9.4 & 52.1 & 58.0 & 84.8 & 100\%\\
-S/T 16/5 & 45.9 & 89.4 & 12.1 & 435 & −1.6 & 49.3 & 53.4 & 87.2 & 99\%\\
-S/T 16/5 + oxygen & 46.1 & 95.0 & 12.1 & 434 & −1.6 & 49.7 & 54.2 & 94.8 & 0\%\\
+S/T 12/5 & 49.8 & 86.2 & 22.1 & 417 & −10.2 & 52.1 & 58.2 & 84.8 & 100\%\\
+S/T 16/5 & 45.9 & 89.4 & 12.5 & 436 & −1.6 & 50.0 & 54.4 & 86.6 & 100\%\\
+S/T 16/5 + oxygen & 46.3 & 95.0 & 12.5 & 430 & −1.4 & 50.7 & 54.5 & 94.7 & 0\%\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 {\small\itshape Table~\thechapter.5. Support at FEV₁ 24\% (group B). Pmus is the mean inspiratory muscle pressure per breath.\par}\nopagebreak
 
-Oxygen corrected saturation (sleep SaO₂ below 90\% for 6\% of the night instead of 100\%) but raised mean sleep PaCO₂ by 3.2 mmHg and peak sleep PaCO₂ by 9.4 mmHg, to 72.4 mmHg. CPAP 5 had no effect, because this patient has little intrinsic PEEP to offset (2.1 cmH₂O) and no upper airway obstruction. S/T 12/5 lowered inspiratory muscle pressure by 30\% and peak sleep PaCO₂ by 5 mmHg. S/T 16/5 unloaded the muscles almost completely and lowered peak sleep PaCO₂ to 53.4 mmHg. Adding oxygen to S/T 16/5 corrected saturation without raising PaCO₂ (Figure~\thechapter.5).
+Oxygen corrected saturation (sleep SaO₂ below 90\% for 6\% of the night instead of 100\%) but raised mean sleep PaCO₂ by 3.2 mmHg and peak sleep PaCO₂ by 9.4 mmHg, to 72.4 mmHg. CPAP 5 had no effect, because this patient has little intrinsic PEEP to offset (2.1 cmH₂O) and no upper airway obstruction. S/T 12/5 lowered inspiratory muscle pressure by 24\% and peak sleep PaCO₂ by 5 mmHg. S/T 16/5 unloaded the muscles almost completely and lowered peak sleep PaCO₂ to 54.4 mmHg. Adding oxygen to S/T 16/5 corrected saturation and raised mean sleep PaCO₂ by less than 1 mmHg (Figure~\thechapter.5).
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_cf__cf_trend_support.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.5. 8-hour trends at FEV₁ 24\% on room air, oxygen 1.5 L/min, S/T 12/5, S/T 16/5 and S/T 16/5 with oxygen. Oxygen raises PaCO₂ during REM sleep; S/T 16/5 removes most of the REM rise.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=.62\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_cf__cf_trend_support.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.5. 8-hour trends at FEV₁ 24\% on room air, oxygen 1.5 L/min, S/T 12/5, S/T 16/5 and S/T 16/5 with oxygen. Oxygen raises PaCO₂ during REM sleep; S/T 16/5 removes most of the REM rise.\par}\end{figure}
 
 \setcounter{subsection}{3}\subsection{Ventilation in NREM and REM sleep}\label{sec:CF:4.4}
 
-On room air, minute ventilation fell 18\% from NREM to REM sleep (6.5 to 5.3 L/min) and PaCO₂ rose 5.2 mmHg. On oxygen, ventilation fell 14\% and PaCO₂ rose 10.2 mmHg. On S/T 16/5 ventilation did not fall (5.5 to 5.9 L/min) and PaCO₂ rose only 3.0 mmHg; on S/T 12/5 ventilation still fell 19\% (Figure~\thechapter.6). Milross et al. found the same pattern: ventilation fell from NREM to REM sleep on room air and oxygen but not on bilevel support, and the REM rise in transcutaneous CO₂ was attenuated by bilevel support [14].
+On room air, minute ventilation fell 18\% from NREM to REM sleep (6.5 to 5.3 L/min) and PaCO₂ rose 5.2 mmHg. On oxygen, ventilation fell 14\% and PaCO₂ rose 10.2 mmHg. On S/T 16/5 ventilation did not fall (5.7 to 6.0 L/min) and PaCO₂ rose only 2.6 mmHg; on S/T 12/5 ventilation still fell 19\% (Figure~\thechapter.6). Milross et al. found the same pattern: ventilation fell from NREM to REM sleep on room air and oxygen but not on bilevel support, and the REM rise in transcutaneous CO₂ was attenuated by bilevel support [14].
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_cf__cf_rem.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.6. Mean minute ventilation and PaCO₂ in NREM and REM sleep at FEV₁ 24\%.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_cf__cf_rem.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.6. Mean minute ventilation and PaCO₂ in NREM and REM sleep at FEV₁ 24\%.\par}\end{figure}
 
 \setcounter{subsection}{4}\subsection{\texorpdfstring{End-stage disease, FEV₁ 15\%}{End-stage disease, FEV₁ 15\%}}\label{sec:CF:4.5}
 
-On oxygen 1.5 L/min the awake PaCO₂ was 68.9 mmHg with PaO₂ 74 mmHg, close to the PaCO₂ of 65.3 mmHg (8.7 kPa) and HCO₃⁻ of 40 mmol/L that Hill et al. reported in patients at FEV₁ 15\% on variable oxygen [15]. During sleep on oxygen, mean PaCO₂ rose to 77.2 mmHg and peaked at 88.0 mmHg. S/T 16/5 lowered awake PaCO₂ to 53.7 mmHg and mean sleep PaCO₂ to 63.5 mmHg, but saturation stayed below 90\% for the whole night without oxygen (Figure~\thechapter.7).
+On oxygen 1.5 L/min the awake PaCO₂ was 68.9 mmHg with PaO₂ 74 mmHg, close to the PaCO₂ of 65.3 mmHg (8.7 kPa) and HCO₃⁻ of 40 mmol/L that Hill et al. reported in patients at FEV₁ 15\% on variable oxygen [15]. During sleep on oxygen, mean PaCO₂ rose to 77.2 mmHg and peaked at 88.0 mmHg. S/T 16/5 lowered awake PaCO₂ to 56.9 mmHg and mean sleep PaCO₂ to 62.9 mmHg, but saturation stayed below 90\% for the whole night without oxygen (Figure~\thechapter.7).
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_cf__cf_trend_endstage.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.7. 8-hour trends at FEV₁ 15\% on room air, oxygen 1.5 L/min and S/T 16/5.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=.62\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_cf__cf_trend_endstage.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.7. 8-hour trends at FEV₁ 15\% on room air, oxygen 1.5 L/min and S/T 16/5.\par}\end{figure}
 
 \setcounter{subsection}{5}\subsection{Comparison with published values and identity charts}\label{sec:CF:4.6}
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=0.443\hsize}L>{\hsize=1.074\hsize}L>{\hsize=2.171\hsize}L>{\hsize=0.558\hsize}L>{\hsize=0.659\hsize}L>{\hsize=1.095\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=0.443\hsize}L>{\hsize=1.074\hsize}L>{\hsize=2.171\hsize}L>{\hsize=0.558\hsize}L>{\hsize=0.659\hsize}L>{\hsize=1.095\hsize}L@{}}
 \toprule
 \textbf{\#} & \textbf{Source} & \textbf{Measure} & \textbf{Published} & \textbf{VentiVerse} & \textbf{Type}\\
-\midrule\endhead
+\midrule
 1 & Bell 1996 [10] & Resting O₂ uptake, \% predicted & 126 & 126 & Input\\
 2 & Granton 1998 [11], FEV₁ 24\% & PaCO₂, unsupported (mmHg) & 50 ± 4 & 50.1 & Calibration\\
 3 &  & SaO₂, unsupported (\%) & 88 ± 2 & 86.2 & Calibration\\
@@ -248,13 +248,13 @@ On oxygen 1.5 L/min the awake PaCO₂ was 68.9 mmHg with PaO₂ 74 mmHg, close t
 18 & Milross 2001 [14] & REM fall in ventilation on air and oxygen, not on bilevel & Yes & Yes at 16/5; no at 12/5 & Qualitative\\
 19 & Kerem 1992; Belkin 2006 [6, 8] & High-risk zone: FEV₁ < 30\% with PaCO₂ ≥ 50 & — & PaCO₂ reaches 50 at FEV₁ 24\% & Context\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 {\small\itshape Table~\thechapter.6. Published versus VentiVerse values. Model values at FEV₁ 28\% and 35\% are interpolated between the 24, 30 and 40\% runs. For rows 9–14 the model ran S/T 12/5 through a full-face mask; the published patients used nasal masks. The published PaCO₂ fall (row 12) was measured transcutaneously over 20 minutes; the model value is the change in awake PaCO₂.\par}\nopagebreak
 
 Of the four calibration targets, three were met and tidal volume was not. Of the ten quantitative independent checks, six were within the published standard deviation or confidence interval or within 20\%, and four were not: awake PaCO₂ at FEV₁ 35\% (Young), and the tidal volume, minute ventilation and inspiratory pressure-swing responses to low-pressure NPPV (Granton) (Figures~\thechapter.8 and \thechapter.9).
 
-\begin{figure}[!htbp]\centering
+\begin{figure}[!tbp]\centering
 \begin{minipage}[t]{0.414\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_cf__cf_bars.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.8. Published (gray) and VentiVerse (blue) values. "(cal.)" marks calibration targets.\par}\end{minipage}\hfill\begin{minipage}[t]{0.556\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_cf__cf_identity3.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.9. Published versus VentiVerse values. Left: PaCO₂ on a 45° identity chart (mmHg; error bars, published SD where reported). Right: VentiVerse ÷ published for the other quantitative comparisons; changes are compared as the ratio of the changes, and points beyond the axis are labeled with their ratio. Dashed lines, identity; dotted lines, ±10\%. Filled, independent check; open, calibration target or input.\par}\end{minipage}
 \end{figure}
 

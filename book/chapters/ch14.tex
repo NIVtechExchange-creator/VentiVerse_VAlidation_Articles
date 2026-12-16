@@ -5,8 +5,7 @@
 \label{sec:val-terms}
 The credibility of a computational model rests on three activities~\citep{asme_vv40,oberkampf2010}. \emph{Verification} asks whether the equations are solved correctly: for VentiVerse, the step-size, solver and CO\textsubscript{2}-conservation checks of \cref{ch:ch03,ch:ch04,ch:ch05}. \emph{Calibration} chooses free parameters so that the model reproduces a named target (\cref{sec:par-calib}). \emph{Validation} compares the model with data that were not used to choose its parameters. ASME V\&V~40 adds that the evidence needed depends on the context of use: what the model is used for, and how much a wrong answer would matter~\citep{asme_vv40}. The intended use here is to explain the physiology of ventilatory failure and to rank the direction of response to therapies, not to predict an individual patient's blood gases for clinical decisions.
 
-\section{Building a validation case}
-\label{sec:val-case}
+\section{Building a validation case}\label{sec:val-case}
 Each disease chapter of Part~VI follows the same steps.
 \begin{enumerate}[leftmargin=*]
   \item A published study or case report is chosen that reports the patient's characteristics and the blood gases, breathing pattern or effort before and after an intervention.
@@ -16,8 +15,7 @@ Each disease chapter of Part~VI follows the same steps.
   \item Overnight oxygen saturation is reported as an oximeter reports it, from an 8-second averaged signal.
 \end{enumerate}
 
-\section{Identity charts}
-\label{sec:val-identity}
+\section{Identity charts}\label{sec:val-identity}
 Agreement is shown on identity charts: simulated against published values, with the line of identity and a band of $\pm\SI{10}{\percent}$. \Cref{fig:val-identity} pools every paired PaCO\textsubscript{2} value from the obstructive and neuromuscular disease articles: 26 values from 12 diseases, 16 of them within $\pm\SI{10}{\percent}$. \Cref{tab:val-paco2} summarizes the agreement by disease group.
 
 \begin{figure}[ht]

@@ -263,7 +263,7 @@ where $o=\min\bigl(1.5,\max(0,(w-70)/50)\bigr)$ amplifies the chest-wall effect 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.95\linewidth]{figures/fig_mech_posture_plate.jpg}
-\caption{The postures of \cref{tab:mech-pos}. Supine, the abdominal contents push the diaphragm toward the head and the heart rests on the posterior, dependent lung; prone, the heart rests on the sternum and the dependent lung is anterior; upright, the abdominal load is smallest. In the lateral positions the heart and mediastinum lie on the dependent lung. Obesity enlarges the abdominal load, most of all supine. The esophageal balloon reads higher supine because of the weight of the mediastinum.}
+\caption{The postures of \cref{tab:mech-pos}. In the supine position the abdominal contents push the diaphragm toward the head, and the heart rests on the posterior, dependent lung. In the prone position the heart rests on the sternum and the dependent lung is anterior. Upright, the abdominal load is smallest. In the lateral positions the heart and mediastinum lie on the dependent lung. Obesity enlarges the abdominal load, most of all supine. The esophageal balloon reads higher supine because of the weight of the mediastinum.}
 \label{fig:mech-posture-plate}
 \end{figure}
 
@@ -335,10 +335,10 @@ with $I_{aw}=0.001$~\si{\cmH\second\squared\per\liter} and at least two cycles p
 \label{sec:mech-alt}
 Several other descriptions of respiratory mechanics were considered and not adopted.
 \begin{description}[leftmargin=1em]
-  \item[$N$ parallel units.] \citet{otis1956} showed that the distribution of time constants across many parallel units sets the frequency dependence of resistance and compliance. More units represent heterogeneous emphysema or ARDS better, but their parameters cannot be identified from bedside measurements. Two units with adjustable $f_s$ and $\kappa$ keep the essential behavior and can be set from routine data~\citep{bates1985}.
+  \item[$N$ parallel units.] \citet{otis1956} showed that the distribution of time constants across many parallel units sets the frequency dependence of resistance and compliance. More units represent heterogeneous emphysema or ARDS better, but their parameters cannot be identified from bedside measurements. Two units with adjustable $f_s$ and $\kappa$ keep the main behavior and can be set from routine data~\citep{bates1985}.
   \item[Viscoelastic tissue.] Lung tissue shows stress relaxation, so apparent compliance depends on frequency~\citep{hildebrandt1969,fredberg1989}. A viscoelastic element requires a relaxation spectrum and loses the direct link between measured $C_{rs}$, $R$ and model parameters. In the two-unit model some frequency dependence of compliance appears through unequal filling of the units.
   \item[Avalanche recruitment.] \citet{suki1994} described reopening as an avalanche in which each opening unit loads its neighbors, explaining the jumps in flow and the hysteresis of the ARDS pressure--volume curve. It requires random sampling of opening thresholds every breath; the logistic curve of \cref{eq:mech-rec} captures its macroscopic effect deterministically.
-  \item[Airway-tree transport.] \citet{pedley1970} modeled convective--diffusive transport through all airway generations. It is essential when tidal volume approaches dead space, as in high-frequency oscillation, but for conventional ventilation bulk convection and a fixed anatomic dead space are adequate.
+  \item[Airway-tree transport.] \citet{pedley1970} modeled convective--diffusive transport through all airway generations. It is needed when tidal volume approaches dead space, as in high-frequency oscillation, but for conventional ventilation bulk convection and a fixed anatomic dead space are adequate.
   \item[Inertance.] Above about \SI{4}{\hertz}, gas inertance adds $I\ddot V$ to the equation of motion~\citep{bates2009a}. At conventional rates it contributes less than \SI{0.5}{\cmH} and is omitted, except in the FOT reactance of \cref{eq:mech-zrs}.
 \end{description}
 

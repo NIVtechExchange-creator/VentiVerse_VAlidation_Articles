@@ -1,4 +1,4 @@
-\begin{thebibliography}{407}
+\begin{thebibliography}{409}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -377,12 +377,12 @@ T.~Brack, A.~Jubran, and M.~J. Tobin.
   restrictive lung disease, 2002.
 \newblock Am J Respir Crit Care Med. 2002;165(9):1260--1264.
 
-\bibitem[Orem et~al.(2000)Orem, Lovering, Dunin-Barkowski, and
+\bibitem[Orem et~al.(2002)Orem, Lovering, Dunin-Barkowski, and
   Vidruk]{orem2000}
 J.~Orem, A.~T. Lovering, W.~Dunin-Barkowski, and E.~H. Vidruk.
 \newblock Tonic activity in the respiratory system in wakefulness, nrem and rem
-  sleep, 2000.
-\newblock Sleep. 2000;23(8):1065--1073.
+  sleep, 2002.
+\newblock Sleep. 2002;25(5):488--496. doi:10.1093/sleep/25.5.488.
 
 \bibitem[Box and Muller(1958)]{box1958}
 G.~E.~P. Box and M.~E. Muller.
@@ -490,8 +490,8 @@ N.~C. Brackett, C.~F. Wingo, O.~Muren, and J.~T. Solano.
 \bibitem[Flenley and Millar(1967)]{flenley1967}
 D.~C. Flenley and J.~S. Millar.
 \newblock Ventilatory response to oxygen and carbon dioxide in chronic
-  bronchitis, 1967.
-\newblock Clin Sci. 1967;33(2):319--327.
+  respiratory failure, 1967.
+\newblock Clin Sci. 1967;33(2):319--334. PMID 6058430.
 
 \bibitem[Gorini et~al.(1996)Gorini, Misuri, Corrado, et~al.]{gorini1996}
 M.~Gorini, G.~Misuri, A.~Corrado, et~al.
@@ -880,6 +880,26 @@ R.~L. Chatburn, M.~El-Khatib, and E.~Mireles-Cabodevila.
 \newblock A taxonomy for mechanical ventilation: 10 fundamental maxims.
 \newblock \emph{Respiratory Care}, 59\penalty0 (11):\penalty0 1747--1763, 2014.
 
+\bibitem[Truschel and Mahadevan(2018)]{truschel2018patent}
+W.~A. Truschel and A.~Mahadevan.
+\newblock Upper airway resistance measurement device, 2018.
+\newblock US Patent 9,895,081 B2, assigned to Koninklijke Philips N.V. Priority
+  21 September 2011; granted 20 February 2018.
+
+\bibitem[Hom(2012)]{hom2012avapsae}
+M.~Hom.
+\newblock {AVAPS-AE}: auto-titration mode of noninvasive ventilation.
+\newblock Philips Respironics clinical education presentation, 2012.
+\newblock URL \url{http://vcpdm.org/04_1_Info_Doc/AVAPS%20AE.pdf}.
+
+\bibitem[{Philips Respironics}(2021)]{philips2021avapsae}
+{Philips Respironics}.
+\newblock Instructions for use: {AVAPS-AE} mode.
+\newblock Philips Respironics ventilator instructions for use, Section 3.6,
+  2021.
+\newblock URL
+  \url{https://www.documents.philips.com/assets/Instruction%20for%20Use/20210310/b153453fed65490194bcace701180049.pdf}.
+
 \bibitem[{Dr{\"a}gerwerk}()]{dragerpulmotor}
 {Dr{\"a}gerwerk}.
 \newblock It began with the {Pulmotor}: the history of mechanical ventilation.
@@ -1013,12 +1033,12 @@ M.~B.~P. Amato, C.~S.~V. Barbas, J.~Bonassa, P.~H.~N. Saldiva, W.~A. Zin, and
   for reducing muscle workload during acute respiratory failure.
 \newblock \emph{Chest}, 102\penalty0 (4):\penalty0 1225--1234, 1992.
 
-\bibitem[Younes(1992)]{younes1992}
+\bibitem[Younes(1992{\natexlab{a}})]{younes1992}
 M.~Younes.
 \newblock Proportional assist ventilation, a new approach to ventilatory
   support: theory.
 \newblock \emph{American Review of Respiratory Disease}, 145\penalty0
-  (1):\penalty0 114--120, 1992.
+  (1):\penalty0 114--120, 1992{\natexlab{a}}.
 
 \bibitem[Fabry et~al.(1994)Fabry, Guttmann, Eberhard, and Wolff]{fabry1994}
 B.~Fabry, J.~Guttmann, L.~Eberhard, and G.~Wolff.
@@ -1106,12 +1126,6 @@ J.~L. Kelly, J.~Jaye, R.~E. Pickersgill, M.~Chatwin, M.~J. Morrell, and A.~K.
   physiological outcomes.
 \newblock \emph{Respirology}, 19\penalty0 (4):\penalty0 596--603, 2014.
 
-\bibitem[Truschel and Mahadevan(2018)]{truschel2018patent}
-W.~A. Truschel and A.~Mahadevan.
-\newblock Upper airway resistance measurement device, 2018.
-\newblock US Patent 9,895,081 B2, assigned to Koninklijke Philips N.V. Priority
-  21 September 2011; granted 20 February 2018.
-
 \bibitem[White et~al.(2024)White, Messineo, Thompson, Hughes, Lannom, Hete,
   Joshi, and Noah]{white2024kpap}
 D.~P. White, L.~Messineo, E.~Thompson, B.~Hughes, W.~D. Lannom, B.~Hete,
@@ -1183,12 +1197,13 @@ E.~P. Poulton.
 \newblock
   \url{https://www.usafunithistory.com/PDF/A-E/AEROSPACE\%20MEDICAL\%20RESEARCH\%20LAB.pdf},
   n.d.
-\newblock Accessed 14 December 2026.
+\newblock Archived copy: web.archive.org, 6 December 2025.
 
-\bibitem[Gagge et~al.(1945)Gagge, Allen, and Marbarger]{gagge1945}
-A.~P. Gagge, S.~C. Allen, and J.~P. Marbarger.
-\newblock Pressure breathing.
-\newblock \emph{Journal of Aviation Medicine}, 16:\penalty0 2, 1945.
+\bibitem[Gagge(1986)]{gagge1986}
+A.~P. Gagge.
+\newblock The war years at the aeromedical lab: {Wright Field} (1941--46).
+\newblock \emph{Aviation, Space, and Environmental Medicine}, 57:\penalty0
+  A6--A12, 1986.
 
 \bibitem[Lauritzsen and Pfitzner(2003)]{lauritzsen2003}
 L.~P. Lauritzsen and J.~Pfitzner.
@@ -1387,6 +1402,46 @@ M.~Toussaint, M.~Chatwin, M.~R. Gon{\c{c}}alves, J.~Gonzalez-Bermejo, et~al.
   of technical issues important for clinical success.
 \newblock \emph{Respiratory Medicine}, 180:\penalty0 106373, 2021.
 
+\bibitem[Berry~Ann and Truschel(2016)]{berryann2016patent}
+N.~J. Berry~Ann and W.~A. Truschel.
+\newblock Critical care ventilator with mouth piece ventilation.
+\newblock US Patent Application 2016/0030691 A1, assigned to Koninklijke
+  Philips N.V. Priority 3 April 2013; published 4 February 2016, 2016.
+
+\bibitem[{Philips Respironics}(2020)]{philips2020mpv}
+{Philips Respironics}.
+\newblock Home ventilation workshop: Trilogy evo.
+\newblock Philips training material; mouthpiece ventilation and Kiss trigger,
+  2020.
+
+\bibitem[Pinto et~al.(2017)Pinto, Chatwin, Banfi, Winck, and
+  Nicolini]{pinto2017mpv}
+T.~Pinto, M.~Chatwin, P.~Banfi, J.~C. Winck, and A.~Nicolini.
+\newblock Mouthpiece ventilation and complementary techniques in patients with
+  neuromuscular disease: a brief clinical review and update.
+\newblock \emph{Chronic Respiratory Disease}, 14\penalty0 (2):\penalty0
+  187--193, 2017.
+\newblock \doi{10.1177/1479972316674411}.
+
+\bibitem[Khirani et~al.(2014)Khirani, Ramirez, Delord, Leroux, Lofaso, Hautot,
+  Toussaint, Orlikowski, Louis, and Fauroux]{khirani2014mpv}
+S.~Khirani, A.~Ramirez, V.~Delord, K.~Leroux, F.~Lofaso, S.~Hautot,
+  M.~Toussaint, D.~Orlikowski, B.~Louis, and B.~Fauroux.
+\newblock Evaluation of ventilators for mouthpiece ventilation in neuromuscular
+  disease.
+\newblock \emph{Respiratory Care}, 59\penalty0 (9):\penalty0 1329--1337, 2014.
+\newblock \doi{10.4187/respcare.03031}.
+
+\bibitem[Ogna et~al.(2016)Ogna, Prigent, Falaize, Leroux, Santos, Vaugier,
+  Orlikowski, and Lofaso]{ogna2016mpv}
+A.~Ogna, H.~Prigent, L.~Falaize, K.~Leroux, D.~Santos, I.~Vaugier,
+  D.~Orlikowski, and F.~Lofaso.
+\newblock Accuracy of tidal volume delivered by home mechanical ventilation
+  during mouthpiece ventilation: a bench evaluation.
+\newblock \emph{Chronic Respiratory Disease}, 13\penalty0 (4):\penalty0
+  353--360, 2016.
+\newblock \doi{10.1177/1479972316647177}.
+
 \bibitem[Chatwin et~al.(2020)Chatwin, Gon{\c{c}}alves, Gonzalez-Bermejo, and
   Toussaint]{chatwin2020}
 M.~Chatwin, M.~Gon{\c{c}}alves, J.~Gonzalez-Bermejo, and M.~Toussaint.
@@ -1396,12 +1451,18 @@ M.~Chatwin, M.~Gon{\c{c}}alves, J.~Gonzalez-Bermejo, and M.~Toussaint.
 \newblock \emph{Neuromuscular Disorders}, 30\penalty0 (9):\penalty0 772--781,
   2020.
 
-\bibitem[Bosma et~al.(2025)Bosma, Brochard, et~al.]{bosma2025}
-K.~J. Bosma, L.~Brochard, et~al.
-\newblock Proportional-assist ventilation for minimizing the duration of
-  mechanical ventilation.
-\newblock \emph{New England Journal of Medicine}, 2025.
-\newblock PROMIZING trial; doi:10.1056/NEJMoa2505708.
+\bibitem[Younes(1991)]{younes1991patent}
+M.~Younes.
+\newblock Lung ventilator device.
+\newblock US Patent 5,044,362, assigned to the University of Manitoba. Filed 20
+  March 1990, continuation of an application filed 22 February 1988; granted 3
+  September 1991, 1991.
+
+\bibitem[Younes(1992{\natexlab{b}})]{younes1992patent}
+M.~Younes.
+\newblock Lung ventilator device.
+\newblock US Patent 5,107,830, assigned to the University of Manitoba. Filed 30
+  March 1990; granted 28 April 1992, 1992{\natexlab{b}}.
 
 \bibitem[Younes et~al.(1992)Younes, Puddy, Roberts, et~al.]{younes1992b}
 M.~Younes, A.~Puddy, D.~Roberts, et~al.
@@ -1409,6 +1470,58 @@ M.~Younes, A.~Puddy, D.~Roberts, et~al.
   trial.
 \newblock \emph{American Review of Respiratory Disease}, 145\penalty0
   (1):\penalty0 121--129, 1992.
+
+\bibitem[{Respironics Inc.}(1996)]{respironics1996}
+{Respironics Inc.}
+\newblock Form 10-k405 for the fiscal year ended june 30, 1996.
+\newblock US Securities and Exchange Commission filing, 1996.
+\newblock URL
+  \url{https://www.sec.gov/Archives/edgar/data/780434/000095013296000593/0000950132-96-000593.txt}.
+
+\bibitem[{Respironics Inc.}(2021)]{bipapvision}
+{Respironics Inc.}
+\newblock Bipap vision ventilatory support system: service manual.
+\newblock Philips Respironics; PAV/T mode, international models only, 2021.
+
+\bibitem[Gay et~al.(2001)Gay, Hess, and Hill]{gay2001pav}
+P.~C. Gay, D.~R. Hess, and N.~S. Hill.
+\newblock Noninvasive proportional assist ventilation for acute respiratory
+  insufficiency: comparison with pressure support ventilation.
+\newblock \emph{American Journal of Respiratory and Critical Care Medicine},
+  164\penalty0 (9):\penalty0 1606--1611, 2001.
+\newblock \doi{10.1164/ajrccm.164.9.2011119}.
+
+\bibitem[Younes et~al.(2001{\natexlab{a}})Younes, Kun, Masiowski, Webster, and
+  Roberts]{younes2001r}
+M.~Younes, J.~Kun, B.~Masiowski, K.~Webster, and D.~Roberts.
+\newblock A method for noninvasive determination of inspiratory resistance
+  during proportional assist ventilation.
+\newblock \emph{American Journal of Respiratory and Critical Care Medicine},
+  163\penalty0 (4):\penalty0 829--839, 2001{\natexlab{a}}.
+\newblock \doi{10.1164/ajrccm.163.4.2005063}.
+
+\bibitem[Younes et~al.(2001{\natexlab{b}})Younes, Webster, Kun, Roberts, and
+  Masiowski]{younes2001e}
+M.~Younes, K.~Webster, J.~Kun, D.~Roberts, and B.~Masiowski.
+\newblock A method for measuring passive elastance during proportional assist
+  ventilation.
+\newblock \emph{American Journal of Respiratory and Critical Care Medicine},
+  164\penalty0 (1):\penalty0 50--60, 2001{\natexlab{b}}.
+\newblock \doi{10.1164/ajrccm.164.1.2010068}.
+
+\bibitem[{Puritan Bennett Corporation}(2006)]{pb840pavplus}
+{Puritan Bennett Corporation}.
+\newblock 510(k) summary: Puritan bennett 840 ventilator with proportional
+  assist ventilation plus (pav+), k053388.
+\newblock US Food and Drug Administration, 2006.
+\newblock URL \url{https://www.accessdata.fda.gov/cdrh_docs/pdf5/K053388.pdf}.
+
+\bibitem[Bosma et~al.(2025)Bosma, Brochard, et~al.]{bosma2025}
+K.~J. Bosma, L.~Brochard, et~al.
+\newblock Proportional-assist ventilation for minimizing the duration of
+  mechanical ventilation.
+\newblock \emph{New England Journal of Medicine}, 2025.
+\newblock PROMIZING trial; doi:10.1056/NEJMoa2505708.
 
 \bibitem[Ranieri et~al.(1996)Ranieri, Giuliani, Mascia, et~al.]{ranieri1996}
 V.~M. Ranieri, R.~Giuliani, L.~Mascia, et~al.
@@ -1538,18 +1651,12 @@ G.~Hern{\'a}ndez, C.~Vaquero, P.~Gonz{\'a}lez, et~al.
   oxygen therapy on reintubation in low-risk patients.
 \newblock \emph{JAMA}, 315\penalty0 (13):\penalty0 1354--1361, 2016.
 
-\bibitem[Sun et~al.(2021)Sun, Janus, Goligher, and Brochard]{sun2021}
-L.~Sun, M.~Janus, E.~C. Goligher, and L.~Brochard.
-\newblock Comparison of actual performance in the flow and fio\textsubscript{2}
-  delivery of three high-flow nasal cannula devices, 2021.
-\newblock Can Respir J. 2021;2021:6618556. (bench evaluation of OH-70C, AIRVO
-  2, and bellavista 1000 under simulated spontaneous breathing at 30--60 L/min
-  set flow; flow bias, flow-change-rate sag, and FiO\textsubscript{2} accuracy
-  quantified across flow and FiO\textsubscript{2} ranges; primary source for
-  §14.8.4 device-specific flow bias, sag sensitivity, and FiO\textsubscript{2}
-  correction tables; OH-70C demonstrates marked positive bias (+4.4--5.7 L/min)
-  and high sag at >60 L/min; bellavista 1000 shows lowest sag; AIRVO 2 most
-  commonly deployed device with intermediate performance).
+\bibitem[Zhou et~al.(2021)Zhou, Ni, Ni, Liang, and Liang]{zhou2021}
+Y.~Zhou, Z.~Ni, Y.~Ni, B.~Liang, and Z.~Liang.
+\newblock Comparison of actual performance in the flow and fraction of inspired
+  o extsubscript{2} among different high-flow nasal cannula devices: a bench
+  study, 2021.
+\newblock Can Respir J. 2021;2021:6638048. doi:10.1155/2021/6638048.
 
 \bibitem[Calverley et~al.(2003)Calverley, Pauwels, Vestbo,
   et~al.]{calverley2003}
@@ -1662,11 +1769,10 @@ J.~R. Bach.
   flows with manually assisted and unassisted coughing techniques.
 \newblock \emph{Chest}, 104:\penalty0 1553--1562, 1993.
 
-\bibitem[Guérin et~al.(2013{\natexlab{a}})Guérin, Reignier, Richard,
-  et~al.]{guerin2013}
+\bibitem[Guérin et~al.(2013)Guérin, Reignier, Richard, et~al.]{guerin2013}
 C.~Guérin, J.~Reignier, J.-C. Richard, et~al.
 \newblock Prone positioning in severe acute respiratory distress syndrome,
-  2013{\natexlab{a}}.
+  2013.
 \newblock N Engl J Med. 2013;368(23):2159--2168.
 
 \bibitem[Radwan et~al.(1988)Radwan, Strugalska, and Koziorowski]{radwan1988}
@@ -2312,12 +2418,11 @@ Graham Lusk.
   carbohydrate and fat.
 \newblock \emph{Journal of Biological Chemistry}, 59:\penalty0 41--42, 1924.
 
-\bibitem[Miller et~al.(2009{\natexlab{a}})Miller, Jackson, Kasarskis,
-  et~al.]{miller2009}
+\bibitem[Miller et~al.(2009)Miller, Jackson, Kasarskis, et~al.]{miller2009}
 R.~G. Miller, C.~E. Jackson, E.~J. Kasarskis, et~al.
 \newblock Practice parameter update: the care of the patient with amyotrophic
   lateral sclerosis --- drug, nutritional, and respiratory therapies (an
-  evidence-based review), 2009{\natexlab{a}}.
+  evidence-based review), 2009.
 \newblock Neurology. 2009;73(15):1218--1226.
 
 \bibitem[Finder et~al.(2004)Finder, Birnkrant, Carl, et~al.]{finder2004}
@@ -2454,10 +2559,12 @@ H.~Trang, M.~Dehan, F.~Beaufils, et~al.
   2005.
 \newblock Chest. 2005;127(1):72--79.
 
-\bibitem[{Ondine (von Wieser H)}(1956)]{ondine1956}
-{Ondine (von Wieser H)}.
-\newblock Ondines fluch [ondine's curse], 1956.
-\newblock Drama. 1956.
+\bibitem[Demartini et~al.(2020)Demartini, Maranha~Gatto, Koppe, Francisco, and
+  Guerios]{demartini2020}
+Z.~Demartini, L.~A. Maranha~Gatto, G.~L. Koppe, A.~N. Francisco, and E.~E.
+  Guerios.
+\newblock Ondine's curse: myth meets reality, 2020.
+\newblock Sleep Med X. 2020;2:100012. doi:10.1016/j.sleepx.2020.100012.
 
 \bibitem[Dempsey et~al.(2010)Dempsey, Veasna, and Morgan]{dempsey2010}
 J.~A. Dempsey, P.~Veasna, and B.~J. Morgan.
@@ -2483,12 +2590,6 @@ P.~O. Julu, A.~M. Kerr, F.~Apartopoulos, et~al.
   dysrhythmia: irregular RR (CV $\sim$0.25--0.35), forced expiratory episodes,
   breath-holding; brainstem autonomic dysfunction; basis for Rett
   dg$\times$0.50 + cvRR=0.15--0.20 recommendation).
-
-\bibitem[Sarnat and Flores-Sarnat(2004)]{sarnat2004}
-H.~B. Sarnat and L.~Flores-Sarnat.
-\newblock Neuropathology of pediatric disorders of respiratory control, 2004.
-\newblock In: Khoo MCK, ed. Modeling and Simulation of Human Respiration. Boca
-  Raton: CRC Press; 2004.
 
 \bibitem[Leigh(1951)]{leigh1951}
 D.~Leigh.
@@ -2568,11 +2669,11 @@ A.~Torres, C.~Cillóniz, M.~S. Niederman, et~al.
 \newblock Pneumonia, 2021.
 \newblock Nat Rev Dis Primers. 2021;7(1):25.
 
-\bibitem[Couture et~al.(2020)Couture, Bussières, Somma, et~al.]{couture2020}
-E.~J. Couture, J.~S. Bussières, J.~Somma, et~al.
-\newblock Perioperative lung recruitment maneuvers in adults undergoing general
-  anesthesia: a systematic review and meta-analysis, 2020.
-\newblock J Clin Anesth. 2020;66:109939.
+\bibitem[Lindberg et~al.(1992)Lindberg, Gunnarsson, Tokics,
+  et~al.]{lindberg1992}
+P.~Lindberg, L.~Gunnarsson, L.~Tokics, et~al.
+\newblock Atelectasis and lung function in the postoperative period, 1992.
+\newblock Acta Anaesthesiol Scand. 1992;36(6):546--553.
 
 \bibitem[Naughton et~al.(1993)Naughton, Benard, Tam, Rutherford, and
   Bradley]{naughton1993}
@@ -2581,6 +2682,11 @@ M.~Naughton, D.~Benard, A.~Tam, R.~Rutherford, and T.~D. Bradley.
   in patients with congestive heart failure.
 \newblock \emph{American Review of Respiratory Disease}, 148\penalty0
   (2):\penalty0 330--338, 1993.
+
+\bibitem[Narang et~al.(2026)Narang, Au, and Chen]{narang2026}
+I.~Narang, C.~T. Au, and M.~L. Chen.
+\newblock Central sleep apnea and hypoventilation disorders in children, 2026.
+\newblock Sleep Med Clin. 2026;21(3):377--396. doi:10.1016/j.jsmc.2026.05.004.
 
 \bibitem[Hertz et~al.(1993)Hertz, Cataletto, Feinsilver, and Angulo]{hertz1993}
 G.~Hertz, M.~Cataletto, S.~H. Feinsilver, and M.~Angulo.
@@ -2639,94 +2745,5 @@ J.~B. West.
 \newblock Ventilation-perfusion inequality and overall gas exchange in computer
   models of the lung.
 \newblock \emph{Respir Physiol}, 7:\penalty0 88--110, 1969.
-
-\bibitem[Miller et~al.(2009{\natexlab{b}})Miller, Jackson, Kasarskis,
-  et~al.]{miller2009a}
-R.~G. Miller, C.~E. Jackson, E.~J. Kasarskis, et~al.
-\newblock Practice parameter update: the care of the patient with amyotrophic
-  lateral sclerosis --- multidisciplinary care, symptom management, and
-  cognitive/behavioral impairment, 2009{\natexlab{b}}.
-\newblock Neurology. 2009;73(15):1218--1226.
-
-\bibitem[Bourke et~al.(2006)Bourke, Tomlinson, Williams, Bullock, Shaw, and
-  Gibson]{bourke2006}
-S.~C. Bourke, M.~Tomlinson, T.~L. Williams, R.~E. Bullock, P.~J. Shaw, and
-  G.~J. Gibson.
-\newblock Effects of non-invasive ventilation on survival and quality of life
-  in patients with amyotrophic lateral sclerosis: a randomised controlled
-  trial, 2006.
-\newblock Lancet Neurol. 2006;5(2):140--147.
-
-\bibitem[Nicholson et~al.(2019)Nicholson, Smith, Siddiqui,
-  et~al.]{nicholson2019}
-T.~T. Nicholson, S.~B. Smith, T.~Siddiqui, et~al.
-\newblock Respiratory pattern and tidal volumes differ for pressure support and
-  volume-assured pressure support in amyotrophic lateral sclerosis, 2019.
-\newblock Ann Am Thorac Soc. 2019;16(10):1389--1396.
-
-\bibitem[Gujjar et~al.(2005)Gujjar, Muralidhar, Bhatt, et~al.]{gujjar2005}
-A.~R. Gujjar, K.~Muralidhar, S.~Bhatt, et~al.
-\newblock Non-invasive ventilation in acute respiratory failure due to
-  myasthenic crisis: a case series, 2005.
-\newblock Emerg Med J. 2005;22(12):895.
-
-\bibitem[Confalonieri et~al.(2005)Confalonieri, Garuti, Cattaruzza,
-  et~al.]{confalonieri2005}
-M.~Confalonieri, G.~Garuti, M.~S. Cattaruzza, et~al.
-\newblock A chart of failure risk for noninvasive ventilation in patients with
-  copd exacerbation, 2005.
-\newblock Eur Respir J. 2005;25(2):348--355.
-
-\bibitem[Tuxen and Lane(1987)]{tuxen1987}
-D.~V. Tuxen and S.~Lane.
-\newblock The effects of ventilatory pattern on hyperinflation, airway
-  pressures, and circulation in mechanical ventilation of patients with severe
-  air-flow obstruction, 1987.
-\newblock Am Rev Respir Dis. 1987;136(4):872--879.
-
-\bibitem[Leatherman et~al.(2004)Leatherman, McArthur, and
-  Shapiro]{leatherman2004}
-J.~W. Leatherman, C.~McArthur, and R.~S. Shapiro.
-\newblock Effect of prolongation of expiratory time on dynamic hyperinflation
-  in mechanically ventilated patients with severe asthma, 2004.
-\newblock Crit Care Med. 2004;32(7):1542--1545.
-
-\bibitem[Guérin et~al.(2013{\natexlab{b}})Guérin, Reignier, Richard,
-  et~al.]{guerin2013a}
-C.~Guérin, J.~Reignier, J.~C. Richard, et~al.
-\newblock Prone positioning in severe acute respiratory distress syndrome,
-  2013{\natexlab{b}}.
-\newblock N Engl J Med. 2013;368(23):2159--2168.
-
-\bibitem[Marini and Ravenscraft(1992)]{marini1992}
-J.~J. Marini and S.~A. Ravenscraft.
-\newblock Mean airway pressure: physiological determinants and clinical
-  importance --- part 2: Clinical implications, 1992.
-\newblock Crit Care Med. 1992;20(11):1604--1616.
-
-\bibitem[Lemaire et~al.(1988)Lemaire, Téboul, Cinotti, et~al.]{lemaire1988}
-F.~Lemaire, J.~L. Téboul, L.~Cinotti, et~al.
-\newblock Acute left ventricular dysfunction during unsuccessful weaning from
-  mechanical ventilation, 1988.
-\newblock Anesthesiology. 1988;69(2):171--179.
-
-\bibitem[Papazian et~al.(2010)Papazian, Forel, Gacouin, et~al.]{papazian2010}
-L.~Papazian, J.~M. Forel, A.~Gacouin, et~al.
-\newblock Neuromuscular blockers in early acute respiratory distress syndrome,
-  2010.
-\newblock N Engl J Med. 2010;363(12):1107--1116.
-
-\bibitem[Javouhey et~al.(2008)Javouhey, Barats, Richard, Stamm, and
-  Floret]{javouhey2008}
-E.~Javouhey, A.~Barats, N.~Richard, D.~Stamm, and D.~Floret.
-\newblock Non-invasive ventilation as primary ventilatory support for infants
-  with severe bronchiolitis, 2008.
-\newblock Intensive Care Med. 2008;34(9):1608--1614.
-
-\bibitem[Soroksky et~al.(2003)Soroksky, Stav, and Shpirer]{soroksky2003}
-A.~Soroksky, D.~Stav, and I.~Shpirer.
-\newblock A pilot prospective, randomised, placebo-controlled trial of bilevel
-  positive airway pressure in acute asthmatic attack, 2003.
-\newblock Chest. 2003;123(4):1018--1025.
 
 \end{thebibliography}

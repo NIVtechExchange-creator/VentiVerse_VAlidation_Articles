@@ -55,7 +55,7 @@ The fixed step has three further benefits for teaching and validation:
 Simulink itself requires a fixed-step solver when a model is compiled for a real-time target~\citep{mathworks_solvers}. The cost of these benefits is the low order of the method, which the model offsets with a small step (\cref{sec:num-stability}) and by moving the slow states, where a long step would be most damaging, to the exact updates of \cref{sec:num-exact}.
 
 \begin{clinicalpearl}
-A ventilator simulator does not need to be correct to a microliter, but it must not invent physiology. The test that matters is whether reducing the step changes any clinical output. \Cref{ch:ch05} shows that halving the step to \SI{1}{\milli\second} leaves the blood gases and breathing pattern unchanged.
+A ventilator simulator need not be accurate to the microliter. It must never invent physiology. The test that matters is whether reducing the step changes any clinical output. \Cref{ch:ch05} shows that halving the step to \SI{1}{\milli\second} leaves the blood gases and breathing pattern unchanged.
 \end{clinicalpearl}
 
 \begin{summarybox}

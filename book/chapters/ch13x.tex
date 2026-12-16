@@ -22,7 +22,7 @@ with $A = 0.15$ and $Q_{50} = \SI{24}{\liter\per\minute}$. Inspiratory time is u
 
 \input{chapters/modes/hfhist}
 
-\paragraph{Device performance.} Bench testing shows that high-flow devices do not hold the set flow when the patient's inspiratory demand is high~\citep{sun2021}. For a selected device the delivered flow is
+\paragraph{Device performance.} Bench testing shows that the flow and FiO\textsubscript{2} that a high-flow device delivers can differ from the set values, and that the error depends on the device and the setting~\citep{zhou2021}. VentiVerse also lets the delivered flow fall when the patient's peak inspiratory flow approaches the set flow. For a selected device the delivered flow is
 \begin{equation}
 Q_{\mathrm{del}}=Q\bigl[1-s\,\min(1,\,D)\,(1-0.7\,m)\bigr]+b,\qquad \mathrm{FiO_{2,del}}=\mathrm{FiO_2}+100\,f,
 \label{eq:modes-hfdev}
@@ -31,7 +31,7 @@ where $D$ is the ratio of the patient's peak inspiratory flow to the set flow, $
 
 \begin{table}[ht]
 \centering
-\caption{High-flow device factors from bench data~\citep{sun2021}. Sag and bias bands are set flow $\le$35 (sag) or $\le$40 (bias), to 60, and above 60 L/min; FiO\textsubscript{2} bands are set FiO\textsubscript{2} $\le$40, to 50, and above 50\%.}
+\caption{High-flow device factors from bench data~\citep{zhou2021}. Sag and bias bands are set flow $\le$35 (sag) or $\le$40 (bias), to 60, and above 60 L/min; FiO\textsubscript{2} bands are set FiO\textsubscript{2} $\le$40, to 50, and above 50\%.}
 \label{tab:modes-hfdev}
 \begin{tabular}{lccc}
 \toprule

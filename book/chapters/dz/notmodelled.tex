@@ -16,10 +16,10 @@ A model that reproduces a published case may still do so for the wrong reason, a
 \setcounter{section}{1}\section{Control of breathing}\label{sec:Not_Modelled:2}
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=1.348\hsize}L>{\hsize=1.179\hsize}L>{\hsize=0.473\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=1.348\hsize}L>{\hsize=1.179\hsize}L>{\hsize=0.473\hsize}L@{}}
 \toprule
 \textbf{Not modeled or simplified} & \textbf{Consequence} & \textbf{Where it shows}\\
-\midrule\endhead
+\midrule
 Hypoxia does not lower the apneic threshold; all oxygen curves share one threshold (Chapter 8, Figure~8.2) & Hypoxic patients stop breathing at the same PaCO₂ as normoxic ones & Cheyne–Stokes, OHS\\
 Hypoxic drive is added to effort; the hypoxia–CO₂ interaction acts only on rate and the apnea decision & Effort rises less in combined hypoxia and hypercapnia than in the multiplicative published response & West-style fan (Chapter 8)\\
 Brain pH and cerebral blood-flow response to CO₂ are not computed; the central receptor is a delayed, lagged PCO₂ & Slow central adaptation to sustained hypercapnia or acidosis is absent & Metabolic acidosis, OHS\\
@@ -29,15 +29,15 @@ Irritant, J-receptor and chest-wall afferents are not separate inputs & Dyspnea 
 Oxygen response in OHS is too large & PaCO₂ rises 10.2 and 18.2 mmHg on FiO₂ 0.28 and 0.50 against 2.3 and 3.8 published & OHS\\
 Arousal is a fixed saturation and event threshold & Sleep fragmentation is approximate & OSA, OHS\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 \setcounter{section}{2}\section{Respiratory mechanics}\label{sec:Not_Modelled:3}
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=1.378\hsize}L>{\hsize=1.183\hsize}L>{\hsize=0.439\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=1.378\hsize}L>{\hsize=1.183\hsize}L>{\hsize=0.439\hsize}L@{}}
 \toprule
 \textbf{Not modeled or simplified} & \textbf{Consequence} & \textbf{Where it shows}\\
-\midrule\endhead
+\midrule
 Two alveolar compartments, not a distribution of regions & Regional overdistension and collapse are represented by one recruited fraction & ARDS, obese ARDS\\
 Recruitment is keyed to airway pressure with a fixed pleural offset; the offset does not change with posture or abdominal pressure & Decompression in ACS lowers recruitment instead of raising it & Infant ACS\\
 Esophageal pressure is a passive estimate from compliance partition & P\textsubscript{L,ee} and P\textsubscript{L,ei} are not measured during active effort & Obese ARDS\\
@@ -46,36 +46,36 @@ No supine intrinsic PEEP from obesity & Inspiratory threshold load in OHS is und
 Fistula removes gas but not a separate CO₂ flux & The CO₂ cost of a bronchopleural fistula may be overstated & BPF\\
 No mask or mouth leak in the sleep presets & NIV and CPAP perform better than in patients & OHS, Cheyne–Stokes\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 \setcounter{section}{3}\section{Gas exchange and metabolism}\label{sec:Not_Modelled:4}
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=1.275\hsize}L>{\hsize=1.209\hsize}L>{\hsize=0.516\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=1.275\hsize}L>{\hsize=1.209\hsize}L>{\hsize=0.516\hsize}L@{}}
 \toprule
 \textbf{Not modeled or simplified} & \textbf{Consequence} & \textbf{Where it shows}\\
-\midrule\endhead
+\midrule
 Shunt and low-V/Q fractions are fixed per preset except for recruitment & Positional and hypoxic-vasoconstriction effects are absent & ARDS, pneumonia\\
 No lactate, ketone or toxic acid production; bicarbonate is set or slowly compensated by the kidney & Acid load does not change with perfusion or treatment & Metabolic acidosis\\
 No drug kinetics (salicylate, opioids, sedatives) & Uncoupling is a fixed VO₂ increase; sedation is a switch & Metabolic acidosis, opioid-related cases\\
 Sleep oxygenation in OHS is too low & 100\% of sleep below SpO₂ 90\% on CPAP against over 20\% in 43\% of Banerjee's patients & OHS\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 \setcounter{section}{4}\section{Circulation and heart–lung interaction}\label{sec:Not_Modelled:5}
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=1.333\hsize}L>{\hsize=1.223\hsize}L>{\hsize=0.444\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=1.333\hsize}L>{\hsize=1.223\hsize}L>{\hsize=0.444\hsize}L@{}}
 \toprule
 \textbf{Not modeled or simplified} & \textbf{Consequence} & \textbf{Where it shows}\\
-\midrule\endhead
+\midrule
 No effect of CPAP on cardiac filling pressure, lung water or circulation time & CPAP and oxygen barely improve Cheyne–Stokes (Köhnlein 2002: AHI 26.7 → 7.7) & Cheyne–Stokes\\
 PEEP lowers cardiac output by the same rule in every patient; high pleural pressure in obesity does not protect venous return & Cardiac output falls 6\% from PEEP 13 to 22 in obese ARDS, against none in De Santis Santiago 2021 & Obese ARDS\\
 No effect of pH on contractility or vascular tone & Post-intubation collapse in acidosis cannot occur & Metabolic acidosis\\
 No intra-abdominal pressure effect on venous return & Hemodynamic failure in ACS is absent & Infant ACS\\
 No aortocaval compression & Position in pregnancy has no hemodynamic effect & Pregnancy ARDS\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 \setcounter{section}{5}\section{Other compartments and devices}\label{sec:Not_Modelled:6}
 

@@ -4,7 +4,7 @@
 This appendix summarizes, for each phenotype that commonly needs ventilatory support, the mechanism of failure, the presentation, the ventilation strategy and the adjunct treatments reported in the literature. Each entry ends with the phenotype as it is implemented: the parameter changes of \cref{sec:par-lib}, the untreated blood gas of \cref{tab:par-abg} for adults, and the adjuncts of \cref{tab:adj-defs} that the model applies to that phenotype, with their effectiveness. Clinical recommendations are summaries of the cited literature, not treatment guidance.
 
 \section{Neuromuscular Disease}
-Neuromuscular diseases cause pure \emph{pump failure}: CO\textsubscript{2} chemoreflex and central drive are intact or heightened (chronically elevated CO\textsubscript{2} set-point), but the Pmus ceiling is too low to sustain adequate alveolar ventilation. Lung parenchyma is initially structurally normal; failure is purely mechanical. Secondary atelectasis and infection from impaired cough progressively add a gas-exchange component. Treatment targets are: (i) augment minute ventilation to normalize PaCO\textsubscript{2}; (ii) maintain airway clearance; (iii) prevent progressive atelectasis.
+Neuromuscular diseases cause pure \emph{pump failure}: CO\textsubscript{2} chemoreflex and central drive are intact or heightened (chronically elevated CO\textsubscript{2} setpoint), but the Pmus ceiling is too low to sustain adequate alveolar ventilation. Lung parenchyma is initially structurally normal; failure is purely mechanical. Secondary atelectasis and infection from impaired cough progressively add a gas-exchange component. Treatment targets are: (i) augment minute ventilation to normalize PaCO\textsubscript{2}; (ii) maintain airway clearance; (iii) prevent progressive atelectasis.
 
 \subsection{ALS / Motor Neuron Disease}
 \textbf{Pathophysiology.} ALS causes progressive degeneration of upper and lower motor neurons supplying the phrenic nerve, intercostals, and accessory muscles. SNIP/MIP falls $\sim$20--25\%/6 months in limb-onset disease~\citep{miller2009a}. Bulbar dysfunction adds aspiration risk. Lung mechanics remain normal until secondary atelectasis develops.
@@ -33,7 +33,7 @@ Neuromuscular diseases cause pure \emph{pump failure}: CO\textsubscript{2} chemo
 
 \textbf{Presenting symptoms.} Rapid-onset dyspnea, rapidly falling MIP/SNIP, dysarthria and dysphagia, ptosis, diplopia. Triggers: missed pyridostigmine, fluoroquinolones, aminoglycosides, contrast dye.
 
-\textbf{MV strategy.} NIV S/T if MIP $>$ 20 cmH\textsubscript{2}O and no bulbar crisis~\citep{thomas1997,gujjar2005}: IPAP 15 cmH\textsubscript{2}O, EPAP 6 cmH\textsubscript{2}O, FiO\textsubscript{2} 60\%, close monitoring. Intubation if MIP $<$ 20, rapid deterioration, or bulbar failure. Intubated: VC/PC, VT 6--8 mL/kg, minimize sedation to assess recovery. Hold pyridostigmine during intubation.
+\textbf{MV strategy.} NIV S/T if MIP $>$ 20 cmH\textsubscript{2}O and no bulbar crisis~\citep{thomas1997,seneviratne2008}: IPAP 15 cmH\textsubscript{2}O, EPAP 6 cmH\textsubscript{2}O, FiO\textsubscript{2} 60\%, close monitoring. Intubation if MIP $<$ 20, rapid deterioration, or bulbar failure. Intubated: VC/PC, VT 6--8 mL/kg, minimize sedation to assess recovery. Hold pyridostigmine during intubation.
 
 \textbf{Adjunct therapies.} IVIG (2 g/kg $\times$ 5 days); plasma exchange (PLEX, 5 sessions over 10 days --- faster); high-dose corticosteroids; resume pyridostigmine pre-extubation. Avoid aminoglycosides, fluoroquinolones, $\beta$-blockers, calcium channel blockers, magnesium.
 
@@ -62,10 +62,10 @@ Neuromuscular diseases cause pure \emph{pump failure}: CO\textsubscript{2} chemo
 \textbf{Model representation.} Adult phenotype ``SCI C3--C4 complete'': lung compliance $\times0.85$; chest-wall compliance $\times0.62$; maximal inspiratory pressure $\times0.38$; shunt 3\%; slow fraction 0.18 with $\kappa=1.5$. Untreated seed: PaCO\textsubscript{2} 43 mmHg, SaO\textsubscript{2} 94\%, HCO\textsubscript{3}\textsuperscript{$-$} 26 mEq/L. A months-since-onset progression time line is available. Adjuncts at full effectiveness: none. Partial: HFCWO (0.2), insufflation--exsufflation (0.15).
 
 \section{Obstructive Lung Disease}
-Obstructive diseases cause ventilatory failure via: (i) elevated resistance $\to$ increased WOB $\to$ muscle fatigue; (ii) dynamic hyperinflation and auto-PEEP $\to$ diaphragm flattening and mechanical disadvantage; (iii) V/Q maldistribution driving hypoxemia (low V/Q in bronchitis/asthma) or dead space (emphysema). CO\textsubscript{2} chemoreflex may be chronically blunted (raised set-point). Treatment: reduce resistance (bronchodilators, steroids), decompress auto-PEEP (reduce RR, prolonged expiration, PEEP stenting), augment ventilation.
+Obstructive diseases cause ventilatory failure via: (i) elevated resistance $\to$ increased WOB $\to$ muscle fatigue; (ii) dynamic hyperinflation and intrinsic PEEP $\to$ diaphragm flattening and mechanical disadvantage; (iii) V/Q maldistribution driving hypoxemia (low V/Q in bronchitis/asthma) or dead space (emphysema). CO\textsubscript{2} chemoreflex may be chronically blunted (raised setpoint). Treatment: reduce resistance (bronchodilators, steroids), decompress intrinsic PEEP (reduce RR, prolonged expiration, PEEP stenting), augment ventilation.
 
 \subsection{COPD Exacerbation (AECOPD)}
-\textbf{Pathophysiology.} Acute inflammatory exacerbation (viral/bacterial trigger) raises resistance further ($\times$4.0, absolute 20 cmH\textsubscript{2}O$\cdot$s/L). Additional mucus, bronchospasm, and edema increase WOB beyond respiratory muscle capacity $\to$ acute-on-chronic hypercapnic failure. Auto-PEEP rises sharply at any tachypneic rate.
+\textbf{Pathophysiology.} Acute inflammatory exacerbation (viral/bacterial trigger) raises resistance further ($\times$4.0, absolute 20 cmH\textsubscript{2}O$\cdot$s/L). Additional mucus, bronchospasm, and edema increase WOB beyond respiratory muscle capacity $\to$ acute-on-chronic hypercapnic failure. Intrinsic PEEP rises sharply at any tachypneic rate.
 
 \textbf{Presenting symptoms.} Increased dyspnea, purulent sputum, wheeze, tachypnea, accessory muscle use, cyanosis, confusion (CO\textsubscript{2} narcosis). ABG: PaCO\textsubscript{2} $>$ 63, pH $<$ 7.35.
 
@@ -76,11 +76,11 @@ Obstructive diseases cause ventilatory failure via: (i) elevated resistance $\to
 \textbf{Model representation.} Adult phenotype ``COPD exacerbation (AECOPD)'': airway resistance $\times4$; lung compliance $\times1.2$; maximal inspiratory pressure $\times0.82$; shunt 2\%; low-$\dot V/\dot Q$ fraction 20\%; slow fraction 0.45 with $\kappa=10$; drive gain multiplier 4. Untreated seed: PaCO\textsubscript{2} 63 mmHg, SaO\textsubscript{2} 83\%, HCO\textsubscript{3}\textsuperscript{$-$} 33 mEq/L. Adjuncts at full effectiveness: SABA, LABA, ipratropium, corticosteroids, HFCWO. Partial: MgSO$_4$ (0.3), racemic epinephrine (0.15), inhaled NO (0.3), hypertonic saline (0.7), N-acetylcysteine (0.7), dornase alfa (0.3), inhaled antibiotics (0.5), insufflation--exsufflation (0.6).
 
 \subsection{Status Asthmaticus (Intubated)}
-\textbf{Pathophysiology.} Refractory bronchospasm with mucus plugging: R = 30 cmH\textsubscript{2}O$\cdot$s/L ($\times$6 baseline). Time constant $\tau$ = RC = 30 $\times$ 0.080 $\approx$ 2.4 s/compartment. At RR $>$ 12/min, Te $<$ 3$\tau$ $\to$ incomplete exhalation $\to$ severe auto-PEEP (10--20 cmH\textsubscript{2}O) $\to$ hemodynamic compromise. ``Silent chest'' = near-complete obstruction, minimal airflow.
+\textbf{Pathophysiology.} Refractory bronchospasm with mucus plugging: R = 30 cmH\textsubscript{2}O$\cdot$s/L ($\times$6 baseline). Time constant $\tau$ = RC = 30 $\times$ 0.080 $\approx$ 2.4 s/compartment. At RR $>$ 12/min, Te $<$ 3$\tau$ $\to$ incomplete exhalation $\to$ severe intrinsic PEEP (10--20 cmH\textsubscript{2}O) $\to$ hemodynamic compromise. ``Silent chest'' = near-complete obstruction, minimal airflow.
 
 \textbf{Presenting symptoms (pre-intubation).} Severe wheeze, inability to speak, SpO\textsubscript{2} $<$ 90\%, PaCO\textsubscript{2} normalizing (exhaustion sign), paradoxical abdominal breathing. Post-intubation: extreme PIP, difficulty ventilating, hemodynamic instability.
 
-\textbf{MV strategy.} VC mode; VT 6 mL/kg IBW; RR 6--10/min; PEEP 0--5 cmH\textsubscript{2}O (do not add to auto-PEEP); fastest rise time (square flow, maximum Te); Pplat $<$ 30 cmH\textsubscript{2}O; permissive hypercapnia (PaCO\textsubscript{2} 60--80, pH $>$ 7.20)~\citep{tuxen1987,leatherman2004}. Mandatory deep sedation + NMB to suppress spontaneous effort.
+\textbf{MV strategy.} VC mode; VT 6 mL/kg IBW; RR 6--10/min; PEEP 0--5 cmH\textsubscript{2}O (do not add to intrinsic PEEP); fastest rise time (square flow, maximum Te); Pplat $<$ 30 cmH\textsubscript{2}O; permissive hypercapnia (PaCO\textsubscript{2} 60--80, pH $>$ 7.20)~\citep{tuxen1987,leatherman2004}. Mandatory deep sedation + NMB to suppress spontaneous effort.
 
 \textbf{Adjunct therapies.} Continuous SABA nebulization; IV magnesium sulfate 2 g over 20 min~\citep{rowe2000}; IV corticosteroids; ketamine induction (bronchodilatory); heliox 70:30 (reduces turbulent flow resistance); propofol infusion (mild bronchodilation); NMB (cisatracurium). ECCO\textsubscript{2}R for refractory cases.
 
@@ -130,7 +130,7 @@ Obstructive diseases cause ventilatory failure via: (i) elevated resistance $\to
 \subsection{Post-Op / Post-Laparotomy Atelectasis}
 \textbf{Pathophysiology.} Diaphragm splinting + supine positioning + anesthetic surfactant suppression $\to$ basal atelectasis $\to$ FRC $\downarrow$ 15--20\%, shunt $\uparrow$ to 10--20\%. Opioid analgesia blunts chemoreflex and cough effectiveness.
 
-\textbf{MV strategy.} HFNC first-line (30--40 L/min); NIV CPAP 8--10 cmH\textsubscript{2}O or BiPAP (IPAP 12/EPAP 8) for moderate failure; incentive spirometry; early mobilization. FiO\textsubscript{2} titration corrects the responsive shunt.
+\textbf{MV strategy.} HFNC first-line (30--40 L/min); NIV CPAP 8--10 cmH\textsubscript{2}O or bilevel NIV (IPAP 12/EPAP 8) for moderate failure; incentive spirometry; early mobilization. FiO\textsubscript{2} titration corrects the responsive shunt.
 
 \textbf{Adjunct therapies.} Epidural / TAP block analgesia (opioid-sparing); early physiotherapy; HFNC to wash dead space.
 
@@ -146,10 +146,10 @@ Obstructive diseases cause ventilatory failure via: (i) elevated resistance $\to
 \textbf{Model representation.} Adult phenotype ``Pulmonary fibrosis (IPF)'': lung compliance $\times0.25$; maximal inspiratory pressure $\times0.85$; shunt 6\%; low-$\dot V/\dot Q$ fraction 18\%; slow fraction 0.22 with $\kappa=1.5$. Untreated seed: PaCO\textsubscript{2} 37 mmHg, SaO\textsubscript{2} 87\%, HCO\textsubscript{3}\textsuperscript{$-$} 22 mEq/L. Adjuncts at full effectiveness: none. Partial: HFCWO (0.2), insufflation--exsufflation (0.15).
 
 \section{Obesity-Related Ventilatory Failure}
-Obesity impairs respiration via: (i) mass loading of chest wall and diaphragm; (ii) increased CO\textsubscript{2} production (higher metabolic rate); (iii) upper-airway obstruction (OSA); (iv) blunted CO\textsubscript{2} chemoreflex (OHS). The hypoventilation device selector identifies OHS as a high-priority NIV category, distinguishing OHS + severe OSA (CPAP may be first-line) from OHS without OSA (BiPAP/AVAPS required from outset).
+Obesity impairs respiration via: (i) mass loading of chest wall and diaphragm; (ii) increased CO\textsubscript{2} production (higher metabolic rate); (iii) upper-airway obstruction (OSA); (iv) blunted CO\textsubscript{2} chemoreflex (OHS). The hypoventilation device selector identifies OHS as a high-priority NIV category, distinguishing OHS + severe OSA (CPAP may be first-line) from OHS without OSA (bilevel/AVAPS required from outset).
 
 \subsection{Obesity Hypoventilation Syndrome (OHS)}
-\textbf{Pathophysiology.} BMI $\geq$ 30 + daytime PaCO\textsubscript{2} $\geq$ 45 mmHg. Mechanism: reduced Crs (mass loading), elevated VO\textsubscript{2}/VCO\textsubscript{2}, and blunted chemoreflex gain (possible leptin resistance). Nocturnal REM hypoventilation $\to$ sustained CO\textsubscript{2} retention $\to$ renal bicarbonate retention $\to$ raised CO\textsubscript{2} set-point. PaCO\textsubscript{2} 58--65 mmHg chronically; HCO\textsubscript{3}\textsuperscript{$-$} 36--40 mEq/L.
+\textbf{Pathophysiology.} BMI $\geq$ 30 + daytime PaCO\textsubscript{2} $\geq$ 45 mmHg. Mechanism: reduced Crs (mass loading), elevated VO\textsubscript{2}/VCO\textsubscript{2}, and blunted chemoreflex gain (possible leptin resistance). Nocturnal REM hypoventilation $\to$ sustained CO\textsubscript{2} retention $\to$ renal bicarbonate retention $\to$ raised CO\textsubscript{2} setpoint. PaCO\textsubscript{2} 58--65 mmHg chronically; HCO\textsubscript{3}\textsuperscript{$-$} 36--40 mEq/L.
 
 \textbf{MV strategy.} AVAPS or S/T: VT target 8 mL/kg IBW; IPAP 16--20 cmH\textsubscript{2}O, EPAP 8--10 cmH\textsubscript{2}O; backup RR 14/min. AVAPS-AE if severe OSA co-present. Device: DreamStation AVAPS (lower complexity) or Trilogy Evo (daytime support). Target PaCO\textsubscript{2} $\leq$ 45 mmHg or pre-morbid baseline.
 
@@ -158,7 +158,7 @@ Obesity impairs respiration via: (i) mass loading of chest wall and diaphragm; (
 \textbf{Model representation.} Adult phenotype ``Obesity hypoventilation (OHS)'': airway resistance $\times1.6$; lung compliance $\times0.4$; chest-wall compliance $\times0.4$; maximal inspiratory pressure $\times0.8$; shunt 8\%; low-$\dot V/\dot Q$ fraction 12\%; slow fraction 0.15 with $\kappa=2$; drive gain multiplier 0.28. Untreated seed: PaCO\textsubscript{2} 58 mmHg, SaO\textsubscript{2} 83\%, HCO\textsubscript{3}\textsuperscript{$-$} 36 mEq/L. Adjuncts at full effectiveness: prone position. Partial: surfactant (0.4), HFCWO (0.2), insufflation--exsufflation (0.15).
 
 \subsection{OHS + Obstructive (Overlap Syndrome)}
-\textbf{Pathophysiology.} OHS + COPD/chronic bronchitis: combined mass-loading and obstructive resistance. Auto-PEEP adds to mass-load intrinsic PEEP. PaCO\textsubscript{2} about 62 mmHg; one of the most severe chronic hypercapnic phenotypes in the adult simulator.
+\textbf{Pathophysiology.} OHS + COPD/chronic bronchitis: combined mass-loading and obstructive resistance. Intrinsic PEEP adds to mass-load intrinsic PEEP. PaCO\textsubscript{2} about 62 mmHg; one of the most severe chronic hypercapnic phenotypes in the adult simulator.
 
 \textbf{MV strategy.} EPAP 8--12 cmH\textsubscript{2}O (stent obstruction + overcome obesity PEEP); IPAP 22--26 cmH\textsubscript{2}O; AVAPS or AVAPS-AE on Trilogy Evo; backup RR 14/min. Supplemental O\textsubscript{2} (both hypercapnic and hypoxemic failure).
 
@@ -183,7 +183,7 @@ Pediatric respiratory mechanics differ fundamentally from adults: proportionally
 
 \textbf{Presenting symptoms.} Coryza $\to$ wheeze and crackles, recession, tachypnea (RR $>$ 60/min), SpO\textsubscript{2} $<$ 92\%, poor feeding, apnea.
 
-\textbf{MV strategy.} HFNC first-line; NIV BiPAP (IPAP 12--14/EPAP 5--7 cmH\textsubscript{2}O, FiO\textsubscript{2} 40--55\%, backup RR 35--40/min, Ti 0.5 s) if HFNC fails~\citep{javouhey2008}. Invasive: VC, VT 6 mL/kg, PEEP 5 cmH\textsubscript{2}O, RR 35--40/min.
+\textbf{MV strategy.} HFNC first-line; NIV bilevel (IPAP 12--14/EPAP 5--7 cmH\textsubscript{2}O, FiO\textsubscript{2} 40--55\%, backup RR 35--40/min, Ti 0.5 s) if HFNC fails~\citep{javouhey2008}. Invasive: VC, VT 6 mL/kg, PEEP 5 cmH\textsubscript{2}O, RR 35--40/min.
 
 \textbf{Adjunct therapies.} Nasopharyngeal suction (critical relief for obligate nasal breathers); 3\% saline nebulization; supportive fluids; palivizumab or nirsevimab prophylaxis for high-risk infants.
 
@@ -239,7 +239,7 @@ Pediatric respiratory mechanics differ fundamentally from adults: proportionally
 \subsection{Acute Severe Asthma (Child)}
 \textbf{Pathophysiology.} Severe bronchospasm, mucosal edema, mucus plugging and air trapping in a child. Similar to adult status asthmaticus but the child tends to have more reversible bronchospasm and is rarely intubated. Paradoxical pulse $>$ 15 mmHg and inability to complete a sentence are intubation warning signs.
 
-\textbf{MV strategy.} NIV BiPAP (IPAP 10--18/EPAP 5--7 cmH\textsubscript{2}O)~\citep{soroksky2003}; if intubated: VC, VT 6 mL/kg, RR 10--14/min, PEEP 3--5 cmH\textsubscript{2}O, permissive hypercapnia.
+\textbf{MV strategy.} NIV bilevel (IPAP 10--18/EPAP 5--7 cmH\textsubscript{2}O)~\citep{soroksky2003}; if intubated: VC, VT 6 mL/kg, RR 10--14/min, PEEP 3--5 cmH\textsubscript{2}O, permissive hypercapnia.
 
 \textbf{Adjunct therapies.} Continuous SABA (salbutamol) nebulization; ipratropium bromide; IV MgSO\textsubscript{4} 50 mg/kg (max 2 g); IV corticosteroids (hydrocortisone); ketamine for intubation; heliox.
 

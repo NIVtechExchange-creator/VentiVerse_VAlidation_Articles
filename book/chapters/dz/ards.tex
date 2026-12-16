@@ -15,35 +15,35 @@
 
 \setcounter{subsection}{0}\subsection{The disease}\label{sec:ARDS:1.1}
 
-Ashbaugh and colleagues described acute respiratory distress in 12 adults in 1967: rapid onset of tachypnea, hypoxemia refractory to oxygen, loss of compliance and diffuse infiltrates on the chest radiograph [1]. The Berlin definition (2012) requires onset within one week, bilateral opacities not explained by effusion, collapse or nodules, respiratory failure not fully explained by cardiac failure or fluid overload, and grades severity by PaO₂/FiO₂ on PEEP ≥ 5 cmH₂O: mild 200–300, moderate 100–200 and severe ≤ 100 mmHg [2]. The oxygenation criterion is the P/F ratio, PaO₂ divided by FiO₂ as a fraction: a PaO₂ of 90 mmHg on FiO₂ 0.60 is a P/F ratio of 150. The 2023 global definition extends the criteria to patients on high-flow oxygen of at least 30 L/min and to settings without blood gases, and accepts the S/F ratio, SpO₂ divided by FiO₂, of 315 or less when SpO₂ is 97\% or less [3]. Above 97\% the oxyhemoglobin curve is flat and SpO₂ no longer tracks PaO₂. In 2,613 paired measurements from the ARDS Network low-VT trial, Rice found S/F = 64 + 0.84 × P/F; S/F 235 corresponded to P/F 200 and 315 to P/F 300 [4]. By the same equation, P/F 100 corresponds to S/F 148.
+Ashbaugh and colleagues described acute respiratory distress in 12 adults in 1967: rapid onset of tachypnea, hypoxemia refractory to oxygen, loss of compliance and diffuse infiltrates on the chest radiograph [1]. The Berlin definition (2012) requires onset within one week, bilateral opacities not explained by effusion, collapse or nodules, respiratory failure that heart failure or fluid overload does not fully account for, and grades severity by PaO₂/FiO₂ on PEEP ≥ 5 cmH₂O: mild 200–300, moderate 100–200 and severe ≤ 100 mmHg [2]. The oxygenation criterion is the P/F ratio, PaO₂ divided by FiO₂ as a fraction. For example, a PaO₂ of 90 mmHg on FiO₂ 0.60 gives a P/F ratio of 150. The 2023 global definition extends the criteria to patients on high-flow oxygen of at least 30 L/min and to settings without blood gases, and accepts the S/F ratio, SpO₂ divided by FiO₂, of 315 or less when SpO₂ is 97\% or less [3]. Above 97\% the oxyhemoglobin curve is flat and SpO₂ no longer tracks PaO₂. In 2,613 paired measurements from the ARDS Network low-VT trial, Rice found S/F = 64 + 0.84 × P/F; S/F 235 corresponded to P/F 200 and 315 to P/F 300 [4]. By the same equation, P/F 100 corresponds to S/F 148.
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=0.976\hsize}L>{\hsize=0.996\hsize}L>{\hsize=1.113\hsize}L>{\hsize=0.915\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=0.976\hsize}L>{\hsize=0.996\hsize}L>{\hsize=1.113\hsize}L>{\hsize=0.915\hsize}L@{}}
 \toprule
 \textbf{Band} & \textbf{P/F ratio (mmHg)} & \textbf{S/F ratio (SpO₂ ≤ 97\%)} & \textbf{VentiVerse color}\\
-\midrule\endhead
+\midrule
 No ARDS hypoxemia & > 300 & > 315 & Green\\
 Mild & 200–300 & 235–315 & Yellow\\
 Moderate & 100–200 & 148–235 & Orange\\
 Severe & ≤ 100 & ≤ 148 & Red\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 VentiVerse shows both ratios in the gas-exchange panel, colored by these bands. The model's S/F uses SaO₂, because it has no separate pulse-oximeter error.
 
 In LUNG SAFE, 10.4\% of 29,144 ICU admissions in 50 countries met ARDS criteria; hospital mortality was 34.9\% for mild, 40.3\% for moderate and 46.1\% for severe ARDS [5].
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ards__ards_plate_barrier.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.1. The normal alveolar–capillary barrier and the injured barrier of ARDS: loss of epithelial integrity, protein-rich edema, hyaline membranes, neutrophils and endothelial injury.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ards__ards_plate_barrier.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.1. The normal alveolar–capillary barrier and the injured barrier of ARDS: loss of epithelial integrity, protein-rich edema, hyaline membranes, neutrophils and endothelial injury.\par}\end{figure}
 
 \setcounter{subsection}{1}\subsection{From injury to physiology}\label{sec:ARDS:1.2}
 
 Injury to the epithelium and endothelium floods and collapses alveoli. Three physiological consequences follow, and each is a setting in the model. First, the aerated lung is small: Gattinoni's "baby lung" has near-normal specific compliance, but its size, and therefore the respiratory-system compliance, is reduced [12]. Second, blood flowing past flooded or collapsed units is shunted, so hypoxemia responds poorly to oxygen. Third, injured and over-distended units are ventilated but poorly perfused, so the dead-space fraction rises; Nuckton measured 0.58 ± 0.09 in 179 patients early in ARDS, 0.54 ± 0.09 in survivors and 0.63 ± 0.10 in those who died [10].
 
-\begin{figure}[!htbp]\centering
+\begin{figure}[!tbp]\centering
 \begin{minipage}[t]{0.378\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_ards__ards_plate_babylung.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.2. The normal lung and the ARDS "baby lung": a small aerated region above diffuse alveolar damage and dependent consolidation.\par}\end{minipage}\hfill\begin{minipage}[t]{0.592\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_ards__ards_plate_vq.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.3. Three gas-exchange units: shunt (perfused but flooded, V/Q = 0), normal (V/Q about 0.8) and dead space (ventilated but not perfused, V/Q → ∞).\par}\end{minipage}
 \end{figure}
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ards__ct_ards_axial.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ards__ct_ards_axial.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
 
 \emph{CT Plate~\thechapter.1. ARDS on axial CT: peripheral ground-glass opacity, crazy paving, patchy and subpleural consolidation, and a posterior, gravity-dependent predominance.}
 
@@ -51,7 +51,7 @@ Injury to the epithelium and endothelium floods and collapses alveoli. Three phy
 
 Some collapsed lung re-aerates with pressure. Gattinoni measured whole-lung CT at airway pressures of 5, 15 and 45 cmH₂O in 68 patients: potentially recruitable lung was 13 ± 11\% of lung weight, and on average 24\% of the lung could not be recruited. Patients with more recruitable lung had worse oxygenation and compliance, more dead space and higher mortality [11]. Recruitability, not PEEP alone, decides how much PEEP improves oxygenation.
 
-\begin{figure}[!htbp]\centering
+\begin{figure}[!tbp]\centering
 \begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_ards__ards_plate_pv.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.4. The inflation pressure–volume curve of the ARDS lung: collapsed alveoli below the lower inflection point, recruitment between it and the upper inflection point, and overdistension above it. The model uses a lower inflection of 8–12 cmH₂O and an upper inflection of 45 cmH₂O.\par}\end{minipage}\hfill\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_ct__ct_ards_pheno.jpg}\par\smallskip{\footnotesize\itshape \par}\end{minipage}
 \end{figure}
 
@@ -61,7 +61,7 @@ Some collapsed lung re-aerates with pressure. Gattinoni measured whole-lung CT a
 
 Treatment is the cause of the injury plus lung-protective ventilation: a small tidal volume, a limited plateau and driving pressure, and PEEP. Severe ARDS adds prone positioning and, in selected patients, neuromuscular blockade or ECMO. Section~\ref{sec:ARDS:5} reviews the trials and what the simulator shows for each.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ards__ct_ards_time3.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ards__ct_ards_time3.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
 
 \emph{CT Plate~\thechapter.3. Representative evolution of ARDS on axial CT: early peripheral ground glass, progressive multifocal ground glass with crazy paving, and late consolidation with organizing change.}
 
@@ -70,10 +70,10 @@ Treatment is the cause of the injury plus lung-protective ventilation: a small t
 The equations are the same for every disease and are derived in Parts II–IV of the book. This section lists the settings of the two ARDS presets, the evidence for each, and what was changed in this calibration. Only these two presets were changed; the obese ARDS preset and every other preset are unchanged.
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=1.385\hsize}L>{\hsize=0.663\hsize}L>{\hsize=0.663\hsize}L>{\hsize=1.289\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=1.385\hsize}L>{\hsize=0.663\hsize}L>{\hsize=0.663\hsize}L>{\hsize=1.289\hsize}L@{}}
 \toprule
 \textbf{Setting} & \textbf{Moderate (was)} & \textbf{Severe (was)} & \textbf{Evidence}\\
-\midrule\endhead
+\midrule
 Lung compliance (× normal) & 0.15 (0.20) & 0.10 (0.13) & ARDS Network plateau pressures [6]\\
 True shunt (fraction of cardiac output) & 0.30 (0.25) & 0.45 (0.42) & Berlin P/F categories [2]\\
 Recruitable fraction of the shunted lung & 0.35 (0.60) & 0.45 (0.70) & Gattinoni 2006: 13\% recruitable, 24\% not [11]\\
@@ -81,7 +81,7 @@ Lower / upper inflection pressure (cmH₂O) & 8 / 45 (8 / 28) & 12 / 45 (12 / 30
 Alveolar dead space (mL/kg) & 1.0 (1.2) & 1.1 (1.3) & Nuckton 2002 dead-space fraction [10]\\
 Airway resistance (× normal); age; weight & 1.10; 55 y; 75 kg & 1.20; 58 y; 78 kg & Unchanged\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 \begin{dzquote}
 \textbf{Essentials: the baby lung.} Lung compliance falls to 0.15 and 0.10 × normal. In volume control at 6.2 mL/kg, the fitted respiratory-system compliance is 32 and 29 mL/cmH₂O. Collapsed units open during each breath when airway pressure passes their opening pressure (time constant 150 ms) and close slowly in expiration (10 s), so compliance depends on PEEP and on the peak pressure.
@@ -94,10 +94,10 @@ Airway resistance (× normal); age; weight & 1.10; 55 y; 75 kg & 1.20; 58 y; 78 
 \setcounter{subsection}{0}\subsection{Which mechanisms are modeled, and which are left as limitations}\label{sec:ARDS:2.1}
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=0.956\hsize}L>{\hsize=1.356\hsize}L>{\hsize=0.439\hsize}L>{\hsize=1.249\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=0.956\hsize}L>{\hsize=1.356\hsize}L>{\hsize=0.439\hsize}L>{\hsize=1.249\hsize}L@{}}
 \toprule
 \textbf{Mechanism} & \textbf{Physiological effect} & \textbf{In the model?} & \textbf{Reason}\\
-\midrule\endhead
+\midrule
 Small aerated lung (baby lung) & Low respiratory-system compliance, high plateau and driving pressure & Yes & Calibrated to the ARDS Network plateau pressures [6]\\
 True shunt & Hypoxemia that responds poorly to oxygen & Yes & Sets the Berlin category [2]\\
 PEEP- and pressure-dependent recruitment & Compliance and shunt change with PEEP and peak pressure & Yes & Recruitable fraction from Gattinoni 2006 CT [11]\\
@@ -111,7 +111,7 @@ Inflammation and edema clearance & Evolution of shunt and compliance & No; limit
 Spontaneous effort and P-SILI & Large transpulmonary swings in a breathing patient & No; limitation & All runs are sedated and passive\\
 Prone positioning and ECMO & Rescue therapies for severe ARDS & No; limitation & Effect sizes come from trials [13, 18]; not validated in the simulator\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 \setcounter{section}{2}\section{The Simulator in the ARDS Presets}\label{sec:ARDS:3}
 
@@ -119,25 +119,25 @@ All runs last 8 h, sedated and passive, in volume control with constant inspirat
 
 \setcounter{subsection}{0}\subsection{Six versus twelve mL/kg}\label{sec:ARDS:3.1}
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ards__ards_trend_vt.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. Eight-hour simulations of moderate and severe ARDS at 6.2 mL/kg (RR 26 and 30) and 11.8 mL/kg (RR 16).\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ards__ards_trend_vt.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. Eight-hour simulations of moderate and severe ARDS at 6.2 mL/kg (RR 26 and 30) and 11.8 mL/kg (RR 16).\par}\end{figure}
 
 {\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=2.714\hsize}L>{\hsize=0.833\hsize}L>{\hsize=0.805\hsize}L>{\hsize=1.049\hsize}L>{\hsize=0.777\hsize}L>{\hsize=0.749\hsize}L>{\hsize=0.662\hsize}L>{\hsize=0.662\hsize}L>{\hsize=0.749\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=2.714\hsize}L>{\hsize=0.833\hsize}L>{\hsize=0.805\hsize}L>{\hsize=1.049\hsize}L>{\hsize=0.777\hsize}L>{\hsize=0.749\hsize}L>{\hsize=0.662\hsize}L>{\hsize=0.662\hsize}L>{\hsize=0.749\hsize}L@{}}
 \toprule
 \textbf{Run} & \textbf{VT (mL/kg)} & \textbf{Plateau} & \textbf{Driving pressure} & \textbf{Crs (mL/cmH₂O)} & \textbf{PaCO₂} & \textbf{pH} & \textbf{PaO₂/FiO₂} & \textbf{VD/VT}\\
-\midrule\endhead
+\midrule
 Moderate, 6.2 mL/kg, RR 26 & 6.2 & 23.7 & 13.2 & 32 & 34.4 & 7.35 & 122 & 0.64\\
 Moderate, 11.8 mL/kg, RR 16 & 11.8 & 32.6 & 22.9 & 35 & 16.7 & 7.67 & 93 & 0.34\\
 Severe, 6.2 mL/kg, RR 30 & 6.2 & 29.9 & 14.6 & 29 & 37.4 & 7.29 & 71 & 0.70\\
 Severe, 11.8 mL/kg, RR 16 & 11.8 & 39.2 & 25.7 & 32 & 18.3 & 7.59 & 55 & 0.37\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 Pressures in cmH₂O, PaCO₂ in mmHg. The larger breath raises plateau and driving pressure as in the ARDS Network trial. Because the rate was fixed at 16, it also over-ventilates (pH 7.67); in the trial the rate was set to the pH. Compliance is a little higher at 11.8 mL/kg because the higher inspiratory pressure recruits more lung during the breath.
 
 \setcounter{subsection}{1}\subsection{PEEP}\label{sec:ARDS:3.2}
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ards__ards_peep.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. Moderate ARDS at 6.2 mL/kg and FiO₂ 0.60 with PEEP 5, 9, 13 and 18 cmH₂O.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ards__ards_peep.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. Moderate ARDS at 6.2 mL/kg and FiO₂ 0.60 with PEEP 5, 9, 13 and 18 cmH₂O.\par}\end{figure}
 
 Below the lower inflection point (PEEP 5) compliance fell to 23 mL/cmH₂O and driving pressure rose to 18.2 cmH₂O. Above it, compliance was 32–33 and driving pressure 12.9–13.2 cmH₂O, while plateau pressure rose with PEEP to 32.3 cmH₂O at PEEP 18. P/F changed little (126, 122, 122 and 126), and cardiac output fell from 3.3 to 2.6 L/min. In severe ARDS, PEEP 18 raised P/F from 71 to 76 and plateau to 34.9 cmH₂O, above the 30 cmH₂O limit.
 
@@ -147,13 +147,13 @@ Below the lower inflection point (PEEP 5) compliance fell to 23 mL/cmH₂O and d
 
 Calibration targets were the ARDS Network low-VT plateau pressure [6], Nuckton's mean dead-space fraction [10] and the Berlin P/F categories [2]; Gattinoni's CT fractions set the recruitable fraction and the upper inflection pressure [11]. Independent checks, not used in fitting, were the plateau of the traditional arm, Costa's driving pressure and mechanical power [9], and the dead-space fraction of non-survivors against the severe preset.
 
-\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ards__ards_bars.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. Published values and VentiVerse results. Asterisk: calibration target.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ards__ards_bars.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. Published values and VentiVerse results. Asterisk: calibration target.\par}\end{figure}
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=1.893\hsize}L>{\hsize=0.814\hsize}L>{\hsize=0.502\hsize}L>{\hsize=0.791\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=1.893\hsize}L>{\hsize=0.814\hsize}L>{\hsize=0.502\hsize}L>{\hsize=0.791\hsize}L@{}}
 \toprule
 \textbf{Comparison} & \textbf{Published} & \textbf{VentiVerse} & \textbf{Use}\\
-\midrule\endhead
+\midrule
 Plateau, 6 mL/kg arm (cmH₂O) [6] & 25 ± 6 (n 861 in trial) & 23.7 & Calibration\\
 Plateau, 12 mL/kg arm (cmH₂O) [6] & 33 ± 8 & 32.6 & Independent\\
 Driving pressure (cmH₂O) [9] & 15.0 ± 5.8 (n 4,549) & 13.2 & Independent\\
@@ -165,9 +165,9 @@ P/F, severe ARDS [2] & ≤ 100 & 71 & Calibration\\
 S/F, moderate: Rice equation at model P/F [4] & 166 & 157 & Independent\\
 S/F, severe: Rice equation at model P/F [4] & 123 & 92 & Independent\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
-\begin{figure}[!htbp]\centering
+\begin{figure}[!tbp]\centering
 \begin{minipage}[t]{0.416\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_ards__ards_identity45.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.4. Key mechanics: plateau and driving pressure, VentiVerse against published mean ± SD. Dashed line: identity.\par}\end{minipage}\hfill\begin{minipage}[t]{0.554\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_ards__ards_identity.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.5. Model ÷ published for every comparison. Dotted lines: ±10\%.\par}\end{minipage}
 \end{figure}
 
@@ -179,7 +179,7 @@ All eight mechanics, dead-space and P/F values fall inside the published range o
 
 The ARDS Network trial (861 patients) compared an initial tidal volume of 6 mL/kg predicted body weight with plateau ≤ 30 cmH₂O against 12 mL/kg with plateau ≤ 50. The achieved tidal volumes were 6.2 ± 0.8 and 11.8 ± 0.8 mL/kg, the plateau pressures 25 ± 6 and 33 ± 8 cmH₂O, and mortality fell from 39.8\% to 31.0\% [6]. In the simulator, the same change lowered plateau pressure from 32.6 to 23.7 cmH₂O and driving pressure from 22.9 to 13.2 in the moderate preset, and from 39.2 to 29.9 and 25.7 to 14.6 in the severe preset. The rate has to rise (here 16 to 26–30/min) to hold PaCO₂.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ards__ards_plate_vili.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.5. Mechanisms of ventilator-induced lung injury: volutrauma from overdistension, atelectrauma from repeated collapse and reopening, and biotrauma from the inflammatory response.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ards__ards_plate_vili.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.5. Mechanisms of ventilator-induced lung injury: volutrauma from overdistension, atelectrauma from repeated collapse and reopening, and biotrauma from the inflammatory response.\par}\end{figure}
 
 \setcounter{subsection}{1}\subsection{Driving pressure}\label{sec:ARDS:5.2}
 
@@ -217,7 +217,7 @@ The calibration lowered lung compliance and the recruitable fraction. The earlie
 
 \setcounter{section}{6}\section{Conclusions}\label{sec:ARDS:7}
 
-Two preset changes, a smaller baby lung and a recruitable fraction taken from CT, made the ARDS presets reproduce the plateau pressures of both ARDS Network arms, Costa's driving pressure and mechanical power, Nuckton's dead-space fractions and the Berlin P/F categories, without changing any other phenotype. The model does not reproduce the oxygenation gain from PEEP expected in recruitable lungs, or the oxygenation of patients ventilated with large tidal volumes; both are stated as limitations.
+Two preset changes, a smaller baby lung and a recruitable fraction taken from CT, made the ARDS presets reproduce the plateau pressures of both ARDS Network arms and the Berlin P/F categories. The presets also match Costa's driving pressure and mechanical power and Nuckton's dead-space fractions. No other phenotype was changed. The model does not reproduce the oxygenation gain from PEEP expected in recruitable lungs, or the oxygenation of patients ventilated with large tidal volumes; both are stated as limitations.
 
 \clearpage\section*{References}
 

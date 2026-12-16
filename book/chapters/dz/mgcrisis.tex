@@ -4,7 +4,7 @@
 \begin{itemize}[leftmargin=*,itemsep=1pt]
 \item Myasthenic crisis is a failure of the respiratory pump, not the lungs: drive is high but weak muscles cannot generate an adequate tidal volume.
 \item On room air the crisis example reproduces the published pH 7.30 (VentiVerse 7.30), PaCO₂ 50 mmHg (51.1) and SpO₂ 87\% (85.8\%), with rate 30.5/min, VT 322 mL and vital capacity 13.8 mL/kg.
-\item BiPAP 15/6 cmH₂O lowered effort from 67\% to 5\% of capacity and PaCO₂ to 47.2 mmHg at 4 h (published 50).
+\item Bilevel 15/6 cmH₂O lowered effort from 67\% to 15\% of capacity and PaCO₂ to 47.7 mmHg at 4 h (published 50).
 \item The emergent vital-capacity response was +12.3\% to neostigmine (published +13\%) and +11.4\% to a plasma-exchange-equivalent strength gain (published +14\%).
 \item Unsupported trials at MIP 15–40 cmH₂O separate failure from success as the 20/30/40 rule predicts; bulbar dysfunction, aspiration and cough are not modeled.
 \end{itemize}
@@ -16,7 +16,11 @@ MG is caused most often by antibodies against the postsynaptic acetylcholine rec
 
 Myasthenic crisis is defined as MG weakness severe enough to require intubation or noninvasive ventilation, or to delay extubation after surgery. It affects roughly 15–20\% of patients with MG at some point. Infection, surgery, medication changes and pregnancy are common triggers. Mortality has fallen from historical values above 50\% to about 4–12\% in modern series [12, 13, 17].
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_mg__mg_concept.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. Conceptual illustration of the neuromuscular junction in myasthenia gravis (left: acetylcholine vesicles, acetylcholine receptors and antibodies binding the postsynaptic membrane) and of the respiratory muscles and phrenic innervation (right).\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_mg__mg_concept.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. Conceptual illustration of the neuromuscular junction in myasthenia gravis (left: acetylcholine vesicles, acetylcholine receptors and antibodies binding the postsynaptic membrane) and of the respiratory muscles and phrenic innervation (right).\par}\end{figure}
+
+\begin{figure}[!tbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ct__ct_mg.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+
+\emph{CT Plate~\thechapter.1. Myasthenic crisis: anterior mediastinal mass (thymoma) and dependent basal atelectasis on axial and coronal CT; the parenchyma is preserved.}
 
 \setcounter{subsection}{0}\subsection{Why ventilation fails}\label{sec:MG_Crisis:1.1}
 
@@ -29,22 +33,18 @@ Hypercapnia is a relatively late sign. A patient in impending crisis can keep Pa
 The VentiVerse muscle model was introduced in the ALS and Duchenne muscular dystrophy chapters. MG differs from those diseases in three ways that matter for modeling:
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=0.567\hsize}L>{\hsize=1.384\hsize}L>{\hsize=1.049\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=0.567\hsize}L>{\hsize=1.384\hsize}L>{\hsize=1.049\hsize}L@{}}
 \toprule
 \textbf{Feature} & \textbf{Myasthenia gravis} & \textbf{ALS / DMD}\\
-\midrule\endhead
+\midrule
 Primary lesion & Neuromuscular transmission & Motor-neuron loss / muscle-fiber degeneration\\
 Time course of weakness & Fluctuating and use-dependent, minutes to days & Progressive, months to years\\
 Response to drugs & Strength rises within minutes after a cholinesterase inhibitor and over days after IVIG or plasma exchange & No short-term recovery\\
 Lung mechanics & Near normal; atelectasis in crisis & Reduced chest-wall and lung compliance in advanced disease\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 This chapter therefore adds three things to the shared muscle model, all restricted to the MG phenotypes: use-dependent transmission fatigue with recovery, cholinesterase-inhibitor effects on simulated time, and the crisis and stable MG simulated examples.
-
-\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ct__ct_mg.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
-
-\emph{CT Plate~\thechapter.1. Myasthenic crisis: anterior mediastinal mass (thymoma) and dependent basal atelectasis on axial and coronal CT; the parenchyma is preserved.}
 
 \setcounter{section}{1}\section{The Model at a Glance}\label{sec:MG_Crisis:2}
 
@@ -55,21 +55,21 @@ The equations are the same for every disease and are derived in Parts II–IV of
 \toprule
 \textbf{Parameter} & \textbf{Crisis} & \textbf{Stable generalized MG} & \textbf{Basis} & \textbf{Explained in}\\
 \midrule\endhead
-Patient & Man, 30 y, 65 kg, 176 cm & Same & Agarwal 2006 [1] & §21.1\\
-MIP & 20\% predicted (22 cmH₂O) & 54\% predicted (58 cmH₂O) & Crisis: below 30 cmH₂O [14]; stable: Mier-Jedrzejowicz 1988 [2] & §7.2\\
-MEP & 22\% predicted (33 cmH₂O) & 52\% predicted (77 cmH₂O) & Crisis: below 40 cmH₂O [9, 14]; stable [2] & §7.2\\
-Lung / chest-wall compliance (× predicted) & 0.45 / 0.65 & 0.92 / 0.88 & Atelectasis and low-volume breathing in crisis & §6.1\\
-Shunt fraction & 0.10 & 0.02 & Atelectasis in crisis; room-air PaO₂ 52 mmHg with PaCO₂ 50 [1] & §9.2\\
-Blood flow to poorly ventilated units (V/Q ratio) & 30\% (0.20) & none & Low-volume breathing and microatelectasis; with the shunt, gives room-air PaO₂ 51 mmHg without an implausibly large shunt & §9.2\\
-CO₂ set point / drive gain & 46 mmHg / 0.6 × & 40 mmHg / 1 × & Blunted ventilatory CO₂ response with intact drive [6] & §8.3\\
-Resting neural rate & 20/min & 16/min & Rapid shallow breathing in moderate MG [5] & §8.6\\
-Transmission fatigue \(k_F\), \(\tau_f\), \(\tau_r\) & 0.30, 120 s, 120 s & Same & MG model guide & §7.3\\
-Airway resistance, VO₂ & Normal & Normal & Normal lungs [17] & §21.1\\
+Patient & Man, 30 y, 65 kg, 176 cm & Same & Agarwal 2006 [1] & \S\ref{sec:dz-normal2patient}\\
+MIP & 20\% predicted (22 cmH₂O) & 54\% predicted (58 cmH₂O) & Crisis: below 30 cmH₂O [14]; stable: Mier-Jedrzejowicz 1988 [2] & \S\ref{sec:mus-cap}\\
+MEP & 22\% predicted (33 cmH₂O) & 52\% predicted (77 cmH₂O) & Crisis: below 40 cmH₂O [9, 14]; stable [2] & \S\ref{sec:mus-cap}\\
+Lung / chest-wall compliance (× predicted) & 0.45 / 0.65 & 0.92 / 0.88 & Atelectasis and low-volume breathing in crisis & \S\ref{sec:mech-two}\\
+Shunt fraction & 0.10 & 0.02 & Atelectasis in crisis; room-air PaO₂ 52 mmHg with PaCO₂ 50 [1] & \S\ref{sec:gx-vq}\\
+Blood flow to poorly ventilated units (V/Q ratio) & 30\% (0.20) & none & Low-volume breathing and microatelectasis; with the shunt, gives room-air PaO₂ 51 mmHg without an implausibly large shunt & \S\ref{sec:gx-vq}\\
+CO₂ setpoint / drive gain & 46 mmHg / 0.6 × & 40 mmHg / 1 × & Blunted ventilatory CO₂ response with intact drive [6] & \S\ref{sec:ctl-amp}\\
+Resting neural rate & 20/min & 16/min & Rapid shallow breathing in moderate MG [5] & \S\ref{sec:ctl-load}\\
+Transmission fatigue \(k_F\), \(\tau_f\), \(\tau_r\) & 0.30, 120 s, 120 s & Same & MG model guide & \S\ref{sec:mus-fat}\\
+Airway resistance, VO₂ & Normal & Normal & Normal lungs [17] & \S\ref{sec:dz-normal2patient}\\
 \bottomrule
 \end{xltabular}}
 
 \begin{dzquote}
-\textbf{Essentials: weakness that worsens with use} (§7.3). A transmission-fatigue state \(F\) (0–1) rises with the activation of each breath and recovers with rest (\(k_F=0.30\), \(\tau_f=\tau_r=120\) s), on top of the slower tension–time fatigue shared with the other neuromuscular models. It lowers the effective MIP breath by breath.
+\textbf{Essentials: weakness that worsens with use} (\S\ref{sec:mus-fat}). A transmission-fatigue state \(F\) (0–1) rises with the activation of each breath and recovers with rest (\(k_F=0.30\), \(\tau_f=\tau_r=120\) s), on top of the slower tension–time fatigue shared with the other neuromuscular models. It lowers the effective MIP breath by breath.
 \end{dzquote}
 
 \begin{dzquote}
@@ -77,28 +77,28 @@ Airway resistance, VO₂ & Normal & Normal & Normal lungs [17] & §21.1\\
 \end{dzquote}
 
 \begin{dzquote}
-\textbf{Essentials: capacity and the 20/30/40 rule} (§7.2, §8.6). The effective MIP sets the inspiratory pressure capacity, which falls further as the lung fills and flow rises. With MIP 22 cmH₂O the crisis patient breathes rapidly and shallowly at 67\% of capacity; an unsupported trial fails below about 20–30 cmH₂O.
+\textbf{Essentials: capacity and the 20/30/40 rule} (\S\ref{sec:mus-cap}, \S\ref{sec:ctl-load}). The effective MIP sets the inspiratory pressure capacity, which falls further as the lung fills and flow rises. With MIP 22 cmH₂O the crisis patient breathes rapidly and shallowly at 67\% of capacity; an unsupported trial fails below about 20–30 cmH₂O.
 \end{dzquote}
 
 \begin{dzquote}
-\textbf{Essentials: gas exchange in crisis} (§9.2, §8.3). Atelectasis and low-volume breathing give a 10\% shunt and 30\% of blood flow at V/Q 0.20 (room-air PaO₂ about 51 mmHg). The CO₂ set point is 46 mmHg and the drive gain 0.6 of normal: a blunted ventilatory response with intact drive.
+\textbf{Essentials: gas exchange in crisis} (\S\ref{sec:gx-vq}, \S\ref{sec:ctl-amp}). Atelectasis and low-volume breathing give a 10\% shunt and 30\% of blood flow at V/Q 0.20 (room-air PaO₂ about 51 mmHg). The CO₂ setpoint is 46 mmHg and the drive gain 0.6 of normal, which gives a blunted ventilatory response with intact drive.
 \end{dzquote}
 
 \setcounter{subsection}{0}\subsection{Which mechanisms are modeled, and which are left as limitations}\label{sec:MG_Crisis:2.1}
 
-A mechanism was included only if it is measured, can be calibrated, is bounded, and matters for validation (§2.7).
+A mechanism was included only if it is measured, can be calibrated, is bounded, and matters for validation (\S\ref{sec:overview-scope}).
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=1.178\hsize}L>{\hsize=0.845\hsize}L>{\hsize=0.616\hsize}L>{\hsize=1.361\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=1.178\hsize}L>{\hsize=0.845\hsize}L>{\hsize=0.616\hsize}L>{\hsize=1.361\hsize}L@{}}
 \toprule
 \textbf{Mechanism} & \textbf{Physiological effect} & \textbf{In the model?} & \textbf{Reason}\\
-\midrule\endhead
+\midrule
 Pressure-capacity muscle model with use-dependent transmission fatigue & Weakness that worsens with use & Yes & The defining feature of myasthenic weakness\\
 Tension–time diaphragm fatigue & Falling muscle pressure under load & Yes & Shared fatigue model of Part III\\
 Neostigmine and pyridostigmine effects on MIP and MEP & Strength rises after a dose & Yes, simulated-time kinetics & Published onset and duration of the drugs\\
 Atelectasis as shunt and low-V/Q units & Hypoxemia & Yes & Small breaths in weak patients cause atelectasis\\
 Blunted CO₂ response and rapid shallow breathing & Hypercapnia with high rate & Yes & Measured in myasthenic crisis\\
-BiPAP, invasive ventilation and unsupported trials & Treatment and weaning responses & Yes & Each has published MG data\\
+Bilevel, invasive ventilation and unsupported trials & Treatment and weaning responses & Yes & Each has published MG data\\
 Bulbar weakness, cough and upper-airway collapse & Aspiration, NIV and extubation failure & No; limitation & The commonest reasons for failure in MG [9, 10] cannot emerge; MEP is used only for VC\\
 Renal compensation & Bicarbonate rise over hours & Partly; slower than published & pH 7.34 at 4 h against Agarwal's 7.41\\
 Breathing rate on room air & Tachypnea & Partly; over-predicted & 30.5/min against a published 26/min\\
@@ -107,7 +107,7 @@ Stable-state gas exchange & PaCO₂ of stable MG & Partly; PaCO₂ high & 45.7 m
 Tidal-volume response to plasma exchange & Larger breaths after treatment & No; limitation & The stable patient is not pressure-limited, so tidal volume does not rise\\
 IVIG and plasma exchange kinetics & Recovery over days & No; later strength states only & The simulations last hours\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 \setcounter{section}{2}\section{The Simulator in the Myasthenic Crisis Preset}\label{sec:MG_Crisis:3}
 
@@ -126,14 +126,14 @@ Neostigmine and pyridostigmine appear in the medication panel under "Neuromuscul
 \[ E(t) = \frac{e^{-t/\tau_e} - e^{-t/\tau_a}}{\max_t\,(e^{-t/\tau_e} - e^{-t/\tau_a})}, \qquad \mathrm{MIP}(t) = \mathrm{MIP}_0 \, [1 + (f_{MIP} - 1)\,E(t)] \]
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=1.431\hsize}L>{\hsize=0.822\hsize}L>{\hsize=0.903\hsize}L>{\hsize=0.739\hsize}L>{\hsize=0.781\hsize}L>{\hsize=0.822\hsize}L>{\hsize=1.502\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=1.431\hsize}L>{\hsize=0.822\hsize}L>{\hsize=0.903\hsize}L>{\hsize=0.739\hsize}L>{\hsize=0.781\hsize}L>{\hsize=0.822\hsize}L>{\hsize=1.502\hsize}L@{}}
 \toprule
 \textbf{Drug} & \textbf{\(\tau_a\) (min)} & \textbf{\(\tau_e\) (min)} & \textbf{Peak (min)} & \textbf{\(f_{MIP}\)} & \textbf{\(f_{MEP}\)} & \textbf{Source}\\
-\midrule\endhead
+\midrule
 Neostigmine IV & 8 & 60 & 19 & 1.33 & 1.235 & Radwan 1988 [3]\\
 Pyridostigmine & 50 & 150 & 82 & 1.18 & 1.00 & Goti 1995 [4]\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 The drug factors are inputs taken from the published MIP and MEP changes. The vital-capacity, tidal-volume and effort responses are emergent and are the quantities compared with published data. The drugs always use simulated-time pharmacokinetics, independent of the "Physiological drug timing" checkbox. IVIG and plasma exchange act over days, longer than a simulated example, so they are represented by a later strength state: MIP and MEP are raised by the published percentages.
 
@@ -150,12 +150,12 @@ The disease parameters of both examples and their published basis are listed in 
 Each simulated example was run three times as a blind run (the simulator advances in simulated time without the display) with scheduled therapy changes. All 36 runs completed with no page errors. The largest between-run standard deviation of any PaCO₂ or rate window mean was 0.52 (mmHg or /min), so the tables report means.
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=0.632\hsize}L>{\hsize=0.684\hsize}L>{\hsize=2.238\hsize}L>{\hsize=0.446\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=0.632\hsize}L>{\hsize=0.684\hsize}L>{\hsize=2.238\hsize}L>{\hsize=0.446\hsize}L@{}}
 \toprule
 \textbf{Simulated example} & \textbf{Phenotype} & \textbf{Sequence} & \textbf{Duration}\\
-\midrule\endhead
+\midrule
 MG\_RA & Crisis & Room air, spontaneous breathing & 1 h\\
-MG\_NIV & Crisis & Room air → nasal O₂ 3 L/min at 15 min → BiPAP 15/6, backup 10/min, FiO₂ 0.50 at 30 min & 4.5 h\\
+MG\_NIV & Crisis & Room air → nasal O₂ 3 L/min at 15 min → bilevel 15/6, backup 10/min, FiO₂ 0.50 at 30 min & 4.5 h\\
 MG\_NIV16 & Crisis & Same, backup 16/min & 1.5 h\\
 MG\_STB & Stable & Room air & 0.5 h\\
 MG\_NEO & Stable & Neostigmine IV at 10 min & 1.5 h\\
@@ -164,42 +164,42 @@ MG\_PLEX & Stable & MIP and MEP raised by the published plasma-exchange changes 
 MG\_SBT & Crisis & Volume control 450 mL × 14, PEEP 5 → unsupported T-piece trial (CPAP 0), at 15 min & 1 h\\
 MG\_EX15, 22, 30, 40 & Crisis, MIP 15–40 cmH₂O, MEP 1.3 × MIP & Volume control → unsupported T-piece trial (CPAP 0), at 10 min & 45 min\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 \setcounter{section}{3}\section{Validation Against Published Studies}\label{sec:MG_Crisis:4}
 
-\setcounter{subsection}{0}\subsection{Crisis on room air and the response to BiPAP}\label{sec:MG_Crisis:4.1}
+\setcounter{subsection}{0}\subsection{Crisis on room air and the response to bilevel}\label{sec:MG_Crisis:4.1}
 
 {\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=3.529\hsize}L>{\hsize=0.888\hsize}L>{\hsize=0.675\hsize}L>{\hsize=0.747\hsize}L>{\hsize=0.747\hsize}L>{\hsize=0.675\hsize}L>{\hsize=0.575\hsize}L>{\hsize=0.818\hsize}L>{\hsize=0.575\hsize}L>{\hsize=0.771\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=3.529\hsize}L>{\hsize=0.888\hsize}L>{\hsize=0.675\hsize}L>{\hsize=0.747\hsize}L>{\hsize=0.747\hsize}L>{\hsize=0.675\hsize}L>{\hsize=0.575\hsize}L>{\hsize=0.818\hsize}L>{\hsize=0.575\hsize}L>{\hsize=0.771\hsize}L@{}}
 \toprule
 \textbf{Condition} & \textbf{Rate (/min)} & \textbf{VT (mL)} & \textbf{VE (L/min)} & \textbf{PaCO₂} & \textbf{pH} & \textbf{PaO₂} & \textbf{SaO₂ (\%)} & \textbf{Effort (\%)} & \textbf{Fatigue (\%)}\\
-\midrule\endhead
+\midrule
 Room air, 0–15 min & 29.7 & 325 & 9.7 & 50.9 & 7.30 & 59 & 85.9 & 65 & 7.0\\
 Nasal O₂ 3 L/min (FiO₂ 0.32), 15–30 min & 27.5 & 292 & 8.1 & 51.2 & 7.30 & 75 & 92.7 & 53 & 7.5\\
-BiPAP 15/6, backup 10/min, at 30 min & 10.4 & 512 & 5.3 & 47.2 & 7.34 & 85 & 95.3 & 6 & 2.2\\
-BiPAP 15/6, backup 10/min, at 4 h & 10.3 & 511 & 5.3 & 47.2 & 7.34 & 85 & 95.3 & 5 & 1.7\\
-BiPAP 15/6, backup 16/min, at 45–60 min & 16.0 & 494 & 7.9 & 31.3 & 7.50 & 72 & 95.9 & 0 & 1.8\\
+Bilevel 15/6, backup 10/min, at 30 min & 12.7 & 500 & 6.3 & 47.6 & 7.33 & 85 & 95.2 & 15 & 2.7\\
+Bilevel 15/6, backup 10/min, at 4 h & 12.6 & 500 & 6.3 & 47.7 & 7.33 & 85 & 95.2 & 15 & 2.2\\
+Bilevel 15/6, backup 16/min, at 45–60 min & 16.0 & 430 & 6.9 & 38.6 & 7.42 & 78 & 95.6 & 0 & 2.0\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 On room air the crisis model breathes rapidly and shallowly, using 67\% of its inspiratory pressure capacity. The modeled vital capacity is 896 mL (13.8 mL/kg, 17\% predicted). That is below the 20 mL/kg threshold and consistent with a single-breath count of 10. Transmission fatigue builds slowly while the patient breathes unsupported, so rate and PaCO₂ drift upward over the hour.
 
-Nasal oxygen corrects the hypoxemia without changing PaCO₂, because the hypercapnia comes from the pump, not from the shunt. BiPAP 15/6 takes over most of the work: effort falls to about 5\% of capacity, tidal volume rises to 511 mL, and transmission fatigue recovers. PaCO₂ falls to 47.2 mmHg (Figure~\thechapter.2).
+Nasal oxygen corrects the hypoxemia without changing PaCO₂, because the hypercapnia comes from the pump, not from the shunt. Bilevel 15/6 takes over most of the work: effort falls to about 15\% of capacity, tidal volume rises to 500 mL, and transmission fatigue recovers. PaCO₂ falls to 47.7 mmHg (Figure~\thechapter.2).
 
-\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_mg__mg_crisis.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. Myasthenic crisis simulated example: room air, then nasal O₂ 3 L/min at 15 min, then BiPAP 15/6 cmH₂O at 30 min with a backup rate of 10/min (solid) or 16/min (dashed). A, PaCO₂ with the published value (gray band); B, breathing rate; C, tidal volume; D, inspiratory effort as a percentage of pressure capacity. Rolling 15-breath means.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_mg__mg_crisis.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. Myasthenic crisis simulated example: room air, then nasal O₂ 3 L/min at 15 min, then bilevel 15/6 cmH₂O at 30 min with a backup rate of 10/min (solid) or 16/min (dashed). A, PaCO₂ with the published value (gray band); B, breathing rate; C, tidal volume; D, inspiratory effort as a percentage of pressure capacity. Rolling 15-breath means.\par}\end{figure}
 
-The backup rate matters. With normal lung resistance, pressure support 9 cmH₂O alone delivers about 500 mL. At a backup rate of 16/min the patient stops triggering, minute ventilation is fixed at 7.9 L/min, and PaCO₂ falls to 31.3 mmHg with pH 7.50. The published case does not report a backup rate. The simulation uses a backup of 10/min, below the patient's own rate.
+The backup rate matters. With normal lung resistance, pressure support 9 cmH₂O delivers about 500 mL when the patient triggers. At a backup rate of 16/min the patient stops triggering, every breath is machine-timed, tidal volume falls to 430 mL, minute ventilation is fixed at 6.9 L/min, and PaCO₂ falls to 38.6 mmHg with pH 7.42. The published case does not report a backup rate. The simulation uses a backup of 10/min, below the patient's own rate.
 
 \setcounter{subsection}{1}\subsection{Stable MG and drug responses}\label{sec:MG_Crisis:4.2}
 
 The stable model has MIP 58 cmH₂O and MEP 77 cmH₂O (54\% and 52\% predicted). Its emergent vital capacity is 67\% predicted, against 70.9 ± 19.0\% in Mier-Jedrzejowicz's 17 patients [2]. It breathes at 17.7/min with a tidal volume of 377 mL and uses 17\% of its capacity.
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=1.955\hsize}L>{\hsize=0.568\hsize}L>{\hsize=0.477\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=1.955\hsize}L>{\hsize=0.568\hsize}L>{\hsize=0.477\hsize}L@{}}
 \toprule
 \textbf{Comparison} & \textbf{Published} & \textbf{VentiVerse}\\
-\midrule\endhead
+\midrule
 Neostigmine, MIP change at 30 min (input) & +33\% [3] & +30.3\%\\
 Neostigmine, VC change at 30 min (emergent) & +13\% [3] & +12.3\%\\
 Neostigmine, VC change at 75 min & — & +6.2\%\\
@@ -208,45 +208,45 @@ Pyridostigmine, VC change at peak (emergent) & +9.7\% [4] & +5.4\%\\
 Plasma exchange, VC change (emergent) & +14\% [4] & +11.4\%\\
 Plasma exchange, VT change (emergent) & +18.6\% [4] & +0.3\%\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_mg__mg_drugs.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. Simulated-time response of stable MG to neostigmine IV (A) and pyridostigmine (B), given at time 0. Blue: emergent change in modeled vital capacity; light blue dashed: MIP, which is the drug input; dark gray: published changes in VC (squares) and MIP (diamonds) at the published measurement times.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_mg__mg_drugs.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. Simulated-time response of stable MG to neostigmine IV (A) and pyridostigmine (B), given at time 0. Blue: emergent change in modeled vital capacity; light blue dashed: MIP, which is the drug input; dark gray: published changes in VC (squares) and MIP (diamonds) at the published measurement times.\par}\end{figure}
 
 The neostigmine and plasma-exchange VC responses match. Vital capacity rises less than MIP because VC depends on both inspiratory and expiratory pressure and flattens as volume approaches total lung capacity. The pyridostigmine VC response is about half the published value, because pyridostigmine was given no MEP effect, following Goti's report [4]. Tidal volume does not change after any treatment in the stable model, because the stable patient is not pressure-limited and breathes the tidal volume its controller requests.
 
 \setcounter{subsection}{2}\subsection{Unsupported breathing trials and the 20/30/40 rule}\label{sec:MG_Crisis:4.3}
 
 {\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=0.930\hsize}L>{\hsize=0.930\hsize}L>{\hsize=1.195\hsize}L>{\hsize=1.340\hsize}L>{\hsize=0.930\hsize}L>{\hsize=0.769\hsize}L>{\hsize=1.007\hsize}L>{\hsize=0.890\hsize}L>{\hsize=0.890\hsize}L>{\hsize=1.121\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=0.930\hsize}L>{\hsize=0.930\hsize}L>{\hsize=1.195\hsize}L>{\hsize=1.340\hsize}L>{\hsize=0.930\hsize}L>{\hsize=0.769\hsize}L>{\hsize=1.007\hsize}L>{\hsize=0.890\hsize}L>{\hsize=0.890\hsize}L>{\hsize=1.121\hsize}L@{}}
 \toprule
 \textbf{MIP (cmH₂O)} & \textbf{MEP (cmH₂O)} & \textbf{VC (mL/kg)} & \textbf{Rate at 30 min} & \textbf{VT (mL)} & \textbf{RR/VT} & \textbf{PaCO₂} & \textbf{pH} & \textbf{Effort (\%)} & \textbf{Fatigue (\%)}\\
-\midrule\endhead
+\midrule
 15 & 20 & 11.0 & 31.4 & 193 & 163 & 51.3 & 7.32 & 72 & 11.8\\
 22 & 29 & 14.1 & 24.3 & 222 & 109 & 50.4 & 7.32 & 46 & 4.3\\
 30 & 39 & 17.0 & 21.7 & 235 & 92 & 50.7 & 7.32 & 35 & 2.9\\
 40 & 52 & 20.2 & 20.7 & 240 & 86 & 50.8 & 7.32 & 26 & 2.1\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 With MIP 15 cmH₂O, the trial fails: rate rises from 24.4 to 31.4/min, RR/VT reaches 163, effort is 72\% of capacity and transmission fatigue reaches 12\%. At MIP 22 cmH₂O the trial is at the threshold, with RR/VT 109 against the conventional 105. At MIP 30 cmH₂O, the 20/30/40 threshold, RR/VT is 92, and at MIP 40 cmH₂O it is 86, with effort 26\% of capacity. At every strength, however, PaCO₂ rises during the trial, to about 51 mmHg at 30 minutes even at MIP 40 cmH₂O (Section~\ref{sec:MG_Crisis:6}). The modeled VC reaches 20 mL/kg at MIP 40 cmH₂O (Figure~\thechapter.4).
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_mg__mg_wean.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.4. Unsupported T-piece breathing trial (CPAP 0) after volume-controlled ventilation, at four strength levels. A, modeled vital capacity, with the 20 mL/kg threshold (Lawn 2001), the 25 mL/kg prolonged-ventilation threshold (Thomas 1997) and MIP 30 cmH₂O; B, rapid-shallow-breathing index at 30 minutes, with the conventional 105 threshold; C, inspiratory effort at 30 minutes.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_mg__mg_wean.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.4. Unsupported T-piece breathing trial (CPAP 0) after volume-controlled ventilation, at four strength levels. A, modeled vital capacity, with the 20 mL/kg threshold (Lawn 2001), the 25 mL/kg prolonged-ventilation threshold (Thomas 1997) and MIP 30 cmH₂O; B, rapid-shallow-breathing index at 30 minutes, with the conventional 105 threshold; C, inspiratory effort at 30 minutes.\par}\end{figure}
 
 \setcounter{subsection}{3}\subsection{Identity charts}\label{sec:MG_Crisis:4.4}
 
-\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_mg__mg_identity3.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.5. Published versus VentiVerse values. Left: PaCO₂ on a 45° identity chart (mmHg; error bars, published SD where reported). Right: VentiVerse ÷ published for the other quantitative comparisons; changes are compared as the ratio of the changes, and points beyond the axis are labeled with their ratio. Dashed lines, identity; dotted lines, ±10\%. Filled, independent check; open, calibration target or input.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_mg__mg_identity3.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.5. Published versus VentiVerse values. Left: PaCO₂ on a 45° identity chart (mmHg; error bars, published SD where reported). Right: VentiVerse ÷ published for the other quantitative comparisons; changes are compared as the ratio of the changes, and points beyond the axis are labeled with their ratio. Dashed lines, identity; dotted lines, ±10\%. Filled, independent check; open, calibration target or input.\par}\end{figure}
 
 \textbf{Table~\thechapter.1. Points shown in Figure~\thechapter.5.}
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=0.434\hsize}L>{\hsize=1.555\hsize}L>{\hsize=2.130\hsize}L>{\hsize=0.434\hsize}L>{\hsize=0.447\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=0.434\hsize}L>{\hsize=1.555\hsize}L>{\hsize=2.130\hsize}L>{\hsize=0.434\hsize}L>{\hsize=0.447\hsize}L@{}}
 \toprule
 \textbf{\#} & \textbf{Panel} & \textbf{Comparison} & \textbf{Published} & \textbf{VentiVerse}\\
-\midrule\endhead
+\midrule
 1 & CO₂ (mmHg) & Agarwal 2006, room-air PaCO₂ & 50 & 51.1\\
-2 & CO₂ (mmHg) & Agarwal 2006, PaCO₂ at 4 h of BiPAP 15/6 & 50 & 47.2\\
+2 & CO₂ (mmHg) & Agarwal 2006, PaCO₂ at 4 h of bilevel NIV 15/6 & 50 & 47.7\\
 1 & pH & Agarwal 2006, room air & 7.3 & 7.30\\
-2 & pH & Agarwal 2006, 4 h of BiPAP & 7.41 & 7.34\\
+2 & pH & Agarwal 2006, 4 h of bilevel NIV & 7.41 & 7.34\\
 1 & Breathing rate (/min) & Agarwal 2006, room air & 26 & 30.5\\
 2 & Breathing rate (/min) & Borel 1993, start of failed trial & 31 & 20.5\\
 3 & Breathing rate (/min) & Borel 1993, end of failed trial & 35 & 24.3\\
@@ -259,9 +259,9 @@ With MIP 15 cmH₂O, the trial fails: rate rises from 24.4 to 31.4/min, RR/VT re
 1 & Change during failed unsupported trial & Borel 1993, rise in RR (/min) & 4 & 3.8\\
 2 & Change during failed unsupported trial & Borel 1993, rise in PETCO2 (mmHg) & 3 & 0.7\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
-Room-air pH, PaCO₂, SpO₂ and PaO₂ fall close to identity, as do the rise in rate during a failed trial and the neostigmine and plasma-exchange VC responses. The main misses are the rate on room air (about 4/min high), the pH at 4 h of BiPAP, the pyridostigmine VC response, the plasma-exchange tidal volume, the rate during the failed trial (about 10/min low throughout) and its rise in end-tidal CO₂ (a quarter of the published rise).
+Room-air pH, PaCO₂, SpO₂ and PaO₂ fall close to identity, as do the rise in rate during a failed trial and the neostigmine and plasma-exchange VC responses. The main misses are the rate on room air (about 4/min high), the pH at 4 h of bilevel NIV, the pyridostigmine VC response, the plasma-exchange tidal volume, the rate during the failed trial (about 10/min low throughout) and its rise in end-tidal CO₂ (a quarter of the published rise).
 
 \setcounter{section}{4}\section{Ventilation Strategies in Myasthenic Crisis: What the Literature Shows and What the Simulator Adds}\label{sec:MG_Crisis:5}
 
@@ -270,23 +270,23 @@ Room-air pH, PaCO₂, SpO₂ and PaO₂ fall close to identity, as do the rise i
 No single threshold defines crisis. The most widely used bedside guide is the 20/30/40 rule derived by Lawn and colleagues in Guillain–Barré syndrome: vital capacity below 20 mL/kg, MIP weaker than 30 cmH₂O, MEP below 40 cmH₂O, or a fall of more than 30\% in any of these predicts the need for ventilation [14]. It is commonly applied to MG, but it was not derived in MG and is a trend guide rather than an absolute rule.
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=0.980\hsize}L>{\hsize=1.020\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=0.980\hsize}L>{\hsize=1.020\hsize}L@{}}
 \toprule
 \textbf{Finding} & \textbf{Interpretation}\\
-\midrule\endhead
+\midrule
 VC <20 mL/kg, MIP weaker than −30, MEP <40 cmH₂O, or >30\% fall & High risk of ventilatory failure (20/30/40 rule) [14]\\
 Single-breath count ≤10–15, staccato speech, accessory-muscle use, paradoxical abdomen & Pump weakness at the bedside\\
 Dysphagia, pooled secretions, weak cough, nasal speech & Bulbar failure; aspiration and NIV failure risk\\
 PaCO₂ >45–50 mmHg & Late sign; predicts NIV failure [7, 8]\\
 Hypoxemia & Atelectasis, aspiration or pneumonia rather than pump failure alone\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 \setcounter{subsection}{1}\subsection{Noninvasive ventilation}\label{sec:MG_Crisis:5.2}
 
-BiPAP can avoid intubation in selected patients. Rabinstein and Wijdicks avoided intubation in 7 of 11 episodes, and PaCO₂ above 50 mmHg at the start of BiPAP predicted failure [7]. In Seneviratne's 60 episodes, BiPAP was used first in 24 and avoided intubation in 14 (58\%). Mean BiPAP duration was 4.3 days, and the only predictor of failure was PaCO₂ above 45 mmHg at initiation [8]. Wu and colleagues found NIV successful in 8 of 14 episodes, with APACHE II below 6 and bicarbonate below 30 mmol/L predicting success [9]. In Neumann's 250 cases, NIV alone was sufficient in 38\% of the 92 episodes treated with it first [13].
+Bilevel can avoid intubation in selected patients. Rabinstein and Wijdicks avoided intubation in 7 of 11 episodes, and PaCO₂ above 50 mmHg at the start of bilevel NIV predicted failure [7]. In Seneviratne's 60 episodes, bilevel was used first in 24 and avoided intubation in 14 (58\%). Mean duration of bilevel NIV was 4.3 days, and the only predictor of failure was PaCO₂ above 45 mmHg at initiation [8]. Wu and colleagues found NIV successful in 8 of 14 episodes, with APACHE II below 6 and bicarbonate below 30 mmol/L predicting success [9]. In Neumann's 250 cases, NIV alone was sufficient in 38\% of the 92 episodes treated with it first [13].
 
-These studies support a monitored NIV trial when the patient is alert, can protect the airway and handle secretions, and is not yet severely hypercapnic. Agarwal's case report, the basis of the VentiVerse crisis simulated example, followed this course: a 30-year-old man with pH 7.30, PaCO₂ 50 mmHg (6.7 kPa), PaO₂ 52 mmHg (6.9 kPa), SpO₂ 87\% and a respiratory rate of 26/min received BiPAP 15/6 cmH₂O with supplemental oxygen, IVIG 2 g/kg and continued pyridostigmine. At 4 hours pH was 7.41 and PaCO₂ 50 mmHg with bicarbonate 32 mmol/L; on day 1 PaCO₂ was 45 mmHg, and support was discontinued after 3 days [1].
+These studies support a monitored NIV trial when the patient is alert, can protect the airway and handle secretions, and is not yet severely hypercapnic. Agarwal's case report, the basis of the VentiVerse crisis simulated example, followed this course. A 30-year-old man with pH 7.30, PaCO₂ 50 mmHg (6.7 kPa), PaO₂ 52 mmHg (6.9 kPa), SpO₂ 87\% and a respiratory rate of 26/min received bilevel NIV 15/6 cmH₂O with supplemental oxygen, IVIG 2 g/kg and continued pyridostigmine. At 4 hours pH was 7.41 and PaCO₂ 50 mmHg with bicarbonate 32 mmol/L; on day 1 PaCO₂ was 45 mmHg, and support was discontinued after 3 days [1].
 
 \setcounter{subsection}{2}\subsection{Invasive ventilation, weaning and extubation}\label{sec:MG_Crisis:5.3}
 
@@ -297,16 +297,16 @@ Weaning is slow. In Thomas's 73 episodes, 25\% of patients were extubated by day
 \setcounter{subsection}{3}\subsection{Disease-specific treatment}\label{sec:MG_Crisis:5.4}
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\begin{xltabular}{\linewidth}{@{}>{\hsize=0.668\hsize}L>{\hsize=0.588\hsize}L>{\hsize=1.743\hsize}L@{}}
+\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=0.668\hsize}L>{\hsize=0.588\hsize}L>{\hsize=1.743\hsize}L@{}}
 \toprule
 \textbf{Treatment} & \textbf{Onset of effect} & \textbf{Published respiratory effect}\\
-\midrule\endhead
+\midrule
 Neostigmine IV (cholinesterase inhibitor) & Minutes; peak about 20–30 min & MIP +33\%, MEP +23.5\%, VC +13\%, MVV +21\% at 30 min [3]\\
 Pyridostigmine oral & 30–60 min; peak about 1.5–2 h & MIP +18\%, VC +9.7\% [4]\\
 Plasma exchange & Days & MIP +26\%, MEP +24.5\%, VC +14\%, VT +18.6\% [4]; better ventilatory status at 2 weeks than IVIG, more complications [16]\\
 IVIG 2 g/kg & Days & Improvement similar to plasma exchange by day 15 in a randomized trial of 87 exacerbations [15]\\
 \bottomrule
-\end{xltabular}}
+\end{tabularx}\par\smallskip}
 
 Cholinesterase inhibitors increase secretions and can provoke cholinergic weakness. Many centers stop pyridostigmine while the patient is intubated and restart it before extubation [17, 18]. Corticosteroids are usually started with IVIG or plasma exchange, and can cause transient worsening.
 
@@ -325,7 +325,7 @@ Cholinesterase inhibitors increase secretions and can provoke cholinergic weakne
 
 \begin{itemize}[leftmargin=*,itemsep=1pt]
 \item \textbf{No bulbar or cough model:} VentiVerse does not represent dysphagia, aspiration, secretion retention, upper-airway collapse or peak cough flow. The commonest reasons for NIV failure and extubation failure in MG [9, 10] therefore cannot emerge from the simulation. MEP is used only for vital capacity.
-\item \textbf{Renal compensation:} Agarwal's patient had bicarbonate 32 mmol/L and pH 7.41 at 4 h, with PaCO₂ unchanged at 50 mmHg. VentiVerse's renal bicarbonate response is slower, so its pH at 4 h is 7.34 with a PaCO₂ of 47.2 mmHg.
+\item \textbf{Renal compensation:} Agarwal's patient had bicarbonate 32 mmol/L and pH 7.41 at 4 h, with PaCO₂ unchanged at 50 mmHg. VentiVerse's renal bicarbonate response is slower, so its pH at 4 h is 7.33 with a PaCO₂ of 47.7 mmHg.
 \item \textbf{Breathing rate on room air:} 30.5/min against a published 26/min.
 \item \textbf{Failed trial:} the published failed trial raised end-tidal CO₂ by 3 mmHg and rate by 4/min, from 31 to 35/min. The simulated MIP 22 trial (Table~\thechapter.1) raises rate by 3.8/min, but from 20.5 to 24.3/min, and end-tidal CO₂ by only 0.7 mmHg. Its end-tidal CO₂ is also higher overall (47.4 mmHg at 5 minutes, against 41 mmHg).
 \item \textbf{Stable-model gases:} the stable example has a PaCO₂ of 45.7 mmHg, higher than typically reported in stable generalized MG.
@@ -337,7 +337,7 @@ Cholinesterase inhibitors increase secretions and can provoke cholinergic weakne
 
 \setcounter{section}{6}\section{Conclusions}\label{sec:MG_Crisis:7}
 
-With MG-specific muscle strength, transmission fatigue and cholinesterase-inhibitor kinetics, VentiVerse reproduces the published room-air gases and rapid shallow breathing of myasthenic crisis, the unloading effect of BiPAP 15/6, the vital-capacity response to neostigmine and plasma exchange, and the strength thresholds that separate failed from successful breathing trials. The model's main gap is the airway: bulbar weakness, secretions and cough decide many real NIV and extubation outcomes, and they are not yet simulated.
+The MG model adds disease-specific muscle strength, transmission fatigue and cholinesterase-inhibitor kinetics. With them VentiVerse reproduces the published room-air gases and rapid shallow breathing of myasthenic crisis and the unloading effect of bilevel NIV 15/6. It also reproduces the vital-capacity response to neostigmine and plasma exchange and the strength thresholds that separate failed from successful breathing trials. The model's main gap is the airway: bulbar weakness, secretions and cough decide many real NIV and extubation outcomes, and they are not yet simulated.
 
 \clearpage\section*{References}
 

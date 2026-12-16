@@ -26,13 +26,13 @@ The system has three parts (\cref{fig:slb-loop}).
 \draw[->,thick] ([xshift=6mm]br.north) -- node[lab,right]{piston\\command} ([xshift=6mm]asl.north |- asl.south);
 \draw[<->,thick] (br) -- node[lab,above]{effort plan}node[lab,below]{measured breaths} (vv);
 \end{tikzpicture}
-\caption{The Servo Lung Bridge loop. The real ventilator sets the airway pressure; the bridge measures it; the VentiVerse model supplies the patient's effort and mechanics; the bridge drives the piston so that the flow into the lung is the flow the model predicts.}
+\caption{The Servo Lung Bridge loop. The real ventilator sets the airway pressure and the bridge measures it. The VentiVerse model supplies the patient's effort and mechanics, and the bridge drives the piston so that the flow into the lung is the flow the model predicts.}
 \label{fig:slb-loop}
 \end{figure}
 
 \section{How the patient comes to life}
 
-Within each breath the loop runs many times a second. The ventilator raises the pressure, the bridge senses it, and the piston answers with the flow that this patient's lung and muscles would produce. A patient with high resistance takes the pressure slowly; a stiff lung fills less; a patient who starts to breathe out early meets the ventilator's pressure with expiratory effort. The ventilator sees all of this at its own sensors, exactly as it would see a real patient.
+Within each breath the loop runs many times a second. The ventilator raises the pressure, the bridge senses it, and the piston answers with the flow that this patient's lung and muscles would produce. A patient with high resistance takes the pressure slowly, a stiff lung fills less, and a patient who starts to breathe out early meets the ventilator's pressure with expiratory effort. The ventilator sees all of this at its own sensors, exactly as it would see a real patient.
 
 Between breaths the loop closes physiologically. The bridge reports each measured breath to VentiVerse, and the model computes the alveolar ventilation, the arterial PaCO\textsubscript{2} and PaO\textsubscript{2}, and, after the circulatory delay, the chemoreflex response that sets the effort of the next breath. If the ventilator under-ventilates the patient, CO\textsubscript{2} rises and the patient breathes harder; if it over-ventilates, drive falls and the patient may become apneic. During sleep the drive falls and the upper airway may collapse, as in \cref{ch:ch11}.
 
