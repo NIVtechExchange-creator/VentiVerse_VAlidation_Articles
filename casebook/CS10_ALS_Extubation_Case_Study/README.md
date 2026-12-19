@@ -1,0 +1,76 @@
+# Case 10. Mr D.: extubating a patient with ALS to NIV
+
+*A VentiVerse skill-practice case study. Companion to Chapter 28 (Amyotrophic lateral sclerosis) and Chapter 14 (Noninvasive ventilation) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+
+## The patient
+
+Mr D. is 44, 176 cm and 84 kg, with bulbar-onset ALS and a forced vital capacity of 1.50 L, 31% of predicted. He was intubated for aspiration pneumonia and is now being extubated to continuous NIV. His chest film shows collapse of most of the right lung. He has been hypercapnic for months, and his kidneys have compensated: his bicarbonate is 35. His gas on FiO₂ 0.30 is pH 7.35, PaCO₂ 65 mmHg and PaO₂ 75 mmHg.
+
+![Case vignette](fig_case.png)
+
+*Figure 1. The case as it opens in VentiVerse.*
+
+Diaz-Abad et al. described this situation: a patient with ALS and chronic hypercapnia extubated directly to NIV with a volume target of 500 mL, a backup rate of 15 and EPAP 4 to 6 [1]. In the randomized trial of Bourke et al., NIV prolonged survival and improved quality of life in ALS patients without severe bulbar dysfunction [2]; Mr D. has bulbar disease, which makes a successful extubation harder. The case asks for a PaCO₂ between 50 and 66 mmHg, so that his compensated state is respected, with SaO₂ above 90%.
+
+## The settings tried
+
+![Settings](fig_settings.png)
+
+*Figure 2. Every setting entered in this case, in the order it was tried. Each was run for 2 hours in VentiVerse.*
+
+## What happened
+
+### Attempt A: normalize the CO₂
+
+The night team sees a PaCO₂ of 65 and sets S/T at IPAP 17, EPAP 5 and backup 16 to bring it to normal. Tidal volume rose to 893 mL and PaCO₂ fell to 27.4 mmHg. With a bicarbonate of 35, the pH rose to 7.71. The ventilator delivered every breath; Mr D. made no effort at all, because his PaCO₂ was far below the level his brainstem defends. In a compensated patient, a "normal" PaCO₂ is a severe alkalosis, and a patient who stops breathing on NIV cannot protect himself if the mask comes off.
+
+### Attempt B: open the collapsed lung with EPAP
+
+The next team focuses on the oxygen: EPAP 10, IPAP 14 and FiO₂ 0.50, to recruit the right lung. PaO₂ rose to 94 mmHg. The pressure support had fallen to 4 cmH₂O, so the work moved to his muscles: effort rose to 52% of his maximum and he triggered every breath at 19/min. PaCO₂ was 62.1 mmHg. For a man whose ALS is advanced, that much effort is not sustainable after extubation.
+
+### Attempt C: the published volume target
+
+The published approach uses a volume target of 500 mL, a minimum pressure support of 5, EPAP 5, backup 15 and FiO₂ 0.35 [1]. PaCO₂ settled at 59.2 mmHg, pH 7.38, with SaO₂ 94.9%. His own breaths already exceeded the 500 mL target, so the device stayed at its minimum pressure support of 5 cmH₂O, and his effort was 43% of maximum with 97% of breaths triggered. The gases met every goal of the case, though he was still working hard.
+
+### Attempt D: fixed pressure support on a device without a volume target
+
+On a ward ventilator without a volume target, a respiratory therapist sets IPAP 13, EPAP 5 and backup 15. PaCO₂ was 56.0 mmHg and pH 7.40, inside the target range, but the ventilator delivered every breath and his effort fell to zero. With his bicarbonate at 35, a PaCO₂ of 56 is just below the level his brainstem defends, so the backup rate took over. The gas is good; the patient is captured.
+
+![Monitor and playback](fig_screens.png)
+
+*Figure 3. VentiVerse monitor and blind-run playback. VentiVerse simulation output.*
+
+## The blind runs
+
+**Table 1. VentiVerse simulation output.** Mean of the second hour of each 2-hour run.
+
+| Run | Setting | PaCO₂ (mmHg) | pH | PaO₂ (mmHg) | SaO₂ (%) | VT (mL) | RR (/min) | Effort (% max) | Triggered (%) |
+|---|---|---|---|---|---|---|---|---|---|
+| A | S/T 17/5, backup 16, FiO₂ 0.35 | 27.4 | 7.71 | 61 | 96.0 | 893 | 16.0 | 0 | 0 |
+| B | S/T 14/10, backup 12, FiO₂ 0.50 | 62.1 | 7.36 | 94 | 96.0 | 533 | 19.2 | 52 | 100 |
+| C | VAPS 500 mL, PS 5–15, EPAP 5, backup 15, FiO₂ 0.35 | 59.2 | 7.38 | 84 | 94.9 | 549 | 16.6 | 43 | 97 |
+| D | S/T 13/5, backup 15, FiO₂ 0.35 | 56.0 | 7.40 | 81 | 94.9 | 597 | 15.0 | 0 | 0 |
+
+![Trends](fig_trend.png)
+
+*Figure 4. PaCO₂, pH, SaO₂ and inspiratory effort over the 2-hour runs, as 15-breath moving averages. VentiVerse simulation output.*
+
+## How this compares with real patients
+
+The patient reported by Diaz-Abad et al. reached a PaCO₂ of 61 mmHg on the volume-targeted setting, with 60% of breaths triggered and a minute ventilation of 9.5 L/min [1]. The simulated patient on the same setting reached 59.2 mmHg at 9.1 L/min, with more of his breaths triggered (97%). The simulation shows why the published team did not chase a normal PaCO₂: in a compensated patient, a lower PaCO₂ takes away his own breathing. Chapter 28 describes the ALS presets and their validation.
+
+## Teaching points
+
+- Set the PaCO₂ target from the bicarbonate. With HCO₃⁻ 35, a PaCO₂ near 55 to 60 is his normal.
+- Over-ventilation produces alkalosis and silences the patient's own breathing.
+- Hypoxemia from lung collapse needs oxygen and recruitment, not more ventilation.
+- Watch the triggering: good gases with 0% triggered breaths mean the ventilator has taken over.
+
+## Limitations
+
+The results are VentiVerse simulation output from one deterministic patient over 2 hours. Secretions, bulbar airway obstruction, aspiration, leak and cough were not modeled. The collapsed right lung was represented by shunt, not by a regional lung model.
+
+## References
+
+1. Diaz-Abad M, Chauhan C, Epps D, Russell JW, Kwan J. Use of non-invasive ventilation to facilitate extubation in a patient with amyotrophic lateral sclerosis with hypercapnic respiratory failure. *Neurology International*. 2019;11(2):8102. doi:10.4081/ni.2019.8102
+2. Bourke SC, Tomlinson M, Williams TL, Bullock RE, Shaw PJ, Gibson GJ. Effects of non-invasive ventilation on survival and quality of life in patients with amyotrophic lateral sclerosis: a randomised controlled trial. *Lancet Neurology*. 2006;5(2):140–147. doi:10.1016/S1474-4422(05)70326-4
