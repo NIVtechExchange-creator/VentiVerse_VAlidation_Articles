@@ -4,10 +4,10 @@
 \begin{itemize}[leftmargin=*,itemsep=1pt]
 \item ARDS is modeled as a small, stiff "baby lung" with true shunt, a recruitable fraction of collapsed lung, PEEP-dependent recruitment between a lower and an upper inflection pressure, and high alveolar dead space.
 \item Only the two ARDS presets were changed (lung compliance, shunt, alveolar dead space, upper inflection pressure and recruitable fraction); every other preset gives breath-for-breath identical results.
-\item At 6.2 mL/kg predicted body weight the moderate preset had a plateau pressure of 23.7 cmH₂O (ARDS Network low-VT arm 25 ± 6); at 11.8 mL/kg it had 32.6 cmH₂O (traditional arm 33 ± 8).
-\item Driving pressure was 13.2 cmH₂O (Costa 2021: 15.0 ± 5.8), dead-space fraction 0.64 (Nuckton 2002: 0.58 ± 0.09) and mechanical power 0.38 J/min/kg PBW (Costa 2021: 0.32 ± 0.14).
-\item The P/F ratio was 122 in the moderate preset and 71 in the severe preset, inside the Berlin categories; the S/F ratio was 157 and 92. Both ratios are now shown, color-coded by severity, in the app.
-\item Raising PEEP from 9 to 18 cmH₂O raised P/F only from 122 to 126: the presets are low recruiters. This, and the fall in PaO₂ at large tidal volumes, are reported as limitations.
+\item At 6.2 mL/kg predicted body weight the moderate preset had a plateau pressure of 23.6 cmH₂O (ARDS Network low-VT arm 25 ± 6); at 11.8 mL/kg it had 32.5 cmH₂O (traditional arm 33 ± 8).
+\item Driving pressure was 13.1 cmH₂O (Costa 2021: 15.0 ± 5.8), dead-space fraction 0.56 (Nuckton 2002: 0.58 ± 0.09) and mechanical power 0.38 J/min/kg PBW (Costa 2021: 0.32 ± 0.14).
+\item The P/F ratio was 144 in the moderate preset and 76 in the severe preset, inside the Berlin categories; the S/F ratio was 162 and 96. Both ratios are now shown, color-coded by severity, in the app.
+\item Raising PEEP from 9 to 18 cmH₂O raised P/F only from 144 to 154: the presets are low recruiters. This, and the fall in PaO₂ at large tidal volumes, are reported as limitations.
 \end{itemize}
 \end{keypoints}
 
@@ -75,7 +75,7 @@ The equations are the same for every disease and are derived in Parts II–IV of
 \textbf{Setting} & \textbf{Moderate (was)} & \textbf{Severe (was)} & \textbf{Evidence}\\
 \midrule
 Lung compliance (× normal) & 0.15 (0.20) & 0.10 (0.13) & ARDS Network plateau pressures [6]\\
-True shunt (fraction of cardiac output) & 0.30 (0.25) & 0.45 (0.42) & Berlin P/F categories [2]\\
+True shunt (fraction of cardiac output) & 0.30 (0.25) & 0.53 (0.42) & Berlin P/F categories [2]\\
 Recruitable fraction of the shunted lung & 0.35 (0.60) & 0.45 (0.70) & Gattinoni 2006: 13\% recruitable, 24\% not [11]\\
 Lower / upper inflection pressure (cmH₂O) & 8 / 45 (8 / 28) & 12 / 45 (12 / 30) & Recruitment measured from 5 to 45 cmH₂O [11]\\
 Alveolar dead space (mL/kg) & 1.0 (1.2) & 1.1 (1.3) & Nuckton 2002 dead-space fraction [10]\\
@@ -126,20 +126,20 @@ All runs last 8 h, sedated and passive, in volume control with constant inspirat
 \toprule
 \textbf{Run} & \textbf{VT (mL/kg)} & \textbf{Plateau} & \textbf{Driving pressure} & \textbf{Crs (mL/cmH₂O)} & \textbf{PaCO₂} & \textbf{pH} & \textbf{PaO₂/FiO₂} & \textbf{VD/VT}\\
 \midrule
-Moderate, 6.2 mL/kg, RR 26 & 6.2 & 23.7 & 13.2 & 32 & 34.4 & 7.35 & 122 & 0.64\\
-Moderate, 11.8 mL/kg, RR 16 & 11.8 & 32.6 & 22.9 & 35 & 16.7 & 7.67 & 93 & 0.34\\
-Severe, 6.2 mL/kg, RR 30 & 6.2 & 29.9 & 14.6 & 29 & 37.4 & 7.29 & 71 & 0.70\\
-Severe, 11.8 mL/kg, RR 16 & 11.8 & 39.2 & 25.7 & 32 & 18.3 & 7.59 & 55 & 0.37\\
+Moderate, 6.2 mL/kg, RR 26 & 6.2 & 23.6 & 13.1 & 32 & 28.8 & 7.44 & 144 & 0.56\\
+Moderate, 11.8 mL/kg, RR 16 & 11.8 & 32.5 & 22.8 & 35 & 15.6 & 7.70 & 130 & 0.29\\
+Severe, 6.2 mL/kg, RR 30 & 6.2 & 29.9 & 14.5 & 29 & 27.9 & 7.42 & 76 & 0.59\\
+Severe, 11.8 mL/kg, RR 16 & 11.8 & 39.1 & 25.6 & 32 & 16.8 & 7.64 & 66 & 0.31\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
-Pressures in cmH₂O, PaCO₂ in mmHg. The larger breath raises plateau and driving pressure as in the ARDS Network trial. Because the rate was fixed at 16, it also over-ventilates (pH 7.67); in the trial the rate was set to the pH. Compliance is a little higher at 11.8 mL/kg because the higher inspiratory pressure recruits more lung during the breath.
+Pressures in cmH₂O, PaCO₂ in mmHg. The larger breath raises plateau and driving pressure as in the ARDS Network trial. Because the rate was fixed at 16, it also over-ventilates (pH 7.70); in the trial the rate was set to the pH. Even at 6.2 mL/kg the fixed rates of 26 and 30 left PaCO₂ below 30 mmHg. Compliance is a little higher at 11.8 mL/kg because the higher inspiratory pressure recruits more lung during the breath.
 
 \setcounter{subsection}{1}\subsection{PEEP}\label{sec:ARDS:3.2}
 
 \begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ards__ards_peep.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. Moderate ARDS at 6.2 mL/kg and FiO₂ 0.60 with PEEP 5, 9, 13 and 18 cmH₂O.\par}\end{figure}
 
-Below the lower inflection point (PEEP 5) compliance fell to 23 mL/cmH₂O and driving pressure rose to 18.2 cmH₂O. Above it, compliance was 32–33 and driving pressure 12.9–13.2 cmH₂O, while plateau pressure rose with PEEP to 32.3 cmH₂O at PEEP 18. P/F changed little (126, 122, 122 and 126), and cardiac output fell from 3.3 to 2.6 L/min. In severe ARDS, PEEP 18 raised P/F from 71 to 76 and plateau to 34.9 cmH₂O, above the 30 cmH₂O limit.
+Below the lower inflection point (PEEP 5) compliance fell to 23 mL/cmH₂O and driving pressure rose to 18.1 cmH₂O. Above it, compliance was 32–33 and driving pressure 12.8–13.1 cmH₂O, while plateau pressure rose with PEEP to 32.4 cmH₂O at PEEP 18. P/F changed little (146, 144, 149 and 154), and cardiac output fell from 4.3 to 3.9 L/min. In severe ARDS, PEEP 18 raised P/F from 76 to 82 and plateau to 34.9 cmH₂O, above the 30 cmH₂O limit.
 
 \setcounter{section}{3}\section{Validation Against Published Studies}\label{sec:ARDS:4}
 
@@ -154,16 +154,16 @@ Calibration targets were the ARDS Network low-VT plateau pressure [6], Nuckton's
 \toprule
 \textbf{Comparison} & \textbf{Published} & \textbf{VentiVerse} & \textbf{Use}\\
 \midrule
-Plateau, 6 mL/kg arm (cmH₂O) [6] & 25 ± 6 (n 861 in trial) & 23.7 & Calibration\\
-Plateau, 12 mL/kg arm (cmH₂O) [6] & 33 ± 8 & 32.6 & Independent\\
-Driving pressure (cmH₂O) [9] & 15.0 ± 5.8 (n 4,549) & 13.2 & Independent\\
+Plateau, 6 mL/kg arm (cmH₂O) [6] & 25 ± 6 (n 861 in trial) & 23.6 & Calibration\\
+Plateau, 12 mL/kg arm (cmH₂O) [6] & 33 ± 8 & 32.5 & Independent\\
+Driving pressure (cmH₂O) [9] & 15.0 ± 5.8 (n 4,549) & 13.1 & Independent\\
 Mechanical power (J/min/kg PBW) [9] & 0.32 ± 0.14 & 0.38 & Independent\\
-Dead-space fraction, all [10] & 0.58 ± 0.09 (n 179) & 0.64 (moderate) & Calibration\\
-Dead-space fraction, non-survivors [10] & 0.63 ± 0.10 & 0.70 (severe) & Independent\\
-P/F, moderate ARDS [2] & 100–200 & 122 & Calibration\\
-P/F, severe ARDS [2] & ≤ 100 & 71 & Calibration\\
-S/F, moderate: Rice equation at model P/F [4] & 166 & 157 & Independent\\
-S/F, severe: Rice equation at model P/F [4] & 123 & 92 & Independent\\
+Dead-space fraction, all [10] & 0.58 ± 0.09 (n 179) & 0.56 (moderate) & Calibration\\
+Dead-space fraction, non-survivors [10] & 0.63 ± 0.10 & 0.59 (severe) & Independent\\
+P/F, moderate ARDS [2] & 100–200 & 144 & Calibration\\
+P/F, severe ARDS [2] & ≤ 100 & 76 & Calibration\\
+S/F, moderate: Rice equation at model P/F [4] & 185 & 162 & Independent\\
+S/F, severe: Rice equation at model P/F [4] & 128 & 96 & Independent\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
@@ -171,13 +171,13 @@ S/F, severe: Rice equation at model P/F [4] & 123 & 92 & Independent\\
 \begin{minipage}[t]{0.416\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_ards__ards_identity45.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.4. Key mechanics: plateau and driving pressure, VentiVerse against published mean ± SD. Dashed line: identity.\par}\end{minipage}\hfill\begin{minipage}[t]{0.554\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig_ards__ards_identity.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.5. Model ÷ published for every comparison. Dotted lines: ±10\%.\par}\end{minipage}
 \end{figure}
 
-All eight mechanics, dead-space and P/F values fall inside the published range or within one standard deviation of the published mean. The model's S/F ratio is 6\% below Rice's equation in moderate ARDS and 25\% below it in severe ARDS. On FiO₂ 1.0, S/F cannot exceed 100, so a straight line through the whole range cannot hold at the severe end; the severe-range difference is reported as a mismatch. Mechanical power was calculated with the simplified formula 0.098 × RR × VT × (peak − ½ driving pressure); it is 19\% above Costa's mean, within one standard deviation, because the model's resistive pressure through the endotracheal tube adds to the peak.
+All eight mechanics, dead-space and P/F values fall inside the published range or within one standard deviation of the published mean. The model's S/F ratio is 12\% below Rice's equation in moderate ARDS and 25\% below it in severe ARDS. On FiO₂ 1.0, S/F cannot exceed 100, so a straight line through the whole range cannot hold at the severe end; the severe-range difference is reported as a mismatch. Mechanical power was calculated with the simplified formula 0.098 × RR × VT × (peak − ½ driving pressure); it is 19\% above Costa's mean, within one standard deviation, because the model's resistive pressure through the endotracheal tube adds to the peak.
 
 \setcounter{section}{4}\section{Ventilation Strategies in ARDS: What the Literature Shows and What the Simulator Adds}\label{sec:ARDS:5}
 
 \setcounter{subsection}{0}\subsection{Tidal volume and plateau pressure}\label{sec:ARDS:5.1}
 
-The ARDS Network trial (861 patients) compared an initial tidal volume of 6 mL/kg predicted body weight with plateau ≤ 30 cmH₂O against 12 mL/kg with plateau ≤ 50. The achieved tidal volumes were 6.2 ± 0.8 and 11.8 ± 0.8 mL/kg, the plateau pressures 25 ± 6 and 33 ± 8 cmH₂O, and mortality fell from 39.8\% to 31.0\% [6]. In the simulator, the same change lowered plateau pressure from 32.6 to 23.7 cmH₂O and driving pressure from 22.9 to 13.2 in the moderate preset, and from 39.2 to 29.9 and 25.7 to 14.6 in the severe preset. The rate has to rise (here 16 to 26–30/min) to hold PaCO₂.
+The ARDS Network trial (861 patients) compared an initial tidal volume of 6 mL/kg predicted body weight with plateau ≤ 30 cmH₂O against 12 mL/kg with plateau ≤ 50. The achieved tidal volumes were 6.2 ± 0.8 and 11.8 ± 0.8 mL/kg, the plateau pressures 25 ± 6 and 33 ± 8 cmH₂O, and mortality fell from 39.8\% to 31.0\% [6]. In the simulator, the same change lowered plateau pressure from 32.5 to 23.6 cmH₂O and driving pressure from 22.8 to 13.1 in the moderate preset, and from 39.1 to 29.9 and 25.6 to 14.5 in the severe preset. The rate has to rise (here 16 to 26–30/min) to hold PaCO₂.
 
 \begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ards__ards_plate_vili.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.5. Mechanisms of ventilator-induced lung injury: volutrauma from overdistension, atelectrauma from repeated collapse and reopening, and biotrauma from the inflammatory response.\par}\end{figure}
 
@@ -185,32 +185,32 @@ The ARDS Network trial (861 patients) compared an initial tidal volume of 6 mL/k
 
 Amato's reanalysis of 3,562 trial patients found that driving pressure (plateau − PEEP) was the ventilation variable most strongly associated with survival, with a relative risk of death of 1.41 per standard deviation (about 7 cmH₂O) [8]. Costa (4,549 patients) found driving pressure 15.0 ± 5.8 cmH₂O, rate 25.7 ± 7.4/min and mechanical power 0.32 ± 0.14 J/min/kg PBW; driving pressure and rate predicted mortality [9]. Mechanical power combines these terms but has limits as a single target [21].
 
-The simulator shows why the plateau limit alone is not enough. Pressure control 22 over PEEP 8 at RR 20 gave a plateau of 26.7 cmH₂O, under the limit, but 8.3 mL/kg and a driving pressure of 17.9, with a low PaCO₂ (24.1 mmHg) that makes the settings look safe. Pressure control 14 over PEEP 14 at RR 24 gave 5.3 mL/kg and a driving pressure of 12.5 cmH₂O.
+The simulator shows why the plateau limit alone is not enough. Pressure control 22 over PEEP 8 at RR 20 gave a plateau of 26.5 cmH₂O, under the limit, but 8.3 mL/kg and a driving pressure of 17.7, with a low PaCO₂ (21.8 mmHg) that makes the settings look safe. Pressure control 14 over PEEP 14 at RR 24 gave 5.1 mL/kg and a driving pressure of 11.9 cmH₂O.
 
 \setcounter{subsection}{2}\subsection{PEEP and recruitment}\label{sec:ARDS:5.3}
 
 ALVEOLI compared lower and higher PEEP at 6 mL/kg and found similar outcomes [7]; ART found higher mortality with recruitment maneuvers and titrated PEEP [19], and esophageal-pressure-guided PEEP improved oxygenation in a pilot trial [20]. Gattinoni found that the response to PEEP depends on how much lung is recruitable [11].
 
-In the simulator, PEEP below the lower inflection point (5 cmH₂O) raised driving pressure to 18.2 cmH₂O at the same tidal volume. Above it, PEEP 9 to 18 raised P/F by only 3\% (122 to 126) and plateau pressure to 32.3 cmH₂O, and cardiac output fell. The presets are low recruiters, so the simulator supports choosing PEEP to stay above the lower inflection point and within the plateau limit, not to raise oxygenation in every patient.
+In the simulator, PEEP below the lower inflection point (5 cmH₂O) raised driving pressure to 18.1 cmH₂O at the same tidal volume. Above it, PEEP 9 to 18 raised P/F by only 7\% (144 to 154) and plateau pressure to 32.4 cmH₂O, and cardiac output fell. The presets are low recruiters, so the simulator supports choosing PEEP to stay above the lower inflection point and within the plateau limit, not to raise oxygenation in every patient.
 
 \setcounter{subsection}{3}\subsection{Permissive hypercapnia}\label{sec:ARDS:5.4}
 
-Lowering tidal volume in a lung with high dead space costs CO₂ clearance. In the simulator, the change from pressure control 22/PEEP 8 to 14/PEEP 14 with RR 24 raised PaCO₂ from 24.1 to 69.5 mmHg and lowered pH to 7.19; the dead-space fraction rose from 0.48 to 0.78 because the same anatomical and alveolar dead space is a larger share of a smaller breath. Nuckton found that a higher dead-space fraction is an independent risk factor for death [10].
+Lowering tidal volume in a lung with high dead space costs CO₂ clearance. In the simulator, the change from pressure control 22/PEEP 8 to 14/PEEP 14 with RR 24 raised PaCO₂ from 21.8 to 53.1 mmHg and lowered pH to 7.30; the dead-space fraction rose from 0.42 to 0.70 because the same anatomical and alveolar dead space is a larger share of a smaller breath. Nuckton found that a higher dead-space fraction is an independent risk factor for death [10].
 
 \setcounter{subsection}{4}\subsection{Prone positioning, neuromuscular blockade, fluids and ECMO}\label{sec:ARDS:5.5}
 
 In severe ARDS, prone positioning for at least 16 h a day lowered 28-day mortality from 32.8\% to 16.0\% in PROSEVA [13]. Early neuromuscular blockade improved survival in ACURASYS [14], but not in ROSE [15]. Conservative fluid management shortened ventilation in FACTT [22], and ECMO was evaluated in EOLIA [18]. The ATS/ESICM/SCCM guidelines of 2017 and the ATS update of 2024 summarize these trials [16, 17].
 
-The app's prone setting raised P/F from 126 to 155 at the same lung-protective settings. This effect is not calibrated against PROSEVA, which reported mortality rather than oxygenation in its abstract, so it is a simulator result, not a validation. Neuromuscular blockade, fluid strategy and ECMO are not modeled.
+The app's prone setting raised P/F from 149 to 209 at the same lung-protective settings. This effect is not calibrated against PROSEVA, which reported mortality rather than oxygenation in its abstract, so it is a simulator result, not a validation. Neuromuscular blockade, fluid strategy and ECMO are not modeled.
 
 \setcounter{section}{5}\section{General Discussion}\label{sec:ARDS:6}
 
 The calibration lowered lung compliance and the recruitable fraction. The earlier presets had a recruitable fraction of 0.60–0.70 and an upper inflection pressure of 28–30 cmH₂O, so each breath recruited enough lung to double compliance; the fitted compliance was 56 mL/cmH₂O and the driving pressure 7.5 cmH₂O at 6.2 mL/kg, half the published values. Recruitable fractions taken from Gattinoni's CT data, with recruitment spread up to 45 cmH₂O, brought plateau and driving pressure to the trial values without leaving any published range.
 
 \begin{itemize}[leftmargin=*,itemsep=1pt]
-\item \textbf{PEEP and oxygenation.} P/F rose only 3\% (122 to 126) from PEEP 9 to 18. With recruitment spread up to 45 cmH₂O, peak pressure rather than PEEP sets most of the recruitment, and the fall in cardiac output offsets the shunt reduction. The presets behave as low recruiters; a high-recruiter preset would need a larger recruitable fraction and is not calibrated here.
-\item \textbf{Large tidal volumes lower PaO₂.} At 11.8 mL/kg P/F fell from 122 to 93, with severe alkalosis (pH 7.67). The alkalemic left shift of the dissociation curve and the lower cardiac output contribute; patients in the traditional arm did not have this fall. This is a model mismatch.
-\item \textbf{Dead space.} The dead-space fraction is 0.06 above Nuckton's mean in the moderate preset; lowering alveolar dead space further would have lowered PaCO₂ below 35 mmHg at the trial rate.
+\item \textbf{PEEP and oxygenation.} P/F rose only 7\% (144 to 154) from PEEP 9 to 18. With recruitment spread up to 45 cmH₂O, peak pressure rather than PEEP sets most of the recruitment, and the fall in cardiac output offsets the shunt reduction. The presets behave as low recruiters; a high-recruiter preset would need a larger recruitable fraction and is not calibrated here.
+\item \textbf{Large tidal volumes lower PaO₂.} At 11.8 mL/kg P/F fell from 144 to 130, with severe alkalosis (pH 7.70). The alkalemic left shift of the dissociation curve and the lower cardiac output contribute; patients in the traditional arm did not have this fall. This is a model mismatch.
+\item \textbf{Dead space and PaCO₂.} The dead-space fraction is 0.02 below Nuckton's mean in the moderate preset and 0.04 below the non-survivors' mean in the severe preset, because physiological dead space is capped at 80\% of the alveolar part of each breath. At the fixed rates of 26 and 30/min PaCO₂ was 28.8 and 27.9 mmHg, so these runs over-ventilate; in the trial the rate was set to the pH.
 \item \textbf{No regional lung, injury or spontaneous breathing.} The model has one lung compartment, no injury that evolves over days and no patient effort; prone positioning, ECMO, neuromuscular blockade and fluid strategy are described from trials, not validated.
 \item \textbf{Case vs cohort.} The presets represent a typical patient of each cohort; the published values are means of heterogeneous populations.
 \end{itemize}

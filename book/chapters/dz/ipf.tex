@@ -218,11 +218,11 @@ Each run lasted 8 hours, 2 awake and 6 asleep. Sleep stages advance by probabili
 \toprule
 \textbf{Run (8 h)} & \textbf{Awake PaCO₂} & \textbf{Awake SaO₂} & \textbf{Awake RR / VT} & \textbf{Sleep PaCO₂} & \textbf{Sleep SaO₂ (min)} & \textbf{Sleep T90}\\
 \midrule
-FVC 71\%, room air & 40.0 & 96.0 & 17.4 / 387 & 45.4 & 94.7 (91.6) & 0\%\\
-FVC 41\%, room air & 41.1 & 95.8 & 22.0 / 341 & 47.2 & 94.1 (90.0) & 0\%\\
-FVC 23\%, room air & 44.6 & 94.8 & 24.6 / 311 & 51.7 & 92.3 (86.6) & 10\%\\
-FVC 23\%, FiO₂ 0.28 & 46.4 & 97.8 & 21.7 / 318 & 55.8 & 96.7 (94.8) & 0\%\\
-FVC 14\%, invasive PS 10 / PEEP 5, FiO₂ 0.40 & 52.3 & 99.0 & 30.2 / 287 & 65.5 & 98.4 & 0\%\\
+FVC 71\%, room air & 40.0 & 96.0 & 17.4 / 386 & 45.8 & 94.6 (91.7) & 0\%\\
+FVC 41\%, room air & 41.1 & 95.9 & 22.1 / 341 & 47.0 & 94.2 (90.5) & 0\%\\
+FVC 23\%, room air & 44.6 & 94.8 & 24.6 / 311 & 50.9 & 92.8 (88.0) & 1\%\\
+FVC 23\%, FiO₂ 0.28 & 46.5 & 97.8 & 21.8 / 318 & 55.5 & 96.8 (95.0) & 0\%\\
+FVC 14\%, invasive PS 10 / PEEP 5, FiO₂ 0.40 & 52.1 & 99.2 & 30.2 / 276 & 65.3 & 98.5 & 0\%\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
@@ -279,14 +279,14 @@ Static EL (cmH₂O/L) & 46.1 ± 8.1 & 46.1 (calibration)\\
 Resistance (cmH₂O/L/s) & 13.7 ± 3.5 & 13.5 (calibration)\\
 Intrinsic PEEP & negligible & 0.7 cmH₂O\\
 RR (/min) & 35.1 ± 8.8 & 30.2 (neural rate calibrated)\\
-VT (mL/kg) & 3.4 ± 0.2 & 4.4\\
-PaCO₂ (mmHg) & 63.3 ± 6.2 & 52.3\\
+VT (mL/kg) & 3.4 ± 0.2 & 4.3\\
+PaCO₂ (mmHg) & 63.3 ± 6.2 & 52.1\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
 \textbf{Agrees.} Mechanics, including the independent chest-wall share, and negligible intrinsic PEEP.
 
-\textbf{Differs.} The model breathes slower and deeper, and its PaCO₂ is 11 mmHg lower. The unknown pressure support, sedation and the acute illness that led to intubation may explain part; a higher end-stage dead space or CO₂ production would explain the rest. In the 8-h run, sleep PaCO₂ rose to 65.5 mmHg, close to the published value, which may reflect the sedated state.
+\textbf{Differs.} The model breathes slower and deeper, and its PaCO₂ is 11 mmHg lower. The unknown pressure support, sedation and the acute illness that led to intubation may explain part; a higher end-stage dead space or CO₂ production would explain the rest. In the 8-h run, sleep PaCO₂ rose to 65.3 mmHg, close to the published value, which may reflect the sedated state.
 
 \setcounter{subsection}{4}\subsection{Tonelli 2023 and Yokoyama 2010: acute exacerbation on NIV}\label{sec:IPF:4.5}
 
@@ -297,10 +297,10 @@ PaCO₂ (mmHg) & 63.3 ± 6.2 & 52.3\\
 \toprule
 \textbf{Variable} & \textbf{Tonelli before NIV} & \textbf{Model before} & \textbf{Tonelli after 2 h NIV} & \textbf{Model on S/T 15/10}\\
 \midrule
-RR (/min) & 34 (30–39) & 32.5 (calibration) & 27 (25–30) & 14.4\\
+RR (/min) & 34 (30–39) & 32.5 (calibration) & 27 (25–30) & 14.9\\
 VE (L/min) & 21 (20–26) & 9.9 & 18 (17–20) & 7.3\\
 Effort (cmH₂O) & ΔPes 27 (21–34) & Pmus 7.5 & ΔPes 16 (14–24) & Pmus 5.8\\
-VT & unchanged & 303 mL & unchanged & 507 mL\\
+VT & unchanged & 303 mL & unchanged & 490 mL\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
@@ -332,7 +332,7 @@ The directions agree. The published magnitudes are not in the abstract, so only 
 
 \setcounter{subsection}{6}\subsection{Lancaster 2009 and Kolilekas 2013: sleep}\label{sec:IPF:4.7}
 
-The model shows sleep desaturation without apnea in advanced disease (FVC 23\%: T90 10\%, minimum SaO₂ 86.6\%), and a sleep PaCO₂ 5–7 mmHg above awake. Kolilekas found nocturnal desaturation worse than exercise desaturation [16]; the model has no exercise to compare. The IPF preset has no upper-airway collapse, so it cannot reproduce the 88\% prevalence of OSA [15].
+The model shows only mild sleep desaturation without apnea in advanced disease (FVC 23\%: T90 1\%, minimum SaO₂ 88.0\%), and a sleep PaCO₂ 5–7 mmHg above awake. Kolilekas found nocturnal desaturation worse than exercise desaturation [16]; the model has no exercise to compare. The IPF preset has no upper-airway collapse, so it cannot reproduce the 88\% prevalence of OSA [15].
 
 \setcounter{subsection}{7}\subsection{Summary of comparisons}\label{sec:IPF:4.8}
 

@@ -3,10 +3,10 @@
 \begin{keypoints}
 \begin{itemize}[leftmargin=*,itemsep=1pt]
 \item Community-acquired pneumonia is the commonest reason for a child to be admitted with acute hypoxemia. Most published support trials enrolled children under 5 [2–5, 10, 11]; the only school-age physiology series found is Fortenberry's PICU cohort (median age 8 years) [1].
-\item The VentiVerse Pediatric preset is a 7-year-old, 24-kg child with lobar consolidation: shunt 45\% of cardiac output, of which 75\% is collapsed, recruitable lung with opening pressures spread from 5 to 12 cmH₂O, and lung compliance 55\% of normal.
-\item On FiO₂ 0.50 the preset breathes at 44.6/min with PaO₂ 69 mmHg and PaO₂/FiO₂ 138, matching Fortenberry's children before support (RR 45 ± 18, PaO₂ 71 ± 13, P/F 141 ± 54) [1]. On room air SaO₂ is 87.9\%, below the WHO oxygen threshold of 90\% [12].
-\item Nasal bilevel 14/6 recruits the collapsed lung and raises P/F to 279 (published 280 ± 146) [1]. The published bilevel pressures were not reported in the abstract, so this match is a calibration, not an independent check.
-\item Three findings do not match: on bilevel NIV the model's rate falls to 20/min against the published 33 ± 11 [1]; nasal CPAP 6 lowers effort but does not raise P/F, whereas NCPAP raised P/F in younger children [2]; and the A–a gradient on bilevel NIV stays higher than published (177 against 117 mmHg).
+\item The VentiVerse Pediatric preset is a 7-year-old, 24-kg child with lobar consolidation: shunt 30\% of cardiac output, of which 75\% is collapsed, recruitable lung with opening pressures spread from 5 to 12 cmH₂O, and lung compliance 55\% of normal.
+\item On FiO₂ 0.50 the preset breathes at 46.0/min with PaO₂ 68.5 mmHg and PaO₂/FiO₂ 137, matching Fortenberry's children before support (RR 45 ± 18, PaO₂ 71 ± 13, P/F 141 ± 54) [1]. On room air SaO₂ is 86.5\%, below the WHO oxygen threshold of 90\% [12].
+\item Nasal bilevel 14/6 recruits the collapsed lung and raises P/F to 251 (published 280 ± 146) [1]. The published bilevel pressures were not reported in the abstract, so this match is a calibration, not an independent check.
+\item Three findings do not match: on bilevel NIV the model's rate falls to 20/min against the published 33 ± 11 [1]; nasal CPAP 6 lowers effort but does not raise P/F, whereas NCPAP raised P/F in younger children [2]; and the A–a gradient on bilevel NIV stays higher than published (191 against 117 mmHg).
 \end{itemize}
 \end{keypoints}
 
@@ -58,7 +58,7 @@ Units open with a time constant of 0.15 s when airway pressure exceeds their ope
 \textbf{Setting} & \textbf{Preset} & \textbf{Evidence}\\
 \midrule
 Age; weight; height & 7 y; 24 kg; 122 cm & School-age child; height from the CDC 50th centile\\
-Shunt fraction & 0.45 & Calibrated: P/F 141 ± 54 on oxygen [1]\\
+Shunt fraction & 0.30 & Calibrated: P/F 141 ± 54 on oxygen [1]\\
 Recruitable fraction of shunt & 0.75 & Calibrated: P/F 280 ± 146 on bilevel NIV [1]\\
 Opening pressures (LIP–UIP) & 5–12 cmH₂O & Calibrated with the recruitable fraction; assumption\\
 Low V/Q fraction & 0.12 & Assumption: partly filled units around the consolidation\\
@@ -80,7 +80,7 @@ The previous preset (shunt 0.18 with no recruitable fraction, compliance 0.72, r
 \toprule
 \textbf{Mechanism} & \textbf{Physiological effect} & \textbf{In the model?} & \textbf{Reason}\\
 \midrule
-Flooded alveoli & Fixed shunt, little response to FiO₂ & Modeled & Fixed shunt 0.11 of cardiac output\\
+Flooded alveoli & Fixed shunt, little response to FiO₂ & Modeled & Fixed shunt 0.075 of cardiac output\\
 Collapsed alveoli & Recruitable shunt & Modeled & Recruitment model with opening pressures 5–12 cmH₂O\\
 Fewer ventilated units & Lower compliance, fast shallow breathing & Modeled & Compliance 0.55; rate 40\\
 Fever & Higher CO₂ production & Modeled & VO₂ 1.12\\
@@ -100,7 +100,7 @@ All results come from 8-hour runs: 2 hours awake, then 6 hours of sleep with NRE
 
 \setcounter{subsection}{0}\subsection{Room air and oxygen}\label{sec:CAP:3.1}
 
-On room air the preset breathed at 46.7/min with VT 122 mL (5.1 mL/kg), PaCO₂ 36.0 mmHg, PaO₂ 55 mmHg and SaO₂ 87.9\%. Effort was 26.5\% of maximum, against 15.5\% in the normal child. FiO₂ 0.50 raised PaO₂ only to 69 mmHg (SaO₂ 93.1\%, P/F 138); RR stayed at 44.6/min. In sleep on room air, PaCO₂ rose to 40.1 mmHg in NREM and 46.0 mmHg in REM, and SaO₂ fell to a nadir of 82.6\% (Figure~\thechapter.1). No published sleep data in children with pneumonia were found, so these sleep values are not validated.
+On room air the preset breathed at 48.7/min with VT 129 mL (5.4 mL/kg), PaCO₂ 36.0 mmHg, PaO₂ 53 mmHg and SaO₂ 86.5\%. Effort was 28.6\% of maximum, against 15.5\% in the normal child. FiO₂ 0.50 raised PaO₂ only to 68.5 mmHg (SaO₂ 92.7\%, P/F 137); RR stayed at 46.0/min. In sleep on room air, PaCO₂ rose to 41.3 mmHg in NREM and 47.5 mmHg in REM, and SaO₂ fell to a nadir of 79.6\% (Figure~\thechapter.1). No published sleep data in children with pneumonia were found, so these sleep values are not validated.
 
 \begin{figure}[!tbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_cap__cap_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. PaO₂/FiO₂, respiratory rate and PaCO₂ over 8 hours on room air, FiO₂ 0.50, nasal CPAP 6 and nasal bilevel 13/5 and 14/6 (all at FiO₂ 0.50). Sleep starts at 2 hours.\par}\end{figure}
 
@@ -131,21 +131,21 @@ Figure~\thechapter.2 plots P/F before and on bilevel NIV against the line of ide
 \toprule
 \textbf{Measure} & \textbf{Published} & \textbf{Model} & \textbf{Result}\\
 \midrule
-P/F before support & 141 ± 54 [1] & 138 (FiO₂ 0.50) & Calibrated\\
-PaO₂ before support (mmHg) & 71 ± 13 [1] & 69 & Calibrated\\
-RR before support (/min) & 45 ± 18 [1] & 44.6 & Calibrated\\
-P/F on bilevel NIV & 280 ± 146 [1] & 279 (14/6); 235 (13/5) & Calibrated\\
-PaO₂ on bilevel NIV (mmHg) & 115 ± 55 [1] & 139 & Within 1 SD\\
-RR on bilevel NIV (/min) & 33 ± 11 [1] & 20.2 (backup 20); 14.4 (backup 12) & \textbf{Lower than published}\\
-A–a gradient before support (mmHg) & 271 ± 157 [1] & 241 & Within 1 SD\\
-A–a gradient on bilevel NIV (mmHg) & 117 ± 65 [1] & 177 & Higher; within 1 SD\\
-SpO₂ after CPAP with oxygen (\%) & 92 [5] & 93.2 (CPAP 6, FiO₂ 0.50) & Match\\
-P/F on NCPAP & Rises [2] & 134 against 138 on oxygen alone & \textbf{Direction does not match}\\
-PaCO₂ on bilevel NIV & Falls [1] & 36.9 → 32.0 mmHg & Direction matches\\
+P/F before support & 141 ± 54 [1] & 137 (FiO₂ 0.50) & Calibrated\\
+PaO₂ before support (mmHg) & 71 ± 13 [1] & 68.5 & Calibrated\\
+RR before support (/min) & 45 ± 18 [1] & 46.0 & Calibrated\\
+P/F on bilevel NIV & 280 ± 146 [1] & 251 (14/6); 214 (13/5) & Within 1 SD\\
+PaO₂ on bilevel NIV (mmHg) & 115 ± 55 [1] & 126 & Within 1 SD\\
+RR on bilevel NIV (/min) & 33 ± 11 [1] & 20.4 (backup 20); 14.5 (backup 12) & \textbf{Lower than published}\\
+A–a gradient before support (mmHg) & 271 ± 157 [1] & 242 & Within 1 SD\\
+A–a gradient on bilevel NIV (mmHg) & 117 ± 65 [1] & 191 & \textbf{Higher than published}\\
+SpO₂ after CPAP with oxygen (\%) & 92 [5] & 92.9 (CPAP 6, FiO₂ 0.50) & Match\\
+P/F on NCPAP & Rises [2] & 133 against 137 on oxygen alone & \textbf{Direction does not match}\\
+PaCO₂ on bilevel NIV & Falls [1] & 37.2 → 31.6 mmHg & Direction matches\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
-Oxygenation before and on bilevel NIV matches Fortenberry's means. The match on bilevel NIV was obtained by choosing the recruitable fraction and the opening pressures, with bilevel 14/6 assumed because the abstract does not give the pressures; at 13/5 the model's P/F is 235. The model's rate falls further than in patients because the backup rate and the larger tidal volume lower PaCO₂ to 32.0 mmHg and relieve the hypoxic drive, and the model has no pain, fever-related or receptor-driven tachypnea that persists on support. CPAP 6 does not reach the midpoint of the opening pressures, so it mainly lowers effort (26.4\% to 19.9\%) without recruiting; the published NCPAP response comes from infants under 1 year, whose lungs collapse at lower pressures.
+Oxygenation before bilevel NIV matches Fortenberry's means, and on bilevel NIV it lies within one standard deviation of them. The match on bilevel NIV was obtained by choosing the recruitable fraction and the opening pressures, with bilevel 14/6 assumed because the abstract does not give the pressures; at 13/5 the model's P/F is 214. The model's rate falls further than in patients because the backup rate and the larger tidal volume lower PaCO₂ to 31.6 mmHg and relieve the hypoxic drive, and the model has no pain, fever-related or receptor-driven tachypnea that persists on support. CPAP 6 does not reach the midpoint of the opening pressures, so it mainly lowers effort (26.4\% to 19.9\%) without recruiting; the published NCPAP response comes from infants under 1 year, whose lungs collapse at lower pressures.
 
 \setcounter{section}{4}\section{Ventilation Strategies: What the Literature Shows and What the Simulator Adds}\label{sec:CAP:5}
 
@@ -156,29 +156,29 @@ Oxygenation before and on bilevel NIV matches Fortenberry's means. The match on 
 \toprule
 \textbf{Strategy} & \textbf{PaO₂ / P/F awake} & \textbf{SaO₂ awake / sleep nadir (\%)} & \textbf{PaCO₂ awake / REM (mmHg)} & \textbf{RR awake (/min)} & \textbf{VT awake (mL)} & \textbf{Effort awake / REM (\%)}\\
 \midrule
-Room air & 55 / 262 & 87.9 / 82.6 & 36.0 / 46.0 & 46.7 & 122 & 26.5 / 29.3\\
-FiO₂ 0.50 & 69 / 138 & 93.1 / 91.7 & 36.9 / 47.8 & 44.6 & 123 & 26.4 / 27.9\\
-Nasal CPAP 6, FiO₂ 0.50 & 67 / 134 & 93.2 / 92.4 & 34.0 / 44.0 & 41.7 & 134 & 19.9 / 22.4\\
-Nasal bilevel 13/5, backup 12, FiO₂ 0.50 & 118 / 235 & 98.7 / 98.2 & 32.0 / 36.0 & 14.4 & 249 & 5.8 / 9.5\\
-Nasal bilevel 14/6, backup 20, FiO₂ 0.50 & 139 / 279 & 99.3 / 98.8 & 32.0 / 36.3 & 20.2 & 209 & 1.6 / 9.7\\
+Room air & 53 / 253 & 86.5 / 79.6 & 36.0 / 47.5 & 48.7 & 129 & 28.6 / 32.6\\
+FiO₂ 0.50 & 69 / 137 & 92.7 / 92.0 & 37.2 / 50.0 & 46.0 & 131 & 28.5 / 30.9\\
+Nasal CPAP 6, FiO₂ 0.50 & 66 / 133 & 92.9 / 92.2 & 34.2 / 46.4 & 42.5 & 143 & 21.4 / 26.8\\
+Nasal bilevel 13/5, backup 12, FiO₂ 0.50 & 107 / 214 & 98.3 / 97.9 & 31.9 / 35.9 & 14.5 & 255 & 6.2 / 9.5\\
+Nasal bilevel 14/6, backup 20, FiO₂ 0.50 & 126 / 251 & 99.0 / 98.6 & 31.6 / 36.5 & 20.4 & 214 & 2.2 / 9.6\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
 \setcounter{subsection}{0}\subsection{Oxygen}\label{sec:CAP:5.1}
 
-FiO₂ 0.50 raised SaO₂ from 87.9\% to 93.1\%, enough to pass the WHO threshold, but P/F fell from 262 to 138 because PaO₂ hardly rises when 45\% of the blood bypasses ventilated lung. Rate and effort did not change. A child who stays tachypneic with SaO₂ near 93\% on FiO₂ 0.50 has reached the threshold that predicted failure of noninvasive support in pediatric high-dependency units [8].
+FiO₂ 0.50 raised SaO₂ from 86.5\% to 92.7\%, enough to pass the WHO threshold, but P/F fell from 253 to 137 because PaO₂ hardly rises when 30\% of the blood bypasses ventilated lung. Rate and effort did not change. A child who stays tachypneic with SaO₂ near 93\% on FiO₂ 0.50 has reached the threshold that predicted failure of noninvasive support in pediatric high-dependency units [8].
 
 \setcounter{subsection}{1}\subsection{Nasal CPAP}\label{sec:CAP:5.2}
 
-CPAP 6 at FiO₂ 0.50 lowered effort from 26.4\% to 19.9\% and RR from 44.6 to 41.7/min and raised VT from 123 to 134 mL, but did not change P/F (134). In the model, units open only when airway pressure passes their opening pressure, and 6 cmH₂O is below the 8.5-cmH₂O midpoint. Clinical CPAP trials in children under 5 report lower failure than oxygen alone [3] and a rise in P/F [2]; part of that benefit in infants is unloading of the airway and chest wall, which the model reproduces as lower effort.
+CPAP 6 at FiO₂ 0.50 lowered effort from 28.5\% to 21.4\% and RR from 46.0 to 42.5/min and raised VT from 131 to 143 mL, but did not change P/F (133). In the model, units open only when airway pressure passes their opening pressure, and 6 cmH₂O is below the 8.5-cmH₂O midpoint. Clinical CPAP trials in children under 5 report lower failure than oxygen alone [3] and a rise in P/F [2]; part of that benefit in infants is unloading of the airway and chest wall, which the model reproduces as lower effort.
 
 \setcounter{subsection}{2}\subsection{Nasal bilevel}\label{sec:CAP:5.3}
 
-Bilevel 14/6 with a backup rate of 20 raised P/F to 279 and SaO₂ to 99.3\%, lowered RR to 20.2/min and effort to 1.6\% of maximum, and lowered PaCO₂ to 32.0 mmHg. Bilevel 13/5 with a backup rate of 12 gave P/F 235 and RR 14.4/min. The inspiratory pressure, not the EPAP, opens the collapsed lung, and the slow closing time constant holds it open between breaths. This is the mechanism behind Fortenberry's doubling of P/F [1]. Plate~\thechapter.3 sketches it.
+Bilevel 14/6 with a backup rate of 20 raised P/F to 251 and SaO₂ to 99.0\%, lowered RR to 20.4/min and effort to 2.2\% of maximum, and lowered PaCO₂ to 31.6 mmHg. Bilevel 13/5 with a backup rate of 12 gave P/F 214 and RR 14.5/min. The inspiratory pressure, not the EPAP, opens the collapsed lung, and the slow closing time constant holds it open between breaths. This is the mechanism behind Fortenberry's doubling of P/F [1]. Plate~\thechapter.3 sketches it.
 
 \setcounter{section}{5}\section{General Discussion}\label{sec:CAP:6}
 
-Pneumonia in a school-age child is a disease of shunt. The model reproduces the published picture of a child in PICU on FiO₂ 0.50: tachypnea, PaO₂ about 70 mmHg and P/F about 140, with normal or low PaCO₂. Oxygen alone raises saturation but not P/F, and pressure high enough to open the collapsed lung doubles P/F, as Fortenberry found [1].
+Pneumonia in a school-age child is a disease of shunt. The model reproduces the published picture of a child in PICU on FiO₂ 0.50: tachypnea, PaO₂ about 70 mmHg and P/F about 140, with normal or low PaCO₂. Oxygen alone raises saturation but not P/F, and pressure high enough to open the collapsed lung nearly doubles P/F, as Fortenberry found [1].
 
 The calibration needed the app's recruitment model, the same one used for neonatal RDS, with a fixed shunt for flooded alveoli. Because both oxygenation targets come from one study, the shunt, the recruitable fraction and the opening pressures are fitted values rather than measurements. They describe one average child; Fortenberry's standard deviations are wide, and a less severe child would have a smaller shunt.
 
@@ -186,7 +186,7 @@ The calibration needed the app's recruitment model, the same one used for neonat
 
 \begin{itemize}[leftmargin=*,itemsep=1pt]
 \item \textbf{School-age data:} only one school-age physiology series was found [1], with 28 patients of mixed diagnosis, estimated FiO₂ and unreported bilevel pressures. The support trials enrolled children under 5 [2–5].
-\item \textbf{Rate on bilevel NIV:} the model's rate falls to 20.2/min against 33 ± 11 [1].
+\item \textbf{Rate on bilevel NIV:} the model's rate falls to 20.4/min against 33 ± 11 [1].
 \item \textbf{CPAP:} CPAP 6 does not recruit in the model, whereas NCPAP raised P/F in younger children [2].
 \item \textbf{Fitted parameters:} the opening pressures, recruitable fraction and compliance are assumptions chosen to match [1]; no published pediatric pneumonia pressure–volume curves were found.
 \item \textbf{Failure:} fatigue, rising PaCO₂ and the PaCO₂ and P/F levels that predicted NCPAP failure [2] are not simulated.
@@ -198,7 +198,7 @@ The calibration needed the app's recruitment model, the same one used for neonat
 
 \setcounter{section}{6}\section{Conclusions}\label{sec:CAP:7}
 
-The revised VentiVerse pediatric pneumonia preset reproduces the oxygenation and rate of school-age children in PICU with hypoxemic respiratory insufficiency, and the doubling of P/F on nasal bilevel, using a 45\% shunt of which three quarters is recruitable. Oxygen raises saturation without improving P/F, CPAP 6 unloads the muscles without recruiting, and inspiratory pressure above the opening pressures recruits. The rate on bilevel NIV and the CPAP oxygenation response do not match the published data and are reported as limitations.
+The revised VentiVerse pediatric pneumonia preset reproduces the oxygenation and rate of school-age children in PICU with hypoxemic respiratory insufficiency, and the doubling of P/F on nasal bilevel, using a 30\% shunt of which three quarters is recruitable. Oxygen raises saturation without improving P/F, CPAP 6 unloads the muscles without recruiting, and inspiratory pressure above the opening pressures recruits. The rate on bilevel NIV and the CPAP oxygenation response do not match the published data and are reported as limitations.
 
 \clearpage\section*{References}
 

@@ -595,7 +595,7 @@ This case (a 67-year-old man with neck and upper-limb onset and FVC of approxima
 
 \textbf{Patient.} A 42-year-old woman with lower-limb-onset ALS started home NIV 14 months after onset for symptoms and severe pulmonary function abnormalities (values not reported), using a Stellar 150 in S/T mode with a full-face mask: IPAP 9, EPAP 4, backup rate 16 (reduced to 10 at month 8), Ti min 0.5 s, Ti max 1.5 s. Built-in software data at months 4, 7, and 8: use 20, 24, 24 h/day; spontaneous cycles 63\%, 22\%, 11\%; median RR 21, 16, 10/min; inspiratory time 0.80, 0.95, 1.0 s; VE 5.5, 6.9, 5.0 L/min. PaCO₂ was 37 at month 4, 19.8 mmHg at month 7 (ABG on NIV: pH 7.58, HCO₃⁻ 18.9), and 35 after the backup rate was reduced to 10.
 
-\textbf{Model inputs.} ALS: limb onset phenotype; female, 42 y; height 162 cm and weight 60 kg (assumed); MIP 25\% predicted at month 4 and 15\% at months 7–8 (assumed, consistent with "severe" abnormalities); MEP 50\%; lung compliance 70\% predicted, giving model FVC 40\% and 33\% predicted; full-face mask; S/T 9/4 with the reported backup rates and timed inspiratory times; HCO₃⁻ 24 (22 at month 8). Each condition was simulated awake and asleep.
+\textbf{Model inputs.} ALS: limb onset phenotype; female, 42 y; height 162 cm and weight 60 kg (assumed); MIP 45\% predicted at month 4 and 35\% at months 7–8 (assumed; strength was not reported, and 35\% is the weakest value at which the model's own rate falls below the backup rate of 16); MEP 50\%; lung compliance 70\% predicted; full-face mask; S/T 9/4 with the reported backup rates and timed inspiratory times; HCO₃⁻ 24 at the start of each run, before renal compensation. Each condition was simulated awake and asleep.
 
 \textbf{Table~\thechapter.4.6. Case 6: published vs simulated (8-hour runs).}
 
@@ -604,13 +604,13 @@ This case (a 67-year-old man with neck and upper-limb onset and FVC of approxima
 \toprule
 \textbf{Month / settings} & \textbf{Published} & \textbf{VentiVerse awake} & \textbf{VentiVerse asleep}\\
 \midrule
-4: backup 16, Ti 0.8 & Spontaneous 63\%, RR 21, VE 5.5, PaCO₂ 37 & Triggered 31\%, RR 16.2, VE 5.9, PaCO₂ 42.7 & Triggered 59\%, RR 16.8, VE 5.5, PaCO₂ 47.7\\
-7: backup 16, Ti 1.0 & Spontaneous 22\%, RR 16, VE 6.9, PaCO₂ 19.8 & Triggered 60\%, RR 16.8, VE 6.5, PaCO₂ 39.7 & Triggered 92\%, RR 17.7, VE 5.9, PaCO₂ 43.6\\
-8: backup 10, Ti 1.0 & RR 10, VE 5.0, PaCO₂ 35 & Triggered 100\%, RR 15.4, VE 6.8, PaCO₂ 36.2 & Triggered 100\%, RR 18.6, VE 6.3, PaCO₂ 41.4\\
+4: backup 16, Ti 0.8 & Spontaneous 63\%, RR 21, VE 5.5, PaCO₂ 37 & Triggered 13\%, RR 16.1, VE 5.4, PaCO₂ 45.2 & Triggered 38\%, RR 16.5, VE 5.3, PaCO₂ 50.3\\
+7: backup 16, Ti 1.0 & Spontaneous 22\%, RR 16, VE 6.9, PaCO₂ 19.8 & Triggered 14\%, RR 16.1, VE 5.7, PaCO₂ 44.1 & Triggered 36\%, RR 16.5, VE 5.3, PaCO₂ 49.0\\
+8: backup 10, Ti 1.0 & RR 10, VE 5.0, PaCO₂ 35 & Triggered 99\%, RR 12.0, VE 5.8, PaCO₂ 40.2 & Triggered 99\%, RR 12.0, VE 5.0, PaCO₂ 44.9\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
-\textbf{Discussion.} At month 4 the simulated patient during sleep matched the device's spontaneous-cycle fraction (59\% vs 63\%) and minute ventilation (5.5 vs 5.5 L/min) with no tuning, and after the backup rate was lowered to 10 the simulated PaCO₂ awake (36.2) was close to the reported 35 mmHg. The model did not reproduce the central event of this report, the progressive loss of spontaneous triggering with "capture" by the backup rate, prolonged inspiratory time, and severe hypocapnia (PaCO₂ 19.8). The authors attribute this to a change in the patient's own breathing pattern combined with cycling settings that prolonged controlled breaths. In the model, falling strength raises rather than lowers the spontaneous rate (rapid shallow breathing), and the patient continues to trigger. The fall in spontaneous rate from 21 to 10/min therefore implies a change in central drive or in patient–ventilator interaction (for example, ineffective efforts not detected by the device, sleep-state effects during 24-hour use, or entrainment) that is not determined by the information available and is not represented in VentiVerse. Lung mechanics, strength, height, and weight were all unreported. This case is best viewed as identifying a phenomenon, ventilator capture with progressive hypocapnia during continuous NIV, that a future version should be able to reproduce.
+\textbf{Discussion.} With strength assumed at 35\% predicted, the model reproduces the capture by the backup rate at month 7: the simulated patient triggered 14\% of breaths awake at a rate of 16.1/min, close to the device's 22\% spontaneous cycles at a median rate of 16/min. After the backup rate was lowered to 10 she triggered 99\% of breaths awake and asleep, as the device data showed, with an awake PaCO₂ of 40.2 against the published 35 mmHg. At the weaker strength assumed in earlier versions of this chapter (MIP 15\% predicted), the simulated patient breathed faster than the backup rate (rapid shallow breathing) and kept triggering 60–92\% of breaths, so capture never appeared; the stronger assumption is the one used in the VentiVerse skill-practice case. Two features of the report are not reproduced. At month 4 the simulated patient triggered only 13\% awake and 38\% asleep, against 63\% spontaneous cycles on the device, because the assumed strength is high from the start. And capture does not produce the severe hypocapnia of month 7 (PaCO₂ 19.8): the simulated captured breaths were of ordinary size and PaCO₂ was 44.1 awake. The authors attribute the hypocapnia to a change in the patient's own breathing pattern combined with cycling settings that prolonged controlled breaths; a fall in central drive of this kind is not represented in VentiVerse. Lung mechanics, strength, height, and weight were all unreported.
 
 \textbf{Eight-hour awake–asleep simulations.}
 
@@ -621,12 +621,12 @@ This case (a 67-year-old man with neck and upper-limb onset and FVC of approxima
 \toprule
 \textbf{Run} & \textbf{State} & \textbf{PaCO₂} & \textbf{pH} & \textbf{SaO₂} & \textbf{Min SaO₂} & \textbf{T90 (\%)} & \textbf{ODI (/h)} & \textbf{RR} & \textbf{VT (mL)} & \textbf{VE (L/min)} & \textbf{VA (L/min)} & \textbf{VD/VT (\%)} & \textbf{Pmus} & \textbf{Effort (\%)} & \textbf{Trig. (\%)}\\
 \midrule
-Month 4 & Awake & 42.7 ± 1.7 & 7.36 & 96.6 ± 0.4 & 95 & 0.0 & 0 & 16.2 & 366 & 5.9 & 3.5 & 44 & 2.2 & 14 & 31\\
-Month 4 & Asleep & 47.7 ± 2.5 & 7.32 & 95.3 ± 0.8 & 92 & 0.0 & 1 & 16.8 & 328 & 5.5 & 3.0 & 49 & 4.2 & 26 & 59\\
-Month 7 & Awake & 39.7 ± 1.4 & 7.39 & 97.2 ± 0.3 & 96 & 0.0 & 0 & 16.8 & 388 & 6.5 & 4.0 & 40 & 2.9 & 32 & 60\\
-Month 7 & Asleep & 43.6 ± 2.5 & 7.35 & 96.4 ± 0.6 & 94 & 0.0 & 0 & 17.7 & 336 & 5.9 & 3.3 & 45 & 4.7 & 51 & 92\\
-Month 8 & Awake & 36.2 ± 0.7 & 7.39 & 97.6 ± 0.1 & 97 & 0.0 & 0 & 15.4 & 440 & 6.8 & 4.5 & 34 & 4.9 & 53 & 100\\
-Month 8 & Asleep & 41.4 ± 2.7 & 7.34 & 96.7 ± 0.6 & 95 & 0.0 & 0 & 18.6 & 340 & 6.3 & 3.5 & 45 & 5.4 & 59 & 100\\
+Month 4 & Awake & 45.2 ± 2.7 & 7.34 & 96.0 ± 0.7 & 94 & 0.0 & 0 & 16.1 & 336 & 5.4 & 3.0 & 47 & 1.2 & 4 & 13\\
+Month 4 & Asleep & 50.3 ± 2.1 & 7.30 & 94.5 ± 0.8 & 91 & 0.0 & 1 & 16.5 & 320 & 5.3 & 2.8 & 51 & 3.4 & 12 & 38\\
+Month 7 & Awake & 44.1 ± 2.7 & 7.35 & 96.2 ± 0.7 & 94 & 0.0 & 0 & 16.1 & 351 & 5.6 & 3.2 & 45 & 1.2 & 5 & 14\\
+Month 7 & Asleep & 49.0 ± 2.4 & 7.31 & 95.0 ± 0.8 & 92 & 0.0 & 0 & 16.5 & 324 & 5.3 & 2.9 & 49 & 2.9 & 13 & 36\\
+Month 8 & Awake & 40.2 ± 0.9 & 7.39 & 97.1 ± 0.2 & 96 & 0.0 & 0 & 12.0 & 485 & 5.8 & 4.0 & 31 & 5.2 & 23 & 99\\
+Month 8 & Asleep & 44.9 ± 1.9 & 7.34 & 96.1 ± 0.5 & 93 & 0.0 & 0 & 12.0 & 416 & 5.0 & 3.2 & 37 & 6.3 & 28 & 99\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
@@ -636,7 +636,7 @@ Month 8 & Asleep & 41.4 ± 2.7 & 7.34 & 96.7 ± 0.6 & 95 & 0.0 & 0 & 18.6 & 340 
 \begin{minipage}[t]{0.381\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__bars_C6.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.27. Simulated values, awake (orange) and asleep (purple), mean ± SD over the analysis windows of Table~\thechapter.4.6b.\par}\end{minipage}\hfill\begin{minipage}[t]{0.589\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__cmp_Case6.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.28. Case 6: published values (gray) and VentiVerse (blue) for each documented condition.\par}\end{minipage}
 \end{figure}
 
-In the 8-hour runs on backup rate 16, the patient triggered 31\% and 60\% of breaths awake at months 4 and 7 (PaCO₂ 42.7 and 39.7 mmHg) and 59\% and 92\% asleep. At month 4 this is close to the device-reported 63\% spontaneous cycles; at month 7 the model triggered more, not less (device 22\%). The model therefore does not reproduce the capture by the backup rate that the authors describe, nor the hypocapnia of 19.8 mmHg at month 7. After the backup rate was lowered to 10, the patient triggered every breath and PaCO₂ was 36.2 mmHg awake, close to the published 35 mmHg.
+In the 8-hour runs on backup rate 16, the patient triggered 13\% and 14\% of breaths awake at months 4 and 7 (PaCO₂ 45.2 and 44.1 mmHg) and 38\% and 36\% asleep, so the backup rate carried most of her breathing in both months. At month 7 this matches the device-reported 22\% spontaneous cycles; at month 4 it is lower than the reported 63\%. The model does not reproduce the hypocapnia of 19.8 mmHg at month 7. After the backup rate was lowered to 10, the patient triggered 99\% of breaths and PaCO₂ was 40.2 mmHg awake, against the published 35 mmHg.
 
 \begin{figure}[!tbp]\centering
 \begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__C6_M4_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.29. Case 6, month 4, S/T 9/4, backup 16, Ti 0.8 s. Eight-hour trends (awake 0–2 h, asleep 2–8 h, shaded). Lines are 15-breath moving averages; the dashed line is the percentage of patient-triggered breaths; REM sleep is shown in red on the hypnogram (top panel).\par}\end{minipage}\hfill\begin{minipage}[t]{0.485\linewidth}\centering\includegraphics[width=\linewidth]{dz/fig__C6_M7_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.30. Case 6, month 7, S/T 9/4, backup 16, Ti 1.0 s. Eight-hour trends (awake 0–2 h, asleep 2–8 h, shaded). Lines are 15-breath moving averages; the dashed line is the percentage of patient-triggered breaths; REM sleep is shown in red on the hypnogram (top panel).\par}\end{minipage}

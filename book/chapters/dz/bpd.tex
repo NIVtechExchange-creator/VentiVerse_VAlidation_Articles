@@ -5,8 +5,8 @@
 \item Bronchopulmonary dysplasia (BPD) is the chronic lung disease of preterm birth: arrested alveolar and vascular development gives a small lung with low compliance, high resistance and raised dead space [1, 2, 5].
 \item The model's Preterm, Neonate and Infant baselines were first recalibrated so that their CO₂ response matches published values (24.7, 39.1 and 35.0 mL/kg/min/mmHg against 21.6 ± 6.6, 38.7 ± 3.0 and 44.3 ± 22.9) [14, 16, 22]. Pediatric and Adult presets were unchanged (24 of 24 regression runs identical).
 \item Evolving BPD was calibrated to McEvoy's compliance (0.80 mL/cmH₂O/kg) and resistance (90 against 89 ± 41 cmH₂O/L/s) [5]. Its rate, 52.9/min, is within 1 SD of severe BPD at 44 weeks (58 ± 17) [6].
-\item Unsupported, the three BPD presets are hypercapnic awake (52–57 mmHg), worse in NREM (58–64) and worst in REM sleep (64–72).
-\item Home AVAPS at VT 60 mL brought awake PaCO₂ to 47.8 mmHg, inside the published 40–50 [8]. CPAP 7–9 did not lower PaCO₂ or effort, unlike in Khirani's infants [7], because the BPD presets have no airway collapse or obstruction. This is reported as a mismatch.
+\item Unsupported, the three BPD presets are hypercapnic awake (54–59 mmHg) and worse in NREM (62–71) and REM sleep (69–70 where REM occurred).
+\item Home AVAPS at VT 60 mL with the published EPAP 5 brought awake PaCO₂ to 51.2 mmHg, 1.2 mmHg above the published 40–50 [8]. CPAP 7–9 did not lower PaCO₂ or effort, unlike in Khirani's infants [7], because the BPD presets have no airway collapse or obstruction. This is reported as a mismatch.
 \item Minute ventilation per kilogram is about a third below the published values [6], and obstructive, restrictive and mixed phenotypes [4] need a two-compartment model, which is not yet in VentiVerse.
 \end{itemize}
 \end{keypoints}
@@ -49,7 +49,7 @@ Tracheomalacia and bronchomalacia are common in severe BPD. The airway collapses
 
 \setcounter{subsection}{4}\subsection{Treatment}\label{sec:BPD:1.5}
 
-Infants with evolving BPD receive CPAP or heated humidified high-flow nasal cannula, and the two impose a similar work of breathing [18]. Infants with established BPD are weaned to low-flow oxygen, often with home oxygen and sleep studies. Infants with severe BPD who cannot be weaned may need tracheostomy and long-term ventilation; pCO₂ 76–85 mmHg, FiO₂ above 0.6, PEEP 9–11 and rates of 61–70/min have been reported before tracheostomy [13]. Proposed settings for established severe BPD use tidal volumes of 10–15 mL/kg, rates of 12–20/min, inspiratory times of 0.6–0.8 s and PEEP 7–12 cmH₂O [11, 12, 13]. The evidence for these settings is limited and has been criticized [19]. Home noninvasive ventilation with volume-assured pressure support (AVAPS) has been reported in a single infant with severe BPD [8].
+Infants with evolving BPD receive CPAP or heated humidified high-flow nasal cannula, and the two impose a similar work of breathing [18]. Infants with established BPD are weaned to low-flow oxygen, often with home oxygen and sleep studies. Infants with severe BPD who cannot be weaned may need tracheostomy and long-term ventilation; pCO₂ 76–85 mmHg, FiO₂ above 0.6, PEEP 9–11 and rates of 61–70/min have been reported before tracheostomy [13]. Proposed settings for established severe BPD use tidal volumes of 10–15 mL/kg, rates of 12–20/min, inspiratory times of 0.6–0.8 s and PEEP 7–12 cmH₂O [11, 12, 13]. The evidence for these settings is limited and has been criticized [19]. Home noninvasive ventilation with AVAPS has been reported in a single infant with severe BPD [8].
 
 \setcounter{section}{1}\section{The Model at a Glance}\label{sec:BPD:2}
 
@@ -124,17 +124,17 @@ The CCHS presets in the Preterm, Neonate and Infant categories share this baseli
 \toprule
 \textbf{Preset} & \textbf{FiO₂} & \textbf{RR (/min)} & \textbf{VT (mL/kg)} & \textbf{Awake PaCO₂} & \textbf{NREM PaCO₂} & \textbf{REM PaCO₂} & \textbf{SaO₂ awake / NREM / REM (\%)}\\
 \midrule
-Normal neonate & 0.21 & 44.7 & 5.9 & 41.2 & 46.1 & 50.3 & 97.0 / 95.8 / 94.4\\
-Evolving BPD & 0.21 & 52.9 & 4.9 & 52.0 & 58.1 & 64.1 & 94.6 / 91.7 / 87.6\\
-Evolving BPD & 0.30 & 49.8 & 4.9 & 53.0 & 61.2 & 69.5 & 98.8 / 98.1 / 97.1\\
-BPD (Neonate) & 0.21 & 56.1 & 4.7 & 56.2 & 64.3 & 70.9 & 93.2 / 88.1 / 79.9\\
-BPD, former preterm (Infant) & 0.21 & 44.4 & 6.4 & 56.6 & 64.1 & 72.0 & 93.2 / 88.5 / 79.0\\
+Normal neonate & 0.21 & 45.3 & 6.3 & 41.5 & 46.4 & 51.0 & 96.7 / 95.5 / 93.9\\
+Evolving BPD & 0.21 & 55.5 & 5.6 & 53.7 & 62.1 & 69.0 & 93.7 / 88.8 / 82.2\\
+Evolving BPD & 0.30 & 51.0 & 5.7 & 55.1 & 64.4 & 76.4 & 98.5 / 97.6 / 95.7\\
+BPD (Neonate) & 0.21 & 61.1 & 5.5 & 58.5 & 70.6 & 69.7 & 91.6 / 80.8 / 81.5\\
+BPD, former preterm (Infant) & 0.21 & 48.1 & 6.9 & 57.8 & 69.4 & no REM & 92.0 / 82.5 / —\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
 \begin{figure}[!tbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_bpd__bpd_trend_presets.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. Three-hour runs of the BPD presets and the normal neonate, unsupported. The dotted line marks sleep onset. Evolving BPD is in room air.\par}\end{figure}
 
-All three presets breathe faster and shallower than the normal neonate and are hypercapnic awake, with partly compensated pH (7.31–7.32). Sleep adds 6–8 mmHg in NREM and 12–16 mmHg in REM. Oxygen corrects the saturation but raises sleep PaCO₂: in Evolving BPD, FiO₂ 0.30 raised NREM PaCO₂ from 58.1 to 61.2 and REM PaCO₂ from 64.1 to 69.5 mmHg, because the hypoxic drive is withdrawn.
+All three presets breathe faster and shallower than the normal neonate and are hypercapnic awake, with partly compensated pH (7.29–7.31). Sleep adds 8–12 mmHg in NREM and 11–15 mmHg in REM; the Infant preset entered no REM in this 3-hour run. Oxygen corrects the saturation but raises sleep PaCO₂: in Evolving BPD, FiO₂ 0.30 raised NREM PaCO₂ from 62.1 to 64.4 and REM PaCO₂ from 69.0 to 76.4 mmHg, because the hypoxic drive is withdrawn.
 
 \setcounter{section}{3}\section{Validation Against Published Studies}\label{sec:BPD:4}
 
@@ -164,14 +164,14 @@ Only the McEvoy compliance and resistance and the CO₂-response slopes were use
 Crs, 34–36 wk PMA & 0.80 ± 0.23 mL/cmH₂O/kg [5] & 0.80 (Evolving BPD) & Calibration & Match\\
 Rrs, 34–36 wk PMA & 89 ± 41 cmH₂O/L/s [5] & 90 & Calibration & Match\\
 CO₂ response, preterm; neonate; infant & 21.6 ± 6.6; 38.7 ± 3.0; 44.3 ± 22.9 [14, 16, 22] & 24.7; 39.1; 35.0 & Calibration & Within 1 SD\\
-VT, 34–36 wk PMA & 7.09 ± 2.6 mL/kg [5] & 4.9 & Independent & Within 1 SD, 2.2 mL/kg low\\
-VT, normal term infant & 7.5 mL/kg [6] & 5.9 (normal neonate) & Independent & \textbf{Mismatch}, 21\% low\\
-RR, severe BPD at 44 wk & 58 ± 17 /min [6] & 52.9 (Evolving), 56.1 (Neonate) & Independent & Within 1 SD\\
-VE, severe BPD at 44 wk & 404 mL/kg/min [6] & 258–282 & Independent & \textbf{Mismatch}, about 33\% low\\
-RR, hypercapnic BPD, 10 mo & 54 ± 6 /min [7] & 44.4 awake, 51.4 NREM (Infant) & Independent & NREM within 1 SD; awake 1.7 SD low\\
-Night PtcCO₂ on effort-guided CPAP & < 50 mmHg [7] & NREM 65.0 on CPAP 9 & Independent & \textbf{Mismatch}\\
-Fall in effort on CPAP & Esophageal swing 31 → 11 cmH₂O [7] & Pmus 14.3 → 14.5 cmH₂O & Independent & \textbf{Mismatch}, no effect\\
-Gas exchange on home AVAPS & PtcCO₂ 40–50 [8] & 47.8 awake; 56.7 NREM; 59.2 REM & Independent & Awake within; sleep 7–9 mmHg high\\
+VT, 34–36 wk PMA & 7.09 ± 2.6 mL/kg [5] & 5.6 & Independent & Within 1 SD, 1.5 mL/kg low\\
+VT, normal term infant & 7.5 mL/kg [6] & 6.3 (normal neonate) & Independent & \textbf{Mismatch}, 16\% low\\
+RR, severe BPD at 44 wk & 58 ± 17 /min [6] & 55.5 (Evolving), 61.1 (Neonate) & Independent & Within 1 SD\\
+VE, severe BPD at 44 wk & 404 mL/kg/min [6] & 313–334 & Independent & \textbf{Mismatch}, about 20\% low\\
+RR, hypercapnic BPD, 10 mo & 54 ± 6 /min [7] & 48.1 awake, 50.8 NREM (Infant) & Independent & NREM within 1 SD; awake 1.0 SD low\\
+Night PtcCO₂ on effort-guided CPAP & < 50 mmHg [7] & NREM 68.2 on CPAP 9 & Independent & \textbf{Mismatch}\\
+Fall in effort on CPAP & Esophageal swing 31 → 11 cmH₂O [7] & Pmus 22.5 → 22.0 cmH₂O & Independent & \textbf{Mismatch}, no effect\\
+Gas exchange on home AVAPS & PtcCO₂ 40–50 [8] & 51.2 awake; 54.6 NREM; 57.5 REM (EPAP 5) & Independent & Awake 1.2 mmHg high; sleep 5–8 mmHg high\\
 Physiological dead space & 6.4 mL/kg with apparatus [20] & 3.2 mL/kg without apparatus & Independent & Not directly comparable\\
 \bottomrule
 \end{tabularx}\par\smallskip}
@@ -190,19 +190,19 @@ The model reproduces the small lung of BPD, its raised rate and its hypercapnia.
 
 \setcounter{subsection}{0}\subsection{CPAP and high-flow nasal cannula}\label{sec:BPD:5.1}
 
-In Khirani's infants, CPAP lowered the esophageal-pressure swing from 31 to 21 cmH₂O at the clinical setting and to 11 at the effort-guided setting, and normalized night gas exchange [7]. In the model, CPAP 7 and 9 changed neither effort nor PaCO₂ (NREM 65.4 and 65.0 mmHg against 64.1 unsupported). The model's BPD lung has no expiratory airway collapse, no intrinsic PEEP at these rates and no upper-airway obstruction, the three mechanisms by which CPAP unloads these infants; seven of Khirani's 12 infants had upper-airway obstruction. The TBM collapse model (Chapter on tracheobronchomalacia) could be added to a BPD-with-malacia preset in future. CPAP and high-flow nasal cannula were not compared: their similar work of breathing [18] depends on high-flow leak and nasopharyngeal pressure, which the BPD runs did not test.
+In Khirani's infants, CPAP lowered the esophageal-pressure swing from 31 to 21 cmH₂O at the clinical setting and to 11 at the effort-guided setting, and normalized night gas exchange [7]. In the model, CPAP 7 and 9 did not change effort and lowered NREM PaCO₂ by only 1–2 mmHg (67.1 and 68.2 mmHg against 69.4 unsupported). The model's BPD lung has no expiratory airway collapse, no intrinsic PEEP at these rates and no upper-airway obstruction, the three mechanisms by which CPAP unloads these infants; seven of Khirani's 12 infants had upper-airway obstruction. The TBM collapse model (Chapter on tracheobronchomalacia) could be added to a BPD-with-malacia preset in future. CPAP and high-flow nasal cannula were not compared: their similar work of breathing [18] depends on high-flow leak and nasopharyngeal pressure, which the BPD runs did not test.
 
 \setcounter{subsection}{1}\subsection{Bilevel ventilation: slow against fast backup rate}\label{sec:BPD:5.2}
 
-On S/T 18/8, a backup rate of 15/min gave lower PaCO₂ than a backup rate of 40/min: 51.3 against 53.7 awake and 58.3 against 61.3 in NREM. At rate 40 the backup breaths took over (patient effort 5\% of capacity awake) and the shorter breaths delivered less volume (47 against 55 mL). REM PaCO₂ was 69 mmHg with either setting. This is the direction claimed for slow-rate strategies in established BPD [11, 12, 13], but in a single-compartment lung; the evidence for the clinical strategy is limited [19].
+On S/T 18/8, a backup rate of 15/min gave lower PaCO₂ than a backup rate of 40/min: 50.7 against 53.4 awake and 58.8 against 59.5 in NREM. At rate 40 the backup breaths took over (patient effort 7\% of capacity awake) and the shorter breaths delivered less volume (51 against 59 mL). REM PaCO₂ was 68–69 mmHg with either setting. This is the direction claimed for slow-rate strategies in established BPD [11, 12, 13], but in a single-compartment lung; the evidence for the clinical strategy is limited [19].
 
 \setcounter{subsection}{2}\subsection{Home AVAPS in severe BPD}\label{sec:BPD:5.3}
 
-The published infant had PCO₂ 70–126 mmHg before ventilation, more than the Infant preset's 56.6 awake [8]. With AVAPS at VT 60 mL, IPAP 12–20, rate 30 and Ti 0.5 s (EPAP 6, an assumption, because it was not reported), the preset reached the target volume awake (60.3 mL) with PaCO₂ 47.8, inside the published 40–50. In sleep the pressure support rose to its maximum (14 cmH₂O above EPAP), VT fell to 46 mL in NREM and 34 mL in REM, and PaCO₂ rose to 56.7 and 59.2. The model's sleep-related loss of drive is larger than the published infant's, or the published IPAP maximum was not reached in that infant.
+The published infant had PCO₂ 70–126 mmHg before ventilation, more than the Infant preset's 57.8 awake [8]. With the published AVAPS settings, VT 60 mL, IPAP 12–20, EPAP 5, rate 30 and Ti 0.5 s, the preset reached the target volume awake (59.0 mL) with PaCO₂ 51.2, 1.2 mmHg above the published 40–50. In sleep the pressure support rose close to its maximum (mean 14.1 of 15 cmH₂O above EPAP in NREM), VT was 56 mL in NREM and 39 mL in REM, and PaCO₂ rose to 54.6 and 57.5. The model's sleep-related loss of drive is larger than the published infant's, or the published IPAP maximum was not reached in that infant.
 
 \setcounter{subsection}{3}\subsection{Oxygen}\label{sec:BPD:5.4}
 
-Oxygen corrects desaturation but not hypoventilation. In the Infant preset, FiO₂ 0.25 raised awake SaO₂ from 93.2 to 96.8\% and NREM PaCO₂ from 64.1 to 67.4 mmHg.
+Oxygen corrects desaturation but not hypoventilation. In the Infant preset, FiO₂ 0.25 raised awake SaO₂ from 92.0 to 96.2\% and left NREM PaCO₂ at 69.4 mmHg, while REM PaCO₂ reached 74.9 mmHg.
 
 \setcounter{subsection}{4}\subsection{Obstructive, restrictive and mixed BPD: the two-compartment picture}\label{sec:BPD:5.5}
 
@@ -234,7 +234,7 @@ The main mismatches are the response to CPAP and the low minute ventilation. The
 \begin{itemize}[leftmargin=*,itemsep=1pt]
 \item The Preterm, Neonate and Infant baselines now have CO₂ responses within 1 SD of the published values, and the Pediatric and Adult presets are unchanged.
 \item The Evolving BPD preset matches McEvoy's compliance (0.80 mL/cmH₂O/kg) and resistance (90 cmH₂O/L/s), and its rate is within 1 SD of Latzin's severe BPD.
-\item Unsupported BPD presets are hypercapnic awake (52–57 mmHg) and worse in REM sleep (64–72 mmHg).
+\item Unsupported BPD presets are hypercapnic awake (54–59 mmHg) and worse in sleep (62–71 mmHg).
 \item Bilevel ventilation and AVAPS lower PaCO₂, with AVAPS reaching the published awake range; CPAP does not, unlike in Khirani's infants.
 \item Two-compartment mechanics and airway malacia are the next model extensions for BPD.
 \end{itemize}

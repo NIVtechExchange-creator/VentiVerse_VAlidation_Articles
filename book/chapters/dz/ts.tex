@@ -5,8 +5,8 @@
 \item Tracheal stenosis is modeled by its narrowest diameter (4–18 mm) and length; lungs, lower airways, muscles and drive stay normal.
 \item The pressure loss is a Poiseuille term plus an orifice term that rises with the square of flow, applied every 2 ms in inspiration and expiration.
 \item At 30 L/min the model loses 5, 46 and 205 Pa at 50\%, 80\% and 90\% area reduction (CFD: 7, 46, 235 Pa).
-\item Awake PaCO₂ rose from 42.6 mmHg at 18 mm to 59.3 mmHg at 4 mm, with sleep worse at every diameter.
-\item Widening the lumen from 5.5 to 13 mm lowered PaCO₂ by 3.7 mmHg (3.4 after balloon dilation in 26 patients); peak expiratory flow at about 6 mm was 39\% of predicted (published about 40\%).
+\item Awake PaCO₂ rose from 41.3 mmHg at 18 mm to 48.7 mmHg at 4 mm, with sleep worse at every diameter.
+\item Widening the lumen from 5.5 to 13 mm lowered PaCO₂ by 3.3 mmHg (3.4 after balloon dilation in 26 patients); peak expiratory flow at about 6 mm was 39\% of predicted (published about 40\%).
 \end{itemize}
 \end{keypoints}
 
@@ -32,7 +32,7 @@ The VentiVerse library had one tracheal stenosis example that raised airway resi
 
 \begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ct__ct_ts.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
 
-\emph{CT Plate~\thechapter.1. Tracheal stenosis: narrowed lumen on axial CT and fixed narrowing on sagittal CT, with a normal distal trachea.}
+\emph{CT Plate~\thechapter.1. Post-intubation tracheal stenosis: a thickened tracheal wall and narrowed lumen on axial CT, and a fixed, focal hourglass narrowing with normal trachea above and below on sagittal CT and airway rendering.}
 
 \setcounter{section}{1}\section{The Model at a Glance}\label{sec:TS:2}
 
@@ -135,7 +135,7 @@ In place of a time clock, the example has a stenosis diameter input (4–18 mm, 
 \bottomrule
 \end{tabularx}\par\smallskip}
 
-At 6 mm \(K_1=0.12\) cmH₂O/(L/s) and \(K_2=6.5\) cmH₂O/(L/s)²; at 4 mm they are 0.62 and 35, because the orifice term rises steeply as the area falls. Everything else is fixed: lungs, lower airways, muscles, drive, stenosis length (2 cm) and normal tracheal diameter (18 mm). In 8-hour runs awake PaCO₂ was 42.6 mmHg at 18 mm, 43.1 at 8 mm, 45.5 at 6 mm, 49.6 at 4.5 mm and 59.3 at 4 mm. Below 4 mm the input is not defined.
+At 6 mm \(K_1=0.12\) cmH₂O/(L/s) and \(K_2=6.5\) cmH₂O/(L/s)²; at 4 mm they are 0.62 and 35, because the orifice term rises steeply as the area falls. Everything else is fixed: lungs, lower airways, muscles, drive, stenosis length (2 cm) and normal tracheal diameter (18 mm). In 8-hour runs awake PaCO₂ was 41.3 mmHg at 18 mm, 41.7 at 8 mm, 43.9 at 6 mm, 46.9 at 4.5 mm and 48.7 at 4 mm. Below 4 mm the input is not defined.
 
 \begin{figure}[!tbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ts__ts_concept4.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. Flow through a normal and a narrowed trachea. The graphs are illustrative, not data.\par}\end{figure}
 
@@ -167,19 +167,19 @@ Figure~\thechapter.4A shows the pressure drop against flow. At 8 mm the loss is 
 
 \setcounter{subsection}{1}\subsection{Unsupported breathing across diameters}\label{sec:TS:4.2}
 
-Down to 6 mm, awake ventilation was nearly normal: PaCO₂ rose from 42.6 to 45.5 mmHg, and the patient breathed faster and shallower with slightly more effort (Table~\thechapter.2, Figure~\thechapter.5). At 4.5 mm, awake PaCO₂ was 49.6 mmHg, and 12\% of the night was below 90\% saturation. At 4 mm, the load exceeded what normal drive corrects. Awake rate rose to 37/min with tidal volume 247 mL, PaCO₂ was 59.3 mmHg, and 81\% of the night was below 90\%. Sleep was worse than wakefulness at every diameter, because the CO₂ response falls in sleep while the load stays the same.
+Down to 6 mm, awake ventilation was nearly normal: PaCO₂ rose from 41.3 to 43.9 mmHg, and the patient breathed faster and shallower with slightly more effort (Table~\thechapter.2, Figure~\thechapter.5). At 4.5 mm, awake PaCO₂ was 46.9 mmHg. At 4 mm, the load was no longer fully corrected: awake rate rose to 20/min with tidal volume 323 mL, and PaCO₂ was 48.7 mmHg awake and 54.0 mmHg asleep. Saturation stayed above 90\% through the night at every diameter. Sleep was worse than wakefulness at every diameter, because the CO₂ response falls in sleep while the load stays the same.
 
 {\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
 \par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=1.100\hsize}L>{\hsize=0.999\hsize}L>{\hsize=0.831\hsize}L>{\hsize=1.060\hsize}L>{\hsize=0.978\hsize}L>{\hsize=1.100\hsize}L>{\hsize=1.060\hsize}L>{\hsize=0.978\hsize}L>{\hsize=0.895\hsize}L@{}}
 \toprule
 \textbf{Diameter} & \textbf{Awake RR (/min)} & \textbf{Awake VT (mL)} & \textbf{Awake PaCO₂ (mmHg)} & \textbf{Awake SaO₂ (\%)} & \textbf{Awake Pmus (cmH₂O)} & \textbf{Sleep PaCO₂ (mmHg)} & \textbf{Sleep SaO₂ (\%)} & \textbf{Sleep time below 90\%}\\
 \midrule
-18 mm (normal) & 14.8 & 445 & 42.6 & 96.7 & −6.9 & 47.5 & 95.4 & 0\%\\
-8 mm & 15.4 & 424 & 43.1 & 96.6 & −7.3 & 48.0 & 95.3 & 0\%\\
-6 mm & 16.7 & 390 & 45.5 & 96.1 & −7.9 & 50.6 & 94.6 & 0\%\\
-5 mm & 18.7 & 355 & 47.6 & 95.6 & −9.0 & 54.0 & 93.2 & 4\%\\
-4.5 mm & 21.2 & 328 & 49.6 & 95.1 & −10.2 & 55.9 & 92.5 & 12\%\\
-4 mm & 36.9 & 247 & 59.3 & 90.6 & −18.0 & 62.7 & 88.4 & 81\%\\
+18 mm (normal) & 13.5 & 439 & 41.3 & 97.0 & −6.8 & 44.9 & 96.2 & 0\%\\
+8 mm & 14.0 & 428 & 41.7 & 96.9 & −7.3 & 45.4 & 96.0 & 0\%\\
+6 mm & 14.9 & 400 & 43.9 & 96.5 & −8.1 & 48.3 & 95.4 & 0\%\\
+5 mm & 16.1 & 372 & 45.6 & 96.2 & −9.3 & 50.3 & 94.8 & 0\%\\
+4.5 mm & 17.3 & 352 & 46.9 & 95.9 & −10.3 & 51.9 & 94.3 & 0\%\\
+4 mm & 19.6 & 323 & 48.7 & 95.4 & −12.1 & 54.0 & 93.5 & 0\%\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
@@ -189,17 +189,17 @@ Down to 6 mm, awake ventilation was nearly normal: PaCO₂ rose from 42.6 to 45.
 
 \setcounter{subsection}{2}\subsection{Support for severe stenosis}\label{sec:TS:4.3}
 
-At 4 mm, CPAP 5 did not help: awake PaCO₂ was 60.2 mmHg and 92\% of the night was below 90\% (Table~\thechapter.3, Figure~\thechapter.6). CPAP raises pressure on both sides of the breath but adds no pressure during inspiration, so it does not offset a flow-dependent loss. Bilevel S/T 15/5 adds 10 cmH₂O during inspiration. It lowered rate to 13/min, raised tidal volume to 500 mL, and normalized PaCO₂ awake (43.1 mmHg) and asleep (45.4 mmHg). With a tube placed past the lesion on pressure control 8 above PEEP 5, the stenosis was bypassed and PaCO₂ was 41.8 mmHg awake.
+At 4 mm, CPAP 5 did not help: awake PaCO₂ was 49.0 mmHg and sleep PaCO₂ 54.9 mmHg (Table~\thechapter.3, Figure~\thechapter.6). CPAP raises pressure on both sides of the breath but adds no pressure during inspiration, so it does not offset a flow-dependent loss. Bilevel S/T 15/5 adds 10 cmH₂O during inspiration. It lowered rate to 12/min, raised tidal volume to 458 mL, and normalized PaCO₂ awake (42.7 mmHg) and asleep (44.7 mmHg). With a tube placed past the lesion on pressure control 8 above PEEP 5, the stenosis was bypassed and PaCO₂ was 42.5 mmHg awake.
 
 {\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
 \par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=2.263\hsize}L>{\hsize=0.759\hsize}L>{\hsize=0.784\hsize}L>{\hsize=0.834\hsize}L>{\hsize=0.809\hsize}L>{\hsize=0.834\hsize}L>{\hsize=0.809\hsize}L>{\hsize=0.907\hsize}L@{}}
 \toprule
 \textbf{4 mm stenosis} & \textbf{Awake RR} & \textbf{Awake VT (mL)} & \textbf{Awake PaCO₂} & \textbf{Awake SaO₂} & \textbf{Sleep PaCO₂} & \textbf{Sleep SaO₂} & \textbf{Sleep time below 90\%}\\
 \midrule
-Unsupported & 36.9 & 247 & 59.3 & 90.6 & 62.7 & 88.4 & 81\%\\
-CPAP 5, mask & 37.4 & 251 & 60.2 & 90.0 & 63.5 & 87.8 & 92\%\\
-S/T 15/5, backup 12, mask & 12.9 & 500 & 43.1 & 96.8 & 45.4 & 96.3 & 0\%\\
-Tube past lesion, PC 8/5, rate 12 & 12.0 & 472 & 41.8 & 97.1 & 44.4 & 96.5 & 0\%\\
+Unsupported & 19.6 & 323 & 48.7 & 95.4 & 54.0 & 93.5 & 0\%\\
+CPAP 5, mask & 20.1 & 326 & 49.0 & 95.2 & 54.9 & 93.0 & 0\%\\
+S/T 15/5, backup 12, mask & 12.2 & 458 & 42.7 & 96.7 & 44.7 & 96.4 & 0\%\\
+Tube past lesion, PC 8/5, rate 12 & 12.0 & 472 & 42.5 & 96.9 & 44.2 & 96.5 & 0\%\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
@@ -209,21 +209,21 @@ Tube past lesion, PC 8/5, rate 12 & 12.0 & 472 & 41.8 & 97.1 & 44.4 & 96.5 & 0\%
 
 \setcounter{subsection}{3}\subsection{Blood gases before and after dilation}\label{sec:TS:4.4}
 
-In Liang et al., dilation widened the lumen from 5.5 to 13.0 mm, and PaCO₂ fell from 43.5 to 40.1 mmHg, a fall of 3.4 mmHg [13]. Interpolating the model runs gives PaCO₂ 46.6 mmHg at 5.5 mm and 42.9 mmHg at 13 mm, a fall of 3.7 mmHg. The change matches, but both model values are about 3 mmHg higher than published. The model's normal trachea gives an awake PaCO₂ of 42.6 mmHg, so the offset comes from the normal baseline rather than from the stenosis. The published patients breathed 3–5 L/min of oxygen during the procedure, and the authors noted that lumens of 3–6 mm kept saturation above 90\% on 3 L/min at rest [13]. On room air the model kept saturation at 95\% or more down to 4.5 mm.
+In Liang et al., dilation widened the lumen from 5.5 to 13.0 mm, and PaCO₂ fell from 43.5 to 40.1 mmHg, a fall of 3.4 mmHg [13]. Interpolating the model runs gives PaCO₂ 44.8 mmHg at 5.5 mm and 41.5 mmHg at 13 mm, a fall of 3.3 mmHg. The change matches, but both model values are about 1.3 mmHg higher than published. The model's normal trachea gives an awake PaCO₂ of 41.3 mmHg, so the offset comes from the normal baseline rather than from the stenosis. The published patients breathed 3–5 L/min of oxygen during the procedure, and the authors noted that lumens of 3–6 mm kept saturation above 90\% on 3 L/min at rest [13]. On room air the model kept saturation at 95\% or more down to 4 mm.
 
 \setcounter{subsection}{4}\subsection{Mild exercise}\label{sec:TS:4.5}
 
-Al-Bazzaz et al. found that mild exercise lowered PaO₂ by a mean of 11 mmHg in seven patients with upper airway obstruction and no lung disease [10]. With metabolic rate doubled for 45 minutes, model PaO₂ fell by 4.4 mmHg with a normal trachea, 4.7 mmHg at 8 mm, 5.1 mmHg at 6 mm and 14.4 mmHg at 4.5 mm (Table~\thechapter.4). At 4.5 mm exercise PaCO₂ rose to 60.6 mmHg with rate 38/min and saturation 89\%. The fall in PaO₂ with a normal trachea is larger than expected in healthy adults, so the stenosis-related part of the fall is the difference from normal: 0.7 mmHg at 6 mm and 10 mmHg at 4.5 mm.
+Al-Bazzaz et al. found that mild exercise lowered PaO₂ by a mean of 11 mmHg in seven patients with upper airway obstruction and no lung disease [10]. With metabolic rate doubled for 45 minutes, model PaO₂ fell by 4.3 mmHg with a normal trachea, 4.6 mmHg at 8 mm, 4.7 mmHg at 6 mm and 5.9 mmHg at 4.5 mm (Table~\thechapter.4). At 4.5 mm exercise PaCO₂ rose to 50.6 mmHg with rate 24/min, and saturation stayed at 94\%. The fall in PaO₂ with a normal trachea is larger than expected in healthy adults, so the stenosis-related part of the fall is the difference from normal: 0.4 mmHg at 6 mm and 1.6 mmHg at 4.5 mm. Even at 4.5 mm the model's fall is about half the published mean.
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
 \par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=0.916\hsize}L>{\hsize=0.916\hsize}L>{\hsize=0.944\hsize}L>{\hsize=1.128\hsize}L>{\hsize=0.997\hsize}L>{\hsize=0.970\hsize}L>{\hsize=1.128\hsize}L@{}}
 \toprule
 \textbf{Diameter} & \textbf{Exercise RR} & \textbf{Exercise VT (mL)} & \textbf{Exercise VE (L/min)} & \textbf{Exercise PaCO₂} & \textbf{Exercise PaO₂} & \textbf{Fall in PaO₂ from rest}\\
 \midrule
-18 mm & 18.2 & 568 & 10.4 & 44.8 & 87.0 & 4.4\\
-8 mm & 19.4 & 537 & 10.4 & 45.6 & 86.3 & 4.7\\
-6 mm & 22.0 & 470 & 10.4 & 48.5 & 83.4 & 5.1\\
-4.5 mm & 37.5 & 315 & 11.8 & 60.6 & 69.8 & 14.4\\
+18 mm & 16.1 & 602 & 9.7 & 43.1 & 88.3 & 4.3\\
+8 mm & 16.9 & 577 & 9.7 & 43.7 & 87.7 & 4.6\\
+6 mm & 18.5 & 519 & 9.6 & 46.2 & 85.3 & 4.7\\
+4.5 mm & 24.0 & 409 & 9.8 & 50.6 & 81.0 & 5.9\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
@@ -247,18 +247,18 @@ VentiVerse does not simulate a forced expiration, so peak flow was derived from 
 Pressure drop at 30 L/min (Pa) & 1 & 50\% area [11] & 7 & 5 & −29\% & Calibration\\
  & 2 & 80\% area [11] & 46 & 46 & 0\% & Calibration\\
  & 3 & 90\% area [11] & 235 & 205 & −13\% & Calibration\\
-Resting PaCO₂ (mmHg) & 1 & 5.5 mm, before dilation [13] & 43.5 & 46.6 & +7\% & Independent\\
- & 2 & 13 mm, after dilation [13] & 40.1 & 42.9 & +7\% & Independent\\
-PaCO₂ fall with dilation (mmHg) & 1 & 5.5 → 13 mm [13] & 3.4 & 3.7 & +9\% & Independent\\
-PaO₂ fall on mild exercise (mmHg) & 1 & 6 mm vs published mean [10] & 11 & 5.1 & −54\% & Independent\\
- & 2 & 4.5 mm vs published mean [10] & 11 & 14.4 & +31\% & Independent\\
+Resting PaCO₂ (mmHg) & 1 & 5.5 mm, before dilation [13] & 43.5 & 44.8 & +3\% & Independent\\
+ & 2 & 13 mm, after dilation [13] & 40.1 & 41.5 & +3\% & Independent\\
+PaCO₂ fall with dilation (mmHg) & 1 & 5.5 → 13 mm [13] & 3.4 & 3.3 & −3\% & Independent\\
+PaO₂ fall on mild exercise (mmHg) & 1 & 6 mm vs published mean [10] & 11 & 4.7 & −57\% & Independent\\
+ & 2 & 4.5 mm vs published mean [10] & 11 & 5.9 & −46\% & Independent\\
 Peak flow at about 6 mm (\% predicted) & 1 & Demedts 1995 [9] & 40 & 39 & −3\% & Independent, assumption-dependent\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
 {\small\itshape Table~\thechapter.5. Quantitative comparisons. "Calibration" marks values the orifice equation was set to match; these are not independent validations.\par}\nopagebreak
 
-The published exercise patients had a range of lesions that was not reported per patient [10], so the two model points bracket the published mean rather than test a single diameter.
+The published exercise patients had a range of lesions that was not reported per patient [10], so the two model points are compared with the published mean rather than a single diameter. Both fall below it.
 
 \setcounter{section}{4}\section{Ventilation Strategies in Tracheal Stenosis: What the Literature Shows and What the Simulator Adds}\label{sec:TS:5}
 
@@ -280,7 +280,7 @@ Treatment depends on cause and anatomy. Bronchoscopic balloon dilation widened b
 
 \begin{itemize}[leftmargin=*,itemsep=1pt]
 \item \textbf{The load rises with the square of flow.} A 6 mm lesion costs little at rest but limits exercise and high-flow breathing.
-\item \textbf{Blood gases stay near normal until the lumen is very narrow.} In the model, awake PaCO₂ stayed below 46 mmHg down to 6 mm and rose sharply below 4.5 mm.
+\item \textbf{Blood gases stay near normal until the lumen is very narrow.} In the model, awake PaCO₂ stayed below 44 mmHg down to 6 mm and reached 49 mmHg at 4 mm.
 \item \textbf{Sleep fails first.} At every diameter, sleep PaCO₂ was 3–6 mmHg higher than awake.
 \item \textbf{CPAP does not treat a fixed stenosis.} Inspiratory pressure support offsets the flow-dependent loss; CPAP alone does not.
 \item \textbf{NIV failure after extubation should raise the question of stenosis.} In the model, NIV works only if the inspiratory pressure is high enough to overcome the orifice loss.
@@ -293,7 +293,7 @@ Treatment depends on cause and anatomy. Bronchoscopic balloon dilation widened b
 \item \textbf{Fixed geometry only.} Dynamic collapse (tracheomalacia), mucosal edema, secretions and bleeding are not modeled; each would narrow the lumen further.
 \item \textbf{Single orifice.} The equation treats the lesion as one symmetric orifice. Irregular, eccentric or long-segment stenoses, and multiple lesions, may lose more or less pressure.
 \item \textbf{Calibration source.} The orifice loss was calibrated to computational fluid dynamics, not to pressure measurements in patients.
-\item \textbf{Baseline offset.} The model's normal trachea gives an awake PaCO₂ of 42.6 mmHg, about 2.5 mmHg above the published post-dilation value, and a larger fall in PaO₂ on exercise than healthy adults show.
+\item \textbf{Baseline offset.} The model's normal trachea gives an awake PaCO₂ of 41.3 mmHg, about 1.2 mmHg above the published post-dilation value, and a larger fall in PaO₂ on exercise than healthy adults show.
 \item \textbf{No forced spirometry.} Peak flow is derived, not simulated, and depends on the assumed driving pressure.
 \item \textbf{Invasive airway.} The model assumes the tube passes the lesion. A tube ending above a subglottic stenosis is not modeled.
 \item \textbf{NIV case.} The published patient whose NIV failed [15] had no reported settings or diameter, so the model's NIV result could not be compared directly.
@@ -302,7 +302,7 @@ Treatment depends on cause and anatomy. Bronchoscopic balloon dilation widened b
 
 \setcounter{section}{6}\section{Conclusions}\label{sec:TS:7}
 
-A flow-dependent orifice term, set by the narrowest diameter and calibrated to published pressure drops, lets VentiVerse reproduce the main features of fixed tracheal stenosis. Resting gases stay near normal down to about 6 mm, and PaCO₂ rises steeply below 4.5 mm. Breathing is worse in sleep and on exercise. CPAP alone fails, inspiratory pressure support rescues the patient, and a tube placed past the lesion removes the load. The model matches the published fall in PaCO₂ after dilation and the published peak flow at about 6 mm, and brackets the published fall in PaO₂ on exercise. Its normal baseline runs slightly hypercapnic, and dynamic collapse is not modeled.
+A flow-dependent orifice term, set by the narrowest diameter and calibrated to published pressure drops, lets VentiVerse reproduce the main features of fixed tracheal stenosis. Resting gases stay near normal down to about 6 mm, and PaCO₂ reaches about 49 mmHg at 4 mm. Breathing is worse in sleep and on exercise. CPAP alone fails, inspiratory pressure support rescues the patient, and a tube placed past the lesion removes the load. The model matches the published fall in PaCO₂ after dilation and the published peak flow at about 6 mm, but underestimates the published fall in PaO₂ on exercise. Its normal baseline runs slightly hypercapnic, and dynamic collapse is not modeled.
 
 \clearpage\section*{References}
 

@@ -6,7 +6,7 @@
 \item VentiVerse VC was 28 mL/kg at day 5 and 16 mL/kg at day 7 (published about 25 at ICU entry and 15.2 at intubation).
 \item Through day 7 the awake patient held PaCO₂ at 43.5–44.5 mmHg by raising rate from 16 to 27/min, while sleep failed first (74\% of the night below 90\% at day 7).
 \item S/T 11/5 corrected awake and sleep ventilation; pressure control 6–7 above PEEP 5 was needed at the nadir.
-\item A T-piece trial failed at day 28 (VC 14 mL/kg) and passed at days 35 and 42; published unaided patients hyperventilated (PaCO₂ 30–37 mmHg), the model did not.
+\item A T-piece trial failed at day 21 (VC 11 mL/kg) and passed at days 28, 35 and 42; published unaided patients hyperventilated (PaCO₂ 30–37 mmHg), the model did not.
 \end{itemize}
 \end{keypoints}
 
@@ -44,9 +44,9 @@ Clock in VentiVerse & Days since onset of weakness & Months since onset & None\\
 
 This chapter adds a GBS simulated example calibrated to published serial measurements, a clock in days since onset of weakness that moves the patient through decline, nadir and recovery, and comparisons of unsupported breathing, noninvasive ventilation (NIV) and invasive ventilation with published series and case reports.
 
-\begin{figure}[!tbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ct__ct_gbs.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ct__ct_gbs.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
 
-\emph{CT Plate~\thechapter.1. Guillain–Barré syndrome: bilateral elevated hemidiaphragms and dependent basal atelectasis on axial and coronal CT; the parenchyma is normal.}
+\emph{CT Plate~\thechapter.1. Guillain–Barré syndrome: small lung volumes and an elevated hemidiaphragm on coronal CT, and plate-like atelectasis on axial CT. The parenchyma is normal, and there is no mediastinal mass.}
 
 \setcounter{section}{1}\section{The Model at a Glance}\label{sec:GBS:2}
 
@@ -95,7 +95,7 @@ Net effect of a tube on resistance and dead space & Changed load once intubated 
 Bulbar weakness, cough and dysautonomia & Aspiration, secretion retention and sudden NIV failure & No; limitation & Not represented, so the sudden NIV failures in Wijdicks' cases cannot emerge\\
 Non-chemical drive that causes hyperventilation & PaCO₂ 30–37 mmHg in published patients & No; limitation & The model has only chemical drive and stays near 40–50 mmHg\\
 Coexisting COPD in Pearse's patient & Extra airway resistance & Partly; assumed value & With the assumed resistance the model fails without support, whereas the patient was hypocapnic\\
-Tidal volume on bilevel NIV 14/8 & Delivered volume on NIV & Partly; under-predicted & The model gives 420 mL against a published 700 mL\\
+Tidal volume on bilevel NIV 14/8 & Delivered volume on NIV & Partly; under-predicted & The model gives 407 mL against a published 700 mL\\
 IVIG and plasma exchange & Faster recovery & No; position on the clock only & No published day-scale kinetics to calibrate\\
 Individual course & Timing of nadir and recovery & No; population clock & The day is a position on a population curve, not a prediction for one patient\\
 \bottomrule
@@ -185,14 +185,14 @@ All runs used the GBS simulated example with its clock. Unsupported runs are on 
 \toprule
 \textbf{Day} & \textbf{VC (mL/kg)} & \textbf{Awake rate (/min)} & \textbf{Awake VT (mL)} & \textbf{Awake PaCO₂ (mmHg)} & \textbf{Effort (\% of capacity)} & \textbf{Sleep PaCO₂ (mmHg)} & \textbf{Sleep time below 90\%}\\
 \midrule
-0 & 73 & 15.7 & 420 & 44.5 & 9 &  & \\
-5 & 28 & 19.5 & 372 & 44.3 & 25 & 53.2 & 20\%\\
-7 & 16 & 26.9 & 316 & 43.5 & 48 & 64.7 & 74\%\\
-10 & 13 & 36.9 & 236 & rises to 120 within 2 h & 456 &  & \\
+0 & 73 & 15.3 & 407 & 43.9 & 9 &  & \\
+5 & 28 & 19.1 & 361 & 43.5 & 24 & 49.9 & 2\%\\
+7 & 16 & 26.3 & 311 & 42.6 & 47 & 56.6 & 55\%\\
+10 & 13 & 37.1 & 252 & rises to 56 by 2 h & 111 &  & \\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
-Through day 7 the awake patient keeps PaCO₂ normal by breathing faster and harder, as published patients do [4, 5, 11]: rate rises from 16 to 27/min and effort from 9\% to 48\% of capacity. Sleep fails first; by day 7 the patient spends 74\% of the night below 90\% saturation. By day 10, effort exceeds capacity, and PaCO₂ rises to the simulator's ceiling of 120 mmHg within 2 hours. The gases stay normal until the patient is close to failure, which is why bedside guidance relies on VC, MIP and MEP [1, 4].
+Through day 7 the awake patient keeps PaCO₂ normal by breathing faster and harder, as published patients do [4, 5, 11]: rate rises from 15 to 26/min and effort from 9\% to 47\% of capacity. Sleep fails first; by day 7 the patient spends 55\% of the night below 90\% saturation. By day 10, effort exceeds capacity, and PaCO₂ climbs to 56 mmHg by the end of the 2-hour run and is still rising. The gases stay normal until the patient is close to failure, which is why bedside guidance relies on VC, MIP and MEP [1, 4].
 
 \begin{figure}[!tbp]\centering\includegraphics[width=.62\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_gbs__gbs_trend_unsup.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.4. Unsupported 8-hour runs at day 5 (light blue dashed) and day 7 (dark blue). Top, hypnogram; REM sleep is the red bar, and the gray band is the sleep period. Lines are 15-breath moving averages. At day 7, awake PaCO₂ stays normal at a rate of 27/min, and breathing fails during the night as effort exceeds capacity.\par}\end{figure}
 
@@ -203,9 +203,9 @@ Through day 7 the awake patient keeps PaCO₂ normal by breathing faster and har
 \toprule
 \textbf{Setting} & \textbf{Day} & \textbf{Awake rate} & \textbf{Awake VT (mL)} & \textbf{Awake PaCO₂} & \textbf{Sleep PaCO₂} & \textbf{Sleep time below 90\%}\\
 \midrule
-S/T 11/5, backup 12 & 7 & 17.4 & 491 & 39.7 & 43.0 & 0\%\\
-S/T 11/5, backup 12 & 10 & 20.1 & 478 & 40.5 & 42.9 & 0\%\\
-S/T 15/5, backup 14 & 7 & 14.0 & 631 & 25.4 &  & \\
+S/T 11/5, backup 12 & 7 & 13.8 & 487 & 38.2 & 41.3 & 0\%\\
+S/T 11/5, backup 12 & 10 & 14.2 & 480 & 38.5 & 41.1 & 0\%\\
+S/T 15/5, backup 14 & 7 & 14.0 & 577 & 29.0 &  & \\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
@@ -222,16 +222,16 @@ Each case was run with the patient's published age, sex, weight, MIP and MEP, an
 \toprule
 \textbf{Case} & \textbf{Condition} & \textbf{Published} & \textbf{VentiVerse}\\
 \midrule
-Wijdicks 1 [9] & Unsupported & RR 22, PaCO₂ 45 & RR 26, PaCO₂ 51\\
- & Bilevel 14/8 + O₂ 5 L/min & VT about 700 mL, PaCO₂ 37 & VT 420 mL, PaCO₂ 45, PaO₂ 112\\
-Wijdicks 2 [9] & Unsupported & RR about 20 & RR 23, PaCO₂ 42\\
- & Bilevel 8/4, room air & PaCO₂ 30, PaO₂ 86 & PaCO₂ 40, PaO₂ 82\\
-Pearse [10] & Unsupported, room air & RR 28, PaCO₂ 31, PaO₂ 68 & RR 34, PaCO₂ 72, PaO₂ 55\\
- & Bilevel 15/5 & Supported for 2 weeks & PaCO₂ 41, PaO₂ 79\\
+Wijdicks 1 [9] & Unsupported & RR 22, PaCO₂ 45 & RR 25, PaCO₂ 50\\
+ & Bilevel 14/8 + O₂ 5 L/min & VT about 700 mL, PaCO₂ 37 & VT 407 mL, PaCO₂ 44, PaO₂ 109\\
+Wijdicks 2 [9] & Unsupported & RR about 20 & RR 22, PaCO₂ 42\\
+ & Bilevel 8/4, room air & PaCO₂ 30, PaO₂ 86 & PaCO₂ 38, PaO₂ 81\\
+Pearse [10] & Unsupported, room air & RR 28, PaCO₂ 31, PaO₂ 68 & RR 34, PaCO₂ 61, PaO₂ 66\\
+ & Bilevel 15/5 & Supported for 2 weeks & PaCO₂ 40, PaO₂ 77\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
-Bilevel supports all three patients in the model, and oxygenation is close to the published values. Unsupported breathing is less well matched: published patients hyperventilated to PaCO₂ 30–37 mmHg, whereas the model stays near or above 40, and in Pearse's patient, who also had COPD, the model fails outright. With the patient's airway resistance at the normal value instead of the COPD value, the model's PaCO₂ falls to 46.5 mmHg at 27 breaths/min, so the airway resistance assumed for his COPD drives the mismatch.
+Bilevel supports all three patients in the model, and oxygenation is close to the published values. Unsupported breathing is less well matched: published patients hyperventilated to PaCO₂ 30–37 mmHg, whereas the model stays near or above 40, and in Pearse's patient, who also had COPD, the model fails outright. With the patient's airway resistance at the normal value instead of the COPD value, the model's PaCO₂ falls to 45.2 mmHg at 26 breaths/min, so the airway resistance assumed for his COPD drives the mismatch.
 
 \setcounter{subsection}{3}\subsection{Invasive ventilation at the nadir}\label{sec:GBS:4.4}
 
@@ -240,16 +240,16 @@ Bilevel supports all three patients in the model, and oxygenation is close to th
 \toprule
 \textbf{Setting at day 14 (FiO₂ 0.30, PEEP 5, backup 14)} & \textbf{Awake PaCO₂} & \textbf{Awake SaO₂} & \textbf{Sleep PaCO₂} & \textbf{Sleep time below 90\%}\\
 \midrule
-Pressure control 5 & 40.8 & 96.5\% & 66.2 & 19\%\\
-Pressure control 6 & 40.4 & 96.6\% & 42.6 & 0\%\\
-Pressure control 7 & 39.7 & 96.6\% & 41.8 & 0\%\\
-Pressure control 10 (FiO₂ 0.21) & 28.5 &  & 29.1 & 0\%\\
+Pressure control 5 & 39.4 & 96.2\% & 41.9 & 0\%\\
+Pressure control 6 & 39.1 & 96.2\% & 40.9 & 0\%\\
+Pressure control 7 & 38.7 & 96.2\% & 40.8 & 0\%\\
+Pressure control 10 (FiO₂ 0.21) & 31.1 & 94.5\% & 29.5 & 0\%\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
-At the nadir the patient needs 6–7 cmH₂O of pressure control above PEEP. Pressure control 5 is enough while awake but not during sleep, when the patient's own contribution falls.
+At the nadir, pressure control 5 above PEEP keeps PaCO₂ normal awake and asleep, but the patient supplies the rest of each breath at about 80\% of capacity. Pressure control 7 lowers that effort to about 30\%, and 10 over-ventilates.
 
-\begin{figure}[!tbp]\centering\includegraphics[width=.62\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_gbs__gbs_trend_pc.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.6. Day 14 (nadir), pressure control 5 (light blue dashed) and 7 (dark blue) above PEEP 5, FiO₂ 0.30. On pressure control 5, breathing is adequate awake but fails in sleep with periodic swings in PaCO₂ and rate.\par}\end{figure}
+\begin{figure}[!tbp]\centering\includegraphics[width=.62\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_gbs__gbs_trend_pc.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.6. Day 14 (nadir), pressure control 5 (light blue dashed) and 7 (dark blue) above PEEP 5, FiO₂ 0.30. On pressure control 5, gases stay normal through the night, but the patient's effort stays near 80\% of capacity.\par}\end{figure}
 
 \setcounter{subsection}{4}\subsection{Weaning}\label{sec:GBS:4.5}
 
@@ -258,18 +258,18 @@ At the nadir the patient needs 6–7 cmH₂O of pressure control above PEEP. Pre
 \toprule
 \textbf{Day (VC, mL/kg)} & \textbf{End-tidal CO₂, start → 27 min} & \textbf{Rate, start → 27 min} & \textbf{Outcome at 45 min}\\
 \midrule
-14 (8) & 39 → 97 & 34 → 33 (at maximum) & Fails\\
-21 (11) & 39 → 96 & 32 → 33 (at maximum) & Fails\\
-28 (14) & 42 → 44 & 23 → 37 & Fails after about 30 min (PaCO₂ 57)\\
-35 (17) & 43 → 42 & 23 → 27 & Passes, PaCO₂ 47\\
-42 (21) & 44 → 43 & 18 → 24 & Passes, PaCO₂ 46\\
+14 (8) & 42 → 53 & 39 → 44 & Fails (PaCO₂ 99)\\
+21 (11) & 41 → 48 & 34 → 43 & Fails after about 26 min (PaCO₂ 76)\\
+28 (14) & 41 → 42 & 27 → 34 & Passes, PaCO₂ 47, effort 84\% of capacity\\
+35 (17) & 42 → 42 & 22 → 26 & Passes, PaCO₂ 46\\
+42 (21) & 42 → 42 & 20 → 23 & Passes, PaCO₂ 46\\
 Published: Borel failed trials [6] & 41 → 44 & 31 → 35 & Ended at 27 ± 5 min\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
-At day 28, with VC 14 mL/kg, the model reproduces Borel's failed trial: end-tidal CO₂ rises only 2.5 mmHg while breathing rate climbs, and the trial fails by rate and effort rather than by gases. Trials at VC 8–11 mL/kg fail quickly, and trials at VC 17–21 mL/kg succeed, consistent with Chevrolet's thresholds of 7 and 15 mL/kg [5].
+The model's failed trial comes at day 21, with VC 11 mL/kg. As in Borel's patients, the rate climbs (34 to 43/min) and the trial fails after about 26 minutes, but end-tidal CO₂ rises 7 mmHg by 27 minutes, more than Borel's 3. At day 28, with VC 14 mL/kg, the trial passes, with the rate rising from 27 to 34/min and effort reaching 84\% of capacity. Trials at VC 8–11 mL/kg fail and trials at VC 14–21 mL/kg pass, close to Chevrolet's weaning threshold of 15 mL/kg [5].
 
-On pressure support 5 with PEEP 5, the patient at days 28, 35 and 42 keeps awake PaCO₂ at 42 mmHg and sleep PaCO₂ at 44 mmHg, with less than 1\% of the night below 90\%. Low pressure support therefore hides weakness that a T-piece trial exposes at day 28.
+On pressure support 5 with PEEP 5, the patient at days 28, 35 and 42 keeps awake PaCO₂ at 40 mmHg and sleep PaCO₂ at 43 mmHg, with no time below 90\%. At day 28 effort on pressure support 5 is 50\% of capacity; on the T-piece it reaches 84\%. Low pressure support therefore hides load that a T-piece trial exposes.
 
 \setcounter{subsection}{5}\subsection{Comparison with published values and identity charts}\label{sec:GBS:4.6}
 
@@ -284,24 +284,24 @@ On pressure support 5 with PEEP 5, the patient at days 28, 35 and 42 keeps awake
 \midrule
 VC (mL/kg) & 1 & ICU entry, day 5 [4] & 25 & 28 & +12\% & Calibration\\
  & 2 & At intubation, day 7 [5] & 15.2 & 16.4 & +8\% & Calibration\\
-Breathing rate, unsupported (/min) & 1 & Wijdicks case 1 [9] & 22 & 26.2 & +19\% & Independent\\
- & 2 & Wijdicks case 2 [9] & 20 & 22.7 & +14\% & Independent\\
+Breathing rate, unsupported (/min) & 1 & Wijdicks case 1 [9] & 22 & 25.4 & +15\% & Independent\\
+ & 2 & Wijdicks case 2 [9] & 20 & 22.3 & +12\% & Independent\\
  & 3 & Pearse [10] & 28 & 34.3 & +23\% & Independent\\
- & 4 & End of Borel's failed trial, day 28 [6] & 35 & 37 & +6\% & Independent\\
-PaCO₂ (mmHg) & 1 & Wijdicks 1, unsupported [9] & 45 & 50.7 & +13\% & Independent\\
- & 2 & Wijdicks 1, bilevel 14/8 [9] & 37 & 45.1 & +22\% & Independent\\
- & 3 & Wijdicks 2, bilevel 8/4 [9] & 30 & 40.1 & +34\% & Independent\\
- & 4 & Pearse, unsupported [10] & 31 & 71.5 & +131\% & Independent\\
-PaO₂ (mmHg) & 1 & Wijdicks 2, bilevel 8/4 [9] & 86 & 82.0 & −5\% & Independent\\
- & 2 & Pearse, unsupported [10] & 68 & 54.7 & −20\% & Independent\\
-End-tidal CO₂, failed trial (mmHg) & 1 & Start [6] & 41 & 41.8 & +2\% & Independent\\
- & 2 & End [6] & 44 & 43.8 & 0\% & Independent\\
-Tidal volume on bilevel NIV (mL) & 1 & Wijdicks 1, bilevel 14/8 [9] & 700 & 420 & −40\% & Independent\\
-Failed-trial duration (min) & 1 & Borel [6] & 27 & 30 & +11\% & Independent\\
+ & 4 & End of Borel's failed trial, day 21 [6] & 35 & 43 & +23\% & Independent\\
+PaCO₂ (mmHg) & 1 & Wijdicks 1, unsupported [9] & 45 & 49.5 & +10\% & Independent\\
+ & 2 & Wijdicks 1, bilevel 14/8 [9] & 37 & 43.9 & +19\% & Independent\\
+ & 3 & Wijdicks 2, bilevel 8/4 [9] & 30 & 38.4 & +28\% & Independent\\
+ & 4 & Pearse, unsupported [10] & 31 & 60.7 & +96\% & Independent\\
+PaO₂ (mmHg) & 1 & Wijdicks 2, bilevel 8/4 [9] & 86 & 81.0 & −6\% & Independent\\
+ & 2 & Pearse, unsupported [10] & 68 & 66.1 & −3\% & Independent\\
+End-tidal CO₂, failed trial (mmHg) & 1 & Start, day 21 [6] & 41 & 41.0 & 0\% & Independent\\
+ & 2 & 27 min, day 21 [6] & 44 & 47.9 & +9\% & Independent\\
+Tidal volume on bilevel NIV (mL) & 1 & Wijdicks 1, bilevel 14/8 [9] & 700 & 407 & −42\% & Independent\\
+Failed-trial duration (min) & 1 & Borel [6] & 27 & 26 & −4\% & Independent\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
-"Calibration" marks values the clock was set to match; these are not independent validations. The model matches oxygenation, the weaning trial and the VC thresholds. It does not match the hyperventilation of published patients breathing unaided or on bilevel NIV: VentiVerse PaCO₂ is 6–10 mmHg higher in the Wijdicks cases, and the Pearse patient (GBS with COPD) fails without support in the model.
+"Calibration" marks values the clock was set to match; these are not independent validations. The model matches oxygenation, the weaning trial and the VC thresholds. It does not match the hyperventilation of published patients breathing unaided or on bilevel NIV: VentiVerse PaCO₂ is 5–8 mmHg higher in the Wijdicks cases, and the Pearse patient (GBS with COPD) fails without support in the model.
 
 \setcounter{section}{4}\section{Ventilation Strategies in Guillain–Barré Syndrome: What the Literature Shows and What the Simulator Adds}\label{sec:GBS:5}
 
@@ -374,7 +374,7 @@ Intravenous immunoglobulin (IVIG, 0.4 g/kg/day for 5 days) and plasma exchange a
 \item \textbf{Measure strength, not gases.} The model keeps PaCO₂ normal until day 7 while VC falls from 73 to 16 mL/kg.
 \item \textbf{Sleep fails before wakefulness.} At day 7 the awake PaCO₂ is 44 mmHg, but the patient spends 74\% of the night below 90\% saturation.
 \item \textbf{Rapid breathing is the warning sign.} Rate rises from 16 to 27/min before the gases change.
-\item \textbf{Low pressure support is not a T-piece.} At day 28 the patient passes on pressure support 5 but fails a T-piece trial.
+\item \textbf{Low pressure support is not a T-piece.} At day 28 the patient rests on pressure support 5 (effort 50\% of capacity), but a T-piece trial pushes effort to 84\%.
 \item \textbf{NIV succeeds in the model because the model has no bulbar weakness.} In patients, bulbar weakness, secretions and dysautonomia decide NIV failure [1, 9].
 \end{itemize}
 
@@ -384,7 +384,7 @@ Intravenous immunoglobulin (IVIG, 0.4 g/kg/day for 5 days) and plasma exchange a
 \item \textbf{No bulbar, cough or autonomic model:} VentiVerse does not represent dysphagia, aspiration, secretion retention, peak cough flow or dysautonomia. The sudden NIV failures in Wijdicks' cases cannot emerge from the simulation.
 \item \textbf{Hyperventilation in published cases:} published patients breathing on their own had PaCO₂ 30–37 mmHg; the model stays near 40–50.
 \item \textbf{Pearse's patient:} with the airway resistance assumed for his COPD, the model fails without support, whereas the patient was hypocapnic.
-\item \textbf{Tidal volume on bilevel NIV 14/8:} the model gives 420 mL against a published 700 mL.
+\item \textbf{Tidal volume on bilevel NIV 14/8:} the model gives 407 mL against a published 700 mL.
 \item \textbf{Tube correction is limited to GBS and myasthenia gravis:} the other chapters keep their published invasive results.
 \item \textbf{Treatment:} IVIG and plasma exchange act only through the position on the clock.
 \item \textbf{Population clock:} the day is a position on a population curve, not a prediction for an individual patient.
@@ -393,7 +393,7 @@ Intravenous immunoglobulin (IVIG, 0.4 g/kg/day for 5 days) and plasma exchange a
 
 \setcounter{section}{6}\section{Conclusions}\label{sec:GBS:7}
 
-MIP, MEP and compliance were set from published group values, and a clock in days since onset of weakness moves the patient through the illness. With these inputs VentiVerse reproduces the course of VC in GBS with respiratory failure. Gases stay normal while the breathing rate rises before failure, failure comes earlier in sleep, and modest bilevel support corrects it. T-piece trials fail below Chevrolet's VC thresholds and succeed above them, and a day-28 trial matches Borel's published failed trials. The model does not reproduce the hyperventilation of published patients breathing on their own, and it cannot represent bulbar failure, which remains a clinical judgment.
+MIP, MEP and compliance were set from published group values, and a clock in days since onset of weakness moves the patient through the illness. With these inputs VentiVerse reproduces the course of VC in GBS with respiratory failure. Gases stay normal while the breathing rate rises before failure, failure comes earlier in sleep, and modest bilevel support corrects it. T-piece trials fail at VC 11 mL/kg or less and pass from 14 mL/kg, close to Chevrolet's threshold, and the failed day-21 trial shares the rising rate of Borel's failed trials, with a larger rise in end-tidal CO₂. The model does not reproduce the hyperventilation of published patients breathing on their own, and it cannot represent bulbar failure, which remains a clinical judgment.
 
 \clearpage\section*{References}
 

@@ -4,10 +4,10 @@
 \begin{itemize}[leftmargin=*,itemsep=1pt]
 \item Severe respiratory syncytial virus (RSV) bronchiolitis is a disease of young infants. Small-airway obstruction causes gas trapping and intrinsic PEEP, rapid shallow breathing and hypercapnia [1, 3, 11, 13].
 \item The VentiVerse RSV preset was moved to the published severe-disease cohort: 6 weeks and 4.3 kg [3]. It was calibrated to the compliance and expiratory time constant measured in ventilated infants [11] and to the unsupported breathing measured by Essouri [1].
-\item Unsupported, the preset breathes at 67.5/min with intrinsic PEEP 10.2 cmH₂O and PaCO₂ 67.1 mmHg. Published values are 78/min, 6 (3.9–9.2) cmH₂O and 61.5 mmHg, so the model's intrinsic PEEP is slightly above the published range.
-\item Nasal CPAP 7 lowered PaCO₂ by 13.8 mmHg (published 12.5) and intrinsic PEEP from 10.2 to 2.9 cmH₂O. Effort fell 34\% and RR by 12/min, less than the published 46–56\% and 22/min [1].
+\item Unsupported, the preset breathes at 65.1/min with intrinsic PEEP 10.5 cmH₂O and PaCO₂ 72.4 mmHg. Published values are 78/min, 6 (3.9–9.2) cmH₂O and 61.5 mmHg, so the model's intrinsic PEEP is slightly above the published range.
+\item Nasal CPAP 7 lowered PaCO₂ by 15.3 mmHg (published 12.5) and intrinsic PEEP from 10.5 to 3.6 cmH₂O. Effort fell 31\% and RR by 2/min, less than the published 46–56\% and 22/min [1].
 \item CPAP gave lower PaCO₂ than high flow, as in the TRAMONTANE trial [7]. High flow at 2.3 and 3 L/kg/min gave the same result, as in TRAMONTANE 2 [8]. High flow lowered effort by only 4\% compared with oxygen alone, much less than published [2, 4].
-\item Oxygen corrects saturation but raises sleep PaCO₂ (REM 87.5 mmHg on FiO₂ 0.30, against 74.2 on room air).
+\item Oxygen corrects saturation but raises sleep PaCO₂ (NREM 80.0 mmHg on FiO₂ 0.30, against 74.3 on room air; REM 92.3).
 \end{itemize}
 \end{keypoints}
 
@@ -100,14 +100,14 @@ All runs last 3 h: 1 h awake, then 2 h of simulated sleep, with HCO₃⁻ 22 mmo
 \toprule
 \textbf{Condition} & \textbf{RR (/min)} & \textbf{VT (mL)} & \textbf{Intrinsic PEEP (cmH₂O)} & \textbf{Effort (\%)} & \textbf{PaCO₂ awake / NREM / REM} & \textbf{SaO₂ awake (\%)}\\
 \midrule
-Room air & 67.5 & 21.7 & 10.2 & 50.6 & 67.1 / 74.0 / 74.2 & 81.5\\
-FiO₂ 0.30 & 53.5 & 23.3 & 8.9 & 43.6 & 64.0 / 76.1 / 87.5 & 97.3\\
+Room air & 65.1 & 23.9 & 10.5 & 56.7 & 72.4 / 74.3 / no REM & 73.3\\
+FiO₂ 0.30 & 52.5 & 25.3 & 9.0 & 47.9 & 68.7 / 80.0 / 92.3 & 96.2\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
 \begin{figure}[!tbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_rsv__rsv_trend.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. Three-hour runs of the RSV preset on room air, FiO₂ 0.30, CPAP 7 with FiO₂ 0.30, and bilevel 14/6. The dotted line marks sleep onset.\par}\end{figure}
 
-On room air the infant breathes fast and shallow (5.0 mL/kg) and is hypercapnic and hypoxemic. Oxygen restores saturation and slows breathing, but removes the hypoxic drive: in REM sleep PaCO₂ rose from 74.2 to 87.5 mmHg.
+On room air the infant breathes fast and shallow (5.6 mL/kg) and is hypercapnic and severely hypoxemic (SaO₂ 73\%); he reached no REM sleep in the 2-hour sleep period. Oxygen restores saturation and slows breathing, but removes the hypoxic drive: NREM PaCO₂ rose from 74.3 to 80.0 mmHg, and REM PaCO₂ reached 92.3.
 
 \begin{figure}[!tbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_rsv__rsv_waveforms.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. Four seconds of awake breathing at 30 min. Left: room air. Right: CPAP 7 with FiO₂ 0.30. Flow does not return to zero before the next breath on room air; the esophageal-pressure swing is smaller on CPAP.\par}\end{figure}
 
@@ -130,7 +130,7 @@ Javouhey 2008 [10] & NIV with CPAP 5–10 or inspiratory pressure 12–18 cmH₂
 \bottomrule
 \end{tabularx}\par\smallskip}
 
-The age, weight, compliance and time constant set the preset, and the airway resistance was chosen within the range allowed by both the ventilated time constant and the unsupported intrinsic PEEP. A resistance of 5.6 × baseline gave the mean time constant (0.50 s) but intrinsic PEEP 11.2; 4.6 × gave 0.43 s, at the lower edge of Jefferson's range, and intrinsic PEEP 10.2. Lowering the flow-limitation gain from 3 to 2 changed intrinsic PEEP by only 0.3 cmH₂O. No setting brought both inside their published ranges, so the compromise was kept and the remaining gap is reported. All treatment responses were compared after fitting.
+The age, weight, compliance and time constant set the preset, and the airway resistance was chosen within the range allowed by both the ventilated time constant and the unsupported intrinsic PEEP. A resistance of 5.6 × baseline gave the mean time constant (0.50 s) but intrinsic PEEP 11.2; 4.6 × gave 0.43 s, at the lower edge of Jefferson's range, and intrinsic PEEP 10.5. Lowering the flow-limitation gain from 3 to 2 changed intrinsic PEEP by only 0.3 cmH₂O. No setting brought both inside their published ranges, so the compromise was kept and the remaining gap is reported. All treatment responses were compared after fitting.
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
 \par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=1.268\hsize}L>{\hsize=1.228\hsize}L>{\hsize=0.820\hsize}L>{\hsize=0.703\hsize}L>{\hsize=0.982\hsize}L@{}}
@@ -139,17 +139,17 @@ The age, weight, compliance and time constant set the preset, and the airway res
 \midrule
 Crs, ventilated & 0.63 ± 0.21 mL/cmH₂O/kg [11] & 0.63 & Calibration & Match\\
 Expiratory time constant, ventilated & 0.58 ± 0.15 s [11] & 0.43 (4.0 ETT, 45 cmH₂O/L/s) & Calibration & Within 1 SD\\
-RR, unsupported & 78 (41–96) /min [1] & 67.5 & Calibration & Within range\\
-Intrinsic PEEP, unsupported & 6 (3.9–9.2) cmH₂O [1] & 10.2 & Calibration & \textbf{Mismatch}, 1 cmH₂O above range\\
-PCO₂, unsupported & 61.5 (50–78) mmHg [1] & 67.1 & Calibration & Within range\\
-Fall in PCO₂, CPAP 7 & 61.5 → 49 (−12.5) [1] & 67.1 → 53.3 (−13.8) & Independent & Match\\
-Fall in RR, CPAP 7 & 78 → 56 [1] & 67.5 → 55.2 & Independent & Final RR matches; fall half of published\\
-Fall in effort, CPAP 7 & −46 to −56\% [1] & −34\% & Independent & \textbf{Mismatch}, smaller\\
-CPAP vs standard care, ΔPCO₂ & −6.9 mmHg over 12 h [6] & −9.8 (CPAP 7 vs FiO₂ 0.30) & Independent & Same direction, larger\\
-High flow vs oxygen, effort & Edi peak 27.9 → 21.0 µV (−25\%) [4] & −4\% (10 L/min) & Independent & \textbf{Mismatch}, much smaller\\
+RR, unsupported & 78 (41–96) /min [1] & 65.1 & Calibration & Within range\\
+Intrinsic PEEP, unsupported & 6 (3.9–9.2) cmH₂O [1] & 10.5 & Calibration & \textbf{Mismatch}, 1.3 cmH₂O above range\\
+PCO₂, unsupported & 61.5 (50–78) mmHg [1] & 72.4 & Calibration & Within range\\
+Fall in PCO₂, CPAP 7 & 61.5 → 49 (−12.5) [1] & 72.4 → 57.1 (−15.3) & Independent & Slightly larger\\
+Fall in RR, CPAP 7 & 78 → 56 [1] & 65.1 → 63.3 & Independent & \textbf{Fall much smaller than published}\\
+Fall in effort, CPAP 7 & −46 to −56\% [1] & −31\% & Independent & \textbf{Mismatch}, smaller\\
+CPAP vs standard care, ΔPCO₂ & −6.9 mmHg over 12 h [6] & −12.4 (CPAP 7 vs FiO₂ 0.30) & Independent & Same direction, larger\\
+High flow vs oxygen, effort & Edi peak 27.9 → 21.0 µV (−25\%) [4] & −5\% (10 L/min) & Independent & \textbf{Mismatch}, much smaller\\
 High flow end-expiratory pressure & 6.5 cmH₂O at 7 L/min [2] & about 5 at 10 L/min & Independent & Lower\\
-CPAP vs high flow & CPAP failed less often [7] & PaCO₂ 54.2 vs 61.8 & Independent & Same direction\\
-High flow 2 vs 3 L/kg/min & Failure 38.7 vs 38.9\% [8] & PaCO₂ 61.8 vs 61.4 & Independent & Same (no difference)\\
+CPAP vs high flow & CPAP failed less often [7] & PaCO₂ 56.3 vs 66.1 & Independent & Same direction\\
+High flow 2 vs 3 L/kg/min & Failure 38.7 vs 38.9\% [8] & PaCO₂ 66.1 vs 65.8 & Independent & Same (no difference)\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
@@ -168,13 +168,13 @@ Figure~\thechapter.4 plots PCO₂ against the line of identity and gives every o
 \toprule
 \textbf{Support (FiO₂ 0.30)} & \textbf{Awake PaCO₂} & \textbf{NREM} & \textbf{REM} & \textbf{RR awake} & \textbf{Effort awake (\%)} & \textbf{Intrinsic PEEP awake}\\
 \midrule
-Oxygen alone & 64.0 & 76.1 & 87.5 & 53.5 & 43.6 & 8.9\\
-High flow 10 L/min (2.3 L/kg/min) & 61.8 & 72.9 & 84.4 & 53.3 & 41.7 & 8.1\\
-High flow 13 L/min (3 L/kg/min) & 61.4 & 72.4 & 84.1 & 52.9 & 41.2 & 7.8\\
-CPAP 4 & 58.8 & 69.9 & 79.0 & 52.9 & 38.5 & 5.8\\
-CPAP 7 & 54.2 & 63.9 & 72.1 & 49.2 & 33.1 & 2.3\\
-Bilevel 14/6, backup 30, Ti 0.5 s & 53.3 & 61.6 & 71.9 & 47.8 & 31.8 & 6.0\\
-Intubated, PC 14 above PEEP 5, rate 30 (FiO₂ 0.40) & 50.0 & 62.0 & 68.8 & 44.1 & 27.3 & 7.2\\
+Oxygen alone & 68.7 & 80.0 & 92.3 & 52.5 & 47.9 & 9.0\\
+High flow 10 L/min (2.3 L/kg/min) & 66.1 & 78.2 & 88.1 & 53.1 & 45.6 & 8.4\\
+High flow 13 L/min (3 L/kg/min) & 65.8 & 77.2 & no REM & 52.6 & 45.4 & 8.1\\
+CPAP 4 & 62.3 & 73.2 & no REM & 53.6 & 42.1 & 6.2\\
+CPAP 7 & 56.3 & 67.2 & 77.1 & 51.7 & 35.8 & 2.7\\
+Bilevel 14/6, backup 30, Ti 0.5 s & 50.0 & 60.7 & 68.7 & 44.0 & 27.3 & 3.2\\
+Intubated, PC 14 above PEEP 5, rate 30 (FiO₂ 0.40) & 51.8 & 62.7 & 71.5 & 46.3 & 29.9 & 8.0\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
@@ -184,27 +184,27 @@ Oxygen fixed saturation but not ventilation, and in sleep it made hypercapnia wo
 
 \setcounter{subsection}{1}\subsection{High-flow nasal cannula}\label{sec:RSV:5.2}
 
-The app's high-flow model was built for adults and children and limits flow to at least 10 L/min, 2.3 L/kg/min in this infant; the published infant studies used 1–8 L/min [2, 3]. Even so, high flow lowered effort by only 4\% and PaCO₂ by 2.2 mmHg compared with oxygen alone, while the published infants had a clear fall in effort [2, 4]. The end-expiratory pressure (about 5 cmH₂O) was close to the measured 6.5 [2]; the missing effect is more likely the washout of nasopharyngeal dead space and the inspiratory assistance from the flow, which are small in the shared high-flow model at infant volumes. This mismatch was not tuned, because the high-flow model is shared with all other presets. Raising the flow from 2.3 to 3 L/kg/min changed nothing, as in TRAMONTANE 2 [8].
+The app's high-flow model was built for adults and children and limits flow to at least 10 L/min, 2.3 L/kg/min in this infant; the published infant studies used 1–8 L/min [2, 3]. Even so, high flow lowered effort by only 5\% and PaCO₂ by 2.6 mmHg compared with oxygen alone, while the published infants had a clear fall in effort [2, 4]. The end-expiratory pressure (about 5 cmH₂O) was close to the measured 6.5 [2]; the missing effect is more likely the washout of nasopharyngeal dead space and the inspiratory assistance from the flow, which are small in the shared high-flow model at infant volumes. This mismatch was not tuned, because the high-flow model is shared with all other presets. Raising the flow from 2.3 to 3 L/kg/min changed nothing, as in TRAMONTANE 2 [8].
 
 \setcounter{subsection}{2}\subsection{Nasal CPAP}\label{sec:RSV:5.3}
 
-CPAP is where the RSV preset agrees best with the literature. CPAP 4 halved the intrinsic PEEP, and CPAP 7 lowered it to 2.3 cmH₂O, PaCO₂ to 54.2 mmHg and effort by 24\% compared with oxygen alone. This is the mechanism Essouri described: external PEEP close to the intrinsic PEEP removes the threshold load [1]. CPAP gave a lower PaCO₂ than high flow at every sleep stage, in the direction of the TRAMONTANE result [7].
+CPAP is where the RSV preset agrees best with the literature. CPAP 4 lowered the intrinsic PEEP by a third, and CPAP 7 lowered it to 2.7 cmH₂O, PaCO₂ to 56.3 mmHg and effort by 25\% compared with oxygen alone. This is the mechanism Essouri described: external PEEP close to the intrinsic PEEP removes the threshold load [1]. CPAP gave a lower PaCO₂ than high flow at every sleep stage, in the direction of the TRAMONTANE result [7].
 
 \begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/plates__plate3_cpap_unloading.jpg}\par\smallskip{\footnotesize\itshape Plate~\thechapter.5. How CPAP unloads intrinsic PEEP in a flow-limited airway. Unsupported (left), the infant must lower alveolar pressure by the full 10 cmH₂O before inspiration starts. On CPAP 7 (right), the airway is held open and only the remaining 3 cmH₂O must be overcome. In the model, CPAP 7 left 2.3–2.9 cmH₂O.\par}\end{figure}
 
 \setcounter{subsection}{3}\subsection{Bilevel noninvasive ventilation}\label{sec:RSV:5.4}
 
-Bilevel 14/6 (inspiratory pressure within Javouhey's 12–18 cmH₂O [10]) lowered PaCO₂ slightly more than CPAP 7 (53.3 against 54.2 awake, 61.6 against 63.9 in NREM). The lower EPAP left more intrinsic PEEP (6.0 cmH₂O). REM PaCO₂ stayed near 72 mmHg on both.
+Bilevel 14/6 (inspiratory pressure within Javouhey's 12–18 cmH₂O [10]) lowered PaCO₂ more than CPAP 7 (50.0 against 56.3 awake, 60.7 against 67.2 in NREM and 68.7 against 77.1 in REM). The lower EPAP left slightly more intrinsic PEEP (3.2 against 2.7 cmH₂O).
 
 \setcounter{subsection}{4}\subsection{Invasive ventilation}\label{sec:RSV:5.5}
 
-Through a 4.0 endotracheal tube, PC 14 above PEEP 5 at rate 30 gave VT 29.2 mL (6.8 mL/kg) and PaCO₂ 50.0 mmHg awake. Intrinsic PEEP was 7.2 cmH₂O, because the infant kept breathing at 44/min and the time constant (0.43 s) left little time to empty. The runs were not sedated, so the infant still breathed and slept; a sedated infant at rate 30 would have more time to empty.
+Through a 4.0 endotracheal tube, PC 14 above PEEP 5 at rate 30 gave VT 29.7 mL (6.9 mL/kg) and PaCO₂ 51.8 mmHg awake. Intrinsic PEEP was 8.0 cmH₂O, because the infant kept breathing at 46/min and the time constant (0.43 s) left little time to empty. The runs were not sedated, so the infant still breathed and slept; a sedated infant at rate 30 would have more time to empty.
 
 \setcounter{section}{5}\section{General Discussion}\label{sec:RSV:6}
 
-The RSV preset is now a young infant with an obstructed, flow-limited lung. Calibrated to the published age, compliance and time constant, it reproduces the fast breathing, gas trapping and hypercapnia of severe bronchiolitis and, unlike the earlier 9-month preset, the response to CPAP: intrinsic PEEP falls and PaCO₂ falls by about the published amount.
+The RSV preset is now a young infant with an obstructed, flow-limited lung. Calibrated to the published age, compliance and time constant, it reproduces the fast breathing, gas trapping and hypercapnia of severe bronchiolitis and, unlike the earlier 9-month preset, the response to CPAP: intrinsic PEEP falls and PaCO₂ falls by slightly more than the published amount.
 
-The model under-predicts the fall in effort on CPAP and almost misses the effect of high flow. Both mismatches point to the same place: the model unloads the threshold of intrinsic PEEP, but it underestimates how much the published infants' effort also fell from lower resistive work and dead-space washout. The intrinsic PEEP is about 1 cmH₂O above the published range because the resistance needed to match the ventilated time constant also slows emptying in the unsupported infant.
+The model under-predicts the fall in effort and rate on CPAP and almost misses the effect of high flow. Both mismatches point to the same place: the model unloads the threshold of intrinsic PEEP, but it underestimates how much the published infants' effort also fell from lower resistive work and dead-space washout. The intrinsic PEEP is about 1 cmH₂O above the published range because the resistance needed to match the ventilated time constant also slows emptying in the unsupported infant.
 
 \setcounter{subsection}{0}\subsection{Limitations}\label{sec:RSV:6.1}
 
@@ -222,7 +222,7 @@ The model under-predicts the fall in effort on CPAP and almost misses the effect
 \begin{itemize}[leftmargin=*,itemsep=1pt]
 \item The RSV preset now matches the published age, weight, compliance and ventilated time constant of severe bronchiolitis.
 \item Unsupported, its rate and PCO₂ are within the published ranges; its intrinsic PEEP is 1 cmH₂O above.
-\item CPAP 7 lowers PaCO₂ by the published amount and removes most of the intrinsic PEEP, but lowers effort less than published.
+\item CPAP 7 lowers PaCO₂ by slightly more than the published amount and removes most of the intrinsic PEEP, but lowers effort and rate less than published.
 \item CPAP outperforms high flow, as in randomized trials; high flow's own effect is under-predicted.
 \item Restrictive RSV, central apnea and infant high-flow washout are the next model extensions.
 \end{itemize}
