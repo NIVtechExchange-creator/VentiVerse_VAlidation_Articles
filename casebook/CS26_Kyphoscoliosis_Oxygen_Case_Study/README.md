@@ -1,14 +1,23 @@
-# Case 26. Mr R.: kyphoscoliosis on oxygen alone
+# Kyphoscoliosis on Oxygen Alone
 
-*A VentiVerse skill-practice case study. Companion to Chapter 34 (Kyphoscoliosis) and Chapter 14 (Noninvasive ventilation) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology. *Case 25 follows a patient with the same chest wall through a bilevel titration.*
+### 45-year-old, 65 kg male
+
 
 ## The patient
 
-Mr R. is 45, weighs 65 kg and has severe kyphoscoliosis with an FVC of 30% predicted. After a hospital stay he was discharged on oxygen at about FiO₂ 0.40 to keep his saturation up. His SpO₂ is now 99%, but he is sleepy by day. His awake blood gas on oxygen shows pH 7.31 and PaCO₂ 63 mmHg with HCO₃⁻ 31, and a night of transcutaneous CO₂ on oxygen showed a sleep PaCO₂ of about 74 mmHg. The case asks for a night prescription with sleep PaCO₂ below 50 mmHg and a mean sleep SaO₂ above 90%.
+The patient is 45, weighs 65 kg and has severe kyphoscoliosis with an FVC of 30% predicted. After a hospital stay he was discharged on oxygen at about FiO₂ 0.40 to keep his saturation up. His SpO₂ is now 99%, but he is sleepy by day. His awake blood gas on oxygen shows pH 7.27 and PaCO₂ 68 mmHg with HCO₃⁻ 31, and a night of transcutaneous CO₂ on oxygen showed a sleep PaCO₂ of about 81 mmHg. The case asks for a night prescription with sleep PaCO₂ below 50 mmHg and a mean sleep SaO₂ above 90%.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
+
+## The disease
+
+Kyphoscoliosis combines lateral curvature and rotation of the spine with excessive posterior curvature. Respiratory failure becomes likely when the thoracic Cobb angle exceeds about 100° or the vital capacity falls below about 1–1.5 L.
+
+The deformed rib cage is stiff and the inspiratory muscles work at a mechanical disadvantage. Respiratory-system and chest-wall compliance fall as the angle increases, and late in the disease the lung is stiff too: compressed, atelectatic and growth-limited. Inspiratory muscle strength is reduced, and hypoventilation appears first in sleep before daytime hypercapnia develops.
+
+*From Chapter 34 (Kyphoscoliosis).*
 
 ## The settings tried
 
@@ -40,11 +49,14 @@ The oxygen comes off and pressure support goes to 10, S/T 14/4. Sleep PaCO₂ fe
 
 S/T 15/4 on room air gave a sleep PaCO₂ of 43.9 mmHg (peak 47.4), pH 7.46, and sleep SaO₂ 97.0%. This is the same answer the bilevel titration in Case 25 reached for the same chest wall.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and night playback, on discharge oxygen and on the final setting. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: FiO₂ 0.40 alone and at Final: S/T 15/4, room air: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** One 8-hour night per run: 2 hours awake, 6 hours asleep. Backup 14 and Ti 1.2 s on S/T. Awake values are means over the first 2 hours; sleep values over the 6 hours of sleep.
 
@@ -57,9 +69,10 @@ S/T 15/4 on room air gave a sleep PaCO₂ of 43.9 mmHg (peak 47.4), pH 7.46, and
 | D: S/T 14/4, room air | 52.1 | 51.3 / 53.4 | 7.39 | 95.2 | 352 | 0 | 0 |
 | Final: S/T 15/4, room air | 49.9 | 43.9 / 47.4 | 7.46 | 97.0 | 387 | 0 | 0 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, tidal volume, SaO₂ and inspiratory effort through the night for four of the runs, as 15-breath moving averages. Sleep begins at 2 hours. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = FiO₂ 0.40 alone; A = FiO₂ 0.28 alone; B = CPAP 8, FiO₂ 0.28; C = S/T 10/4, FiO₂ 0.28; D = S/T 14/4, room air; Final = S/T 15/4, room air. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
@@ -67,7 +80,7 @@ Buyse et al. compared kyphoscoliotic patients on long-term oxygen with patients 
 
 The model's rise in CO₂ on oxygen is larger than has been measured in stable patients. Pilcher et al. gave 50% oxygen for 30 minutes to stable patients with neuromuscular disease or kyphoscoliosis, most of them normocapnic, and found that PtCO₂ rose by only 0.2 mmHg (95% CI −0.4 to 0.9) [3]. The simulated patient is hypercapnic and asleep, which their study did not test, but the size of the oxygen effect in this case should be read as a model prediction.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - A saturation of 99% on oxygen says nothing about ventilation.
 - Turning oxygen down helps, but it does not treat a chest-wall pump failure.

@@ -1,16 +1,25 @@
-# Case 46. Baby A.: home AVAPS in severe BPD
+# Home AVAPS in Severe BPD
 
-*A VentiVerse skill-practice case study. Companion to Chapter 45 (Bronchopulmonary Dysplasia) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 9-month-old, 7 kg male
+
 
 ## The patient
 
-A. was born at 24 weeks. At 9 months he weighs 7 kg, has severe BPD and is on 25% oxygen by nasal cannula. His awake PaCO₂ is 58 mmHg with a bicarbonate of 29. CPAP 7 in hospital has not lowered it. The team wants to send him home on noninvasive ventilation without a tracheostomy, with an awake PaCO₂ below 52 mmHg and an SaO₂ of 92% or higher.
+He was born at 24 weeks. At 9 months he weighs 7 kg, has severe BPD and is on 25% oxygen by nasal cannula. His awake PaCO₂ is 60 mmHg with a bicarbonate of 29. CPAP 7 in hospital has not lowered it. The team wants to send him home on noninvasive ventilation without a tracheostomy, with an awake PaCO₂ below 52 mmHg and an SaO₂ of 92% or higher.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 Chapter 45 models severe BPD as a small, stiff lung with high airway resistance. His problem is that his breaths are small, not that his airways collapse, so CPAP has little to work on.
+
+## The disease
+
+Bronchopulmonary dysplasia (BPD) is the chronic lung disease of preterm birth, defined by the need for respiratory support at 36 weeks postmenstrual age. Ventilation, oxygen, infection and inflammation interrupt alveolar and vascular development, so the "new" BPD is mainly a disease of arrested development: fewer and larger alveoli, fewer small vessels and variable small-airway disease.
+
+Infants with BPD have low compliance, high resistance and a small FRC. Specific compliance and tidal volume per kilogram are normal, so the BPD lung is small rather than stiff. The unsupported infant is hypercapnic awake and worse in NREM and REM sleep.
+
+*From Chapter 45 (Bronchopulmonary Dysplasia).*
 
 ## The settings tried
 
@@ -38,19 +47,22 @@ The target volume was raised to 60 mL, about 9 mL/kg, as in the published case. 
 
 A target of 70 mL, about 10 mL/kg, lowered his PaCO₂ to 48.2 mmHg, but the pressure support sat at its ceiling and the backup delivered 61% of his breaths. It departs from the published prescription, so the case keeps 60 mL.
 
-![Monitor and playback](fig_screens.png)
-
-*Figure 3. VentiVerse monitor and playback, awake on CPAP 7 and on the final AVAPS setting. VentiVerse simulation output.*
 
 ### The first night at home
 
-The final setting was then run overnight. Asleep the pressure support rose to its ceiling of 15 cmH₂O, and his breaths fell to 51 mL in N2 sleep and 34 mL in REM. His PaCO₂ rose to 58.7 mmHg in N2 and 64.2 in REM, and his SaO₂ was 96.3% in N2 and 94.9% in REM.
+The final setting was then run overnight. Asleep the pressure support rose to its ceiling of 15 cmH₂O, and his breaths fell to 51 mL in N2 sleep and 34 mL in REM. His PaCO₂ rose to 57.6 mmHg in N2 and 64.2 in REM, and his SaO₂ was 96.5% in N2 and 94.9% in REM.
 
 ### Check: adult timing copied at handover
 
-At the handover the timing was copied from an adult AVAPS order: backup 15 and Ti 1.0 s. In the model this made no difference awake (PaCO₂ 51.2 mmHg, with him triggering every breath) or in N2 sleep (58.4). In REM it was worse (67.5 mmHg, SaO₂ 93.9%), because without the backup of 30 nothing covered the pauses in his own breathing. He breathed faster than 15/min while awake, so the backup never fired.
+At the handover the timing was copied from an adult AVAPS order: backup 15 and Ti 1.0 s. In the model this made no difference awake (PaCO₂ 51.2 mmHg, with him triggering every breath) and lowered the N2 PaCO₂ only slightly (56.0 vs 57.6). In REM it was worse (67.5 mmHg, SaO₂ 93.9%), because without the backup of 30 nothing covered the pauses in his own breathing. He breathed faster than 15/min while awake, so the backup never fired.
 
-## The blind runs
+## The VentiVerse model
+
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: CPAP 7 and at Final: AVAPS 60 mL: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Awake values are means over the second hour. Sleep values are means by stage from the second hour to the end of the night.
 
@@ -67,16 +79,14 @@ At the handover the timing was copied from an adult AVAPS order: backup 15 and T
 
 | Setting | N2 PaCO₂ | REM PaCO₂ | REM SaO₂ (%) | REM VT (mL) |
 |---|---|---|---|---|
-| Final: AVAPS 60 mL, backup 30, Ti 0.5 | 58.7 | 64.2 | 94.9 | 34 |
-| Check: AVAPS 60 mL, backup 15, Ti 1.0 | 58.4 | 67.5 | 93.9 | 48 |
+| Final: AVAPS 60 mL, backup 30, Ti 0.5 | 57.6 | 64.2 | 94.9 | 34 |
+| Check: AVAPS 60 mL, backup 15, Ti 1.0 | 56.0 | 67.5 | 93.9 | 48 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, SaO₂, rate and inspiratory effort through the four awake runs, as 15-breath moving averages. VentiVerse simulation output.*
 
-![Night trends](fig_trend_night.png)
+![Ventilation and oxygenation](fig_results.png)
 
-*Figure 5. The two overnight runs, as 15-breath moving averages. The shaded area is sleep. VentiVerse simulation output.*
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = CPAP 7; A = S/T 13/5, backup 30; B = AVAPS 45 mL; Final = AVAPS 60 mL; Check = AVAPS 70 mL; Check 2 = AVAPS 60 mL, backup 15, Ti 1.0; Night final = AVAPS 60 mL, backup 30, Ti 0.5; Night check = AVAPS 60 mL, backup 15, Ti 1.0. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
@@ -86,7 +96,7 @@ The model reproduces the order of the published steps: bilevel helped, AVAPS hel
 
 Adult timing made no difference awake. Only in REM did the published backup of 30 earn its place.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - In severe BPD the problem is small breaths; CPAP does not make them larger.
 - An AVAPS volume target below what the infant already breathes does nothing.

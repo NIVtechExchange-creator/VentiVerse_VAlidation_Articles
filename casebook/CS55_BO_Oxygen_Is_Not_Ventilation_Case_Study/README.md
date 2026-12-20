@@ -1,16 +1,25 @@
-# Case 55. D.: oxygen is not ventilation in severe bronchiolitis obliterans
+# Oxygen Is Not Ventilation in Severe Bronchiolitis Obliterans
 
-*A VentiVerse skill-practice case study. Companion to Chapter 48 (Bronchiolitis Obliterans) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 10-year-old, 28 kg male
+
 
 ## The patient
 
-D. is 10 years old and weighs 28 kg. He had adenovirus pneumonia at 14 months, needed 10 days of mechanical ventilation, and has had fixed airway obstruction since. His FEV₁ is now 25% of predicted. He was started on oxygen at FiO₂ 0.28 and his SpO₂ is 98%, but his PaCO₂ is 53 mmHg. The team must choose support that brings his PaCO₂ below 50 mmHg with an SaO₂ of at least 94%, on no more than FiO₂ 0.28.
+The child is 10 years old and weighs 28 kg. He had adenovirus pneumonia at 14 months, needed 10 days of mechanical ventilation, and has had fixed airway obstruction since. His FEV₁ is now 25% of predicted. He was started on oxygen at FiO₂ 0.28 and his SpO₂ is 98%, but his PaCO₂ is 55 mmHg. The team must choose support that brings his PaCO₂ below 50 mmHg with an SaO₂ of at least 94%, on no more than FiO₂ 0.28.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 Chapter 48 models severe post-infectious BO as fixed obstruction of the small airways, with airway resistance about 3.2 times predicted at an FEV₁ of 25%. Each breath empties slowly, and the obliterated bronchioles are not held open by expiratory pressure the way a collapsible airway is.
+
+## The disease
+
+Bronchiolitis obliterans (BO), also called constrictive bronchiolitis, is a chronic obstruction of the small airways. In children it follows severe lower respiratory infection, most often adenovirus. The proposed sequence runs from epithelial injury and inflammation through fibroproliferative remodeling to constrictive bronchiolitis, with narrowing and eventual obliteration of the airway lumen.
+
+Because the obliteration is patchy, some airways are closed, some are narrowed and some are nearly normal. This patchiness is the basis of the air trapping, mosaic attenuation and ventilation heterogeneity. A few children progress to chronic hypercapnia, worst in sleep.
+
+*From Chapter 48 (Bronchiolitis Obliterans).*
 
 ## The settings tried
 
@@ -42,11 +51,14 @@ IPAP went to 14, and the backup was raised to 30 to clear more CO₂. His own ra
 
 With the backup back at 18, below his own rate, he triggered every breath. His breaths were 178 mL at 24/min, his PaCO₂ 48.0 mmHg (pH 7.38) and his SaO₂ 95.0% on room air. His effort fell from 34% to 22% of maximum. A check with FiO₂ 0.28 on the same setting raised his SaO₂ to 98.2% and his PaCO₂ by 0.7 mmHg.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and playback on oxygen alone, on S/T 14/5 with backup 30, and on S/T 14/5 with backup 18. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: FiO₂ 0.28 and at Final: S/T 14/5, backup 18: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Means from the third hour of each 3-hour run.
 
@@ -60,17 +72,18 @@ With the backup back at 18, below his own rate, he triggered every breath. His b
 | Final: S/T 14/5, backup 18 | 48.0 | 7.38 | 95.0 | 80 | 24 | 178 | 22 | 1.7 | 0 |
 | Check: final, FiO₂ 0.28 | 48.7 | 7.37 | 98.2 | 115 | 23 | 180 | 22 | 1.6 | 0 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, SaO₂, tidal volume and inspiratory effort through four of the runs, as 15-breath moving averages. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = FiO₂ 0.28; A = FiO₂ 0.40; B = CPAP 5, FiO₂ 0.28; C = S/T 10/5, backup 18; D = S/T 14/5, backup 30; Final = S/T 14/5, backup 18; Check = final, FiO₂ 0.28. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
-Most children with post-infectious BO are not hypoxemic at rest. Salazar-Pérez and colleagues measured a resting SpO₂ of 97.8 ± 1.6% in 51 children and adolescents, none below 94% [1]. Hypercapnia belongs to the severe end of the disease. Huang and colleagues described a 6-year-old with an FEV₁ of 25% whose PaCO₂ was 48 mmHg, with an SpO₂ of 96% [2]. D.'s simulated PaCO₂ of 54.6 mmHg at the same FEV₁ is higher than that child's.
+Most children with post-infectious BO are not hypoxemic at rest. Salazar-Pérez and colleagues measured a resting SpO₂ of 97.8 ± 1.6% in 51 children and adolescents, none below 94% [1]. Hypercapnia belongs to the severe end of the disease. Huang and colleagues described a 6-year-old with an FEV₁ of 25% whose PaCO₂ was 48 mmHg, with an SpO₂ of 96% [2]. His simulated PaCO₂ of 54.6 mmHg at the same FEV₁ is higher than that child's.
 
 Giovannini-Chami and colleagues reported a 28-month-old with severe BO after RSV whose PaCO₂ was about 70 mmHg breathing spontaneously and 55 mmHg on noninvasive ventilation, with the settings chosen by measuring work of breathing [3]. The direction in the model is the same: pressure support, not oxygen or CPAP, lowered his CO₂ and his effort.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - Oxygen corrects the saturation in severe BO; it does not move the CO₂.
 - CPAP does not stent fixed, obliterated airways.

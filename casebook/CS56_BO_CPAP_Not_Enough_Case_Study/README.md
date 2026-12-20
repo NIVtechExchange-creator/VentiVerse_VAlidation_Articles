@@ -1,16 +1,25 @@
-# Case 56. D.: CPAP is not enough in severe bronchiolitis obliterans
+# CPAP Is Not Enough in Severe Bronchiolitis Obliterans
 
-*A VentiVerse skill-practice case study. Companion to Chapter 48 (Bronchiolitis Obliterans) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 10-year-old, 28 kg male
+
 
 ## The patient
 
-D., the 10-year-old with severe post-infectious BO from Case 55 (28 kg, FEV₁ 25%), was trialed on nasal CPAP 5 on room air. He is still breathless and his PaCO₂ is 52 mmHg. The team must change his support so that his PaCO₂ falls below 50 mmHg with an SaO₂ of at least 94% on room air.
+The 10-year-old with severe post-infectious BO from Case 55 (28 kg, FEV₁ 25%) was trialed on nasal CPAP 5 on room air. He is still breathless and his PaCO₂ is 54 mmHg. The team must change his support so that his PaCO₂ falls below 50 mmHg with an SaO₂ of at least 94% on room air.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 Chapter 48 models severe post-infectious BO as fixed obstruction of the small airways, with airway resistance about 3.2 times predicted at an FEV₁ of 25%. Each breath empties slowly, and the obliterated bronchioles are not held open by expiratory pressure the way a collapsible airway is.
+
+## The disease
+
+Bronchiolitis obliterans (BO), also called constrictive bronchiolitis, is a chronic obstruction of the small airways. In children it follows severe lower respiratory infection, most often adenovirus. The proposed sequence runs from epithelial injury and inflammation through fibroproliferative remodeling to constrictive bronchiolitis, with narrowing and eventual obliteration of the airway lumen.
+
+Because the obliteration is patchy, some airways are closed, some are narrowed and some are nearly normal. This patchiness is the basis of the air trapping, mosaic attenuation and ventilation heterogeneity. A few children progress to chronic hypercapnia, worst in sleep.
+
+*From Chapter 48 (Bronchiolitis Obliterans).*
 
 ## The settings tried
 
@@ -34,11 +43,14 @@ The team moved to S/T but kept a high EPAP of 10 to counter gas trapping, with a
 
 Lowering the EPAP to 5 with the same IPAP raised the pressure support from 4 to 9. His breaths grew to 179 mL, his rate fell to 24/min, and his PaCO₂ fell to 48.1 mmHg (pH 7.38) with an SaO₂ of 94.9%. His effort fell from 34% to 22% of maximum. Two checks followed: a longer Ti of 1.5 s changed nothing (48.0 mmHg), and S/T 18/5 lowered his PaCO₂ to 46.2 mmHg.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and playback on CPAP 5, on S/T 14/10 and on S/T 14/5. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: CPAP 5 and at Final: S/T 14/5, backup 18: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Means from the third hour of each 3-hour run.
 
@@ -51,9 +63,10 @@ Lowering the EPAP to 5 with the same IPAP raised the pressure support from 4 to 
 | Check: S/T 14/5, Ti 1.5 s | 48.0 | 7.38 | 95.0 | 80 | 24 | 179 | 22 | 1.7 | 0 |
 | Check: S/T 18/5, backup 18 | 46.2 | 7.39 | 95.4 | 81 | 21 | 197 | 17 | 1.6 | 7 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, tidal volume, inspiratory effort and rate through four of the runs, as 15-breath moving averages. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = CPAP 5; A = CPAP 8; B = S/T 14/10, backup 18; Final = S/T 14/5, backup 18; Check = S/T 14/5, Ti 1.5 s; Check 2 = S/T 18/5, backup 18. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
@@ -61,7 +74,7 @@ Giovannini-Chami and colleagues titrated noninvasive ventilation in a 28-month-o
 
 Huang and colleagues reported a PaCO₂ of 48 mmHg in a 6-year-old with an FEV₁ of 25% [2]. The simulated child starts about 5 mmHg higher at the same FEV₁.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - More CPAP does not help fixed obstruction with little intrinsic PEEP.
 - In bilevel, ventilation follows the pressure support, not the IPAP alone.

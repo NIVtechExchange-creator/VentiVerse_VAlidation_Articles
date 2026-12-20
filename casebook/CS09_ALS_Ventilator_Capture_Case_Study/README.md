@@ -1,18 +1,27 @@
-# Case 9. Ms G.: the ventilator takes over
+# The Ventilator Takes Over in ALS
 
-*A VentiVerse skill-practice case study. Companion to Chapter 28 (Amyotrophic lateral sclerosis) and Chapter 14 (Noninvasive ventilation) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 42-year-old, 60 kg female
+
 
 ## The patient
 
-Ms G. is 42, 162 cm and 60 kg, with limb-onset ALS. She has used home NIV for seven months: S/T IPAP 9, EPAP 4, backup rate 16/min, Ti 1.0 s, full-face mask, 24 hours a day. She feels well. Her only complaint is paraesthesiae in her hands and around her mouth.
+The patient is 42, 162 cm and 60 kg, with limb-onset ALS. She has used home NIV for seven months: S/T IPAP 9, EPAP 4, backup rate 16/min, Ti 1.0 s, full-face mask, 24 hours a day. She feels well. Her only complaint is paraesthesiae in her hands and around her mouth.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 The problem is in the device download, not in the patient's story. Her spontaneous cycles have fallen from 63% at month 4 to 22% at month 7, her median rate is 16/min, exactly the backup rate, and her minute ventilation has risen to 6.9 L/min. García and colleagues reported this patient: the ventilator had taken over her breathing, and her blood gas on NIV showed pH 7.58 with a PaCO₂ of 19.8 mmHg [1].
 
 The case asks that the patient triggers more than 60% of breaths again, with a pH below 7.48.
+
+## The disease
+
+Amyotrophic lateral sclerosis (ALS) is a progressive neurodegenerative disease of the upper and lower motor neurons. Loss of lower motor neurons denervates the diaphragm, intercostal, accessory, abdominal and bulbar muscles. Respiratory failure is the usual cause of death, and noninvasive ventilation is the principal intervention that prolongs survival and improves quality of life. It is a pump failure: the gas-exchanging lung is initially normal, but the muscles that move it lose force.
+
+The patient first compensates with a rapid, shallow breathing pattern that keeps the effort of each breath within the reduced capacity, which increases the dead-space fraction of each breath. The compensation fails first during sleep, particularly REM sleep, when accessory muscles are inhibited and the diaphragm must work alone. Renal retention of bicarbonate then resets the chemoreflex so that daytime hypercapnia is tolerated at near-normal pH.
+
+*From Chapter 28 (Amyotrophic Lateral Sclerosis).*
 
 ## The settings tried
 
@@ -40,11 +49,14 @@ García and colleagues lowered the backup rate from 16 to 10, and the patient's 
 
 Lowering the pressure support to 4 at the same time changed almost nothing: 100% triggered, PaCO₂ 41.8 mmHg. Once she is setting her own rate, 1 cmH₂O of pressure support is not the variable that matters.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and blind-run playback. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at As found: S/T 9/4, backup 16 and at Attempt C: S/T 9/4, backup 10: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Mean of the second hour of each 2-hour run.
 
@@ -56,13 +68,14 @@ Lowering the pressure support to 4 at the same time changed almost nothing: 100%
 | C | S/T 9/4, backup 10 | 100 | 12.3 | 470 | 26 | 40.9 | 7.38 |
 | D | S/T 8/4, backup 10 | 100 | 12.6 | 454 | 29 | 41.8 | 7.37 |
 
-![Trends](fig_trend.png)
-
-*Figure 4. PaCO₂, rate, tidal volume and inspiratory effort over four of the runs, as 15-breath moving averages. VentiVerse simulation output.*
 
 ### Overnight
 
 A six-hour night on the settings as found showed the same pattern through sleep: 21% of breaths triggered in N1, 28% in N2, 46% in N3 and 72% in REM, with PaCO₂ rising from 45.8 to 51.8 mmHg across the stages. On backup 10 she triggered 98–100% of breaths in every stage at a rate of 12 to 15/min, with sleep PaCO₂ between 43 and 49 mmHg.
+
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. As found = S/T 9/4, backup 16; A = S/T 7/4, backup 16; B = S/T 9/4, backup 14; C = S/T 9/4, backup 10; D = S/T 8/4, backup 10. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
@@ -70,7 +83,7 @@ The simulation reproduces the central event of the published case: at the same s
 
 The model does not reproduce her alkalosis. Her published gas was pH 7.58 with a PaCO₂ of 19.8 mmHg; the simulated patient on the same settings sat at 44.3 mmHg. In the model, capture by the backup rate alone does not over-ventilate her. García and colleagues attribute the hypocapnia to a change in her own breathing pattern combined with cycling settings that prolonged the controlled breaths [1], and the model does not represent that change. Her strength was not reported, and the simulation assumes a maximal inspiratory pressure of 35% predicted, the value at which the model's own rate falls below the backup rate; at the weaker value assumed in Chapter 28 the simulated patient breathes faster than the backup and is never captured. Both the strength and the starting bicarbonate (24 mmol/L, before renal compensation) are assumptions of the simulation and not published data.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - Read the download. A well patient can be fully ventilator-dependent on paper.
 - Falling spontaneous cycles with a median rate equal to the backup rate means capture.

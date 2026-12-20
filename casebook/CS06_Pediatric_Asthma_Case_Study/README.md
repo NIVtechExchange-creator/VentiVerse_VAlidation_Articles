@@ -1,16 +1,25 @@
-# Case 6. James: acute severe asthma in a child
+# Acute Severe Asthma in a Child
 
-*A VentiVerse skill-practice case study. Companion to Chapter 39 (Status asthmaticus in adults and children) and Chapter 14 (Noninvasive ventilation) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 9-year-old, 30 kg male
+
 
 ## The patient
 
-James is 9 years old and weighs 30 kg. He has brittle asthma and two previous PICU admissions. Tonight his inhaler gave no relief, and the paramedics' back-to-back salbutamol and intravenous methylprednisolone have helped only partly. He arrives exhausted, breathing 38 times a minute, speaking two or three words at a time, with a peak flow of 22% of predicted and a saturation of 90% on a non-rebreather mask. His abdomen moves inward as he breathes in.
+The child is 9 years old and weighs 30 kg. He has brittle asthma and two previous PICU admissions. Tonight his inhaler gave no relief, and the paramedics' back-to-back salbutamol and intravenous methylprednisolone have helped only partly. He arrives exhausted, breathing 38 times a minute, speaking two or three words at a time, with a peak flow of 22% of predicted and a saturation of 90% on a non-rebreather mask. His abdomen moves inward as he breathes in.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
-The most important number is the PaCO₂. It was 48 mmHg an hour ago and is now 55. In acute asthma a normal or rising PaCO₂ means the child is tiring. The intensivist starts a trial of bilevel noninvasive ventilation (NIV) with a clear threshold for intubation. In children with acute lower-airway obstruction, NIV reduced respiratory rate, accessory-muscle use and dyspnea compared with standard therapy in a randomized crossover study [1], and early NIV was safe and well tolerated in a pediatric pilot trial [2]. In adults, bilevel NIV improved FEV₁ and reduced hospitalization against sham CPAP [3].
+The most important number is the PaCO₂. It was 48 mmHg an hour ago and is now 54. In acute asthma a normal or rising PaCO₂ means the child is tiring. The intensivist starts a trial of bilevel noninvasive ventilation (NIV) with a clear threshold for intubation. In children with acute lower-airway obstruction, NIV reduced respiratory rate, accessory-muscle use and dyspnea compared with standard therapy in a randomized crossover study [1], and early NIV was safe and well tolerated in a pediatric pilot trial [2]. In adults, bilevel NIV improved FEV₁ and reduced hospitalization against sham CPAP [3].
+
+## The disease
+
+Acute severe asthma is usually reversible with medical therapy. Three processes raise airway resistance: smooth-muscle contraction, inflammatory wall thickening and intraluminal mucus. Bronchodilators act mainly on the smooth muscle. Edema and mucus respond more slowly, to corticosteroids and to time, which is why early improvement after bronchodilators is often partial. A child's airways are narrower than an adult's, so the same bronchospasm, edema and mucus remove a larger share of the lumen.
+
+Obstruction is patchy. When expiratory time is shorter than the slow units need, the trapped gas raises the end-expiratory lung volume, and the elastic recoil of that trapped volume is the intrinsic PEEP. In children, bilevel NIV is used much more often than intubation.
+
+*From Chapter 39 (Status Asthmaticus in Adults and Children).*
 
 ## The settings tried
 
@@ -22,7 +31,7 @@ The most important number is the PaCO₂. It was 48 mmHg an hour ago and is now 
 
 ### Attempt A: no expiratory pressure for a hyperinflated chest
 
-The registrar, Dr M., reasons that James's chest is already overinflated and that any expiratory pressure would make it worse. She sets EPAP at 2 cmH₂O and puts the support into inspiration: IPAP 14, backup 20/min, inspiratory time 0.8 s, FiO₂ 0.50.
+The registrar, Dr M., reasons that his chest is already overinflated and that any expiratory pressure would make it worse. She sets EPAP at 2 cmH₂O and puts the support into inspiration: IPAP 14, backup 20/min, inspiratory time 0.8 s, FiO₂ 0.50.
 
 The concern about air trapping is correct; the conclusion is not. A child with severe bronchospasm has intrinsic PEEP, pressure that remains in the chest at the end of expiration, and must lower it before each breath can begin. After two hours in VentiVerse, intrinsic PEEP was 4.1 cmH₂O, higher than in any other run with drugs, and inspiratory effort was 29% of his maximum. PaCO₂ had fallen only to 49.7 mmHg.
 
@@ -34,7 +43,7 @@ EPAP that exceeds intrinsic PEEP no longer reduces the trigger load; it raises l
 
 ### Attempt C: the right pressures without the drugs
 
-James moves to the PICU. The NIV is reset to the published approach, EPAP 5 and IPAP 15 cmH₂O [3,1]. In the handover, though, the nebulized salbutamol and steroid orders do not carry over to the new chart.
+He moves to the PICU. The NIV is reset to the published approach, EPAP 5 and IPAP 15 cmH₂O [3,1]. In the handover, though, the nebulized salbutamol and steroid orders do not carry over to the new chart.
 
 Ventilation cannot open the airways. Without bronchodilator and steroid, PaCO₂ was 70.2 mmHg and pH 7.17 after two hours, effort rose to 53% of maximum and intrinsic PEEP to 4.8 cmH₂O. This was the only run that moved toward intubation.
 
@@ -42,11 +51,14 @@ Ventilation cannot open the airways. Without bronchodilator and steroid, PaCO₂
 
 With salbutamol and methylprednisolone restored at EPAP 5/IPAP 15, PaCO₂ was 47.8 mmHg, effort 25% of maximum and peak muscle pressure 17.1 cmH₂O, the lowest of the runs. Respiratory rate stayed around 35/min and pH was 7.33; the bronchodilators were still working at two hours. SaO₂ was 99.5–99.8% on FiO₂ 0.50 in every run, so the oxygen should now be lowered.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and blind-run playback. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Attempt A: S/T 14/2, FiO₂ 0.50, backup 20 and at Final: S/T 15/5, FiO₂ 0.50, backup 20: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output, mean of the last 30 minutes of each 2-hour blind run.** Effort is peak inspiratory muscle pressure as a percentage of the patient's maximum.
 
@@ -59,19 +71,20 @@ With salbutamol and methylprednisolone restored at EPAP 5/IPAP 15, PaCO₂ was 4
 
 All runs used FiO₂ 0.50, backup 20/min and inspiratory time 0.8 s.
 
-![Trends](fig_trend.png)
-
-*Figure 4. PaCO₂, tidal volume, intrinsic PEEP and inspiratory effort through the four runs, as 15-breath moving averages. VentiVerse simulation output.*
 
 Against the case's success criteria (SaO₂ above 94%, pH above 7.35, PaCO₂ below 50 mmHg), every run with drugs passed on SaO₂ and PaCO₂, and none reached a pH of 7.35 within two hours. The longer runs in Chapter 39 continue to improve over four hours.
 
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. A = S/T 14/2, FiO₂ 0.50, backup 20; B = S/T 16/10, FiO₂ 0.50, backup 20; C = S/T 15/5, FiO₂ 0.50, backup 20; Final = S/T 15/5, FiO₂ 0.50, backup 20. VentiVerse simulation output.*
+
 ## How this compares with real patients
 
-The published pediatric studies report clinical scores rather than gases at fixed settings. In the Thill crossover study, two hours of NIV lowered respiratory rate and dyspnea scores in children aged about 8 years [1]; in the simulation, NIV with drugs lowered PaCO₂ from 55 to 46–49 mmHg but changed respiratory rate only from 38 to about 35/min. The settings range used in the case, IPAP 14–16 and EPAP 5–6 cmH₂O, matches the adult trial [3]. Chapter 39 compares the asthma presets with these studies.
+The published pediatric studies report clinical scores rather than gases at fixed settings. In the Thill crossover study, two hours of NIV lowered respiratory rate and dyspnea scores in children aged about 8 years [1]; in the simulation, NIV with drugs lowered PaCO₂ from 54 to 46–49 mmHg but changed respiratory rate only from 38 to about 35/min. The settings range used in the case, IPAP 14–16 and EPAP 5–6 cmH₂O, matches the adult trial [3]. Chapter 39 compares the asthma presets with these studies.
 
 The differences between the EPAP choices were small in the model, a few millimeters of mercury and a few percent of effort. The difference between ventilation with and without drugs was large. That ordering matches clinical teaching: in asthma, bronchodilators and steroids treat the disease, and NIV buys time for them to work.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - A rising PaCO₂ in acute asthma signals fatigue. Act early, with a planned threshold for intubation.
 - Set EPAP to offset intrinsic PEEP, about 5 cmH₂O here, not to zero and not well above it.

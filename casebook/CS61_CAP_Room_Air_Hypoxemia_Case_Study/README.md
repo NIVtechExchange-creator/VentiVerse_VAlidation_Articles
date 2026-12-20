@@ -1,16 +1,25 @@
-# Case 61. M.: room-air hypoxemia in childhood pneumonia
+# Room-air Hypoxemia in Childhood Pneumonia
 
-*A VentiVerse skill-practice case study. Companion to Chapter 50 (Community-Acquired Pneumonia in Children) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 7-year-old, 24 kg male
+
 
 ## The patient
 
-M. is 7 years old and weighs 24 kg. He arrives with right lower lobe pneumonia, breathing 47/min with an SpO₂ of 88% on room air. The team must start treatment that brings his SaO₂ above 92%.
+The child is 7 years old and weighs 24 kg. He arrives with right lower lobe pneumonia, breathing 49/min with an SpO₂ of 86% on room air. The team must start treatment that brings his SaO₂ above 92%.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 Chapter 50 models lobar pneumonia as shunt: blood passing consolidated and collapsed lung is not oxygenated. Part of the collapsed lung reopens when airway pressure rises above its opening pressure, and that part is what positive pressure can recover. Added oxygen does little for blood that never meets ventilated alveoli.
+
+## The disease
+
+Community-acquired pneumonia is infection of the lung parenchyma acquired outside hospital, and the commonest reason for a child to be admitted with acute hypoxemia. Hypoxemia is the main physiological threat and is associated with higher mortality; WHO recommends oxygen when SpO₂ is below 90%.
+
+Consolidated lobes are filled with inflammatory exudate. Blood flowing past flooded alveoli is not oxygenated, so the hypoxemia is mainly shunt, and raising FiO₂ has a limited effect. Next to the consolidation, airless but unflooded alveoli collapse; these units can be reopened by positive pressure. The child breathes fast and shallow, keeping PaCO₂ normal or low until fatigue sets in.
+
+*From Chapter 50 (Community-Acquired Pneumonia in Children).*
 
 ## The settings tried
 
@@ -34,11 +43,14 @@ A face mask at FiO₂ 0.40 gave 91.6%. Each step of oxygen bought less, because 
 
 At FiO₂ 0.50 his SaO₂ was 92.7% and his PaO₂ 68 mmHg, a PaO₂/FiO₂ of 137. That met the goal, but his rate was still 46/min. Two checks followed. Nasal CPAP 6 at the same FiO₂ gave 92.9%, almost no gain. S/T 14/6 gave 99.0% and lowered his rate to 22/min, the subject of Cases 62 and 63.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and playback on room air, on FiO₂ 0.30 and on FiO₂ 0.50. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: room air and at Final: FiO₂ 0.50: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Means from the third hour of each 3-hour run.
 
@@ -51,15 +63,16 @@ At FiO₂ 0.50 his SaO₂ was 92.7% and his PaO₂ 68 mmHg, a PaO₂/FiO₂ of 1
 | Check: CPAP 6, FiO₂ 0.50 | 92.9 | 66 | 133 | 34.2 | 43 | 142 | 21 | 2.35 | 0 |
 | Check: S/T 14/6, FiO₂ 0.50 | 99.0 | 126 | 253 | 31.5 | 22 | 208 | 4 | 2.11 | 76 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. SaO₂, rate, inspiratory effort and cardiac output through four of the runs, as 15-breath moving averages. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = room air; A = FiO₂ 0.30; B = FiO₂ 0.40; Final = FiO₂ 0.50; Check = CPAP 6, FiO₂ 0.50; Check 2 = S/T 14/6, FiO₂ 0.50. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
 Fortenberry and colleagues treated children with acute hypoxemic respiratory insufficiency, most with pneumonia, with nasal bilevel ventilation in a PICU (median age 8 years) [1]. Before support their PaO₂/FiO₂ was 141 ± 54, their PaO₂ 71 ± 13 mmHg and their rate 45 ± 18/min. On bilevel the PaO₂/FiO₂ rose to 280 ± 146 and the rate fell to 33 ± 11/min. The paper does not give the pressures for each child; Chapter 50 assumes 14/6. On FiO₂ 0.50 the simulated child matched the starting point of that cohort: PaO₂/FiO₂ 137, PaO₂ 68 mmHg and a rate of 46/min.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - Pneumonia hypoxemia is mostly shunt; each step of oxygen buys less.
 - A child who needs FiO₂ 0.50 to reach 92% has a large shunt and needs close watching.

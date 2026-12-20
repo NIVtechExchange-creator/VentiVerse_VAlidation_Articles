@@ -1,16 +1,25 @@
-# Case 25. Mr D.: titrating nocturnal bilevel in kyphoscoliosis
+# Titrating Nocturnal Bilevel in Kyphoscoliosis
 
-*A VentiVerse skill-practice case study. Companion to Chapter 34 (Kyphoscoliosis) and Chapter 14 (Noninvasive ventilation) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 45-year-old, 65 kg male
+
 
 ## The patient
 
-Mr D. is 45, weighs 65 kg and is 170 cm tall. He has had thoracic scoliosis since adolescence. His FVC is 30% predicted with a normal FEV₁/FVC ratio, and his MIP is 56 cmH₂O. He has morning headaches and ankle swelling. His awake room-air blood gas shows PaCO₂ 58 mmHg with HCO₃⁻ 31, and overnight oximetry shows SpO₂ below 90% for more than a third of the night, worst in REM. A colleague started him on S/T 10/4 (PS 6) with a backup rate of 14 so that he could get used to the mask.
+The patient is 45, weighs 65 kg and is 170 cm tall. He has had thoracic scoliosis since adolescence. His FVC is 30% predicted with a normal FEV₁/FVC ratio, and his MIP is 56 cmH₂O. He has morning headaches and ankle swelling. His awake room-air blood gas shows PaCO₂ 58 mmHg with HCO₃⁻ 31, and overnight oximetry shows SpO₂ below 90% for more than a third of the night, worst in REM. A colleague started him on S/T 10/4 (PS 6) with a backup rate of 14 so that he could get used to the mask.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 His problem is the chest wall, not the lung. The respiratory-system compliance of the model is about 37 mL/cmH₂O at this FVC, the airways are normal and there is no intrinsic PEEP. Chapter 34 describes the calibration. The case asks for a sleep PaCO₂ below 50 mmHg without over-ventilating him below 35 mmHg.
+
+## The disease
+
+Kyphoscoliosis combines lateral curvature and rotation of the spine with excessive posterior curvature. Respiratory failure becomes likely when the thoracic Cobb angle exceeds about 100° or the vital capacity falls below about 1–1.5 L.
+
+The deformed rib cage is stiff and the inspiratory muscles work at a mechanical disadvantage. Respiratory-system and chest-wall compliance fall as the angle increases, and late in the disease the lung is stiff too: compressed, atelectatic and growth-limited. Inspiratory muscle strength is reduced, and hypoventilation appears first in sleep before daytime hypercapnia develops.
+
+*From Chapter 34 (Kyphoscoliosis).*
 
 ## The settings tried
 
@@ -42,11 +51,14 @@ To be sure of the goal by morning, pressure support is raised to 14, S/T 18/4. T
 
 The answer lay between C and D: S/T 15/4, PS 11, backup 14. Sleep PaCO₂ averaged 43.9 mmHg with a peak of 46.8, pH 7.46, and sleep SaO₂ 97.0% on room air. The response to pressure support was steep here because the backup rate had taken over: once he stopped triggering, each extra cmH₂O added about 35–40 mL to every one of 14 breaths a minute. PS 12 gave 37.9.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and night playback, the oxygen misstep and the final setting. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Start: S/T 10/4 and at Final: S/T 15/4: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** One 8-hour night per run: 2 hours awake, 6 hours asleep. Sleep values are means over the 6 hours of sleep; EPAP 4 unless stated, backup 14, Ti 1.2 s, room air unless stated.
 
@@ -60,15 +72,16 @@ The answer lay between C and D: S/T 15/4, PS 11, backup 14. Sleep PaCO₂ averag
 | Final: S/T 15/4 | 49.0 | 43.9 / 46.8 | 7.46 | 97.0 | 387 | 0 | 15 |
 | Not tried: S/T 16/4 | 45.1 | 37.9 / 41.4 | 7.52 | 98.0 | 424 | 0 | 16 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, tidal volume, SaO₂ and inspiratory effort through the night for four of the runs, as 15-breath moving averages. Sleep begins at 2 hours. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Start = S/T 10/4; A = S/T 16/10; B = S/T 10/4, FiO₂ 0.35; C = S/T 14/4; D = S/T 18/4; Final = S/T 15/4; Not tried = S/T 16/4. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
 The published series report the direction and size of the change rather than a titration curve. Buyse et al. found that nocturnal ventilation, not oxygen alone, corrected the blood gases [1]. Piesiak et al. treated 12 patients with severe kyphoscoliosis and baseline PaCO₂ 9.5 kPa (71 mmHg) with volume-targeted NIV and found daytime PaCO₂ 1.8 kPa (14 mmHg) lower after 5 days and 2.7 kPa (20 mmHg) lower after a year, with mean sleep SaO₂ rising from 83.2% to 89.4% [3]. The simulated final setting lowered the awake PaCO₂ from 58 to 49 mmHg within the first night. The model's steep response near PS 10–12, where the patient stops triggering and the backup rate takes over, is a model prediction that the published series did not test.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - In a stiff chest wall, ventilation follows IPAP − EPAP. EPAP alone only raises the peak pressure.
 - Oxygen on inadequate support fixes the oximeter and worsens the CO₂.

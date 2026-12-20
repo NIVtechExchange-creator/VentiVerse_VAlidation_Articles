@@ -1,16 +1,25 @@
-# Case 37. J.: mask BPAP for a school-age child with CCHS
+# Mask BPAP for a School-Age Child with CCHS
 
-*A VentiVerse skill-practice case study. Companion to Chapter 24 (Congenital central hypoventilation syndrome) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 8-year-old, 26 kg male
+
 
 ## The patient
 
-J. is 8 years old and weighs 26 kg. He has CCHS and uses bilevel NIV at night through a full-face mask. Awake, his gases are normal. His settings, IPAP 8, EPAP 4 and a backup of 10, were chosen when he was 5. Home capnography now shows CO₂ in the high 50s for much of the night. The case asks for new settings that bring his sleep PaCO₂ into 35–45 mmHg with SaO₂ of 95% or more.
+The child is 8 years old and weighs 26 kg. He has CCHS and uses bilevel NIV at night through a full-face mask. Awake, his gases are normal. His settings, IPAP 8, EPAP 4 and a backup of 10, were chosen when he was 5. Home capnography now shows CO₂ in the mid-50s for much of the night. The case asks for new settings that bring his sleep PaCO₂ into 35–45 mmHg with SaO₂ of 95% or more.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 Chapter 24 notes that older children and adults whose hypoventilation is confined to sleep may use mask bilevel ventilation with a backup rate. The pressure has to keep pace with growth.
+
+## The disease
+
+Congenital central hypoventilation syndrome (CCHS) is a disorder of the autonomic nervous system in which automatic (metabolic) control of breathing fails. Patients hypoventilate during sleep, and in the more severe forms also when awake, without primary lung, chest-wall, muscle or cardiac disease. More than 90% carry a polyalanine repeat expansion in PHOX2B; milder genotypes can present late, even in adulthood.
+
+PHOX2B is required for the development of the retrotrapezoid nucleus, the main central CO₂ sensor. Rhythm generation is preserved, and so are the lungs, airways and respiratory muscles. What is missing is the response to CO₂: the ventilator must supply the breaths that the brainstem does not ask for.
+
+*From Chapter 24 (Congenital Central Hypoventilation Syndrome).*
 
 ## The settings tried
 
@@ -46,11 +55,14 @@ One more cmH₂O of pressure support (S/T 13/4) gave breaths of 183 mL (7.0 mL/k
 
 One night before the clinic visit, a covering clinician answered his oximeter alarm by adding oxygen at 30% to the old settings. The mean sleep SaO₂ rose to 98.1%, and the sleep PaCO₂ was 57.3 mmHg, peaking at 65 mmHg. The alarm was silenced and the hypoventilation was not.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and night playback on the old and the final settings. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: S/T 8/4, backup 10 and at Final: S/T 13/4, backup 18: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** 6-hour nights, asleep from the first hour. Sleep values are over the sleep time; VT, rate, pH and the percentage of triggered breaths are means from hour 1 to hour 6.
 
@@ -64,15 +76,16 @@ One night before the clinic visit, a covering clinician answered his oximeter al
 | Final: S/T 13/4, backup 18 | 183 | 18.0 | 1 | 40.5 / 44.5 | 7.39 | 97.0 | 0 |
 | Aside: S/T 8/4, backup 10, FiO₂ 0.30 | 165 | 14.9 | 99 | 57.3 / 65.0 | 7.25 | 98.1 | 0 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, SaO₂, tidal volume and rate through the night for five of the runs, as 15-breath moving averages. The shaded area is the sleep period. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = S/T 8/4, backup 10; A = S/T 8/4, backup 18; B = S/T 10/6, backup 18; C = S/T 14/4, backup 18; D = S/T 12/4, backup 18; Final = S/T 13/4, backup 18; Aside = S/T 8/4, backup 10, FiO₂ 0.30. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
 Dudoignon et al. studied 38 children with CCHS, median age 7.9 years, on pressure-controlled ventilation by mask or tracheostomy [1]. Their nighttime PCO₂ was 33.2 mmHg (interquartile range 28.9–42.1), mild hypocapnia, and their observed rate was lower than the backup rate because of central apneas with upper-airway closure under mask ventilation. The simulation's final setting sits in the middle of the guideline target of 35–45 mmHg [2], while many of these children were kept lower. The model does not close the upper airway during backup breaths, so it cannot show the gap between the set and the delivered rate.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - Children outgrow their settings; recheck CO₂ as they grow.
 - A higher backup rate with too little pressure support delivers small breaths and can raise the CO₂.

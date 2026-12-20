@@ -1,16 +1,25 @@
-# Case 45. Mr R.: a chest infection in SMA type 3
+# A Chest Infection in SMA Type 3
 
-*A VentiVerse skill-practice case study. Companion to Chapter 30 (Spinal muscular atrophy types 0–4) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 30-year-old, 60 kg male
+
 
 ## The patient
 
-Mr R. is 30, weighs 60 kg and has SMA type 3. He stopped walking at 20. He is admitted with a fever of 38.5 °C and a productive cough. His sniff pressure is 55 cmH₂O. On room air his SpO₂ is 92%, his PaCO₂ 43 mmHg and his PaO₂ 73 mmHg. The ward wants to give his oxygen overnight. The case asks for a support that keeps his sleep SaO₂ above 94% without letting his PaCO₂ rise.
+The patient is 30, weighs 60 kg and has SMA type 3. He stopped walking at 20. He is admitted with a fever of 38.5 °C and a productive cough. His sniff pressure is 55 cmH₂O. On room air his SpO₂ is 93%, his PaCO₂ 43 mmHg and his PaO₂ 73 mmHg. The ward wants to give his oxygen overnight. The case asks for a support that keeps his sleep SaO₂ above 94% without letting his PaCO₂ rise.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 Chapter 30 models SMA type 3 as moderate respiratory muscle weakness in an adult whose lungs are otherwise normal. The infection adds a small shunt and a higher metabolic demand. He copes awake; sleep is where the margin is thin.
+
+## The disease
+
+Spinal muscular atrophy (SMA) is an autosomal recessive loss of the anterior horn cells of the spinal cord and the motor nuclei of the lower brainstem, caused almost always by loss of SMN1. The number of SMN2 copies is the main modifier of severity. Sensation, cognition and the lungs themselves are spared. The respiratory problem is weakness.
+
+The weakness has a pattern. Intercostal and accessory muscles are weaker than the diaphragm, which is relatively spared. In an infant the chest wall is compliant, and with weak intercostals it is pulled inward as the diaphragm descends. Every type is worse asleep than awake and worst in REM sleep.
+
+*From Chapter 30 (Spinal Muscular Atrophy Types 0–4).*
 
 ## The settings tried
 
@@ -46,11 +55,14 @@ One more cmH₂O of pressure support met both goals: sleep SaO₂ 95.9% and slee
 
 To see whether the oxygen was still needed, pressure support of 4 cmH₂O was run on room air. His sleep PaCO₂ fell further to 44.2 mmHg, but his SaO₂ was 92.8%, below the goal. While the infection lasts he needs both the support and the oxygen.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and playback, asleep on oxygen alone and on the final setting (S/T 10/5). VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: room air and at Final: S/T 10/5, backup 12, FiO₂ 0.28: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Means over the sleep period of each night. Rate, VT and pH are means from the second hour to the end.
 
@@ -64,9 +76,10 @@ To see whether the oxygen was still needed, pressure support of 4 cmH₂O was ru
 | Final: S/T 10/5, backup 12, FiO₂ 0.28 | 47.0 | 55.5 | 95.9 | 0 | 434 | 13.0 | 7.32 |
 | Check: S/T 9/5, room air | 44.2 | 50.7 | 92.8 | 0 | 425 | 14.6 | 7.34 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, SaO₂, rate and inspiratory effort through five of the nights, as 15-breath moving averages. The shaded area is sleep. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = room air; A = FiO₂ 0.28; B = CPAP 5, FiO₂ 0.28; C = S/T 15/5, backup 12; D = S/T 9/5, backup 12, FiO₂ 0.28; Final = S/T 10/5, backup 12, FiO₂ 0.28; Check = S/T 9/5, room air. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
@@ -74,7 +87,7 @@ In the Dutch national cohort of 80 treatment-naive patients with SMA types 1c–
 
 No published case series reports blood gases for oxygen versus NIV during a chest infection in adult SMA type 3. The comparison in this case is a model prediction.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - A weak patient with a chest infection can be tipped into hypercapnia by oxygen alone.
 - CPAP does not ventilate weak muscles.

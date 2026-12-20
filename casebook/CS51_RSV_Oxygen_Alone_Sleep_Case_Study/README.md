@@ -1,16 +1,25 @@
-# Case 51. Baby L.: oxygen alone during sleep in RSV bronchiolitis
+# Oxygen Alone During Sleep in RSV Bronchiolitis
 
-*A VentiVerse skill-practice case study. Companion to Chapter 46 (RSV Bronchiolitis) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 6-week-old, 4.3 kg male
+
 
 ## The patient
 
-L. is 6 weeks old, weighs 4.3 kg and has RSV bronchiolitis. He saturates 95% on 30% oxygen by mask, so oxygen was felt to be enough. The case starts with him asleep, and his CO₂ is climbing: his gas shows pH 7.08 and PaCO₂ 76 mmHg. The team must add support to bring his NREM PaCO₂ below 66 mmHg while keeping his SaO₂ above 92%.
+The infant is 6 weeks old, weighs 4.3 kg and has RSV bronchiolitis. He saturates 95% on 30% oxygen by mask, so oxygen was felt to be enough. The case starts with him asleep, and his CO₂ is climbing: his gas shows pH 7.05 and PaCO₂ 87 mmHg. The team must add support to bring his NREM PaCO₂ below 66 mmHg while keeping his SaO₂ above 92%.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 Chapter 46 models RSV bronchiolitis as expiratory flow limitation with gas trapping. In sleep his drive falls, his breaths shrink, and the load of the trapped gas stays.
+
+## The disease
+
+RSV is the main cause of bronchiolitis, the commonest reason for hospital admission in infancy. Most infants need only supportive care, but those under 3 months, those born preterm and those with heart or lung disease can develop respiratory failure.
+
+The virus infects the bronchiolar epithelium. Necrotic cells, mucus, edema and inflammatory cells narrow the small airways, which in a young infant are already a few hundred micrometers wide. Expiratory flow is limited, the lung cannot empty before the next breath, and gas is trapped. Some airways close completely and the lung beyond them collapses, so obstruction and atelectasis coexist. Intrinsic PEEP is a threshold load: the infant must lower alveolar pressure by that amount before any air flows in.
+
+*From Chapter 46 (RSV Bronchiolitis).*
 
 ## The settings tried
 
@@ -50,11 +59,14 @@ Because infants with RSV can have apneas, the backup was raised to 40. In sleep 
 
 Pressure support was raised by 2 cmH₂O to 10. His NREM PaCO₂ fell to 61.5 mmHg and his REM to 69.2, with an SaO₂ of 97% and a peak pressure of 16 cmH₂O. This met the goal with a margin. REM remained the hardest part of the night on every setting.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and playback, asleep on oxygen alone and on S/T 16/6. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: FiO₂ 0.30 and at Final: S/T 16/6, backup 30: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Means by sleep stage, from the second hour to the end of the night.
 
@@ -69,9 +81,10 @@ Pressure support was raised by 2 cmH₂O to 10. His NREM PaCO₂ fell to 61.5 mm
 | F: S/T 14/6, backup 40 | 62.5 | 69.8 | 70.8 | 95.8 | 12 | 4.7 |
 | Final: S/T 16/6, backup 30 | 61.5 | 68.8 | 69.2 | 96.2 | 19 | 5.1 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, SaO₂, rate and inspiratory effort through four of the nights, as 15-breath moving averages. The shaded area is sleep. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = FiO₂ 0.30; A = FiO₂ 0.40; B = high flow 13 L/min; C = CPAP 4; D = CPAP 7; E = S/T 14/6, backup 30; F = S/T 14/6, backup 40; Final = S/T 16/6, backup 30. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
@@ -79,7 +92,7 @@ Ralston and Hill reviewed the incidence of apnea in 5,575 infants hospitalized w
 
 The model has no central apnea in this preset; its sleep hypoventilation comes from smaller breaths against a trapped-gas load. No published series reports sleep-stage PaCO₂ on oxygen against CPAP or bilevel in RSV. The size of the REM rise in this case is a model prediction, set out in Chapter 46.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - A good saturation on oxygen can hide severe hypoventilation in sleep.
 - More oxygen silences the alarm and leaves the CO₂ where it was.

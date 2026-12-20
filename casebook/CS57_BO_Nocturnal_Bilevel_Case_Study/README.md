@@ -1,16 +1,25 @@
-# Case 57. D.: nocturnal bilevel for severe bronchiolitis obliterans
+# Nocturnal Bilevel for Severe Bronchiolitis Obliterans
 
-*A VentiVerse skill-practice case study. Companion to Chapter 48 (Bronchiolitis Obliterans) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 10-year-old, 28 kg male
+
 
 ## The patient
 
-D., the 10-year-old with severe post-infectious BO from Cases 55 and 56 (28 kg, FEV₁ 25%), has morning headaches and is missing school. Overnight on room air his PaCO₂ reaches 64 mmHg with a mean SaO₂ of 86%. The team must choose night support that keeps his sleeping PaCO₂ below 60 mmHg and his mean SaO₂ above 90%.
+The 10-year-old with severe post-infectious BO from Cases 55 and 56 (28 kg, FEV₁ 25%) has morning headaches and is missing school. Overnight on room air his PaCO₂ reaches 64 mmHg with a mean SaO₂ of 86%. The team must choose night support that keeps his sleeping PaCO₂ below 60 mmHg and his mean SaO₂ above 90%.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 Chapter 48 models severe post-infectious BO as fixed obstruction of the small airways, with airway resistance about 3.2 times predicted at an FEV₁ of 25%. Each breath empties slowly, and the obliterated bronchioles are not held open by expiratory pressure the way a collapsible airway is. In sleep his drive falls while the resistance stays the same, so his breaths shrink and his CO₂ rises, most in N3 and REM.
+
+## The disease
+
+Bronchiolitis obliterans (BO), also called constrictive bronchiolitis, is a chronic obstruction of the small airways. In children it follows severe lower respiratory infection, most often adenovirus. The proposed sequence runs from epithelial injury and inflammation through fibroproliferative remodeling to constrictive bronchiolitis, with narrowing and eventual obliteration of the airway lumen.
+
+Because the obliteration is patchy, some airways are closed, some are narrowed and some are nearly normal. This patchiness is the basis of the air trapping, mosaic attenuation and ventilation heterogeneity. A few children progress to chronic hypercapnia, worst in sleep.
+
+*From Chapter 48 (Bronchiolitis Obliterans).*
 
 ## The settings tried
 
@@ -42,11 +51,14 @@ The backup was raised to 28 to cover REM. Only 3% of his sleeping breaths became
 
 Raising the IPAP to 18 increased his NREM breaths from 141 to 153 mL. His sleep PaCO₂ fell to 55.7 mmHg, with 63.7 in REM, and his mean SaO₂ rose to 91.6% on room air. Time below 90% fell from 89% to 16%. REM remained the hardest part of the night.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and night playback on room air and on S/T 18/5. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: room air and at Final: S/T 18/5, backup 18: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Means over the 5 hours of sleep in each run.
 
@@ -59,9 +71,10 @@ Raising the IPAP to 18 increased his NREM breaths from 141 to 153 mL. His sleep 
 | D: S/T 14/5, backup 28 | 60.4 | 61.8 | 67.4 | 88.8 | 51 | 138 | 3 |
 | Final: S/T 18/5, backup 18 | 55.7 | 57.3 | 63.7 | 91.6 | 16 | 153 | 0 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, SaO₂, rate and inspiratory muscle pressure through four of the runs, as 15-breath moving averages. Sleep is shaded. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = room air; A = FiO₂ 0.28; B = CPAP 5; C = S/T 14/5, backup 18; D = S/T 14/5, backup 28; Final = S/T 18/5, backup 18. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
@@ -69,7 +82,7 @@ Uyan and colleagues studied sleep in 21 children with BO [1]. A mean sleep SpO�
 
 In the child reported by Giovannini-Chami and colleagues, noninvasive ventilation lowered the PaCO₂ from about 70 to 55 mmHg [2]. In the model, a setting that was enough by day was not enough asleep; the night needed 4 cmH₂O more pressure support.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - Oxygen in sleep can hide rising CO₂ in severe BO.
 - CPAP does not ventilate fixed obstruction asleep any more than awake.

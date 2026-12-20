@@ -1,16 +1,25 @@
-# Case 41. Mr P.: will CPAP help his oxygen?
+# Will CPAP Help His Oxygen after Laparotomy?
 
-*A VentiVerse skill-practice case study. Companion to Chapter 38 (Postoperative atelectasis after upper abdominal surgery) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 58-year-old, 82 kg male
+
 
 ## The patient
 
-Mr P. is 58, weighs 82 kg and is on the first day after an upper abdominal laparotomy. He is on 40% oxygen by mask. His gas shows pH 7.37, PaCO₂ 47 mmHg, PaO₂ 110 mmHg and SaO₂ 97.7%. His surgeon has read about CPAP after abdominal surgery and asks whether it would help. The case asks for CPAP that reopens dependent lung, with FiO₂ no higher than 0.40 and SaO₂ of 98% or higher.
+The patient is 58, weighs 82 kg and is on the first day after an upper abdominal laparotomy. He is on 40% oxygen by mask. His gas shows pH 7.30, PaCO₂ 48 mmHg, PaO₂ 111 mmHg and SaO₂ 97.7%. His surgeon has read about CPAP after abdominal surgery and asks whether it would help. The case asks for CPAP that reopens dependent lung, with FiO₂ no higher than 0.40 and SaO₂ of 98% or higher.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 In Chapter 38 his hypoxemia comes from collapsed lung at the bases. Collapsed lung is shunt, and shunt responds poorly to oxygen but can respond to pressure that reopens it. Pressure also raises the pressure around the heart, and that is the other half of this case.
+
+## The disease
+
+Atelectasis is the loss of aerated lung volume. During general anesthesia, loss of inspiratory muscle tone, the supine position and neuromuscular blockade let dependent lung collapse within minutes of induction. After surgery, incision pain, reflex inhibition of the diaphragm, residual anesthetic and opioid, and abdominal distension prevent the deep breaths and sighs that would reopen it. High inspired oxygen speeds absorption of gas trapped behind closed airways.
+
+Collapsed but perfused units cause shunt, and partly ventilated units cause low V/Q; together they cause hypoxemia with a normal or slightly raised PaCO₂. Diaphragm dysfunction lasts about a week after upper abdominal surgery, and tidal volume falls with the rate rising to keep minute ventilation.
+
+*From Chapter 38 (Postoperative Atelectasis after Upper Abdominal Surgery).*
 
 ## The settings tried
 
@@ -38,11 +47,14 @@ If 5 was too little, the reasoning went, atelectasis needs real pressure. CPAP 1
 
 CPAP 10 met the case's goals: PaO₂ 122 mmHg and SaO₂ 98.3% on 40% oxygen. His PaCO₂ was 47.4 mmHg. His cardiac output was 3.7 L/min, and his oxygen delivery 706 mL/min, still below the 937 on oxygen alone. A check at FiO₂ 0.30 on CPAP 10 gave SaO₂ 96.9%, just under the target, so the oxygen could not yet come down.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and playback on oxygen alone and on CPAP 10. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: FiO₂ 0.40 and at Final: CPAP 10, FiO₂ 0.40: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Mean of the second hour of each 2-hour run.
 
@@ -55,9 +67,10 @@ CPAP 10 met the case's goals: PaO₂ 122 mmHg and SaO₂ 98.3% on 40% oxygen. Hi
 | Final: CPAP 10, FiO₂ 0.40 | 122 | 98.3 | 47.4 | 410 | 19.8 | 3.7 | 706 |
 | Check: CPAP 10, FiO₂ 0.30 | 99.5 | 96.9 | 47.3 | 410 | 19.7 | 3.8 | 699 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaO₂, SaO₂, cardiac output and oxygen delivery over four of the runs, as 15-breath moving averages. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = FiO₂ 0.40; A = FiO₂ 0.60; B = CPAP 5, FiO₂ 0.40; C = CPAP 15, FiO₂ 0.40; Final = CPAP 10, FiO₂ 0.40; Check = CPAP 10, FiO₂ 0.30. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
@@ -65,9 +78,9 @@ Squadrone et al. randomized 209 patients who became hypoxemic after major abdomi
 
 The PRISM trial asked the preventive question in 4806 patients after major abdominal surgery [2]. Routine postoperative CPAP did not reduce pneumonia, reintubation or death (8.1% vs 8.2%). The authors concluded that CPAP has a role in treating respiratory failure after surgery but should not be used routinely.
 
-Mr P. sits between the two trials. He needs 40% oxygen, but on it his saturation is already 97.7%. In the model, CPAP raised his PaO₂ by 11 mmHg at 10 cmH₂O and lowered his oxygen delivery more than that gain.
+He sits between the two trials. He needs 40% oxygen, but on it his saturation is already 97.7%. In the model, CPAP raised his PaO₂ by 11 mmHg at 10 cmH₂O and lowered his oxygen delivery more than that gain.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - CPAP treats shunt from collapsed lung; more oxygen does not reopen it.
 - Too little CPAP does nothing; too much can lower cardiac output.

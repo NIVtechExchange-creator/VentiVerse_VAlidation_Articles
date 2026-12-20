@@ -1,16 +1,25 @@
-# Case 63. M.: CPAP 6 did not help in childhood pneumonia
+# CPAP 6 Did Not Help in Childhood Pneumonia
 
-*A VentiVerse skill-practice case study. Companion to Chapter 50 (Community-Acquired Pneumonia in Children) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 7-year-old, 24 kg male
+
 
 ## The patient
 
-M., the 7-year-old with pneumonia from Cases 61 and 62, was started on nasal CPAP 6 at FiO₂ 0.50. After an hour his SaO₂ is still 93% and his rate 42/min. The team must change his support so that his SaO₂ is above 97% at an FiO₂ no higher than 0.50.
+The 7-year-old with pneumonia from Cases 61 and 62 was started on nasal CPAP 6 at FiO₂ 0.50. After an hour his SaO₂ is still 93% and his rate 43/min. The team must change his support so that his SaO₂ is above 97% at an FiO₂ no higher than 0.50.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 Chapter 50 models lobar pneumonia as shunt: blood passing consolidated and collapsed lung is not oxygenated. Part of the collapsed lung reopens when airway pressure rises above its opening pressure, and that part is what positive pressure can recover. Added oxygen does little for blood that never meets ventilated alveoli.
+
+## The disease
+
+Community-acquired pneumonia is infection of the lung parenchyma acquired outside hospital, and the commonest reason for a child to be admitted with acute hypoxemia. Hypoxemia is the main physiological threat and is associated with higher mortality; WHO recommends oxygen when SpO₂ is below 90%.
+
+Consolidated lobes are filled with inflammatory exudate. Blood flowing past flooded alveoli is not oxygenated, so the hypoxemia is mainly shunt, and raising FiO₂ has a limited effect. Next to the consolidation, airless but unflooded alveoli collapse; these units can be reopened by positive pressure. The child breathes fast and shallow, keeping PaCO₂ normal or low until fatigue sets in.
+
+*From Chapter 50 (Community-Acquired Pneumonia in Children).*
 
 ## The settings tried
 
@@ -42,11 +51,14 @@ S/T 14/6 at FiO₂ 0.50 gave 99.0%, with breaths of 209 mL (about 9 mL/kg) at 22
 
 With the lung reopened, the oxygen was weaned to 0.40. His SaO₂ was 98.2%, still above the goal, with a PaO₂ of 103 mmHg. As in Case 62, 75% of his breaths were backup breaths.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and playback on CPAP 6, on CPAP 10 and on S/T 14/6 at FiO₂ 0.40. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: CPAP 6 and at Final: S/T 14/6, FiO₂ 0.40: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Means from the third hour of each 3-hour run.
 
@@ -59,15 +71,16 @@ With the lung reopened, the oxygen was weaned to 0.40. His SaO₂ was 98.2%, sti
 | D: S/T 14/6, backup 20 | 99.0 | 126 | 252 | 31.6 | 22 | 209 | 4 | 2.12 | 75 |
 | Final: S/T 14/6, FiO₂ 0.40 | 98.2 | 103 | 256 | 31.7 | 21 | 209 | 4 | 2.13 | 75 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. SaO₂, rate, inspiratory effort and cardiac output through four of the runs, as 15-breath moving averages. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = CPAP 6; A = CPAP 10; B = S/T 10/6, backup 20; C = S/T 13/5, backup 12; D = S/T 14/6, backup 20; Final = S/T 14/6, FiO₂ 0.40. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
 Fortenberry and colleagues treated children with acute hypoxemic respiratory insufficiency, most with pneumonia, with nasal bilevel ventilation in a PICU (median age 8 years) [1]. Before support their PaO₂/FiO₂ was 141 ± 54, their PaO₂ 71 ± 13 mmHg and their rate 45 ± 18/min. On bilevel the PaO₂/FiO₂ rose to 280 ± 146 and the rate fell to 33 ± 11/min. The paper does not give the pressures for each child; Chapter 50 assumes 14/6. In the model, CPAP 10 reached the saturation goal too; bilevel did so while also lowering the rate and the effort, as in Fortenberry's children.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - CPAP 6 was below the opening pressure of most of the collapsed lung.
 - CPAP 10 fixed the saturation but not the rate, and lowered cardiac output.

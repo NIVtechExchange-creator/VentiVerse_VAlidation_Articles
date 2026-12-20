@@ -1,16 +1,25 @@
-# Case 15. Mr L.: planning for the next visit in ALS
+# Planning for the Next Visit in ALS
 
-*A VentiVerse skill-practice case study. Companion to Chapter 28 (Amyotrophic lateral sclerosis) and Chapter 14 (Noninvasive ventilation) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 59-year-old, 75 kg male
+
 
 ## The patient
 
-Mr L. is 59 and has limb-onset ALS, 23 months from his first symptoms. He has orthopnea and morning headaches. On room air his blood gas is pH 7.36, PaCO₂ 52 mmHg, bicarbonate 29. His model FVC is about 40% predicted. He will not be seen again for six months.
+The patient is 59 and has limb-onset ALS, 23 months from his first symptoms. He has orthopnea and morning headaches. On room air his blood gas is pH 7.35, PaCO₂ 49 mmHg, bicarbonate 27. His model FVC is about 40% predicted. He will not be seen again for six months.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 The question is not which setting works tonight but which setting will still work at month 29. In VentiVerse, the months-since-onset control moves the limb-onset patient along a published average decline: vital capacity falls by about 2.7% predicted per month in large ALS trial cohorts [1], and the model lowers inspiratory and expiratory strength and lung and chest-wall compliance with it. Between month 23 and month 29 the model's maximal inspiratory muscle pressure falls from 21 to 13 cmH₂O. The case asks for a sleep PaCO₂ below 55 mmHg and less than 5% of sleep below 90% saturation at month 29.
+
+## The disease
+
+Amyotrophic lateral sclerosis (ALS) is a progressive neurodegenerative disease of the upper and lower motor neurons. Loss of lower motor neurons denervates the diaphragm, intercostal, accessory, abdominal and bulbar muscles. Respiratory failure is the usual cause of death, and noninvasive ventilation is the principal intervention that prolongs survival and improves quality of life. It is a pump failure: the gas-exchanging lung is initially normal, but the muscles that move it lose force.
+
+The patient first compensates with a rapid, shallow breathing pattern that keeps the effort of each breath within the reduced capacity, which increases the dead-space fraction of each breath. The compensation fails first during sleep, particularly REM sleep, when accessory muscles are inhibited and the diaphragm must work alone. Renal retention of bicarbonate then resets the chemoreflex so that daytime hypercapnia is tolerated at near-normal pH.
+
+*From Chapter 28 (Amyotrophic Lateral Sclerosis).*
 
 ## The settings tried
 
@@ -36,11 +45,14 @@ The opposite instinct is to give him so much that decline cannot catch up: S/T 1
 
 VAPS with a 450 mL target, pressure support allowed between 4 and 15 cmH₂O, EPAP 5 and backup 12, met both goals: sleep PaCO₂ 51.5 mmHg (REM 52.1), no time below 90%. The device delivered 4 to 9 cmH₂O as his breathing changed through the night, he triggered 70% of breaths awake, and his sleeping effort was 18% of maximum instead of 50% on fixed PS 6. Because the pressure is set by the target rather than by the clinician, it will keep rising as he weakens further.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and night playback at month 29. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Attempt A: S/T 9/5, backup 12 and at Attempt D: AVAPS 450 mL, EPAP 5, backup 12: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Six-hour nights at month 29. Awake values are the last 30 minutes of the awake hour; sleep values are the mean of all sleep.
 
@@ -51,15 +63,16 @@ VAPS with a 450 mL target, pressure support allowed between 4 and 15 cmH₂O, EP
 | C | S/T 15/5, backup 14 | 29.6 | 0 | 589 | 14.0 | 0 | 30.9 | 32.5 | 0.0 | 7.60 |
 | D | VAPS 450 mL, PS 4–15 | 48.4 | 70 | 451 | 12.4 | 18 | 51.5 | 52.1 | 0.0 | 7.38 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, SaO₂, tidal volume and delivered pressure support over the four nights at month 29, as 15-breath moving averages. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. A = S/T 9/5, backup 12; B = S/T 11/5, backup 12; C = S/T 15/5, backup 14; D = AVAPS 450 mL, EPAP 5, backup 12. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
-The decline built into the month control is a population average [1], and individual patients vary widely around it; this case tests a prescription against the average patient six months later, not against Mr L. Chapter 28 describes the progression model and the 8-hour nights along the months-since-onset curve.
+The decline built into the month control is a population average [1], and individual patients vary widely around it; this case tests a prescription against the average patient six months later, not against he Chapter 28 describes the progression model and the 8-hour nights along the months-since-onset curve.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - In a progressive disease, test the prescription against the patient at the next visit.
 - A fixed pressure that is right today under-ventilates REM six months later.

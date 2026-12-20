@@ -1,16 +1,25 @@
-# Case 40. Mr P.: choosing the oxygen after laparotomy
+# Choosing the Oxygen After Laparotomy
 
-*A VentiVerse skill-practice case study. Companion to Chapter 38 (Postoperative atelectasis after upper abdominal surgery) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 58-year-old, 82 kg male
+
 
 ## The patient
 
-Mr P. is 58 and weighs 82 kg. Yesterday he had an upper midline laparotomy. He is awake, supine and breathing fast and shallow because deep breaths hurt. On room air his gas shows pH 7.39, PaCO₂ 44 mmHg, PaO₂ 71 mmHg and SaO₂ 93%. The case asks for oxygen, without added pressure, that brings his SaO₂ above 94% and keeps his PaCO₂ below 50 mmHg.
+The patient is 58 and weighs 82 kg. Yesterday he had an upper midline laparotomy. He is awake, supine and breathing fast and shallow because deep breaths hurt. On room air his gas shows pH 7.34, PaCO₂ 44 mmHg, PaO₂ 71 mmHg and SaO₂ 93%. The case asks for oxygen, without added pressure, that brings his SaO₂ above 94% and keeps his PaCO₂ below 50 mmHg.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 Chapter 38 models postoperative atelectasis as collapsed dependent lung, a smaller resting lung volume and splinted, shallow breathing. The collapsed lung is a shunt, but a small one; most of his hypoxemia responds to modest oxygen.
+
+## The disease
+
+Atelectasis is the loss of aerated lung volume. During general anesthesia, loss of inspiratory muscle tone, the supine position and neuromuscular blockade let dependent lung collapse within minutes of induction. After surgery, incision pain, reflex inhibition of the diaphragm, residual anesthetic and opioid, and abdominal distension prevent the deep breaths and sighs that would reopen it. High inspired oxygen speeds absorption of gas trapped behind closed airways.
+
+Collapsed but perfused units cause shunt, and partly ventilated units cause low V/Q; together they cause hypoxemia with a normal or slightly raised PaCO₂. Diaphragm dysfunction lasts about a week after upper abdominal surgery, and tidal volume falls with the rate rising to keep minute ventilation.
+
+*From Chapter 38 (Postoperative Atelectasis after Upper Abdominal Surgery).*
 
 ## The settings tried
 
@@ -34,11 +43,14 @@ The chest film shows basal atelectasis, so the registrar added CPAP 5 to 28% oxy
 
 Low-flow oxygen at 28% gave PaO₂ 89 mmHg and SaO₂ 95.9%, meeting the target. His PaCO₂ rose from 44.4 to 47.1 mmHg as his hypoxic drive fell, still below 50. A check at 35% gave SaO₂ 97.1% for another 1 mmHg of PaCO₂.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and playback on 60% oxygen and on the final setting. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: room air and at Final: FiO₂ 0.28: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Mean of the second hour of each 2-hour run.
 
@@ -50,15 +62,16 @@ Low-flow oxygen at 28% gave PaO₂ 89 mmHg and SaO₂ 95.9%, meeting the target.
 | Final: FiO₂ 0.28 | 383 | 21.4 | 89.3 | 95.9 | 47.1 | 7.32 | 31 |
 | Check: FiO₂ 0.35 | 391 | 20.0 | 102 | 97.1 | 48.2 | 7.31 | 32 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaO₂, SaO₂, PaCO₂ and rate over four of the runs, as 15-breath moving averages. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = room air; A = FiO₂ 0.60; B = CPAP 5, FiO₂ 0.28; Final = FiO₂ 0.28; Check = FiO₂ 0.35. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
 Lindberg et al. followed 13 patients with normal hearts and lungs through lower abdominal surgery with CT and blood gases [1]. Two hours after surgery, 11 of 13 had atelectasis on CT, and PaO₂ had fallen by 2.1 kPa to 9.8 kPa (73.5 mmHg). On the first postoperative day it averaged 9.4 kPa (70.5 mmHg), with FVC and FEV₁ at two-thirds of their preoperative values. The model's room-air PaO₂ of 70.7 mmHg matches the first-day value. None of the atelectasis was visible on a standard chest film.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - Postoperative atelectasis causes a mild hypoxemia that responds to low-flow oxygen.
 - Give the oxygen the patient needs, not the most available; 99% hides deterioration.

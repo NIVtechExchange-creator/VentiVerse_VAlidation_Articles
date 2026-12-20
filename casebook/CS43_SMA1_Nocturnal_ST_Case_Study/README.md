@@ -1,16 +1,25 @@
-# Case 43. Baby L.: titrating nocturnal S/T in SMA type 1
+# Titrating Nocturnal S/T in SMA Type 1
 
-*A VentiVerse skill-practice case study. Companion to Chapter 30 (Spinal muscular atrophy types 0–4) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 9-month-old, 7 kg male
+
 
 ## The patient
 
-Baby L. is 9 months old, weighs 7 kg and has SMA type 1. He has never sat. His chest is bell-shaped and he breathes paradoxically, with the diaphragm doing almost all the work. He sleeps on nasal S/T with IPAP 10, EPAP 4, a backup rate of 30 and Ti 0.6 s. His parents report frequent waking and low saturations. The case asks for a pressure support that keeps his sleep PaCO₂ between 35 and 50 mmHg without over-ventilating his.
+The infant is 9 months old, weighs 7 kg and has SMA type 1. He has never sat. His chest is bell-shaped and he breathes paradoxically, with the diaphragm doing almost all the work. He sleeps on nasal S/T with IPAP 10, EPAP 4, a backup rate of 30 and Ti 0.6 s. His parents report frequent waking and low saturations. The case asks for a pressure support that keeps his sleep PaCO₂ between 35 and 50 mmHg without over-ventilating his.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 Chapter 30 models SMA type 1 as severe intercostal weakness with a relatively spared diaphragm, a compliant chest wall and very small breaths. His triggering uses SyncTrak, whose threshold scales with his recent delivered tidal volume.
+
+## The disease
+
+Spinal muscular atrophy (SMA) is an autosomal recessive loss of the anterior horn cells of the spinal cord and the motor nuclei of the lower brainstem, caused almost always by loss of SMN1. The number of SMN2 copies is the main modifier of severity. Sensation, cognition and the lungs themselves are spared. The respiratory problem is weakness.
+
+The weakness has a pattern. Intercostal and accessory muscles are weaker than the diaphragm, which is relatively spared. In an infant the chest wall is compliant, and with weak intercostals it is pulled inward as the diaphragm descends. Every type is worse asleep than awake and worst in REM sleep.
+
+*From Chapter 30 (Spinal Muscular Atrophy Types 0–4).*
 
 ## The settings tried
 
@@ -42,11 +51,14 @@ One more cmH₂O of pressure support, to 9, brought his rate down to 50/min and 
 
 To see whether more support would help, the pressure support was raised to 10. His breaths grew to 44 mL, his rate fell to 35/min and his sleep PaCO₂ to 44.1 mmHg. Awake it was 40.9 mmHg, still not over-ventilated. The backup rate started to take over: it delivered about a quarter of his breaths. Both 13/4 and 14/4 meet the goal; 13/4 does it with less pressure and leaves his own triggering intact.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and playback on CPAP 6 and on the final setting, asleep. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: S/T 10/4 and at Final: S/T 13/4: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Means over the sleep period of each night. Rate, VT and pH are means from the second hour to the end.
 
@@ -59,9 +71,10 @@ To see whether more support would help, the pressure support was raised to 10. H
 | Final: S/T 13/4 | 47.3 | 59.7 | 95.6 | 0 | 36 | 50 | 7.36 |
 | Check: S/T 14/4 | 44.1 | 48.4 | 96.5 | 0 | 44 | 35 | 7.38 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, SaO₂, rate and inspiratory effort through five of the nights, as 15-breath moving averages. The shaded area is sleep. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = S/T 10/4; A = S/T 10/4, FiO₂ 0.30; B = CPAP 6; C = S/T 12/4; Final = S/T 13/4; Check = S/T 14/4. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
@@ -69,7 +82,7 @@ Petrone et al. studied nine children with SMA types 1 and 2, median age 7 months
 
 Chatwin et al. described 13 children with SMA type 1 managed with goal-directed NIV and mechanical insufflation–exsufflation [2]. NIV was started for nocturnal hypoventilation, CPAP dependency, extubation and decompensation, and was essential for discharge home in the 7 children who were ventilator dependent. Like this case, the indications were defined by ventilation, not by the saturation.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - In SMA type 1 the low saturation is a sign of hypoventilation; oxygen hides it.
 - CPAP alone does not ventilate weak muscles and can make the night worse.

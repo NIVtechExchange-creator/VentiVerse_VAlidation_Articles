@@ -1,16 +1,25 @@
-# Case 64. T.: an untreated hypercapnic asthma attack
+# An Untreated Hypercapnic Asthma Attack in a Child
 
-*A VentiVerse skill-practice case study. Companion to Chapter 39 (Status Asthmaticus in Adults and Children) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 9-year-old, 30 kg male
+
 
 ## The patient
 
-T. is 9 years old and weighs 30 kg. He arrives with severe wheeze and has had no treatment. On FiO₂ 0.30 his SaO₂ is 98%, but his PaCO₂ is 53 mmHg and rising. The team must give the treatment that brings his PaCO₂ below 45 mmHg.
+The child is 9 years old and weighs 30 kg. He arrives with severe wheeze and has had no treatment. On FiO₂ 0.30 his SaO₂ is 97%, but his PaCO₂ is 65 mmHg and rising. The team must give the treatment that brings his PaCO₂ below 45 mmHg.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 Chapter 39 models acute severe asthma as high, drug-responsive airway resistance. Expiration is slow, so gas is trapped and intrinsic PEEP builds up. Bronchodilators and steroids lower the resistance; pressure support unloads the muscles; EPAP offsets the intrinsic PEEP the muscles must overcome before each breath.
+
+## The disease
+
+Acute severe asthma is usually reversible with medical therapy. Three processes raise airway resistance: smooth-muscle contraction, inflammatory wall thickening and intraluminal mucus. Bronchodilators act mainly on the smooth muscle. Edema and mucus respond more slowly, to corticosteroids and to time, which is why early improvement after bronchodilators is often partial. A child's airways are narrower than an adult's, so the same bronchospasm, edema and mucus remove a larger share of the lumen.
+
+Obstruction is patchy. When expiratory time is shorter than the slow units need, the trapped gas raises the end-expiratory lung volume, and the elastic recoil of that trapped volume is the intrinsic PEEP. In children, bilevel NIV is used much more often than intubation.
+
+*From Chapter 39 (Status Asthmaticus in Adults and Children).*
 
 ## The settings tried
 
@@ -42,11 +51,14 @@ A bronchodilator with a systemic steroid gave 50.3 mmHg, still above the goal.
 
 Adding ipratropium and IV magnesium sulfate lowered his PaCO₂ to 43.6 mmHg (pH 7.32) and his intrinsic PEEP to 1.6 cmH₂O. His effort fell to 26% of maximum, and his rate was still 36/min, which is where Case 65 begins.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and playback without drugs, on S/T 12/5 without drugs and on the four drugs. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: no drugs, FiO₂ 0.30 and at Final: four drugs: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Means from the fourth hour of each 4-hour run.
 
@@ -59,15 +71,16 @@ Adding ipratropium and IV magnesium sulfate lowered his PaCO₂ to 43.6 mmHg (pH
 | D: SABA + steroid | 50.3 | 7.26 | 98.4 | 40 | 164 | 37 | 3.1 | 0 |
 | Final: four drugs | 43.6 | 7.32 | 98.9 | 36 | 182 | 26 | 1.6 | 0 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, rate, inspiratory effort and intrinsic PEEP through four of the runs, as 15-breath moving averages. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = no drugs, FiO₂ 0.30; A = no drugs, FiO₂ 0.50; B = S/T 12/5, no drugs; C = SABA; D = SABA + steroid; Final = four drugs. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
 Akingbola and colleagues treated children in status asthmaticus with noninvasive ventilation, starting at IPAP 12 and EPAP 5 [1]. Their PaCO₂ was 54.6 mmHg before support and 36.4 mmHg at 3–4 hours, with a rate of 24/min. Beers and colleagues found that bilevel lowered the rate by 23.6% in 77% of 83 children [2]. The simulated child started near Akingbola's value, at 53 mmHg, and without drugs rose to 78.9 mmHg by the fourth hour.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - Hypercapnia in acute asthma comes from obstruction; treat the obstruction first.
 - Oxygen raises the saturation and does not lower the CO₂.

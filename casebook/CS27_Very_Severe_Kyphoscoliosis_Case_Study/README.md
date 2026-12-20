@@ -1,16 +1,25 @@
-# Case 27. Mr T.: very severe kyphoscoliosis, volume target and EPAP
+# Very Severe Kyphoscoliosis, Volume Target and EPAP
 
-*A VentiVerse skill-practice case study. Companion to Chapter 34 (Kyphoscoliosis) and Chapter 14 (Noninvasive ventilation) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology. *Cases 25 and 26 follow a patient with a less severe chest wall.*
+### 45-year-old, 65 kg male
+
 
 ## The patient
 
-Mr T. is 45, weighs 65 kg and is 170 cm tall, with an ideal body weight of about 66 kg. He has thoracic scoliosis with a Cobb angle above 100° and an FVC of 0.5 L, 19% predicted. He uses S/T 18/10 with backup 14 at night, chosen because "higher EPAP holds the lungs open", but his morning PaCO₂ is still about 57 mmHg with HCO₃⁻ 31. The case asks for a night prescription with sleep PaCO₂ between 38 and 54 mmHg and no time below 90% saturation.
+The patient is 45, weighs 65 kg and is 170 cm tall, with an ideal body weight of about 66 kg. He has thoracic scoliosis with a Cobb angle above 100° and an FVC of 0.5 L, 19% predicted. He uses S/T 18/10 with backup 14 at night, chosen because "higher EPAP holds the lungs open", but his morning PaCO₂ is still about 61 mmHg with HCO₃⁻ 31. The case asks for a night prescription with sleep PaCO₂ between 38 and 54 mmHg and no time below 90% saturation.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
-Kinnear et al. described 53 adults with thoracic scoliosis established on home NIV in Nottingham. Their mean FVC was 0.5 L (18.5% predicted), their Cobb angle 101°, and their PaCO₂ before NIV 55 ± 23 mmHg; survival was 96% at 5 years and 88% at 10 [1]. Mr T. is built on that cohort. Chapter 34 describes the FVC 19% model.
+Kinnear et al. described 53 adults with thoracic scoliosis established on home NIV in Nottingham. Their mean FVC was 0.5 L (18.5% predicted), their Cobb angle 101°, and their PaCO₂ before NIV 55 ± 23 mmHg; survival was 96% at 5 years and 88% at 10 [1]. He is built on that cohort. Chapter 34 describes the FVC 19% model.
+
+## The disease
+
+Kyphoscoliosis combines lateral curvature and rotation of the spine with excessive posterior curvature. Respiratory failure becomes likely when the thoracic Cobb angle exceeds about 100° or the vital capacity falls below about 1–1.5 L.
+
+The deformed rib cage is stiff and the inspiratory muscles work at a mechanical disadvantage. Respiratory-system and chest-wall compliance fall as the angle increases, and late in the disease the lung is stiff too: compressed, atelectatic and growth-limited. Inspiratory muscle strength is reduced, and hypoventilation appears first in sleep before daytime hypercapnia develops.
+
+*From Chapter 34 (Kyphoscoliosis).*
 
 ## The settings tried
 
@@ -42,11 +51,14 @@ Wanting the flexibility of a volume target, and aiming for a normal CO₂, the t
 
 The case's answer is a target of 350 mL, 5.3 mL/kg of ideal body weight. Sleep PaCO₂ averaged 52.0 mmHg with a peak of 54.5, pH 7.39, and sleep SaO₂ 95.0%, with a mean peak pressure of 18.6 cmH₂O, the lowest of the three runs that met the goals. It is a first step that lowers his sleep CO₂ by about 5 mmHg from his own prescription without overshooting.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and night playback, his own prescription and the final setting. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: S/T 18/10 and at Final: AVAPS 350 mL: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** One 8-hour night per run: 2 hours awake, 6 hours asleep. Backup 14, Ti 1.2 s, room air. AVAPS ran with EPAP 5 and PS 4–25. No run spent any sleep time below 90% saturation.
 
@@ -59,15 +71,16 @@ The case's answer is a target of 350 mL, 5.3 mL/kg of ideal body weight. Sleep P
 | D: AVAPS 400 mL | 49.6 | 42.2 / 47.4 | 7.47 | 97.3 | 400 | 0 | 0 | 20.6 |
 | Final: AVAPS 350 mL | 52.6 | 52.0 / 54.5 | 7.39 | 95.0 | 350 | 0 | 0 | 18.6 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, tidal volume, SaO₂ and inspiratory effort through the night for four of the runs, as 15-breath moving averages. Sleep begins at 2 hours. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = S/T 18/10; A = S/T 15/5; B = AVAPS 300 mL; C = S/T 20/5; D = AVAPS 400 mL; Final = AVAPS 350 mL. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
 Piesiak et al. treated 12 patients with advanced kyphoscoliosis, baseline PaCO₂ 9.51 kPa (71 mmHg), with volume-targeted NIV. Daytime PaCO₂ fell by 1.8 kPa (14 mmHg) after 5 days and by 2.7 kPa (20 mmHg) after a year, and mean sleep SaO₂ rose from 83.2% to 89.4% [2]. The simulated patient starts lower, at 57 mmHg, because the model does not reach their baseline unsupported; on the final setting his awake PaCO₂ was 52.6 and his sleep PaCO₂ 52.0 on the first night. Kinnear et al. did not report settings, so the model's titration has no direct published comparison [1].
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - In a stiff chest wall with normal airways, EPAP above what the airway needs takes pressure away from ventilation.
 - A volume target at the patient's current tidal volume changes nothing.

@@ -1,16 +1,25 @@
-# Case 48. Baby C.: oxygen or pressure in evolving BPD
+# Oxygen or Pressure in Evolving BPD
 
-*A VentiVerse skill-practice case study. Companion to Chapter 45 (Bronchopulmonary Dysplasia) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### Former preterm infant at 36 weeks postmenstrual age, 2.2 kg male
+
 
 ## The patient
 
-C. was born at 26 weeks. He is now 36 weeks postmenstrual age, weighs 2.2 kg and came off positive pressure a week ago. Awake on room air his SpO₂ is 95% and his PaCO₂ 52 mmHg. In sleep the nurses see his saturation drift into the high 80s. The team wants the least support that keeps his SaO₂ at 92% or higher, without letting his PaCO₂ pass 75 mmHg.
+He was born at 26 weeks. He is now 36 weeks postmenstrual age, weighs 2.2 kg and came off positive pressure a week ago. Awake on room air his SpO₂ is 93% and his PaCO₂ 54 mmHg. In sleep the nurses see his saturation drift into the high 80s. The team wants the least support that keeps his SaO₂ at 92% or higher, without letting his PaCO₂ pass 75 mmHg.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 Chapter 45 models evolving BPD at this age as a small, stiff lung with high airway resistance and an immature CO₂ response. In sleep, and above all in REM, his breaths get smaller and both his PaCO₂ and his saturation drift.
+
+## The disease
+
+Bronchopulmonary dysplasia (BPD) is the chronic lung disease of preterm birth, defined by the need for respiratory support at 36 weeks postmenstrual age. Ventilation, oxygen, infection and inflammation interrupt alveolar and vascular development, so the "new" BPD is mainly a disease of arrested development: fewer and larger alveoli, fewer small vessels and variable small-airway disease.
+
+Infants with BPD have low compliance, high resistance and a small FRC. Specific compliance and tidal volume per kilogram are normal, so the BPD lung is small rather than stiff. The unsupported infant is hypercapnic awake and worse in NREM and REM sleep.
+
+*From Chapter 45 (Bronchopulmonary Dysplasia).*
 
 ## The settings tried
 
@@ -42,11 +51,14 @@ FiO₂ 0.30 without CPAP gave a REM SaO₂ of 96.7%, an N2 PaCO₂ of 66.2 and a
 
 The least oxygen that met the goal was FiO₂ 0.25. His mean sleep SaO₂ was 94.3%, his REM SaO₂ 90.6%, and 1% of his sleep was below 90%. His N2 PaCO₂ was 64.9 mmHg, about 1 mmHg lower than on 0.30 or 0.40, and his REM PaCO₂ 74.2, just under the limit of 75.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and playback, asleep on CPAP 6 and on the final setting. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: room air and at Final: FiO₂ 0.25: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Means by sleep stage, from the second hour to the end of the night.
 
@@ -59,9 +71,10 @@ The least oxygen that met the goal was FiO₂ 0.25. His mean sleep SaO₂ was 94
 | D: FiO₂ 0.30 | 56.0 | 66.2 | 69.5 | 96.7 | 0 | 8.6 |
 | Final: FiO₂ 0.25 | 55.8 | 64.9 | 74.2 | 90.6 | 1 | 9.8 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, SaO₂, rate and inspiratory effort through four of the nights, as 15-breath moving averages. The shaded area is sleep. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = room air; A = CPAP 6, room air; B = FiO₂ 0.40; C = CPAP 6, FiO₂ 0.30; D = FiO₂ 0.30; Final = FiO₂ 0.25. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
@@ -69,7 +82,7 @@ McEvoy and colleagues measured lung function at 34–36 weeks postmenstrual age 
 
 No published series reports blood gases for oxygen against CPAP during sleep in infants with evolving BPD. The comparison in this case is a model prediction, set out in Chapter 45.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - In evolving BPD, the REM desaturation comes from small breaths and V/Q mismatch.
 - CPAP does not make the breaths larger in this model.

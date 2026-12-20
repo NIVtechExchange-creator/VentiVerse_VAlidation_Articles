@@ -1,16 +1,25 @@
-# Case 24. Mr L.: oxygen for sleep desaturation in advanced IPF
+# Oxygen for Sleep Desaturation in Advanced IPF
 
-*A VentiVerse skill-practice case study. Companion to Chapter 35 (Idiopathic pulmonary fibrosis) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 68-year-old, 65 kg male
+
 
 ## The patient
 
-Mr L. is 68, weighs 65 kg and has advanced idiopathic pulmonary fibrosis with an FVC of about 23% predicted. At rest in clinic his SaO₂ is 95% on room air, his rate is 25/min and his blood gas shows PaCO₂ 45 mmHg. His wife reports restless nights. The case asks for an oxygen prescription, with no pressure device, that keeps his sleep T90 (the share of sleep with SaO₂ below 90%) under 5% without letting sleep PaCO₂ rise above 58 mmHg.
+The patient is 68, weighs 65 kg and has advanced idiopathic pulmonary fibrosis with an FVC of about 23% predicted. At rest in clinic his SaO₂ is 95% on room air, his rate is 25/min and his blood gas shows PaCO₂ 45 mmHg. His wife reports restless nights. The case asks for an oxygen prescription, with no pressure device, that keeps his sleep T90 (the share of sleep with SaO₂ below 90%) under 5% without letting sleep PaCO₂ rise above 58 mmHg.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 Kolilekas et al. followed 31 newly diagnosed IPF patients and found that oxygen desaturation during sleep was deeper than during maximal exercise, and that the size of the drop from wake to sleep was related to survival [1]. A normal daytime saturation does not rule it out. Chapter 35 describes the advanced IPF model: small stiff lungs, a fast shallow breathing pattern, and low-V/Q units that desaturate when ventilation falls in sleep.
+
+## The disease
+
+IPF is a chronic, progressive fibrosing interstitial pneumonia of unknown cause, limited to the lungs, occurring mainly in adults over 60. Fibrosis replaces distensible lung with stiff tissue and obliterates alveoli. Static lung compliance is low, airway resistance is normal or low for lung volume, and the chest wall is normal. FVC and TLC fall, and the FEV₁/FVC ratio is normal or high.
+
+The lung loses alveolar–capillary surface, and DLCO is reduced in almost every patient. Resting hypoxemia is mostly a V/Q problem that oxygen corrects, while exertional desaturation adds a diffusion limit. The small, stiff lung is ventilated with a rapid, shallow pattern, and the physiological dead-space fraction is raised.
+
+*From Chapter 35 (Idiopathic Pulmonary Fibrosis).*
 
 ## The settings tried
 
@@ -34,11 +43,14 @@ After the morning gas the oxygen is turned down to FiO₂ 0.28. Sleep SaO₂ was
 
 The goal is a sleep SaO₂ above 90%, not 97%. FiO₂ 0.24 removed all time below 90% (lowest 91.5%) and kept sleep PaCO₂ at 54.3 mmHg, the lowest of the oxygen runs. Every oxygen run met both goals on the mean values in the model, although sleep PaCO₂ peaked above 58 on every run, room air included (61.0). The lesson is the size of the CO₂ cost for oxygen he did not need.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and night playback on room air and on the final FiO₂. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: room air and at Final: FiO₂ 0.24: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** One 8-hour night per run: 2 hours awake, 6 hours asleep, no pressure device. Awake values are means over the first 2 hours; sleep values over the 6 hours of sleep.
 
@@ -49,15 +61,16 @@ The goal is a sleep SaO₂ above 90%, not 97%. FiO₂ 0.24 removed all time belo
 | B: FiO₂ 0.28 | 97.7 | 46.9 | 55.0 / 65.3 | 7.23 | 96.9 | 95.1 | 0 | 20.5 | 20 |
 | Final: FiO₂ 0.24 | 96.4 | 46.4 | 54.3 / 63.9 | 7.24 | 94.8 | 91.5 | 0 | 23.5 | 20 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, SaO₂, breathing rate and inspiratory effort through the night, as 15-breath moving averages. Sleep begins at 2 hours. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = room air; A = FiO₂ 0.50; B = FiO₂ 0.28; Final = FiO₂ 0.24. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
 The simulated night reproduces the pattern Kolilekas et al. described, a desaturation in sleep that is not visible at rest awake [1]; their measurements were oximetry and polysomnography, not blood gases, so the model's sleep PaCO₂ values have no published comparison. Lancaster et al. found obstructive sleep apnea in 88% of 50 stable IPF patients with a mean BMI of 32.3 [2]. The advanced IPF preset has no upper-airway collapse, so all of its desaturation comes from hypoventilation and low-V/Q units. In a patient with apneas, oxygen alone would not be the whole answer, and the planned sleep study matters.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - A daytime SaO₂ of 95% at rest does not exclude sleep desaturation in advanced IPF.
 - Titrate oxygen to a sleep SaO₂ goal, not to 99%.

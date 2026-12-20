@@ -1,16 +1,25 @@
-# Case 54. Baby R.: pressure control after intubation for respiratory distress syndrome
+# Pressure Control After Intubation for Respiratory Distress Syndrome
 
-*A VentiVerse skill-practice case study. Companion to Chapter 47 (Neonatal Respiratory Distress Syndrome) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### Preterm newborn at 28 weeks, 1.0 kg male
+
 
 ## The patient
 
-R., born at 28 weeks and weighing 1.0 kg, has RDS. After recurrent apneas on CPAP he was intubated and put on pressure control 8 above PEEP 5, backup 20, Ti 0.3 s and 40% oxygen. On those settings his gas shows pH 7.17, PaCO₂ 50 mmHg and SaO₂ 94%. The team must set pressure control to deliver about 4–6 mL/kg, with PaCO₂ between 35 and 50 mmHg and SaO₂ at least 92%.
+The same infant, born at 28 weeks and weighing 1.0 kg, has RDS. After recurrent apneas on CPAP he was intubated and put on pressure control 8 above PEEP 5, backup 20, Ti 0.3 s and 40% oxygen. On those settings his gas shows pH 7.17, PaCO₂ 50 mmHg and SaO₂ 94%. The team must set pressure control to deliver about 4–6 mL/kg, with PaCO₂ between 35 and 50 mmHg and SaO₂ at least 92%.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 Chapter 47 models RDS as surfactant-deficient saccules that collapse at end-expiration. Once intubated, every breath he takes triggers a pressure-controlled breath. The backup rate only matters if it is faster than his own rate.
+
+## The disease
+
+RDS is the commonest cause of respiratory failure in preterm infants. Type II pneumocytes of the immature lung produce too little surfactant, so the surface tension of the saccular lining stays high. By the Laplace relation, a small saccule with high surface tension needs a high pressure to stay open, and at end-expiration many saccules collapse. Protein-rich fluid leaks into the airspaces and forms hyaline membranes.
+
+Compliance falls to about 0.3–0.4 mL/cmH₂O/kg, and blood flowing past unventilated units produces shunt. Lung volume is the variable that moves most: FRC rises with PEEP and after surfactant. Oxygen raises the saturation but does not reopen the lung.
+
+*From Chapter 47 (Neonatal Respiratory Distress Syndrome).*
 
 ## The settings tried
 
@@ -42,11 +51,14 @@ To check whether the backup rate mattered, it was lowered to 20 on pressure cont
 
 These are usual neonatal starting settings. He triggered every breath at 55/min, with 6.1 mL breaths, a peak of 15.3 cmH₂O, PaCO₂ 44.8 mmHg, pH 7.22 and SaO₂ 95.7%. His effort fell from 28% to 22% of maximum. The backup of 40 stays below his own rate as a safety net for apnea.
 
-![Monitor](fig_screens.png)
 
-*Figure 3. VentiVerse monitor on the settings found, on PC 20 above PEEP 6, on backup 60 and on the final settings. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: PC 8/5, backup 20 and at Final: PC 12/6, backup 40: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Means from the third hour of each 3-hour run.
 
@@ -59,9 +71,10 @@ These are usual neonatal starting settings. He triggered every breath at 55/min,
 | D: PC 12/6, backup 20 | 44.8 | 7.22 | 95.7 | 6.0 | 15.3 | 55 | 0 | 22 |
 | Final: PC 12/6, backup 40 | 44.8 | 7.22 | 95.7 | 6.1 | 15.3 | 55 | 0 | 22 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, SaO₂, rate and inspiratory effort through four of the runs, as 15-breath moving averages. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = PC 8/5, backup 20; A = PC 20/6, backup 40; B = PC 12/6, backup 60; C = PC 10/6, backup 40; D = PC 12/6, backup 20; Final = PC 12/6, backup 40. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
@@ -69,7 +82,7 @@ Reiss and colleagues measured good lung compliance in preterm infants during con
 
 A Cochrane review found that volume-targeted ventilation, compared with pressure-limited ventilation, reduced death or BPD, pneumothorax and hypocarbia in neonates [2]. Attempt A shows how a fixed pressure can overshoot the volume target and push the PaCO₂ toward hypocarbia.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - A published mean peak pressure is not a starting setting for one infant.
 - Backup breaths faster than the infant can empty shrink the breaths and raise the PaCO₂.

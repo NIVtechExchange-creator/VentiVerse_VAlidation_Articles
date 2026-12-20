@@ -1,16 +1,25 @@
-# Case 20. Mr H.: hypercapnic overlap and CPAP failure
+# Hypercapnic Overlap and CPAP Failure
 
-*A VentiVerse skill-practice case study. Companion to Chapter 27 (COPD–obstructive sleep apnea overlap) and Chapter 14 (Noninvasive ventilation) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 60-year-old, 100 kg male
+
 
 ## The patient
 
-Mr H. is 60. He has COPD and obstructive sleep apnea, the overlap syndrome, and has used CPAP at 8 cmH₂O for a year. He comes back with morning headaches. Awake on room air his PaCO₂ is 57 mmHg, PaO₂ 58 mmHg and bicarbonate 30.
+The patient is 60. He has COPD and obstructive sleep apnea, the overlap syndrome, and has used CPAP at 8 cmH₂O for a year. He comes back with morning headaches. Awake on room air his PaCO₂ is 54 mmHg, PaO₂ 60 mmHg and bicarbonate 30.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
-Overlap patients have higher mortality than either disease alone, and CPAP reduces it [1]. CPAP alone does not suit everyone. Mansfield and Naughton found that CPAP lowered PaCO₂ in overlap patients only over months [2], and Kuklisova et al. found that CPAP failed in about a quarter of overlap patients, most often in those with more nocturnal hypoxemia and daytime hypercapnia [3]. Mr H. fits that profile. The case asks for a change in home therapy that keeps sleep PaCO₂ below 60 mmHg and time below 90% under 10% of sleep.
+Overlap patients have higher mortality than either disease alone, and CPAP reduces it [1]. CPAP alone does not suit everyone. Mansfield and Naughton found that CPAP lowered PaCO₂ in overlap patients only over months [2], and Kuklisova et al. found that CPAP failed in about a quarter of overlap patients, most often in those with more nocturnal hypoxemia and daytime hypercapnia [3]. He fits that profile. The case asks for a change in home therapy that keeps sleep PaCO₂ below 60 mmHg and time below 90% under 10% of sleep.
+
+## The disease
+
+The overlap syndrome is the combination of COPD and obstructive sleep apnea. COPD is a disease of the lungs: small-airway narrowing, mucus and emphysema raise airway resistance and create poorly ventilated lung units, so the patient is hypoxemic and, in more severe disease, hypercapnic while awake. OSA is a disease of the pharynx: during sleep the muscles that hold the pharynx open lose tone, and the airway narrows or closes until an arousal reopens it.
+
+In COPD, ventilation falls during sleep, most in REM. Because the patient starts on the steep part of the oxyhemoglobin dissociation curve, the same fall in ventilation produces a much larger fall in SaO₂; these REM desaturations are hypoventilation, not apneas. Patients with both conditions have more sleep disruption and more desaturation than patients with either alone.
+
+*From Chapter 27 (COPD–Obstructive Sleep Apnea Overlap).*
 
 ## The settings tried
 
@@ -36,11 +45,14 @@ The physician switches to S/T bilevel at IPAP 18, EPAP 8 and backup 14, on room 
 
 With FiO₂ 0.28 added to the same bilevel settings, sleep PaCO₂ averaged 57.8 mmHg, saturation 95.6%, and no time was spent below 90%. Both goals of the case were met. Adding oxygen raised sleep PaCO₂ by about 2 mmHg compared with room air on bilevel, far less than the 5 mmHg rise from CPAP 8 with oxygen.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and night playback. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Attempt A: CPAP 12 and at Attempt D: S/T 18/8, FiO₂ 0.28, backup 14: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output, 6-hour nights.** Awake values are the mean of the first hour; sleep values cover the remaining 5 hours.
 
@@ -51,15 +63,16 @@ With FiO₂ 0.28 added to the same bilevel settings, sleep PaCO₂ averaged 57.8
 | C | S/T 18/8, backup 14, room air | 48.9 | 55.6 / 70.6 | 85.5 / 69.3 | 92.3 | 1.7 | 15.2 |
 | D | S/T 18/8, backup 14, FiO₂ 0.28 | 49.2 | 57.8 / 74.6 | 95.6 / 90.9 | 0 | 1.1 | 13.4 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, SaO₂, tidal volume and inspiratory effort through the night, as 15-breath moving averages. The shaded area is sleep. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. A = CPAP 12; B = CPAP 8, FiO₂ 0.32; C = S/T 18/8, backup 14; D = S/T 18/8, FiO₂ 0.28, backup 14. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
 The simulated patient has the features Kuklisova et al. associated with CPAP failure, daytime hypercapnia and nocturnal hypoxemia [3], and in the simulation CPAP at either pressure left the sleep PaCO₂ above 60 mmHg. Mansfield and Naughton reported that CPAP lowered PaCO₂ in overlap patients over months of use [2]; a single simulated night cannot show that slow change, which comes from a reset of the respiratory controller and of the bicarbonate. Chapter 27 compares the overlap presets with these studies and with the CPAP, KPAP and bilevel nights of the Predictive Examples article.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - A low AHI on CPAP does not mean the night is controlled. Measure CO₂ and saturation.
 - Raising CPAP does not add ventilation once the airway is open.

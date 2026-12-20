@@ -1,16 +1,25 @@
-# Case 8. Mr S.: starting NIV in early limb-onset ALS
+# Starting NIV in Early Limb-Onset ALS
 
-*A VentiVerse skill-practice case study. Companion to Chapter 28 (Amyotrophic lateral sclerosis) and Chapter 14 (Noninvasive ventilation) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 62-year-old, 77 kg male
+
 
 ## The patient
 
-Mr S. is 62, 175 cm and 77 kg, with spinal-onset ALS. He sleeps badly and wakes with headaches. He has mild emphysema without COPD. Sitting up on room air his blood gas is near normal, pH 7.41 and PaCO₂ 45 mmHg with a bicarbonate of 27, but he desaturates and breathes paradoxically when he lies flat.
+The patient is 62, 175 cm and 77 kg, with spinal-onset ALS. He sleeps badly and wakes with headaches. He has mild emphysema without COPD. Sitting up on room air his blood gas is near normal, pH 7.36 and PaCO₂ 49 mmHg with a bicarbonate of 27, but he desaturates and breathes paradoxically when he lies flat.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 Sanna and colleagues started this patient on S/T IPAP 8, EPAP 4, backup 15, with an oro-nasal mask, and reported a tidal volume of 500 mL at 14/min with SpO₂ 96% [1]. His strength was not reported; the simulation assumes a maximal inspiratory pressure of 50% and an expiratory pressure of 60% of predicted. The case asks for a sleep PaCO₂ between 38 and 56 mmHg, less than 5% of sleep below 90% saturation, and a patient who still triggers more than 20% of breaths.
+
+## The disease
+
+Amyotrophic lateral sclerosis (ALS) is a progressive neurodegenerative disease of the upper and lower motor neurons. Loss of lower motor neurons denervates the diaphragm, intercostal, accessory, abdominal and bulbar muscles. Respiratory failure is the usual cause of death, and noninvasive ventilation is the principal intervention that prolongs survival and improves quality of life. It is a pump failure: the gas-exchanging lung is initially normal, but the muscles that move it lose force.
+
+The patient first compensates with a rapid, shallow breathing pattern that keeps the effort of each breath within the reduced capacity, which increases the dead-space fraction of each breath. The compensation fails first during sleep, particularly REM sleep, when accessory muscles are inhibited and the diaphragm must work alone. Renal retention of bicarbonate then resets the chemoreflex so that daytime hypercapnia is tolerated at near-normal pH.
+
+*From Chapter 28 (Amyotrophic Lateral Sclerosis).*
 
 ## The settings tried
 
@@ -36,11 +45,14 @@ S/T 8/4 with backup 15 met the criteria. Awake, he triggered 26% of breaths with
 
 To bring REM down, PS was raised to 6 and the backup lowered to 12 so he would keep triggering. He triggered 74% of breaths awake and 51% asleep, with sleep PaCO₂ 48.8 mmHg (REM 51.2) and no time below 90%.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and night playback. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Attempt A: S/T 14/4, backup 16 and at Attempt C: S/T 8/4, backup 15: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Six-hour nights, supine. Awake values are the last 30 minutes of the awake hour; sleep values are the mean of all sleep.
 
@@ -51,15 +63,16 @@ To bring REM down, PS was raised to 6 and the backup lowered to 12 so he would k
 | C | S/T 8/4, backup 15 | 47.6 | 26 | 390 | 53.1 | 56.6 | 93.8 | 55 |
 | D | S/T 10/4, backup 12 | 43.5 | 74 | 464 | 48.8 | 51.2 | 95.3 | 51 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, SaO₂, tidal volume and inspiratory effort over the four nights, as 15-breath moving averages. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. A = S/T 14/4, backup 16; B = S/T 6/4, FiO₂ 0.30, backup 12; C = S/T 8/4, backup 15; D = S/T 10/4, backup 12. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
 At the published setting the simulated awake tidal volume was 435 mL, below the 500 mL reported by Sanna and colleagues [1], and the simulated awake rate (15.2/min) was close to their 14/min. In ALS the lungs are nearly normal, so each cmH₂O of pressure support adds roughly the respiratory-system compliance in tidal volume; attempt A shows how quickly a generous pressure support captures a patient who is still strong enough to breathe. Chapter 28 describes the ALS presets and the assumed strength.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - In early ALS the lungs are compliant: small pressure supports give large breaths.
 - Start low and set the backup rate below his sleeping rate so he keeps triggering.

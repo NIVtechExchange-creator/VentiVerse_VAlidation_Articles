@@ -1,16 +1,25 @@
-# Case 49. Baby M.: setting the CPAP level in RSV bronchiolitis
+# Setting the CPAP Level in RSV Bronchiolitis
 
-*A VentiVerse skill-practice case study. Companion to Chapter 46 (RSV Bronchiolitis) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 6-week-old, 4.3 kg male
+
 
 ## The patient
 
-M. is 6 weeks old, weighs 4.3 kg and has RSV bronchiolitis. He was started on nasal CPAP 4 with 30% oxygen. He still breathes at about 53/min with retractions, and his PaCO₂ is 67 mmHg. The team wants a CPAP level that brings his awake PaCO₂ below 60 mmHg with an SaO₂ above 92%.
+The infant is 6 weeks old, weighs 4.3 kg and has RSV bronchiolitis. He was started on nasal CPAP 4 with 30% oxygen. He still breathes at about 53/min with retractions, and his PaCO₂ is 67 mmHg. The team wants a CPAP level that brings his awake PaCO₂ below 60 mmHg with an SaO₂ above 92%.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 Chapter 46 models RSV bronchiolitis as narrowed small airways that limit expiratory flow. Gas is trapped at the end of each breath, leaving an intrinsic PEEP of about 6 cmH₂O. Before each breath can start, the infant's muscles must first overcome that pressure.
+
+## The disease
+
+RSV is the main cause of bronchiolitis, the commonest reason for hospital admission in infancy. Most infants need only supportive care, but those under 3 months, those born preterm and those with heart or lung disease can develop respiratory failure.
+
+The virus infects the bronchiolar epithelium. Necrotic cells, mucus, edema and inflammatory cells narrow the small airways, which in a young infant are already a few hundred micrometers wide. Expiratory flow is limited, the lung cannot empty before the next breath, and gas is trapped. Some airways close completely and the lung beyond them collapses, so obstruction and atelectasis coexist. Intrinsic PEEP is a threshold load: the infant must lower alveolar pressure by that amount before any air flows in.
+
+*From Chapter 46 (RSV Bronchiolitis).*
 
 ## The settings tried
 
@@ -38,11 +47,14 @@ CPAP 10 was tried to splint the airways open. His intrinsic PEEP fell to 2.0 cmH
 
 CPAP 7, the level Essouri found best, lowered his intrinsic PEEP to 3.0 cmH₂O and his PaCO₂ to 58.8 mmHg, meeting the goal. His rate stayed at 53/min, and his effort fell by about 15% compared with CPAP 4. A check at CPAP 8 gave 57.7, barely different.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and playback on CPAP 4 and on CPAP 7. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: CPAP 4 and at Final: CPAP 7: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Means over the second and third hours.
 
@@ -55,9 +67,10 @@ CPAP 7, the level Essouri found best, lowered his intrinsic PEEP to 3.0 cmH₂O 
 | Final: CPAP 7 | 58.8 | 97.7 | 3.0 | 29 | 53 | 38 |
 | Check: CPAP 8 | 57.7 | 97.8 | 2.3 | 29 | 53 | 37 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, SaO₂, rate and inspiratory effort through four of the runs, as 15-breath moving averages. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = CPAP 4; A = CPAP 5; B = CPAP 4, FiO₂ 0.50; C = CPAP 10; Final = CPAP 7; Check = CPAP 8. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
@@ -65,7 +78,7 @@ Essouri and colleagues measured esophageal and diaphragmatic pressures in infant
 
 The model reproduces the mechanism and the best level: CPAP close to the intrinsic PEEP removed most of it, and CPAP 7 was where the gains flattened. It does not reproduce the size of the effect. The simulated PaCO₂ fell by 7.5 mmHg from CPAP 4, against 12.5 in Essouri's infants from no support, and the fall in effort was about 15% against about 50%. Chapter 46 discusses this gap.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - In bronchiolitis the threshold load from intrinsic PEEP is a large part of the work.
 - CPAP close to the intrinsic PEEP removes that load; above it, the gains are small.

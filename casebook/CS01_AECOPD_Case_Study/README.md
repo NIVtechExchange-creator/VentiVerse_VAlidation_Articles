@@ -1,16 +1,25 @@
-# Case 1. Mr D.: an exacerbation of COPD with hypercapnic respiratory failure
+# An Exacerbation of COPD with Hypercapnic Respiratory Failure
 
-*A VentiVerse skill-practice case study. Companion to Chapter 41 (Acute exacerbation of COPD) and Chapter 14 (Noninvasive ventilation) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 65-year-old, 72 kg male
+
 
 ## The patient
 
-Mr D. is a 65-year-old retired factory worker and ex-smoker (40 pack-years) with severe COPD (FEV₁ 28% predicted). He comes to the respiratory ward after three days of increasing breathlessness and green sputum, and he is now drowsy. He uses his accessory muscles, breathes through pursed lips and wheezes throughout. The chest radiograph shows hyperinflation and flat diaphragms without consolidation. He has been started on nebulized bronchodilators and intravenous hydrocortisone.
+The patient is a 65-year-old retired factory worker and ex-smoker (40 pack-years) with severe COPD (FEV₁ 28% predicted). He comes to the respiratory ward after three days of increasing breathlessness and green sputum, and he is now drowsy. He uses his accessory muscles, breathes through pursed lips and wheezes throughout. The chest radiograph shows hyperinflation and flat diaphragms without consolidation. He has been started on nebulized bronchodilators and intravenous hydrocortisone.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 The raised bicarbonate shows that he retained CO₂ before this illness; the pH shows that this exacerbation has added more. Noninvasive ventilation (NIV) is the first-line ventilatory treatment: with face-mask pressure support, Brochard et al. reversed acute exacerbations and avoided intubation in 12 of 13 patients against 2 of 13 matched historical controls [1], and on general respiratory wards Plant et al. reduced treatment failure from 27% to 15% and in-hospital mortality from 20% to 10% [2]. Guidelines recommend bilevel NIV when pH is 7.35 or lower with a raised PaCO₂ [3]. The skill practice asks for a mode, EPAP, IPAP, FiO₂ and backup rate, plus the drug treatment.
+
+## The disease
+
+A COPD exacerbation is an acute worsening of dyspnea, cough and sputum, most often triggered by viral or bacterial infection. The physiological core is a sudden rise in airway resistance and expiratory flow limitation in a patient who already has little ventilatory reserve. The breathing pattern becomes rapid and shallow, expiration is cut short before the lung empties, and air is trapped. Trapped air raises end-expiratory lung volume, creates intrinsic PEEP and flattens the diaphragm, so each breath costs more effort while delivering less alveolar ventilation.
+
+When the load exceeds the capacity of the respiratory muscles, PaCO₂ rises faster than the kidneys can buffer it and acute respiratory acidosis develops. Many patients with severe COPD live with a chronically raised PaCO₂ and a compensating bicarbonate. The clinical question is therefore whether the acute component is producing acidemia, and whether it is improving with treatment.
+
+*From Chapter 41 (Acute Exacerbation of COPD).*
 
 ## The settings tried
 
@@ -30,7 +39,7 @@ Free oxygen is not harmless here. Aubier et al. saw PaCO₂ rise by 23 mmHg on 1
 
 ### Attempt B: more pressure, but less EPAP
 
-At the two-hour review Mr D. is still drowsy. Dr K. raises IPAP to 14 cmH₂O and reduces FiO₂ to 0.35. She also reasons that, since the chest is hyperinflated, any expiratory pressure must make it worse, so she lowers EPAP to 3 cmH₂O. This is a frequent misunderstanding: EPAP is avoided as a cause of hyperinflation rather than used as a counterweight to intrinsic PEEP. Expiratory flow limitation leaves pressure in the chest at end-expiration that the patient must overcome before a breath can trigger, and external PEEP near that level reduces the load: in Appendini et al., PEEP of 5 cmH₂O reduced the diaphragm pressure–time product, and PEEP with pressure support reduced it most [7].
+At the two-hour review he is still drowsy. Dr K. raises IPAP to 14 cmH₂O and reduces FiO₂ to 0.35. She also reasons that, since the chest is hyperinflated, any expiratory pressure must make it worse, so she lowers EPAP to 3 cmH₂O. This is a frequent misunderstanding: EPAP is avoided as a cause of hyperinflation rather than used as a counterweight to intrinsic PEEP. Expiratory flow limitation leaves pressure in the chest at end-expiration that the patient must overcome before a breath can trigger, and external PEEP near that level reduces the load: in Appendini et al., PEEP of 5 cmH₂O reduced the diaphragm pressure–time product, and PEEP with pressure support reduced it most [7].
 
 In VentiVerse the larger pressure support (11 cmH₂O) raised tidal volume to 447 mL and lowered PaCO₂ to 50.8 mmHg, but intrinsic PEEP rose to 4.9 cmH₂O.
 
@@ -44,11 +53,14 @@ To settle the argument about EPAP, the team repeated attempt B's IPAP of 14 with
 
 One number in the answer key did not survive the run. On FiO₂ 0.45 the simulated SaO₂ was 99.6% and PaO₂ 199 mmHg, far above the 88–92% target for a CO₂ retainer [6]. The team lowered the oxygen at the same pressures: FiO₂ 0.28 gave SaO₂ 97.7%, and 0.24 gave 96.0%, with PaCO₂ 51.1–51.3 mmHg and pH 7.38. Even the lowest oxygen the ward could deliver left this simulated patient above the target range.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and blind-run playback for the first and the final attempt. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Attempt A: S/T 8/4, FiO₂ 0.60, backup 10 and at Final: S/T 12/6, FiO₂ 0.28, backup 14: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output, mean of the last 30 minutes of each 2-hour blind run.** Bronchodilator, corticosteroid and ipratropium in every run. Pmus is peak inspiratory muscle pressure; WOB is patient work per breath.
 
@@ -61,19 +73,20 @@ One number in the answer key did not survive the run. On FiO₂ 0.45 the simulat
 | Final | 12/6, 0.28, 14 | 51.3 | 7.38 | 97.7 | 107 | 22.3 | 372 | 3.7 | 11.6 | 0.37 |
 | Final, FiO₂ 0.24 | 12/6, 0.24, 14 | 51.1 | 7.38 | 96.0 | 87 | 23.5 | 361 | 4.0 | 11.6 | 0.36 |
 
-![Trends](fig_trend.png)
-
-*Figure 4. PaCO₂, SaO₂, intrinsic PEEP and peak Pmus through four of the runs, as 15-breath moving averages. VentiVerse simulation output.*
 
 All six runs passed the skill-practice success criteria (PaCO₂ below 72 mmHg, pH above 7.22, SaO₂ above 88%). The criteria test whether the patient improved, not whether he was over-oxygenated or still working too hard, so the two missteps were caught by reading the run, not by the score.
 
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. A = S/T 8/4, FiO₂ 0.60, backup 10; B = S/T 14/3, FiO₂ 0.35, backup 14; C = S/T 12/6, FiO₂ 0.45, backup 14; D = S/T 14/6, FiO₂ 0.35, backup 14; Final = S/T 12/6, FiO₂ 0.28, backup 14; Final, FiO₂ 0.24 = S/T 12/6, FiO₂ 0.24, backup 14. VentiVerse simulation output.*
+
 ## How this compares with real patients
 
-The simulated course matches the published response in direction and size: on NIV, PaCO₂ fell from 72 to about 51 mmHg, pH rose from 7.27 to 7.38 and respiratory rate fell from 26 to about 22/min within two hours. In Brochard et al. PaCO₂ fell and pH rose within the first hour of face-mask pressure support, with a fall in rate [1]; Chapter 41 compares the model with those values in detail. The pH and the early response also predict failure in patients [8].
+The simulated course matches the published response in direction and size: on NIV, PaCO₂ fell from 64 to about 51 mmHg, pH rose from 7.29 to 7.38 and respiratory rate fell from 31 to about 22/min within two hours. In Brochard et al. PaCO₂ fell and pH rose within the first hour of face-mask pressure support, with a fall in rate [1]; Chapter 41 compares the model with those values in detail. The pH and the early response also predict failure in patients [8].
 
-Two effects are smaller in the model than in patients. EPAP reduced intrinsic PEEP but changed inspiratory effort only a little, whereas Appendini et al. measured a large fall in diaphragm work with PEEP [7]. High oxygen raised PaCO₂ by about 2 mmHg here, much less than the 23 mmHg of Aubier et al. [4]. Both mismatches are listed in Chapter 41. A real Mr D. would show the harm of both missteps more clearly than VentiVerse does.
+Two effects are smaller in the model than in patients. EPAP reduced intrinsic PEEP but changed inspiratory effort only a little, whereas Appendini et al. measured a large fall in diaphragm work with PEEP [7]. High oxygen raised PaCO₂ by about 2 mmHg here, much less than the 23 mmHg of Aubier et al. [4]. Both mismatches are listed in Chapter 41. A real patient would show the harm of both missteps more clearly than VentiVerse does.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - Treat the CO₂, not the oximeter. A saturation of 100% on 60% oxygen hid a PaCO₂ of 54 mmHg and a patient still working hard.
 - Titrate oxygen to SpO₂ 88–92% [6]. In this model even the published answer's FiO₂ of 0.45 over-oxygenated the patient.

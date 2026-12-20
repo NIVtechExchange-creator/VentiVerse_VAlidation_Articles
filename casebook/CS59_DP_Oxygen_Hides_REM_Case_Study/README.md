@@ -1,16 +1,25 @@
-# Case 59. J.: oxygen hides REM hypoventilation in diaphragm paralysis
+# Oxygen Hides REM Hypoventilation in Diaphragm Paralysis
 
-*A VentiVerse skill-practice case study. Companion to Chapter 49 (Diaphragm Paralysis in Children) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 8-year-old, 26 kg male
+
 
 ## The patient
 
-J., the 8-year-old with left hemidiaphragm paralysis from Case 58, was sent home on night oxygen at FiO₂ 0.28 because his oximetry dipped in sleep. His SpO₂ now stays at 98%. His sleeping PaCO₂ is 46 mmHg, rising to 50 in REM. The team must change his night prescription so that his sleeping PaCO₂ is below 44 mmHg with a mean SaO₂ above 95%, on no more than FiO₂ 0.25.
+The 8-year-old with left hemidiaphragm paralysis from Case 58 was sent home on night oxygen at FiO₂ 0.28 because his oximetry dipped in sleep. His SpO₂ now stays at 98%. His sleeping PaCO₂ is 46 mmHg, rising to 50 in REM. The team must change his night prescription so that his sleeping PaCO₂ is below 44 mmHg with a mean SaO₂ above 95%, on no more than FiO₂ 0.25.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 Chapter 49 models unilateral paralysis by lowering the child's maximal inspiratory pressure to 60% of normal, as measured in patients. Awake, the remaining muscles keep his CO₂ normal at a higher effort. In sleep, and most in REM, the accessory muscles relax and his breaths shrink.
+
+## The disease
+
+The diaphragm is the main inspiratory muscle, and each hemidiaphragm is supplied by its own phrenic nerve. The nerve can be injured by stretch at birth, at cardiac surgery, by central lines and chest drains, and by tumors; in children cardiac surgery is the commonest cause.
+
+A paralyzed hemidiaphragm is passive. During inspiration the falling pleural pressure pulls it up into the chest instead of pushing it down. The working hemidiaphragm, the intercostal and the accessory muscles must then produce the whole tidal volume, and part of their effort is wasted moving the paralyzed dome. Older children usually keep normal daytime gas exchange; the deficit appears in sleep, most in REM.
+
+*From Chapter 49 (Diaphragm Paralysis in Children).*
 
 ## The settings tried
 
@@ -38,11 +47,14 @@ S/T 12/4 with backup 18 was started without stopping the oxygen. His sleep PaCO�
 
 On the same setting without oxygen his sleep PaCO₂ was 42.0 mmHg and his REM PaCO₂ 43.4, with a mean SaO₂ of 95.5%. Once he was ventilated, he no longer needed the oxygen. His effort fell from 30% to 10% of maximum.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and night playback on oxygen alone and on S/T 12/4 on room air. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: FiO₂ 0.28 and at Final: S/T 12/4, room air: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Means over the 5 hours of sleep in each run.
 
@@ -54,9 +66,10 @@ On the same setting without oxygen his sleep PaCO₂ was 42.0 mmHg and his REM P
 | C: S/T 12/4, FiO₂ 0.28 | 42.0 | 42.5 | 44.0 | 98.0 | 0 | 171 | 55 | 10 |
 | Final: S/T 12/4, room air | 42.0 | 42.4 | 43.4 | 95.5 | 19 | 171 | 52 | 10 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, SaO₂, rate and inspiratory muscle pressure through four of the runs, as 15-breath moving averages. Sleep is shaded. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = FiO₂ 0.28; A = room air; B = CPAP 5, FiO₂ 0.28; C = S/T 12/4, FiO₂ 0.28; Final = S/T 12/4, room air. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
@@ -64,7 +77,7 @@ Steier and colleagues studied sleep in patients with unilateral diaphragm paraly
 
 In the series of Khan and colleagues, CPAP was sufficient in 37.9% of patients with diaphragmatic dysfunction and sleep-disordered breathing; the rest needed bilevel ventilation [2]. In the model, CPAP did nothing, because the simulated child has no upper-airway obstruction; his problem is a weak pump.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - A normal SpO₂ on oxygen says nothing about CO₂.
 - Stopping the oxygen does not treat the hypoventilation.

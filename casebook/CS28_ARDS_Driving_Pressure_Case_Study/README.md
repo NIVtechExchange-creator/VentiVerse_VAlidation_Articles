@@ -1,16 +1,25 @@
-# Case 28. Mr T.: a driving pressure of 22 behind a normal-looking gas
+# A Driving Pressure of 22 Behind a Normal-Looking Gas
 
-*A VentiVerse skill-practice case study. Companion to Chapter 36 (Acute respiratory distress syndrome) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology. *Cases 3 and 4 follow moderate and severe ARDS from the first hours.*
+### 55-year-old, 75 kg male
+
 
 ## The patient
 
-Mr T. is 55 and 175 cm tall, with a predicted body weight (PBW) of 70.6 kg. He was intubated an hour ago for moderate ARDS from pneumonia. The admitting team chose pressure control 22 cmH₂O over PEEP 8, rate 20, Ti 0.9 s, FiO₂ 0.70. The peak pressure is under 30 and the PaCO₂ is low, so the settings look safe. The case asks for lung-protective settings: a tidal volume near 6 mL/kg PBW, a driving pressure of 15 cmH₂O or less, and pH at least 7.15.
+The patient is 55 and 175 cm tall, with a predicted body weight (PBW) of 70.6 kg. He was intubated an hour ago for moderate ARDS from pneumonia. The admitting team chose pressure control 22 cmH₂O over PEEP 8, rate 20, Ti 0.9 s, FiO₂ 0.70. The peak pressure is under 30 and the PaCO₂ is low, so the settings look safe. The case asks for lung-protective settings: a tidal volume near 6 mL/kg PBW, a driving pressure of 15 cmH₂O or less, and pH at least 7.15.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 He is sedated and not triggering, so every breath is a ventilator breath. In pressure control the pressure at the end of inspiration is a close stand-in for the plateau pressure, and the driving pressure is that pressure minus PEEP.
+
+## The disease
+
+The Berlin definition of ARDS requires onset within one week, bilateral opacities not explained by effusion, collapse or nodules, and respiratory failure not fully explained by heart failure or fluid overload. Severity is graded by PaO₂/FiO₂ on PEEP of at least 5 cmH₂O: mild 200–300, moderate 100–200 and severe 100 mmHg or less.
+
+Injury to the epithelium and endothelium floods and collapses alveoli. Three consequences follow. The aerated lung is small: Gattinoni's "baby lung" has near-normal specific compliance, but its size, and therefore the respiratory-system compliance, is reduced. Blood flowing past flooded or collapsed units is shunted, so hypoxemia responds poorly to oxygen. And injured and over-distended units are ventilated but poorly perfused, so the dead-space fraction rises.
+
+*From Chapter 36 (Acute Respiratory Distress Syndrome).*
 
 ## The settings tried
 
@@ -38,11 +47,14 @@ PC 14 over PEEP 14 at rate 20 gave 391 mL (5.5 mL/kg), a driving pressure of 13.
 
 On FiO₂ 0.70 his SaO₂ was 97%, more than the 88–95% the ARDS Network trial aimed for [1]. At FiO₂ 0.50 on the same settings, SaO₂ was 95.1% and PaO₂ 79 mmHg, P/F 159, with PaCO₂ 43.4 mmHg and pH 7.38.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and playback on the admitting and final settings. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: PC 22 / PEEP 8, RR 20 and at Final: PC 14 / PEEP 14, FiO₂ 0.50: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Mean of the second hour of each 2-hour run, FiO₂ 0.70 unless stated. Driving pressure is the end-inspiratory pressure minus PEEP. VT per kg uses PBW 70.6 kg.
 
@@ -56,15 +68,16 @@ On FiO₂ 0.70 his SaO₂ was 97%, more than the 88–95% the ARDS Network trial
 | Rate check: RR 28 | 378 | 5.4 | 28 | 14 | 37.3 | 7.44 | 129 | 97.3 | 4.16 |
 | Final: PC 14 / PEEP 14, FiO₂ 0.50 | 391 | 5.5 | 28 | 14 | 43.4 | 7.38 | 159 | 95.1 | 4.30 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. Tidal volume, peak pressure, PaCO₂ and SaO₂ over four of the runs, as 15-breath moving averages. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = PC 22 / PEEP 8, RR 20; A = PC 22 / PEEP 14, RR 20; B = PC 14 / PEEP 8, RR 20; C = PC 14 / PEEP 14, RR 20; Rate check = RR 24; Rate check 2 = RR 28; Final = PC 14 / PEEP 14, FiO₂ 0.50. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
 The ARDS Network trial compared tidal volumes of 6 and 12 mL/kg PBW with plateau limits of 30 and 50 cmH₂O, and found lower mortality with the smaller breaths [1]. Amato et al. reanalyzed 3562 patients from nine trials and found that driving pressure was the ventilation variable most strongly associated with survival: each increase of about 7 cmH₂O carried a relative risk of death of 1.41, even when plateau pressure and tidal volume were already "protective" [2]. The current guideline recommends tidal volumes of 4–8 mL/kg PBW and plateau pressures below 30 cmH₂O [3]. The admitting settings met the plateau limit and failed the other two.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - A plateau under 30 is not enough. Check the tidal volume per kg PBW and the driving pressure.
 - A low PaCO₂ in a sedated ARDS patient is a sign of a large breath, not a safe one.

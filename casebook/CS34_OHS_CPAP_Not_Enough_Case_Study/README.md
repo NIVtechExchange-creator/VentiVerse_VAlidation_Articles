@@ -1,16 +1,25 @@
-# Case 34. Mr O.: when CPAP is not enough
+# When CPAP Is Not Enough in Obesity Hypoventilation
 
-*A VentiVerse skill-practice case study. Companion to Chapter 26 (Obesity hypoventilation syndrome) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 52-year-old, 127 kg male
+
 
 ## The patient
 
-Mr O. is 52, 170 cm tall and 127 kg (BMI 44), with a bicarbonate of 30 mmol/L. He was started on CPAP 10 for presumed sleep apnea. He uses it all night, every night. Three months later his awake PaCO₂ is still 56 mmHg (pH 7.33, PaO₂ 59 mmHg), and his overnight SpO₂ is below 90% for most of the night. The case asks for a change that improves his ventilation overnight.
+The patient is 52, 170 cm tall and 127 kg (BMI 44), with a bicarbonate of 30 mmol/L. He was started on CPAP 10 for presumed sleep apnea. He uses it all night, every night. Three months later his awake PaCO₂ is still 57 mmHg (pH 7.33, PaO₂ 63 mmHg), and his overnight SpO₂ is below 90% for most of the night. The case asks for a change that improves his ventilation overnight.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 Chapter 26 separates the obstruction of the upper airway from the hypoventilation of obesity. CPAP treats the first. It adds no tidal volume.
+
+## The disease
+
+Obesity hypoventilation syndrome (OHS) is obesity (BMI ≥ 30 kg/m²) with daytime hypercapnia (awake PaCO₂ ≥ 45 mmHg) and sleep-disordered breathing, after excluding other causes of hypoventilation. Symptoms are sleepiness, morning headache and exertional dyspnea; signs include hypoxemia, edema and pulmonary hypertension. Many patients are first recognized during acute-on-chronic hypercapnic respiratory failure.
+
+Most patients with OHS also have obstructive sleep apnea: about 90% have OSA and nearly 70% severe OSA, and the remaining 10% have sleep hypoventilation without obstruction. CPAP treats the obstruction; it does not by itself add ventilation.
+
+*From Chapter 26 (Obesity Hypoventilation Syndrome).*
 
 ## The settings tried
 
@@ -42,11 +51,14 @@ AVAPS with a 500 mL target, EPAP 7 and a backup of 15 delivered about 509 mL asl
 
 Bilevel S/T at 18/7 with a backup of 15, the pressures near the trial means, gave the lowest awake PaCO₂, 44.5 mmHg, and a sleep mean of 51.4. Both it and AVAPS meet the case's goals. His sleep SaO₂ was 89%, below 90% for 80% of the sleep time; as in Case 32, the next step once ventilation is fixed would be a little oxygen.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and night playback on CPAP 10 and on the final setting. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: CPAP 10 and at Final: S/T 18/7, backup 15: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** 8-hour nights, asleep from the second hour, room air unless stated. Awake values are from the first hour; sleep values are over the sleep time.
 
@@ -59,15 +71,16 @@ Bilevel S/T at 18/7 with a backup of 15, the pressures near the trial means, gav
 | D: AVAPS 500 mL, EPAP 7, backup 15 | 0.0 | 50.9 | 52.3 / 55.7 | 88.7 | 86.9 | 99 |
 | Final: S/T 18/7, backup 15 | 0.0 | 44.5 | 51.4 / 56.5 | 89.1 | 86.6 | 81 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, SaO₂, respiratory rate and peak inspiratory muscle pressure through the night for five of the runs, as 15-breath moving averages. The shaded area is the sleep period. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = CPAP 10; A = CPAP 14; B = CPAP 10, FiO₂ 0.28; C = S/T 14/10, backup 10; D = AVAPS 500 mL, EPAP 7, backup 15; Final = S/T 18/7, backup 15. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
-Howard et al. randomized 60 patients with newly diagnosed severe OHS to CPAP or bilevel. At 3 months, treatment failure (14.8% vs 13.3%) and awake PaCO₂ (44.2 vs 45.9 mmHg) were similar, and the baseline PaCO₂ was the only predictor of persistent ventilatory failure [1]. Most OHS patients do well on CPAP; Mr O. is one of those who did not. Storre et al. found that AVAPS added to bilevel S/T lowered sleep PCO₂ further than bilevel S/T alone in OHS [2], and in the simulation AVAPS gave the steadiest sleep PaCO₂.
+Howard et al. randomized 60 patients with newly diagnosed severe OHS to CPAP or bilevel. At 3 months, treatment failure (14.8% vs 13.3%) and awake PaCO₂ (44.2 vs 45.9 mmHg) were similar, and the baseline PaCO₂ was the only predictor of persistent ventilatory failure [1]. Most OHS patients do well on CPAP; he is one of those who did not. Storre et al. found that AVAPS added to bilevel S/T lowered sleep PCO₂ further than bilevel S/T alone in OHS [2], and in the simulation AVAPS gave the steadiest sleep PaCO₂.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - CPAP treats obstruction; if the airway is open and the CO₂ is still high, more CPAP will not help.
 - Oxygen added to CPAP raises the saturation and the CO₂.

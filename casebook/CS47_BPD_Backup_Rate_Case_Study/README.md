@@ -1,16 +1,25 @@
-# Case 47. Baby B.: choosing the backup rate in BPD
+# Choosing the Backup Rate in BPD
 
-*A VentiVerse skill-practice case study. Companion to Chapter 45 (Bronchopulmonary Dysplasia) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 9-month-old, 7 kg male
+
 
 ## The patient
 
-B. is a 9-month-old former preterm boy who weighs 7 kg and has BPD. He sleeps on nasal S/T 18/8 with a backup rate of 40, chosen to match his awake breathing rate of 44/min. His overnight CO₂ stays in the low 60s. The team is asked to adjust his settings to bring his NREM PaCO₂ below 60 mmHg.
+The patient is a 9-month-old former preterm boy who weighs 7 kg and has BPD. He sleeps on nasal S/T 18/8 with a backup rate of 40, chosen to match his awake breathing rate of 43/min. His overnight CO₂ stays in the mid-60s. The team is asked to adjust his settings to bring his NREM PaCO₂ below 60 mmHg.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 Chapter 45 models his lung as small and stiff with a high airway resistance, so each breath needs time both to fill and to empty. In sleep his drive falls, and in REM his breaths shrink further.
+
+## The disease
+
+Bronchopulmonary dysplasia (BPD) is the chronic lung disease of preterm birth, defined by the need for respiratory support at 36 weeks postmenstrual age. Ventilation, oxygen, infection and inflammation interrupt alveolar and vascular development, so the "new" BPD is mainly a disease of arrested development: fewer and larger alveoli, fewer small vessels and variable small-airway disease.
+
+Infants with BPD have low compliance, high resistance and a small FRC. Specific compliance and tidal volume per kilogram are normal, so the BPD lung is small rather than stiff. The unsupported infant is hypercapnic awake and worse in NREM and REM sleep.
+
+*From Chapter 45 (Bronchopulmonary Dysplasia).*
 
 ## The settings tried
 
@@ -46,7 +55,13 @@ The rate was not the problem, so the pressure support was raised from 10 to 12 (
 
 A pressure support of 14 lowered his N2 PaCO₂ to 57.1 mmHg, his N3 to 60.9 and his REM to 67.1. His NREM average was 57.5, meeting the goal, and his time below 90% fell from 53% to 29%. REM remained the hardest part of the night.
 
-## The blind runs
+## The VentiVerse model
+
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: S/T 18/8, backup 40 and at Final: S/T 22/8, backup 15: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Means by sleep stage, from the second hour to the end of the night.
 
@@ -60,9 +75,10 @@ A pressure support of 14 lowered his N2 PaCO₂ to 57.1 mmHg, his N3 to 60.9 and
 | E: S/T 20/8, backup 15 | 59.4 | 63.6 | 69.4 | 44 | 54 | 0 |
 | Final: S/T 22/8, backup 15 | 57.1 | 60.9 | 67.1 | 40 | 29 | 0 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, SaO₂, rate and inspiratory effort through four of the nights, as 15-breath moving averages. The shaded area is sleep. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = S/T 18/8, backup 40; A = backup 50; B = backup 30; C = backup 15; D = backup 15, Ti 0.8; E = S/T 20/8, backup 15; Final = S/T 22/8, backup 15. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
@@ -70,7 +86,7 @@ The interdisciplinary guideline for severe BPD by Abman and colleagues [1] recom
 
 The model gives a narrower answer for a spontaneously breathing infant on bilevel. A backup above his own rate was harmful, because the short machine breaths could not empty his lungs. Below his own rate the backup made no difference, and his sleep hypoventilation needed more pressure support, not a different rate.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - In a lung that empties slowly, fast machine breaths shrink and trap gas.
 - A backup rate below the infant's own rate does nothing until his drive falls below it.

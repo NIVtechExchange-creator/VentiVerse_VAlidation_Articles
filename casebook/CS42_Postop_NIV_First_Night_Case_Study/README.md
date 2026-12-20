@@ -1,16 +1,25 @@
-# Case 42. Mr P.: the first night after laparotomy
+# The First Night after Laparotomy
 
-*A VentiVerse skill-practice case study. Companion to Chapter 38 (Postoperative atelectasis after upper abdominal surgery) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 58-year-old, 82 kg male
+
 
 ## The patient
 
-It is the first night after Mr P.'s laparotomy. He is 58 and weighs 82 kg. At 02:00 he is drowsy, breathing at 28/min with small breaths, and his SpO₂ is 85–89% on room air. His gas shows pH 7.31, PaCO₂ 53 mmHg and PaO₂ 66 mmHg. He is not vomiting and can protect his airway. The case asks for noninvasive ventilation that brings his PaCO₂ below 45 mmHg and his SaO₂ above 94% while he sleeps.
+It is the first night after his laparotomy. He is 58 and weighs 82 kg. At 02:00 he is drowsy, breathing at 28/min with small breaths, and his SpO₂ is 85–89% on room air. His gas shows pH 7.27, PaCO₂ 53 mmHg and PaO₂ 68 mmHg. He is not vomiting and can protect his airway. The case asks for noninvasive ventilation that brings his PaCO₂ below 45 mmHg and his SaO₂ above 94% while he sleeps.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 Chapter 38 models his lungs as partly collapsed at the bases, with a smaller resting volume and painful, splinted breathing. Sleep removes the extra drive that kept him breathing adequately during the day. His muscles are not diseased, but the load is high and the drive has fallen.
+
+## The disease
+
+Atelectasis is the loss of aerated lung volume. During general anesthesia, loss of inspiratory muscle tone, the supine position and neuromuscular blockade let dependent lung collapse within minutes of induction. After surgery, incision pain, reflex inhibition of the diaphragm, residual anesthetic and opioid, and abdominal distension prevent the deep breaths and sighs that would reopen it. High inspired oxygen speeds absorption of gas trapped behind closed airways.
+
+Collapsed but perfused units cause shunt, and partly ventilated units cause low V/Q; together they cause hypoxemia with a normal or slightly raised PaCO₂. Diaphragm dysfunction lasts about a week after upper abdominal surgery, and tidal volume falls with the rate rising to keep minute ventilation.
+
+*From Chapter 38 (Postoperative Atelectasis after Upper Abdominal Surgery).*
 
 ## The settings tried
 
@@ -42,11 +51,14 @@ To "rest him completely" the next setting was S/T 20/5 with a backup of 16. The 
 
 Keeping the PEEP of 8 for the lung, a pressure support of 8 and a backup rate of 12 met both goals. His sleep PaCO₂ was 40.6 mmHg, with peaks to 47.2, his SaO₂ 99.1% and his pH 7.38. He triggered 65% of his breaths, and the backup covered the rest.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and playback, asleep on oxygen alone and on the final setting. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: room air and at Final: S/T 16/8, backup 12: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Means over the sleep period of each night. Rate, VT and pH are means from the second hour to the end.
 
@@ -59,9 +71,10 @@ Keeping the PEEP of 8 for the lung, a pressure support of 8 and a backup rate of
 | D: S/T 20/5, backup 16 | 17.1 | 20.5 | 99.7 | 0 | 824 | 16.0 | 7.76 |
 | Final: S/T 16/8, backup 12 | 40.6 | 47.2 | 99.1 | 0 | 509 | 13.7 | 7.38 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, SaO₂, rate and inspiratory effort through five of the nights, as 15-breath moving averages. The shaded area is sleep. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = room air; A = FiO₂ 0.40; B = CPAP 8, FiO₂ 0.40; C = PSV 13/8, no backup; D = S/T 20/5, backup 16; Final = S/T 16/8, backup 12. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
@@ -69,7 +82,7 @@ Jaber et al. randomized 293 patients with hypoxemic respiratory failure within 7
 
 Squadrone et al. showed that CPAP with oxygen lowered intubation from 10% to 1% in patients hypoxemic after abdominal surgery [2]. Those patients were hypoxemic but not hypercapnic. The model agrees that CPAP helps the oxygen; this case shows that it does not help a patient whose problem at night is ventilation.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - A drowsy post-operative patient with a falling saturation may be hypoventilating; check the CO₂.
 - Oxygen corrects the oximeter and can let the PaCO₂ climb unseen.

@@ -1,16 +1,25 @@
-# Case 35. Mr P.: obesity hypoventilation with severe sleep apnea
+# Obesity Hypoventilation with Severe Sleep Apnea
 
-*A VentiVerse skill-practice case study. Companion to Chapter 26 (Obesity hypoventilation syndrome) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 52-year-old, 127 kg male
+
 
 ## The patient
 
-Mr P. is 52, 170 cm tall and 127 kg (BMI 44). He is sleepy all day and snores loudly. Polysomnography shows an apnea–hypopnea index of about 60/h with repeated obstructive desaturations. Awake, his PaCO₂ is 54 mmHg with pH 7.32 and bicarbonate 27 mmol/L. He is stable, not acidotic, and has no other lung disease. The case asks for his first home treatment, titrated overnight.
+The patient is 52, 170 cm tall and 127 kg (BMI 44). He is sleepy all day and snores loudly. Polysomnography shows an apnea–hypopnea index of about 60/h with repeated obstructive desaturations. Awake, his PaCO₂ is 55 mmHg with pH 7.30 and bicarbonate 27 mmol/L. He is stable and has no other lung disease. The case asks for his first home treatment, titrated overnight.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
-Chapter 26 describes two patterns of obesity hypoventilation. In one, the problem is mostly hypoventilation. In the other, repeated upper-airway obstruction during sleep is a large part of it. Mr P. has the second.
+Chapter 26 describes two patterns of obesity hypoventilation. In one, the problem is mostly hypoventilation. In the other, repeated upper-airway obstruction during sleep is a large part of it. He has the second.
+
+## The disease
+
+Obesity hypoventilation syndrome (OHS) is obesity (BMI ≥ 30 kg/m²) with daytime hypercapnia (awake PaCO₂ ≥ 45 mmHg) and sleep-disordered breathing, after excluding other causes of hypoventilation. Symptoms are sleepiness, morning headache and exertional dyspnea; signs include hypoxemia, edema and pulmonary hypertension. Many patients are first recognized during acute-on-chronic hypercapnic respiratory failure.
+
+Most patients with OHS also have obstructive sleep apnea: about 90% have OSA and nearly 70% severe OSA, and the remaining 10% have sleep hypoventilation without obstruction. CPAP treats the obstruction; it does not by itself add ventilation.
+
+*From Chapter 26 (Obesity Hypoventilation Syndrome).*
 
 ## The settings tried
 
@@ -36,11 +45,14 @@ The pressure was raised to 10 cmH₂O, a level more typical for a 127 kg man. Th
 
 On every CPAP level, the mean sleep PaCO₂ was 63–64 mmHg, higher than on the untreated night. That is not because CPAP made his breathing worse. Untreated, he spent much of the night awake or in light sleep; on CPAP, he slept, and sleep exposed his hypoventilation. The model has no slow recovery of CO₂ sensitivity after weeks of treatment, so a single simulated night cannot show the later fall in daytime PaCO₂ that the trials report.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and night playback, untreated and on CPAP 10. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Untreated: room air and at Final: CPAP 10: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** 6-hour nights, asleep from the first hour. Awake values are from the first hour; sleep values are over the sleep time.
 
@@ -52,9 +64,10 @@ On every CPAP level, the mean sleep PaCO₂ was 63–64 mmHg, higher than on the
 | Final: CPAP 10 | 0.2 | 4.6 | 52.9 | 62.6 / 71.2 | 81.8 | 72.4 |
 | Check: CPAP 14 | 0.0 | 4.9 | 52.2 | 63.6 / 72.7 | 79.5 | 70.4 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, SaO₂, respiratory rate and peak inspiratory muscle pressure through the night for each run, as 15-breath moving averages. The shaded area is the sleep period. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Untreated = room air; A = oxygen alone, FiO₂ 0.28; B = CPAP 6; Final = CPAP 10; Check = CPAP 14. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
@@ -62,7 +75,7 @@ In the Pickwick study, CPAP and noninvasive ventilation both improved symptoms a
 
 The simulation agrees on the airway: CPAP 6–14 abolished the obstruction and restored sleep. It does not reproduce the daytime improvement, which in the trials develops over weeks to months. The persistent low sleep SaO₂ on CPAP in the model is the pattern for which bilevel is usually considered.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - In OHS with severe OSA, start with CPAP titrated to abolish the obstruction.
 - Oxygen alone raises the saturation and the CO₂, and leaves the obstruction.

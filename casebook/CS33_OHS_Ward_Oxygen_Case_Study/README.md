@@ -1,16 +1,25 @@
-# Case 33. Mr O.: oxygen on the ward
+# Oxygen on the Ward in Obesity Hypoventilation
 
-*A VentiVerse skill-practice case study. Companion to Chapter 26 (Obesity hypoventilation syndrome) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 52-year-old, 127 kg male
+
 
 ## The patient
 
-Mr O. is 52, 170 cm tall and 127 kg (BMI 44). His bicarbonate was 30 mmol/L before this admission, though nobody had asked why. He came in with cellulitis of the leg. Overnight his SpO₂ was 86%, and the night team gave him 50% oxygen by Venturi mask. By morning he is drowsy, SpO₂ 98%, breathing 10 times a minute. His gas on FiO₂ 0.50 shows pH 7.17, PaCO₂ 75 mmHg and PaO₂ 145 mmHg. The case asks for an SpO₂ of 88–92% and a falling PaCO₂.
+The patient is 52, 170 cm tall and 127 kg (BMI 44). His bicarbonate was 30 mmol/L before this admission, though nobody had asked why. He came in with cellulitis of the leg. Overnight his SpO₂ was 86%, and the night team gave him 50% oxygen by Venturi mask. By morning he is drowsy, SpO₂ 98%, breathing 10 times a minute. His gas on FiO₂ 0.50 shows pH 7.18, PaCO₂ 85 mmHg and PaO₂ 146 mmHg. The case asks for an SpO₂ of 88–92% and a falling PaCO₂.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 Chapter 26 models obesity hypoventilation as a low resting lung volume, a heavy chest wall and a blunted response to CO₂. Such a patient leans on his hypoxic drive, and high oxygen takes it away.
+
+## The disease
+
+Obesity hypoventilation syndrome (OHS) is obesity (BMI ≥ 30 kg/m²) with daytime hypercapnia (awake PaCO₂ ≥ 45 mmHg) and sleep-disordered breathing, after excluding other causes of hypoventilation. Symptoms are sleepiness, morning headache and exertional dyspnea; signs include hypoxemia, edema and pulmonary hypertension. Many patients are first recognized during acute-on-chronic hypercapnic respiratory failure.
+
+Most patients with OHS also have obstructive sleep apnea: about 90% have OSA and nearly 70% severe OSA, and the remaining 10% have sleep hypoventilation without obstruction. CPAP treats the obstruction; it does not by itself add ventilation.
+
+*From Chapter 26 (Obesity Hypoventilation Syndrome).*
 
 ## The settings tried
 
@@ -38,11 +47,14 @@ He is obese and he snores, so the on-call team put him on CPAP 10 with 28% oxyge
 
 Bilevel S/T at 18/8 with a backup rate of 15 and 28% oxygen added what he lacked. His tidal volume rose from 424 to 574 mL, and in the second hour every breath was a backup breath. PaCO₂ fell to 54.4 mmHg, pH 7.36, with SaO₂ 94.7%. That is above the 88–92% target, so the team tried room air on the same settings: SaO₂ 88.7% and PaCO₂ 50.9 mmHg, pH 7.39. Once ventilation is supported, his oxygen need is small.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and playback on 50% oxygen alone and on the final setting. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: FiO₂ 0.50 and at Final: S/T 18/8, backup 15, FiO₂ 0.28: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Mean of the second hour of each 2-hour run.
 
@@ -55,9 +67,10 @@ Bilevel S/T at 18/8 with a backup rate of 15 and 28% oxygen added what he lacked
 | Final: S/T 18/8, backup 15, FiO₂ 0.28 | 574 | 15.0 | 54.4 | 7.36 | 82 | 94.7 | 0.0 |
 | Check: S/T 18/8, room air | 578 | 15.0 | 50.9 | 7.39 | 60 | 88.7 | 0.3 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, SaO₂, respiratory rate and peak inspiratory muscle pressure over five of the runs, as 15-breath moving averages. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = FiO₂ 0.50; A = FiO₂ 0.28; B = room air; C = CPAP 10, FiO₂ 0.28; Final = S/T 18/8, backup 15, FiO₂ 0.28; Check = S/T 18/8, room air. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
@@ -65,7 +78,7 @@ Hollier et al. gave stable OHS patients FiO₂ 0.28 and 0.50 for 20 minutes in a
 
 The ATS guideline suggests that patients hospitalized with respiratory failure and suspected OHS be discharged on noninvasive ventilation until they have outpatient testing and a sleep-laboratory titration, ideally within 2–3 months [2].
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - In a CO₂ retainer, a high SpO₂ on oxygen hides hypoventilation. Get a gas.
 - Taking the oxygen away restores drive but does not ventilate the patient.

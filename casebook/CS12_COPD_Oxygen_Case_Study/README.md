@@ -1,16 +1,25 @@
-# Case 12. Mr E.: oxygen for a CO₂ retainer
+# Oxygen for a CO₂ Retainer with Emphysema
 
-*A VentiVerse skill-practice case study. Companion to Chapter 40 (COPD with emphysema) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 65-year-old, 70 kg male
+
 
 ## The patient
 
-Mr E. is 65 and weighs 70 kg. He has severe emphysema on CT, an FEV₁ of about 30% of predicted and a flattened, hyperinflated diaphragm with a maximal inspiratory pressure of about 45 cmH₂O. He is stable, not in an exacerbation, and comes to clinic for an oxygen assessment. On room air his SaO₂ is 83%, PaCO₂ 63 mmHg, bicarbonate 31 and pH 7.32.
+The patient is 65 and weighs 70 kg. He has severe emphysema on CT, an FEV₁ of about 30% of predicted and a flattened, hyperinflated diaphragm with a maximal inspiratory pressure of about 45 cmH₂O. He is stable, not in an exacerbation, and comes to clinic for an oxygen assessment. On room air his SaO₂ is 82%, PaCO₂ 63 mmHg, bicarbonate 31 and pH 7.31.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 He does not need ventilatory support today. The task is a nasal oxygen prescription: SaO₂ 88–92% without raising his PaCO₂ by more than about 6 mmHg. Oxygen raises PaCO₂ in CO₂ retainers mainly by releasing hypoxic pulmonary vasoconstriction and worsening ventilation–perfusion matching, with a smaller contribution from reduced ventilation [1,2]. In exacerbations, titrated oxygen to 88–92% lowered mortality against high-flow oxygen in a randomized trial [3].
+
+## The disease
+
+COPD is defined by persistent airflow limitation, a post-bronchodilator FEV₁/FVC below 0.70. In emphysema, the walls of alveoli and respiratory bronchioles are destroyed, so many small alveoli merge into fewer, larger airspaces.
+
+Destruction of capillary beds leaves alveoli that are ventilated but poorly perfused: high-V/Q units, which waste ventilation and raise the physiological dead space. Low-V/Q units, which lower PaO₂, are more typical of airway disease. Some patients with severe COPD live with a chronically raised PaCO₂, and oxygen given to them can raise it further.
+
+*From Chapter 40 (COPD with Emphysema).*
 
 ## The settings tried
 
@@ -36,11 +45,14 @@ At 1 L/min, awake SaO₂ was 90.2% and PaCO₂ 64.1 mmHg, an increase of about 1
 
 At 2 L/min, awake SaO₂ was 93.8%, just above the 92% ceiling. In sleep it averaged 91.2%, time below 90% fell to 24% and the nadir rose to 84%. Sleep PaCO₂ was 75.7 mmHg, close to the 74.9 mmHg on 1 L/min.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and night playback. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Attempt A: O₂ 4 L/min and at Attempt D: O₂ 2 L/min: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output, 8-hour nights.** Awake values are the mean of the first hour; sleep values cover the remaining 7 hours.
 
@@ -51,9 +63,10 @@ At 2 L/min, awake SaO₂ was 93.8%, just above the 92% ceiling. In sleep it aver
 | C | 1 L/min | 90.2 | 64.1 | 84.0 / 68.6 | 96 | 74.9 / 89.9 | 74 |
 | D | 2 L/min | 93.8 | 64.7 | 91.2 / 84.2 | 24 | 75.7 / 90.4 | 71 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. SaO₂, PaCO₂, pH and inspiratory effort through the night, as 15-breath moving averages. The shaded area is sleep. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. A = O₂ 4 L/min; B = room air; C = O₂ 1 L/min; D = O₂ 2 L/min. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
@@ -61,7 +74,7 @@ Robinson et al. gave 100% oxygen to patients with COPD exacerbations; in those w
 
 The night is where the oxygen and the CO₂ separate. Every run, including room air, had a sleep PaCO₂ near 70–77 mmHg. The oxygen flow changed the saturation, not the hypoventilation. Chapter 40 discusses sleep hypoventilation in hypercapnic COPD and the case for home NIV.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - In a CO₂ retainer, titrate to 88–92%, not to a normal saturation.
 - Withholding oxygen is not a safe answer to CO₂ retention; it adds hypoxemia without preventing hypoventilation.

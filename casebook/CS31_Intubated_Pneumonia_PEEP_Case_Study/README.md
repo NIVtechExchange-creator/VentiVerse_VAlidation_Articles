@@ -1,16 +1,25 @@
-# Case 31. Mr R.: the PEEP trap in unilateral pneumonia
+# The PEEP Trap in Unilateral Pneumonia
 
-*A VentiVerse skill-practice case study. Companion to Chapter 37 (Lobar pneumonia) and Chapter 36 (Acute respiratory distress syndrome) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 60-year-old, 72 kg male
+
 
 ## The patient
 
-Mr R. is 60, with a predicted body weight of 66 kg. He was intubated for severe pneumonia confined to one lung; the consolidated lobe is full of fluid and unlikely to recruit. In the emergency department he was put on pressure control 5 cmH₂O above a PEEP of 12, FiO₂ 0.50, rate 20. His SaO₂ is 91%, his PaCO₂ 33 mmHg and his cardiac output has fallen. The case asks for lung-protective ventilation, 6–8 mL/kg PBW, with a PEEP that does not lower oxygen delivery.
+The patient is 60, with a predicted body weight of 66 kg. He was intubated for severe pneumonia confined to one lung; the consolidated lobe is full of fluid and unlikely to recruit. In the emergency department he was put on pressure control 5 cmH₂O above a PEEP of 12, FiO₂ 0.50, rate 20. His SaO₂ is 92%, his PaCO₂ 35 mmHg and his cardiac output has fallen. The case asks for lung-protective ventilation, 6–8 mL/kg PBW, with a PEEP that does not lower oxygen delivery.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 Chapter 37 models severe lobar pneumonia as a 28% shunt with no recruitable lung. PEEP cannot open a lobe filled with exudate. It can only distend the healthy lung, push blood toward the shunt and lower venous return.
+
+## The disease
+
+Lobar pneumonia is a bacterial infection, classically pneumococcal, that spreads through the alveoli of one lobe until it reaches the fissure. Alveoli fill with edema, red cells and fibrin, then neutrophils, before macrophages clear the exudate. Unlike lobar atelectasis, the lobe keeps its volume.
+
+Blood keeps flowing to the infected lobe because hypoxic pulmonary vasoconstriction is weak, so the hypoxemia is mainly true shunt and low-V/Q flow. Raising FiO₂ has a limited effect on shunt, and PEEP cannot recruit a lobe filled with exudate.
+
+*From Chapter 37 (Lobar Pneumonia).*
 
 ## The settings tried
 
@@ -34,11 +43,14 @@ The next step is PEEP 8, with the pressure control doubled to 10 to "make up" fo
 
 PC 6 over PEEP 8 kept his own pattern, 434 mL (6.6 mL/kg) at 21/min, with PaCO₂ 34.6 mmHg. SaO₂ was 92.7% (PaO₂ 65 mmHg), cardiac output 4.14 L/min and oxygen delivery 729 mL/min, 11% more than on PEEP 12 and 27% more than on PEEP 16. Raising FiO₂ to 0.60 on the same settings gave 93.8% (PaO₂ 69 mmHg); a large shunt answers FiO₂ only slowly.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and playback on PEEP 16 and on the final setting. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: PC 5 / PEEP 12 and at Final: PC 6 / PEEP 8: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Mean of the second hour of each 2-hour run, FiO₂ 0.50 unless stated. VT per kg uses PBW 66 kg. DO₂ is systemic oxygen delivery.
 
@@ -50,15 +62,16 @@ PC 6 over PEEP 8 kept his own pattern, 434 mL (6.6 mL/kg) at 21/min, with PaCO�
 | Final: PC 6 / PEEP 8 | 434 | 6.6 | 21.3 | 34.6 | 7.40 | 65 | 92.7 | 4.14 | 729 |
 | Check: PC 6 / PEEP 8, FiO₂ 0.60 | 435 | 6.6 | 21.2 | 34.6 | 7.40 | 69 | 93.8 | 4.09 | 728 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. SaO₂, cardiac output, tidal volume and PaCO₂ over four of the runs, as 15-breath moving averages. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = PC 5 / PEEP 12; A = PC 5 / PEEP 16; B = PC 10 / PEEP 8; Final = PC 6 / PEEP 8; Check = PC 6 / PEEP 8, FiO₂ 0.60. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
 Ferrer et al. measured ventilation–perfusion distributions in mechanically ventilated patients with severe pneumonia: shunt was 28 ± 17% of cardiac output, with 8 ± 7% of blood flow to low-V/Q units [1]. The model's 28% shunt was set from that value. Kanarek and Shannon reported an adverse effect of PEEP on pulmonary perfusion and arterial oxygenation [2], the effect this case reproduces. The ARDS guideline's conditional recommendation for higher PEEP applies to moderate or severe ARDS, where there is lung to recruit [3]. If his pneumonia spreads to both lungs, PEEP should be reassessed.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - PEEP opens collapsed lung; it does not open consolidated lung.
 - Judge PEEP by oxygen delivery, not by SaO₂ alone.

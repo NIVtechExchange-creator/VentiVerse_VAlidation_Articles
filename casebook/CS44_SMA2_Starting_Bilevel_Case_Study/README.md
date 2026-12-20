@@ -1,16 +1,25 @@
-# Case 44. Sam: starting nocturnal bilevel in SMA type 2
+# Starting Nocturnal Bilevel in SMA Type 2
 
-*A VentiVerse skill-practice case study. Companion to Chapter 30 (Spinal muscular atrophy types 0–4) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 7-year-old, 20 kg male
+
 
 ## The patient
 
-Sam is 7, weighs 20 kg and has SMA type 2. He sits but has never walked. His FVC has fallen to about half predicted, and he wakes with headaches. Awake his PaCO₂ is 44 mmHg; an overnight study shows it rising to about 49, worst in REM. The case asks for nasal bilevel S/T that keeps his sleep PaCO₂ between 35 and 45 mmHg.
+The child is 7, weighs 20 kg and has SMA type 2. He sits but has never walked. His FVC has fallen to about half predicted, and he wakes with headaches. Awake his PaCO₂ is 44 mmHg; an overnight study shows it rising to about 50, worst in REM. The case asks for nasal bilevel S/T that keeps his sleep PaCO₂ between 35 and 45 mmHg.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 Chapter 30 models SMA type 2 as weak intercostal and accessory muscles with a relatively preserved diaphragm. Awake, his accessory drive keeps his gases nearly normal. In sleep, and most of all in REM, that support is lost and the diaphragm works alone.
+
+## The disease
+
+Spinal muscular atrophy (SMA) is an autosomal recessive loss of the anterior horn cells of the spinal cord and the motor nuclei of the lower brainstem, caused almost always by loss of SMN1. The number of SMN2 copies is the main modifier of severity. Sensation, cognition and the lungs themselves are spared. The respiratory problem is weakness.
+
+The weakness has a pattern. Intercostal and accessory muscles are weaker than the diaphragm, which is relatively spared. In an infant the chest wall is compliant, and with weak intercostals it is pulled inward as the diaphragm descends. Every type is worse asleep than awake and worst in REM sleep.
+
+*From Chapter 30 (Spinal Muscular Atrophy Types 0–4).*
 
 ## The settings tried
 
@@ -42,11 +51,14 @@ To be certain of the CO₂, the next night was S/T 20/5 with a backup of 20. The
 
 A pressure support of 10 with a backup near his sleeping rate met the goal. His sleep PaCO₂ averaged 44.2 mmHg, and the REM peaks were cut to 49.2 from 59.6 untreated. His SaO₂ was 96.5%, and awake he was at 41.5. The backup took most of his sleeping breaths: he triggered 18% himself.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and playback, untreated and on the final setting, asleep. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: untreated and at Final: S/T 15/5, backup 18: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Means over the sleep period of each night. Rate, VT and pH are means from the second hour to the end.
 
@@ -59,17 +71,18 @@ A pressure support of 10 with a backup near his sleeping rate met the goal. His 
 | D: S/T 20/5, backup 20 | 23.7 | 27.3 | 99.1 | 27.9 | 185 | 20.0 | 7.65 |
 | Final: S/T 15/5, backup 18 | 44.2 | 49.2 | 96.5 | 41.5 | 131 | 18.3 | 7.38 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, SaO₂, rate and inspiratory effort through five of the nights, as 15-breath moving averages. The shaded area is sleep. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = untreated; A = FiO₂ 0.28; B = CPAP 6; C = S/T 10/5, backup 10; D = S/T 20/5, backup 20; Final = S/T 15/5, backup 18. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
-Mellies et al. studied 12 children with SMA type 1 or 2, mean age 7.8 years [1]. Seven had sleep-disordered breathing and were started on nocturnal NIV. Restudied after 6 to 12 months, NIV had eliminated the disordered breathing, normalized sleep architecture and improved their symptoms. Sam's age, his headaches and his REM-predominant hypoventilation fit that group.
+Mellies et al. studied 12 children with SMA type 1 or 2, mean age 7.8 years [1]. Seven had sleep-disordered breathing and were started on nocturnal NIV. Restudied after 6 to 12 months, NIV had eliminated the disordered breathing, normalized sleep architecture and improved their symptoms. His age, his headaches and his REM-predominant hypoventilation fit that group.
 
 In the iSMAC cohort of 348 children with SMA type 2, FVC fell by 4.2% predicted per year between ages 5 and 13 [2]. In the Dutch national cohort, lung function in early-onset SMA declined through childhood and then stabilized in adult life [3]. A 7-year-old at half predicted FVC is on the steep part of that decline, so his settings will need review as he grows.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - In SMA type 2 the awake gas can look normal while the nights fail; test sleep.
 - Oxygen fixes the oximetry, not the CO₂ that causes the headaches.

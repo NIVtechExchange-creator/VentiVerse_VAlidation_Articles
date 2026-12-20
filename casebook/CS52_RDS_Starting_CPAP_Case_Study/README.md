@@ -1,16 +1,25 @@
-# Case 52. Baby R.: starting CPAP at birth for respiratory distress syndrome
+# Starting CPAP at Birth for Respiratory Distress Syndrome
 
-*A VentiVerse skill-practice case study. Companion to Chapter 47 (Neonatal Respiratory Distress Syndrome) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### Preterm newborn at 28 weeks, 1.0 kg male
+
 
 ## The patient
 
-R. was born at 28 weeks and weighs 1.0 kg. Within minutes he is grunting, with recession and a rate of 77/min on room air. His SpO₂ is 80%, and his gas shows pH 7.12 and PaCO₂ 58 mmHg. The team must start noninvasive support that brings his SaO₂ to at least 92% and his PaCO₂ below 45 mmHg.
+The infant was born at 28 weeks and weighs 1.0 kg. Within minutes he is grunting, with recession and a rate of 77/min on room air. His SpO₂ is 79%, and his gas shows pH 7.12 and PaCO₂ 58 mmHg. The team must start noninvasive support that brings his SaO₂ to at least 92% and his PaCO₂ below 45 mmHg.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 Chapter 47 models RDS as surfactant-deficient saccules that collapse at end-expiration. Blood that passes the collapsed units is not oxygenated (shunt), and the open units must do all the ventilating. Distending pressure reopens collapsed units; oxygen does not.
+
+## The disease
+
+RDS is the commonest cause of respiratory failure in preterm infants. Type II pneumocytes of the immature lung produce too little surfactant, so the surface tension of the saccular lining stays high. By the Laplace relation, a small saccule with high surface tension needs a high pressure to stay open, and at end-expiration many saccules collapse. Protein-rich fluid leaks into the airspaces and forms hyaline membranes.
+
+Compliance falls to about 0.3–0.4 mL/cmH₂O/kg, and blood flowing past unventilated units produces shunt. Lung volume is the variable that moves most: FRC rises with PEEP and after surfactant. Oxygen raises the saturation but does not reopen the lung.
+
+*From Chapter 47 (Neonatal Respiratory Distress Syndrome).*
 
 ## The settings tried
 
@@ -46,11 +55,14 @@ The oxygen went back to 30% and CPAP rose by one step. His PaCO₂ was 44.4 mmHg
 
 CPAP 8, the level used at birth in the COIN trial, gave a PaCO₂ of 43.5 mmHg and an SaO₂ of 92.4%, at a rate of 60/min with 6.0 mL breaths. His effort fell to 22% of maximum. Each step of pressure from 4 to 8 cmH₂O lowered his PaCO₂, but the SaO₂ gained less than 1% over that range. In this preset most of the remaining shunt does not reopen at these pressures.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and playback, on room air, on oxygen without CPAP, and on CPAP 8. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Found: room air and at Final: CPAP 8, FiO₂ 0.30: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Means from the third hour of each 3-hour run.
 
@@ -65,9 +77,10 @@ CPAP 8, the level used at birth in the COIN trial, gave a PaCO₂ of 43.5 mmHg a
 | Final: CPAP 8, FiO₂ 0.30 | 43.5 | 7.23 | 92.4 | 75 | 60 | 6.0 | 22 |
 | CPAP 8, FiO₂ 0.35 | 43.9 | 7.23 | 93.2 | 79 | 59 | 6.1 | 22 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, SaO₂, rate and inspiratory effort through four of the runs, as 15-breath moving averages. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Found = room air; A = FiO₂ 0.40, no CPAP; B = CPAP 4, FiO₂ 0.30; C = CPAP 6, FiO₂ 0.30; D = CPAP 6, FiO₂ 0.25; E = CPAP 7, FiO₂ 0.30; Final = CPAP 8, FiO₂ 0.30; CPAP 8, FiO₂ 0.35 = CPAP 8, FiO₂ 0.35. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
@@ -75,9 +88,9 @@ In the COIN trial, 610 infants born at 25–28 weeks were randomized at 5 minute
 
 Dargaville and colleagues and Gulczyńska and colleagues found that an early FiO₂ of about 0.30 or more on CPAP predicts CPAP failure [2,3]. R. needed 30% oxygen on CPAP 8 to reach 92%, so in the clinic he would sit at that threshold and be watched closely for surfactant.
 
-Elgellab and colleagues measured a 43% rise in tidal volume when nasal CPAP went from 0 to 8 cmH₂O in preterm infants [4]. In this run the rise was 15–18%, smaller than published. The direction matches; the size does not, and Chapter 47 discusses the recruitment model.
+Elgellab and colleagues measured a 43% rise in tidal volume when nasal CPAP went from 0 to 8 cmH₂O in preterm infants [4]. In this case the rise from room air was 16% at CPAP 6 and 20% at CPAP 8, smaller than published. The direction matches; the size does not, and Chapter 47 discusses the recruitment model.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - In RDS, oxygen without distending pressure can raise the saturation while ventilation gets worse.
 - CPAP lowered PaCO₂ and effort at every step from 4 to 8 cmH₂O.

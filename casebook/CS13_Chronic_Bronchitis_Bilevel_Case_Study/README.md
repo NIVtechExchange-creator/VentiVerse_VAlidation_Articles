@@ -1,16 +1,25 @@
-# Case 13. Mr B.: chronic bronchitis and the first home NIV prescription
+# Chronic Bronchitis and the First Home NIV Prescription
 
-*A VentiVerse skill-practice case study. Companion to Chapter 42 (COPD with chronic bronchitis) and Chapter 14 (Noninvasive ventilation) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 63-year-old, 78 kg male
+
 
 ## The patient
 
-Mr B. is 63 and weighs 78 kg. He has chronic bronchitis with a daily productive cough, an FEV₁ of about 35% of predicted and ankle edema. He is stable, between exacerbations. On room air his PaCO₂ is 58 mmHg, bicarbonate 32, pH 7.35 and SaO₂ 82%. He is starting home bilevel NIV.
+The patient is 63 and weighs 78 kg. He has chronic bronchitis with a daily productive cough, an FEV₁ of about 35% of predicted and ankle edema. He is stable, between exacerbations. On room air his PaCO₂ is 58 mmHg, bicarbonate 32, pH 7.36 and SaO₂ 83%. He is starting home bilevel NIV.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 The physiological studies of NIV in stable hypercapnic COPD give a target for the first prescription. Navalesi et al. lowered PaCO₂ by about 10 mmHg with pressure support in chronic hypercapnic respiratory failure [1], Díaz et al. found a similar fall with reduced hyperinflation after three weeks of NIV [2], and Vitacca et al. showed that settings titrated to the patient's own physiology unloaded the muscles better than settings chosen clinically [3]. The case asks for a fall in PaCO₂ toward 8–10 mmHg without over-ventilating him.
+
+## The disease
+
+In chronic bronchitis, defined clinically as a productive cough on most days for at least three months in each of two consecutive years, the airways themselves are diseased: mucous glands enlarge, goblet cells multiply, airway walls thicken with inflammation and fibrosis, and mucus partly fills the lumen of the small airways.
+
+Low-V/Q units are the reason the patient with chronic bronchitis is more hypoxemic than the patient with emphysema at the same FEV₁. Hypoxemia, in turn, drives pulmonary vasoconstriction, polycythemia and, over years, pulmonary hypertension and right heart failure (cor pulmonale).
+
+*From Chapter 42 (COPD with Chronic Bronchitis).*
 
 ## The settings tried
 
@@ -22,7 +31,7 @@ The physiological studies of NIV in stable hypercapnic COPD give a target for th
 
 ### Attempt A: start low to get him used to the mask
 
-The home-ventilation nurse starts gently, IPAP 12, EPAP 4, backup 10, so that Mr B. will accept the mask. After two hours PaCO₂ was 52.9 mmHg, a fall of about 5 mmHg, and SaO₂ 87%.
+The home-ventilation nurse starts gently, IPAP 12, EPAP 4, backup 10, so that he will accept the mask. After two hours PaCO₂ was 52.9 mmHg, a fall of about 5 mmHg, and SaO₂ 87%.
 
 On the gas alone the low setting looks almost as good as anything that followed. The difference was in the work: he triggered 97% of his breaths and his inspiratory effort was 16.7% of his maximum, seven times that on the next working setting. At 8 cmH₂O of pressure support the machine helped him breathe but did not take the load off.
 
@@ -36,13 +45,16 @@ IPAP 16, EPAP 4 and backup 12 gave PaCO₂ 52.1 mmHg and pH 7.41 at two hours. E
 
 ### Attempt D: the same support with a lower backup
 
-At IPAP 16 and EPAP 4 with the backup lowered to 8, PaCO₂ was 51.8 mmHg. Mr B. triggered 49% of his breaths, breathed more slowly (9.6/min) and more deeply (539 mL), and his effort was 7.8% of maximum. For about the same PaCO₂ he kept control of half his breathing.
+At IPAP 16 and EPAP 4 with the backup lowered to 8, PaCO₂ was 51.8 mmHg. He triggered 49% of his breaths, breathed more slowly (9.6/min) and more deeply (539 mL), and his effort was 7.8% of maximum. For about the same PaCO₂ he kept control of half his breathing.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and blind-run playback. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at Attempt A: S/T 12/4, backup 10 and at Attempt C: S/T 16/4, backup 12: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output, mean of the last 30 minutes of each 2-hour blind run.** "Triggered" is the percentage of breaths started by the patient.
 
@@ -55,9 +67,10 @@ At IPAP 16 and EPAP 4 with the backup lowered to 8, PaCO₂ was 51.8 mmHg. Mr B.
 
 All runs used room air and an inspiratory time of 1.2 s.
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, pH, tidal volume and inspiratory effort through the four runs, as 15-breath moving averages. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. A = S/T 12/4, backup 10; B = S/T 20/5, backup 14; C = S/T 16/4, backup 12; D = S/T 16/4, backup 8. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
@@ -65,7 +78,7 @@ The published falls in PaCO₂ with NIV in stable hypercapnic COPD were about 8�
 
 The pattern of unloading agrees with Vitacca et al.: higher pressure support lowered the patient's effort much more than it lowered his PaCO₂ [3]. Chapter 42 compares the chronic bronchitis preset with these studies.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - Judge a NIV setting on the patient's effort as well as the PaCO₂. Low pressure can give a similar gas with several times the work.
 - In a patient whose bicarbonate is adapted to hypercapnia, a large backup rate and high IPAP can over-ventilate within hours.

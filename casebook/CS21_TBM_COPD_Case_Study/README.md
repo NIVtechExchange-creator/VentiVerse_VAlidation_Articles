@@ -1,16 +1,25 @@
-# Case 21. Mr T.: tracheobronchomalacia with COPD, collapse against CO₂
+# Tracheobronchomalacia with COPD, Collapse Against CO₂
 
-*A VentiVerse skill-practice case study. Companion to Chapter 54 (Tracheobronchomalacia) and Chapter 14 (Noninvasive ventilation) of* Mathematical Modeling of Mechanical Ventilation and Respiratory Physiology.
+### 65-year-old, 70 kg male
+
 
 ## The patient
 
-Mr T. is 65 and weighs 70 kg. He has COPD and severe tracheobronchomalacia: dynamic bronchoscopy shows 90% expiratory collapse of the central airway. When he is breathless he breathes out actively, which makes the collapse worse. On room air his PaCO₂ is 59 mmHg with a bicarbonate of 28 and an SaO₂ of 91%. He is starting NIV by full-face mask.
+The patient is 65 and weighs 70 kg. He has COPD and severe tracheobronchomalacia: dynamic bronchoscopy shows 90% expiratory collapse of the central airway. When he is breathless he breathes out actively, which makes the collapse worse. On room air his PaCO₂ is 52 mmHg with a bicarbonate of 28 and an SaO₂ of 94%. He is starting NIV by full-face mask.
 
-![Case vignette](fig_case.png)
+![Case vignette](fig_case_bw.png)
 
 *Figure 1. The case as it opens in VentiVerse.*
 
 Two different problems share one patient. The collapse is a mechanical problem of the airway wall, which positive expiratory pressure splints open; this is the principle behind pneumatic stenting with titrated positive pressure [1,2]. The hypercapnia comes from his COPD, and only added ventilation changes it. The case asks for a PaCO₂ below 50 mmHg without over-ventilating him below 38 mmHg, while keeping end-expiratory collapse below about 30%.
+
+## The disease
+
+Tracheobronchomalacia (TBM) is softening of the supporting cartilage of the trachea and main bronchi, so that the airway narrows excessively when pressure outside it exceeds pressure inside it. During forced expiration and cough, the expiratory muscles raise pleural pressure far above atmospheric pressure, and beyond the equal pressure point a compliant central airway is compressed.
+
+Collapse is therefore a property of the breathing maneuver as well as of the airway. In the model, collapse at quiet breathing did not change awake PaCO₂: the blood gases are set by the coexisting lung disease, not by tidal collapse.
+
+*From Chapter 54 (Tracheobronchomalacia).*
 
 ## The settings tried
 
@@ -40,13 +49,16 @@ S/T 18/8 with backup 12 gave the same result, PaCO₂ 52.0 mmHg, with end-expira
 
 ### Attempt E: more pressure and a backup rate that takes over
 
-S/T 20/8 with backup 14 was the first setting to reach the target: PaCO₂ 47.4 mmHg. The reason is visible in the run: only 12% of breaths were triggered by Mr T., his effort fell to about 1% of maximum, and the tidal volume rose to 477 mL. The ventilator was now setting his ventilation. End-expiratory collapse rose to 27% because the machine's larger breaths are followed by larger expiratory flows.
+S/T 20/8 with backup 14 was the first setting to reach the target: PaCO₂ 47.4 mmHg. The reason is visible in the run: only 12% of breaths were triggered by him, his effort fell to about 1% of maximum, and the tidal volume rose to 477 mL. The ventilator was now setting his ventilation. End-expiratory collapse rose to 27% because the machine's larger breaths are followed by larger expiratory flows.
 
-![Monitor and playback](fig_screens.png)
 
-*Figure 3. VentiVerse monitor and blind-run playback. VentiVerse simulation output.*
+## The VentiVerse model
 
-## The blind runs
+![VentiVerse monitor](fig_monitor.png)
+
+*Figure 3. VentiVerse monitor at None: room air and at Attempt C: S/T 16/8, backup 12: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+
+## Results
 
 **Table 1. VentiVerse simulation output.** Mean of the second hour of each 2-hour run, with an active expiratory effort of 10 cmH₂O.
 
@@ -59,9 +71,10 @@ S/T 20/8 with backup 14 was the first setting to reach the target: PaCO₂ 47.4 
 | D | S/T 18/8, backup 12 | 410 | 15.7 | 19 | 100 | 79 | 5 | 52.0 | 7.34 |
 | E | S/T 20/8, backup 14 | 477 | 14.1 | 1 | 12 | 38 | 27 | 47.4 | 7.38 |
 
-![Trends](fig_trend.png)
 
-*Figure 4. PaCO₂, end-expiratory collapse, tidal volume and inspiratory effort over four of the runs, as 15-breath moving averages. VentiVerse simulation output.*
+![Ventilation and oxygenation](fig_results.png)
+
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. None = room air; A = CPAP 8; B = S/T 16/4, backup 12; C = S/T 16/8, backup 12; D = S/T 18/8, backup 12; E = S/T 20/8, backup 14. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
@@ -69,7 +82,7 @@ Positive expiratory pressure titrated against the bronchoscopic appearance is us
 
 The behavior of attempts C and D is worth stating plainly, because it is the part a trainee finds counterintuitive. In a patient whose own drive is intact and who is already compensated, adding pressure support lowers the effort rather than the PaCO₂. The CO₂ does not fall until the support and the backup rate together take over the breathing pattern, as in attempt E. Chapter 14 discusses this unloading-versus-ventilating distinction, and Chapter 54 describes the collapse model.
 
-## Teaching points
+## Ventilation strategy: key takeaways
 
 - EPAP treats the collapse; pressure support treats the CO₂. Set them for different targets.
 - A large pressure support over a low EPAP makes the collapse worse, not better.
