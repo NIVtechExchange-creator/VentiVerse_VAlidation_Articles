@@ -70,3 +70,68 @@ Skill-practice case studies built on the VentiVerse simulator. Each article foll
 | 64 | [An Untreated Hypercapnic Asthma Attack in a Child](CS64_PedAsthma_Untreated_Case_Study/README.md) | Chapter 39 (Status Asthmaticus in Adults and Children) |
 | 65 | [Bilevel After Bronchodilators in Pediatric Asthma](CS65_PedAsthma_Bilevel_After_Drugs_Case_Study/README.md) | Chapter 39 (Status Asthmaticus in Adults and Children) |
 | 66 | [Not Enough Pressure in Pediatric Asthma](CS66_PedAsthma_Not_Enough_Pressure_Case_Study/README.md) |  |
+
+## Teaching Examples
+
+Guided teaching examples and recorded-night playbacks from the simulator, in the same format. Each one isolates a single mechanism rather than following a clinical decision.
+
+| No. | Article | Main-book chapters |
+|---|---|---|
+| T1 | [Over-Ventilating a COPD Exacerbation](T01_AECOPD_Over_Ventilation_Teaching_Example/README.md) | Chapter 41 (Acute Exacerbation of COPD) |
+| T2 | [The Dynamic Hyperinflation Trap in Status Asthmaticus](T02_Status_Asthmaticus_Dynamic_Hyperinflation/README.md) | Chapter 39 (Status Asthmaticus in Adults and Children) |
+| T3 | [Two Failures at Once in ALS: Stiffening Chest Wall and Retained Secretions](T03_ALS_Secretion_Crisis_MIE_AVAPS/README.md) | Chapter 28 (Amyotrophic Lateral Sclerosis) |
+| T4 | [Lung-Protective Ventilation and Permissive Hypercapnia in ARDS](T04_ARDS_Lung_Protective_Permissive_Hypercapnia/README.md) | Chapter 36 (Acute Respiratory Distress Syndrome) |
+| T5 | [Four Clinic Visits in ALS: From Falling Strength to Volume-Assured NIV](T05_ALS_Four_Visits_To_Volume_Assured_NIV/README.md) | Chapter 28 (Amyotrophic Lateral Sclerosis) |
+| T6 | [Reading Vital Capacity and Inspiratory Pressure Together in Respiratory-Onset ALS](T06_Reading_FVC_and_MIP_Together/README.md) | Chapter 28 (Amyotrophic Lateral Sclerosis) |
+| T7 | [Respiratory-Onset Motor Neuron Disease Mistaken for Obstructive Disease](T07_Respiratory_Onset_MND_Mistaken_For_Obstructive_Disease/README.md) | Chapter 28 (Amyotrophic Lateral Sclerosis) |
+| T8 | [When to Start Nocturnal Ventilation in Duchenne Muscular Dystrophy](T08_DMD_When_To_Start_Nocturnal_NIV/README.md) | Chapter 29 (Duchenne Muscular Dystrophy) |
+| T9 | [Same CT, Different Patient: Why One Emphysema Patient Retains CO₂ and the Other Does Not](T09_Same_CT_Different_Patient_COPD/README.md) | Chapter 40 (COPD with Emphysema) |
+| T10 | [High-Flow Nasal Therapy in Hypercapnic Emphysema](T10_COPD_High_Flow_Nasal_Therapy_In_Hypercapnic_Emphysema/README.md) | Chapter 40 (COPD with Emphysema) |
+| T11 | [The Escalation Ladder in a COPD Exacerbation](T11_COPD_Exacerbation_The_Escalation_Ladder/README.md) | Chapter 41 (Acute Exacerbation of COPD) |
+| T12 | [Low-Flow Oxygen in Chronic Bronchitis: What Rises and What Does Not](T12_Chronic_Bronchitis_Oxygen_In_The_Blue_Bloater/README.md) | Chapter 42 (COPD with Chronic Bronchitis) |
+| T13 | [Bronchodilators in Chronic Bronchitis: Relief of Load, Not of CO₂](T13_Chronic_Bronchitis_Bronchodilators_Relieve_Load_Not_CO2/README.md) | Chapter 42 (COPD with Chronic Bronchitis) |
+| T14 | [CPAP in Chronic Bronchitis: Offsetting Intrinsic PEEP Without Ventilating](T14_Chronic_Bronchitis_CPAP_And_Intrinsic_PEEP/README.md) | Chapter 42 (COPD with Chronic Bronchitis) |
+| T15 | [Why the Night Matters in Chronic Bronchitis](T15_Chronic_Bronchitis_Why_The_Night_Matters/README.md) | Chapter 42 (COPD with Chronic Bronchitis) |
+| T16 | [Overlap Syndrome: Worse Than Either Disease Alone](T16_Overlap_Worse_Than_Either_Disease_Alone/README.md) | Chapter 27 (COPD–Obstructive Sleep Apnea Overlap) |
+| T17 | [Overlap Syndrome: Oxygen Treats the Number, Not the Airway](T17_Overlap_Oxygen_Treats_The_Number_Not_The_Airway/README.md) | Chapter 27 (COPD–Obstructive Sleep Apnea Overlap) |
+| T18 | [Overlap Syndrome: The CPAP Ladder](T18_Overlap_The_CPAP_Ladder/README.md) | Chapter 27 (COPD–Obstructive Sleep Apnea Overlap) |
+| T19 | [Hypercapnic Overlap: When CPAP Fails](T19_Hypercapnic_Overlap_When_CPAP_Fails/README.md) | Chapter 27 (COPD–Obstructive Sleep Apnea Overlap) |
+| T20 | [A Small Jaw, Not Obesity: Fitting Pharyngeal Collapsibility to a Case](T20_Overlap_A_Small_Jaw_Not_Obesity/README.md) | Chapter 27 (COPD–Obstructive Sleep Apnea Overlap) |
+| T21 | [Chronic Bronchitis: Four Recorded Nights](T21_Chronic_Bronchitis_A_Recorded_Night/README.md) | Chapter 42 (COPD with Chronic Bronchitis) |
+| T22 | [Amyotrophic Lateral Sclerosis: Supine, Lateral and Ventilated Nights](T22_ALS_Supine_Lateral_And_NIV_Nights/README.md) | Chapter 28 (Amyotrophic Lateral Sclerosis) |
+| T23 | [Duchenne Muscular Dystrophy: Choosing the Backup Rate](T23_DMD_Choosing_The_Backup_Rate/README.md) | Chapter 29 (Duchenne Muscular Dystrophy) |
+| T24 | [How Long Can a Setting Last? Follow-Up Interval and Volume-Assured Support in ALS](T24_ALS_Follow_Up_Interval_Versus_Volume_Assured_Support/README.md) | Chapter 28 (Amyotrophic Lateral Sclerosis) |
+| T25 | [The FEV₁ Clock: Four Points on the Course of Emphysema](T25_COPD_The_FEV1_Clock/README.md) | Chapter 40 (COPD with Emphysema) |
+| T26 | [Bronchiectasis at Night: Oxygen, Bilevel, or Both](T26_Bronchiectasis_Oxygen_Bilevel_Or_Both/README.md) | Chapter 43 (Bronchiectasis) |
+| T27 | [Duchenne Muscular Dystrophy: Age and the Night](T27_DMD_Age_And_The_Night/README.md) | Chapter 29 (Duchenne Muscular Dystrophy) |
+| T28 | [CPAP as a Pneumatic Stent in Tracheobronchomalacia](T28_Tracheobronchomalacia_CPAP_As_A_Pneumatic_Stent/README.md) | Chapter 54 (Tracheobronchomalacia) |
+| T29 | [Rapid Shallow Breathing with a Normal PaCO₂ in Pulmonary Fibrosis](T29_IPF_Rapid_Shallow_Breathing_With_A_Normal_PaCO2/README.md) | Chapter 35 (Idiopathic Pulmonary Fibrosis) |
+| T30 | [Acute Exacerbation of Pulmonary Fibrosis: Four Kinds of Support](T30_Acute_Exacerbation_Of_IPF_Four_Kinds_Of_Support/README.md) | Chapter 35 (Idiopathic Pulmonary Fibrosis) |
+| T31 | [Chest-Wall Restriction in Kyphoscoliosis: Rising CO₂ as Vital Capacity Falls](T31_Kyphoscoliosis_Rising_CO2_As_FVC_Falls/README.md) | Chapter 34 (Kyphoscoliosis) |
+| T32 | [Hypercapnic Kyphoscoliosis: Oxygen, CPAP or Bilevel?](T32_Hypercapnic_Kyphoscoliosis_Oxygen_CPAP_Or_Bilevel/README.md) | Chapter 34 (Kyphoscoliosis) |
+| T33 | [Twelve Versus Six Millilitres per Kilogram in Moderate ARDS, and What PEEP Does](T33_Moderate_ARDS_12_Versus_6_mL_Per_kg/README.md) | Chapter 36 (Acute Respiratory Distress Syndrome) |
+| T34 | [Severe ARDS: Shunt, Dead Space and the Pressure Ceiling](T34_Severe_ARDS_Shunt_Dead_Space_And_The_Pressure_Ceiling/README.md) | Chapter 36 (Acute Respiratory Distress Syndrome) |
+| T35 | [Lobar Pneumonia: True Shunt Sets the PaO₂, and Oxygen Only Partly Fixes It](T35_Lobar_Pneumonia_True_Shunt_Sets_The_PaO2/README.md) | Chapter 37 (Lobar Pneumonia) |
+| T36 | [Lobar Pneumonia: Four Kinds of Support Compared](T36_Lobar_Pneumonia_Four_Kinds_Of_Support_Compared/README.md) | Chapter 37 (Lobar Pneumonia) |
+| T37 | [Why Oxygen Alone Raises the CO₂ in Obesity Hypoventilation](T37_OHS_Why_Oxygen_Alone_Raises_The_CO2/README.md) | Chapter 26 (Obesity Hypoventilation Syndrome) |
+| T38 | [Obesity Hypoventilation: CPAP, Bilevel S/T or Volume-Targeted Ventilation?](T38_OHS_CPAP_Bilevel_Or_Volume_Targeted/README.md) | Chapter 26 (Obesity Hypoventilation Syndrome) |
+| T39 | [Normal Awake, Hypoventilating Asleep: Congenital Central Hypoventilation Syndrome](T39_CCHS_Normal_Awake_Hypoventilating_Asleep/README.md) | Chapter 24 (Congenital Central Hypoventilation Syndrome) |
+| T40 | [Titrating Nocturnal Bilevel Support in a Child with Central Hypoventilation](T40_CCHS_Titrating_Nocturnal_BPAP_In_A_Child/README.md) | Chapter 24 (Congenital Central Hypoventilation Syndrome) |
+| T41 | [Post-operative Atelectasis: Oxygen or PEEP?](T41_Post_Op_Atelectasis_Oxygen_Or_PEEP/README.md) | Chapter 38 (Postoperative Atelectasis after Upper Abdominal Surgery) |
+| T42 | [The First Night After Abdominal Surgery](T42_Post_Op_Atelectasis_The_First_Night/README.md) | Chapter 38 (Postoperative Atelectasis after Upper Abdominal Surgery) |
+| T43 | [Spinal Muscular Atrophy Type 2: The Night Fails First](T43_SMA_Type_2_The_Night_Fails_First/README.md) | Chapter 30 (Spinal Muscular Atrophy Types 0–4) |
+| T44 | [Spinal Muscular Atrophy Type 0: The Breath Must Exceed the Dead Space](T44_SMA_Type_0_The_Breath_Must_Exceed_The_Dead_Space/README.md) | Chapter 30 (Spinal Muscular Atrophy Types 0–4) |
+| T45 | [CPAP, a Backup Rate and Volume-Targeted Support in Bronchopulmonary Dysplasia](T45_BPD_CPAP_Backup_Rate_And_AVAPS/README.md) | Chapter 45 (Bronchopulmonary Dysplasia) |
+| T46 | [Evolving Bronchopulmonary Dysplasia: Oxygen Fixes the Saturation, Not the CO₂](T46_Evolving_BPD_Oxygen_Fixes_Saturation_Not_CO2/README.md) | Chapter 45 (Bronchopulmonary Dysplasia) |
+| T47 | [How CPAP Unloads a Trapped Infant Lung in RSV Bronchiolitis](T47_RSV_Bronchiolitis_CPAP_Unloads_Gas_Trapping/README.md) | Chapter 46 (RSV Bronchiolitis) |
+| T48 | [RSV Bronchiolitis: High Flow, CPAP, Bilevel and Intubation](T48_RSV_High_Flow_CPAP_NIV_And_Intubation/README.md) | Chapter 46 (RSV Bronchiolitis) |
+| T49 | [CPAP Recruits the Preterm Lung in Respiratory Distress Syndrome](T49_RDS_CPAP_Recruits_The_Preterm_Lung/README.md) | Chapter 47 (Neonatal Respiratory Distress Syndrome) |
+| T50 | [Surfactant on CPAP, Then Intubation: Respiratory Distress Syndrome](T50_RDS_Surfactant_On_CPAP_Then_Intubation/README.md) | Chapter 47 (Neonatal Respiratory Distress Syndrome) |
+| T51 | [Post-infectious Bronchiolitis Obliterans: Typical and Severe, Awake and Asleep](T51_Bronchiolitis_Obliterans_Typical_And_Severe/README.md) | Chapter 48 (Bronchiolitis Obliterans) |
+| T52 | [Oxygen Hides the Hypoventilation; Bilevel Support Treats It](T52_Bronchiolitis_Obliterans_Oxygen_Hides_Hypoventilation/README.md) | Chapter 48 (Bronchiolitis Obliterans) |
+| T53 | [Normal Gases, Doubled Effort: Hemidiaphragm Paralysis After Cardiac Surgery](T53_Diaphragm_Paralysis_Normal_Gases_Doubled_Effort/README.md) | Chapter 49 (Diaphragm Paralysis in Children) |
+| T54 | [CPAP or Bilevel Support for a Paralyzed Hemidiaphragm?](T54_Diaphragm_Paralysis_CPAP_Versus_Bilevel_In_Sleep/README.md) | Chapter 49 (Diaphragm Paralysis in Children) |
+| T55 | [Lobar Pneumonia in a Child: Oxygen First, Then Nasal Bilevel Support](T55_Pediatric_Pneumonia_Oxygen_Then_Nasal_BiPAP/README.md) | Chapter 50 (Community-Acquired Pneumonia in Children) |
+| T56 | [CPAP 6 or BiPAP 14/6 in a Child with Pneumonia?](T56_Pediatric_Pneumonia_CPAP_Versus_BiPAP/README.md) | Chapter 50 (Community-Acquired Pneumonia in Children) |
+| T57 | [Acute Severe Asthma in a Child: Drugs First, Then Bilevel Support](T57_Pediatric_Acute_Severe_Asthma_Drugs_Then_Bilevel/README.md) | Chapter 39 (Status Asthmaticus in Adults and Children) |
+| T58 | [Why the Child with Asthma Is Worse at Night](T58_Moderate_Pediatric_Asthma_Awake_Then_Asleep/README.md) | Chapter 39 (Status Asthmaticus in Adults and Children) |
