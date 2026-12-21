@@ -31,26 +31,26 @@ The patient first compensates with a rapid, shallow breathing pattern that keeps
 
 ### Attempt A: normalize the CO₂
 
-The night team sees a PaCO₂ of 65 and sets S/T at IPAP 17, EPAP 5 and backup 16 to bring it to normal. Tidal volume rose to 893 mL and PaCO₂ fell to 27.4 mmHg. With a bicarbonate of 35, the pH rose to 7.71. The ventilator delivered every breath; he made no effort at all, because his PaCO₂ was far below the level his brainstem defends. In a compensated patient, a "normal" PaCO₂ is a severe alkalosis, and a patient who stops breathing on NIV cannot protect himself if the mask comes off.
+The night team sees a PaCO₂ of 65 and sets S/T at IPAP 17, EPAP 5 and backup 16 to bring it to normal. Tidal volume rose to 835 mL and PaCO₂ fell to 30.4 mmHg. With a bicarbonate of 35, the pH rose to 7.66. The ventilator delivered every breath; he made no effort at all, because his PaCO₂ was far below the level his brainstem defends. In a compensated patient, a "normal" PaCO₂ is a severe alkalosis, and a patient who stops breathing on NIV cannot protect himself if the mask comes off.
 
 ### Attempt B: open the collapsed lung with EPAP
 
-The next team focuses on the oxygen: EPAP 10, IPAP 14 and FiO₂ 0.50, to recruit the right lung. PaO₂ rose to 94 mmHg. The pressure support had fallen to 4 cmH₂O, so the work moved to his muscles: effort rose to 52% of his maximum and he triggered every breath at 19/min. PaCO₂ was 62.1 mmHg. For a man whose ALS is advanced, that much effort is not sustainable after extubation.
+The next team focuses on the oxygen: EPAP 10, IPAP 14 and FiO₂ 0.50, to recruit the right lung. PaO₂ rose to 96 mmHg. The pressure support had fallen to 4 cmH₂O, so the work moved to his muscles: effort rose to 55% of his maximum and he triggered every breath at 20/min. PaCO₂ was 63.1 mmHg. For a man whose ALS is advanced, that much effort is not sustainable after extubation.
 
 ### Attempt C: the published volume target
 
-The published approach uses a volume target of 500 mL, a minimum pressure support of 5, EPAP 5, backup 15 and FiO₂ 0.35 [1]. PaCO₂ settled at 59.2 mmHg, pH 7.38, with SaO₂ 94.9%. His own breaths already exceeded the 500 mL target, so the device stayed at its minimum pressure support of 5 cmH₂O, and his effort was 43% of maximum with 97% of breaths triggered. The gases met every goal of the case, though he was still working hard.
+The published approach uses a volume target of 500 mL, a minimum pressure support of 5, EPAP 5, backup 15 and FiO₂ 0.35 [1]. PaCO₂ settled at 59.7 mmHg, pH 7.38, with SaO₂ 94.9%. His own breaths already exceeded the 500 mL target, so the device stayed at its minimum pressure support of 5 cmH₂O, and his effort was 45% of maximum and he triggered every breath. The gases met every goal of the case, though he was still working hard.
 
 ### Attempt D: fixed pressure support on a device without a volume target
 
-On a ward ventilator without a volume target, a respiratory therapist sets IPAP 13, EPAP 5 and backup 15. PaCO₂ was 56.0 mmHg and pH 7.40, inside the target range, but the ventilator delivered every breath and his effort fell to zero. With his bicarbonate at 35, a PaCO₂ of 56 is just below the level his brainstem defends, so the backup rate took over. The gas is good; the patient is captured.
+On a ward ventilator without a volume target, a respiratory therapist sets IPAP 13, EPAP 5 and backup 15. PaCO₂ was 57.6 mmHg and pH 7.39, inside the target range, but the backup rate delivered most breaths: he triggered only 23% of them and his effort fell to 9% of maximum. With his bicarbonate at 35, a PaCO₂ of 58 is just below the level his brainstem defends, so the backup rate took over. The gas is good; the patient is largely captured.
 
 
 ## The VentiVerse model
 
 ![VentiVerse monitor](fig_monitor.png)
 
-*Figure 3. VentiVerse monitor at Attempt A: S/T 17/5, FiO₂ 0.35, backup 16 and at Attempt C: AVAPS 0 mL, EPAP 5, FiO₂ 0.35, backup 15: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
+*Figure 3. VentiVerse monitor at Attempt A: S/T 17/5, FiO₂ 0.35, backup 16 and at Attempt C: AVAPS 500 mL, PS 5–15, EPAP 5, FiO₂ 0.35, backup 15: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 30 seconds after each setting was applied. VentiVerse simulation output.*
 
 ## Results
 
@@ -58,19 +58,19 @@ On a ward ventilator without a volume target, a respiratory therapist sets IPAP 
 
 | Run | Setting | PaCO₂ (mmHg) | pH | PaO₂ (mmHg) | SaO₂ (%) | VT (mL) | RR (/min) | Effort (% max) | Triggered (%) |
 |---|---|---|---|---|---|---|---|---|---|
-| A | S/T 17/5, backup 16, FiO₂ 0.35 | 27.4 | 7.71 | 61 | 96.0 | 893 | 16.0 | 0 | 0 |
-| B | S/T 14/10, backup 12, FiO₂ 0.50 | 62.1 | 7.36 | 94 | 96.0 | 533 | 19.2 | 52 | 100 |
-| C | VAPS 500 mL, PS 5–15, EPAP 5, backup 15, FiO₂ 0.35 | 59.2 | 7.38 | 84 | 94.9 | 549 | 16.6 | 43 | 97 |
-| D | S/T 13/5, backup 15, FiO₂ 0.35 | 56.0 | 7.40 | 81 | 94.9 | 597 | 15.0 | 0 | 0 |
+| A | S/T 17/5, backup 16, FiO₂ 0.35 | 30.4 | 7.66 | 64 | 96.0 | 835 | 16.0 | 0 | 0 |
+| B | S/T 14/10, backup 12, FiO₂ 0.50 | 63.1 | 7.35 | 96 | 96.1 | 514 | 20.1 | 55 | 100 |
+| C | VAPS 500 mL, PS 5–15, EPAP 5, backup 15, FiO₂ 0.35 | 59.7 | 7.38 | 84 | 94.9 | 535 | 17.3 | 45 | 100 |
+| D | S/T 13/5, backup 15, FiO₂ 0.35 | 57.6 | 7.39 | 81 | 94.9 | 579 | 15.0 | 9 | 23 |
 
 
 ![Ventilation and oxygenation](fig_results.png)
 
-*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. A = S/T 17/5, FiO₂ 0.35, backup 16; B = S/T 14/10, FiO₂ 0.50, backup 12; C = AVAPS 0 mL, EPAP 5, FiO₂ 0.35, backup 15; D = S/T 13/5, FiO₂ 0.35, backup 15. VentiVerse simulation output.*
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath from the second hour to the end of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. A = S/T 17/5, FiO₂ 0.35, backup 16; B = S/T 14/10, FiO₂ 0.50, backup 12; C = AVAPS 500 mL, PS 5–15, EPAP 5, FiO₂ 0.35, backup 15; D = S/T 13/5, FiO₂ 0.35, backup 15. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
-The patient reported by Diaz-Abad et al. reached a PaCO₂ of 61 mmHg on the volume-targeted setting, with 60% of breaths triggered and a minute ventilation of 9.5 L/min [1]. The simulated patient on the same setting reached 59.2 mmHg at 9.1 L/min, with more of his breaths triggered (97%). The simulation shows why the published team did not chase a normal PaCO₂: in a compensated patient, a lower PaCO₂ takes away his own breathing. Chapter 28 describes the ALS presets and their validation.
+The patient reported by Diaz-Abad et al. reached a PaCO₂ of 61 mmHg on the volume-targeted setting, with 60% of breaths triggered and a minute ventilation of 9.5 L/min [1]. The simulated patient on the same setting reached 59.7 mmHg at 9.3 L/min, with more of his breaths triggered (100%). The simulation shows why the published team did not chase a normal PaCO₂: in a compensated patient, a lower PaCO₂ takes away his own breathing. Chapter 28 describes the ALS presets and their validation.
 
 ## Ventilation strategy: key takeaways
 

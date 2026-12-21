@@ -30,27 +30,27 @@ The patient first compensates with a rapid, shallow breathing pattern that keeps
 
 ### Visit 1: inspiratory pressure 28 cmH₂O, vital capacity 79%
 
-Awake she compensates easily: a rate of 15/min, a tidal volume of 349 mL, a PaCO₂ of 45.0 mmHg and an effort of 36% of her remaining capacity. The point of this visit is what it does not show: strength is already about 40% of predicted while the vital capacity still looks nearly normal. In ALS, inspiratory pressure falls before vital capacity.
+Awake she compensates easily: a rate of 15/min, a tidal volume of 335 mL, a PaCO₂ of 48.4 mmHg and an effort of 34% of her remaining capacity. The point of this visit is what it does not show: strength is already about 40% of predicted while the vital capacity still looks nearly normal. In ALS, inspiratory pressure falls before vital capacity.
 
 ### Visit 3: inspiratory pressure 19 cmH₂O, vital capacity 38%
 
-The breathing pattern changes before the blood gas does. The rate rises to 21/min, the tidal volume falls to 279 mL and effort doubles to 56% of capacity, while PaCO₂ moves only from 45.0 to 46.7 mmHg. Rapid shallow breathing keeps each breath inside the available pressure, at the cost of a rising dead-space fraction.
+The breathing pattern changes before the blood gas does. The rate rises to 21/min, the tidal volume falls to 274 mL and effort doubles to 54% of capacity, while PaCO₂ moves only from 48.4 to 50.0 mmHg. Rapid shallow breathing keeps each breath inside the available pressure, at the cost of a rising dead-space fraction.
 
 ### Visit 4: inspiratory pressure 15 cmH₂O
 
-The rate is now 25/min on 253 mL, close to the 19–25 breaths/min and 259–354 mL recorded on her own device, and she is using 70% of her capacity on every breath while awake. PaCO₂ is still only 47.3 mmHg. A daytime gas at this stage is reassuring and misleading.
+The rate is now 25/min on 250 mL, close to the 19–25 breaths/min and 259–354 mL recorded on her own device, and she is using 66% of her capacity on every breath while awake. PaCO₂ is still only 50.2 mmHg. A daytime gas at this stage is reassuring and misleading.
 
 ### The same patient asleep
 
-Sleep removes the wakefulness drive and lowers CO₂ sensitivity, and she has no reserve to replace it. Over the night PaCO₂ averages 55.0 mmHg with a pH of 7.26, mean SaO₂ 92.4%, and 13% of the time below 90%. The rate rises to 30/min on a tidal volume of 203 mL. This is why ventilation in neuromuscular disease is started at night first.
+Sleep removes the wakefulness drive and lowers CO₂ sensitivity, and she has no reserve to replace it. Over the night PaCO₂ averages 57.6 mmHg with a pH of 7.28, mean SaO₂ 91.7%, and 11% of the time below 90%. The rate rises to 31/min on a tidal volume of 201 mL. This is why ventilation in neuromuscular disease is started at night first.
 
 ### Volume-assured ventilation at 266 mL
 
-Starting the device at the volume it actually delivered gives a sleeping PaCO₂ of 47.3 mmHg, SaO₂ 95.5% and no time below 90%. She still triggers every breath: machine breaths are 0%, and her effort falls from 84% to 60% of capacity.
+Starting the device at the volume it actually delivered gives a sleeping PaCO₂ of 50.4 mmHg, SaO₂ 95.0% and no time below 90%. She still triggers every breath: machine breaths are 0%, and her effort falls from 82% to 56% of capacity.
 
 ### Volume-assured ventilation at 337 mL with a backup rate of 18
 
-The larger target with the higher backup drops PaCO₂ to 37.3 mmHg and raises the pH to 7.42. In this patient, without leak, that is below the threshold at which her own drive stops: machine breaths rise to 100% and her muscle effort falls to 0%. The device is now breathing for her. The published patient stayed hypercapnic and triggered about half her breaths on these settings, which a mask leak would explain. The signal to watch is the combination of a falling PaCO₂ and a falling percentage of triggered breaths.
+The larger target with the higher backup drops PaCO₂ to 38.2 mmHg and raises the pH to 7.46. In this patient, without leak, that is below the threshold at which her own drive stops: machine breaths rise to 100% and her muscle effort falls to 0%. The device is now breathing for her. The published patient stayed hypercapnic and triggered about half her breaths on these settings, which a mask leak would explain. The signal to watch is the combination of a falling PaCO₂ and a falling percentage of triggered breaths.
 
 <div style="page-break-before:always"></div>
 
@@ -68,12 +68,12 @@ The larger target with the higher backup drops PaCO₂ to 37.3 mmHg and raises t
 
 | Setting | SaO₂ (%) | PaO₂ (mmHg) | PaCO₂ (mmHg) | pH | RR (/min) | VT (mL) | Effort (% max) | Machine breaths (%) |
 |---|---|---|---|---|---|---|---|---|
-| Visit 1: MIP 28, unsupported | 96.1 | 89 | 45.0 | 7.34 | 15 | 349 | 36 | 0 |
-| Visit 3: MIP 19 | 95.7 | 87 | 46.7 | 7.33 | 21 | 279 | 56 | 0 |
-| Visit 4: MIP 15 | 95.5 | 87 | 47.3 | 7.32 | 25 | 253 | 70 | 0 |
-| Visit 4 asleep, unsupported | 92.4 | 79 | 55.0 | 7.26 | 30 | 203 | 84 | 0 |
-| AVAPS 266 mL asleep | 95.5 | 87 | 47.3 | 7.32 | 21 | 266 | 60 | 0 |
-| AVAPS 337 mL, backup 18, asleep | 97.7 | 96 | 37.3 | 7.42 | 18 | 337 | 0 | 100 |
+| Visit 1: MIP 28, unsupported | 95.6 | 85 | 48.4 | 7.35 | 15 | 335 | 34 | 0 |
+| Visit 3: MIP 19 | 95.1 | 84 | 50.0 | 7.34 | 21 | 274 | 54 | 0 |
+| Visit 4: MIP 15 | 95.0 | 83 | 50.2 | 7.34 | 25 | 250 | 66 | 0 |
+| Visit 4 asleep, unsupported | 91.7 | 75 | 57.6 | 7.28 | 31 | 201 | 82 | 0 |
+| AVAPS 266 mL asleep | 95.0 | 83 | 50.4 | 7.34 | 20 | 266 | 56 | 0 |
+| AVAPS 337 mL, backup 18, asleep | 97.7 | 95 | 38.2 | 7.46 | 18 | 337 | 0 | 100 |
 
 
 ![Ventilation and oxygenation](fig_results.png)
@@ -87,8 +87,8 @@ The order in which measurements fail in this case follows the published literatu
 ## Ventilation strategy: key takeaways
 
 - **Measure inspiratory pressure, not only vital capacity.** At visit 1 strength was 40% of predicted while the vital capacity was 79%.
-- **Read the breathing pattern before the gas.** Between visits 1 and 4 the rate rose by 11/min and the tidal volume fell by 97 mL while PaCO₂ moved by only 2.3 mmHg.
-- **Test the patient asleep.** The same mechanics gave a daytime PaCO₂ of 47 and a nocturnal 55 mmHg.
+- **Read the breathing pattern before the gas.** Between visits 1 and 4 the rate rose by 10/min and the tidal volume fell by 85 mL while PaCO₂ moved by only 1.8 mmHg.
+- **Test the patient asleep.** The same mechanics gave a daytime PaCO₂ of 50 and a nocturnal 58 mmHg.
 - **Start the target at the volume the patient is actually getting.** A target of 266 mL corrected the night while leaving her in control of the rate.
 - **Watch triggering when you raise the target.** Going to 337 mL with a backup of 18 produced 100% machine breaths: full capture, not better ventilation.
 

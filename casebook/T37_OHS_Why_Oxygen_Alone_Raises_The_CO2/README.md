@@ -30,15 +30,15 @@ Most patients with OHS also have obstructive sleep apnea: about 90% have OSA and
 
 ### Room air
 
-PaO₂ 59 mmHg, SaO₂ 85.3%, with the whole run below 90%. PaCO₂ is 61.2 mmHg and the pH 7.33, compensated by the retained bicarbonate. He is breathing fast and shallow, 27/min on 399 mL, because the loaded chest wall makes a large breath expensive, and 60% of each breath is dead space. Minute ventilation is 10.8 L/min, which is not low; the alveolar ventilation inside it is.
+PaO₂ 61 mmHg, SaO₂ 86.3%, with the whole run below 90%. PaCO₂ is 59.2 mmHg and the pH 7.31, compensated by the retained bicarbonate. He is breathing fast and shallow, 27/min on 406 mL, because the loaded chest wall makes a large breath expensive, and 59% of each breath is dead space. Minute ventilation is 10.8 L/min, which is not low; the alveolar ventilation inside it is.
 
 ### FiO₂ 0.28
 
-The oximeter is satisfied: saturation 92.2%, PaO₂ 85 mmHg, no time below 90%. Behind it, the hypoxic drive that was holding his rate at 27/min is removed. The rate falls to 17/min, minute ventilation from 10.8 to 7.6 L/min, and PaCO₂ rises from 61.2 to 74.6 mmHg with the pH falling to 7.25.
+The oximeter is satisfied: saturation 92.6%, PaO₂ 86 mmHg, no time below 90%. Behind it, the hypoxic drive that was holding his rate at 27/min is removed. The rate falls to 16/min, minute ventilation from 10.8 to 7.5 L/min, and PaCO₂ rises from 59.2 to 72.3 mmHg with the pH falling to 7.23.
 
 ### FiO₂ 0.50
 
-The same mechanism, further along. Saturation 97.4% and PaO₂ 142 mmHg look excellent. The rate has fallen to 9/min, minute ventilation to 4.9 L/min, and PaCO₂ has reached 90.9 mmHg at a pH of 7.16. Nothing on the monitor above the bed has deteriorated; the patient is on his way to narcosis. This is why a patient with obesity hypoventilation who is "improving on oxygen" needs an arterial gas, not another look at the oximeter, and why the treatment is ventilation with oxygen added to it rather than oxygen alone.
+The same mechanism, further along. Saturation 97.5% and PaO₂ 143 mmHg look excellent. The rate has fallen to 10/min, minute ventilation to 5.0 L/min, and PaCO₂ has reached 86.1 mmHg at a pH of 7.16. Nothing on the monitor above the bed has deteriorated; the patient is on his way to narcosis. This is why a patient with obesity hypoventilation who is "improving on oxygen" needs an arterial gas, not another look at the oximeter, and why the treatment is ventilation with oxygen added to it rather than oxygen alone.
 
 <div style="page-break-before:always"></div>
 
@@ -48,7 +48,7 @@ The same mechanism, further along. Saturation 97.4% and PaO₂ 142 mmHg look exc
 
 *Figure 3. VentiVerse monitor on room air and on FiO₂ 0.50: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 40 seconds after each change. VentiVerse simulation output.*
 
-**A note on the numbers.** The rise of 30 mmHg in PaCO₂ between room air and 50% oxygen is at the severe end of what is reported, and the model reaches it through one dominant route: the respiratory rate falls from 27 to 9/min, more than halving minute ventilation. In published studies the fall in ventilation is usually smaller and part of the CO₂ rise comes from worsened ventilation–perfusion matching and the Haldane effect, both of which are also present here. The direction and the mechanism are right; the magnitude depends on how strongly this preset's drive depends on hypoxemia.
+**A note on the numbers.** The rise of 27 mmHg in PaCO₂ between room air and 50% oxygen is at the severe end of what is reported, and the model reaches it through one dominant route: the respiratory rate falls from 27 to 10/min, more than halving minute ventilation. In published studies the fall in ventilation is usually smaller and part of the CO₂ rise comes from worsened ventilation–perfusion matching and the Haldane effect, both of which are also present here. The direction and the mechanism are right; the magnitude depends on how strongly this preset's drive depends on hypoxemia.
 
 <div style="page-break-before:always"></div>
 
@@ -58,9 +58,9 @@ The same mechanism, further along. Saturation 97.4% and PaO₂ 142 mmHg look exc
 
 | Setting | SaO₂ (%) | PaO₂ (mmHg) | PaCO₂ (mmHg) | pH | RR (/min) | VT (mL) | Effort (% max) | Machine breaths (%) |
 |---|---|---|---|---|---|---|---|---|
-| Found: room air | 85.3 | 59 | 61.2 | 7.33 | 27 | 399 | 20 | 0 |
-| A: FiO₂ 0.28 | 92.2 | 85 | 74.6 | 7.25 | 17 | 444 | 22 | 0 |
-| Check: FiO₂ 0.50 | 97.4 | 142 | 90.9 | 7.16 | 9 | 516 | 25 | 0 |
+| Found: room air | 86.3 | 61 | 59.2 | 7.31 | 27 | 406 | 21 | 0 |
+| A: FiO₂ 0.28 | 92.6 | 86 | 72.3 | 7.23 | 16 | 459 | 23 | 0 |
+| Check: FiO₂ 0.50 | 97.5 | 143 | 86.1 | 7.16 | 10 | 517 | 25 | 0 |
 
 
 ![Ventilation and oxygenation](fig_results.png)
@@ -73,7 +73,7 @@ Wijesinghe and colleagues gave 100% oxygen to stable patients with obesity hypov
 
 ## Ventilation strategy: key takeaways
 
-- **The oximeter cannot detect this.** Saturation improved from 85.3% to 97.4% while the pH fell from 7.33 to 7.16.
+- **The oximeter cannot detect this.** Saturation improved from 86.3% to 97.5% while the pH fell from 7.31 to 7.16.
 - **Target 88–92%, not 98%.** The harm comes from the oxygen above what the patient needs.
 - **Check the gas, and check it again after any change in oxygen.** The rise took less than 2 hours in this run.
 - **The treatment is ventilation.** Obesity hypoventilation needs a pressure difference to enlarge the breath; oxygen treats the consequence, not the cause.

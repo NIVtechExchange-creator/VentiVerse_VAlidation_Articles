@@ -30,15 +30,15 @@ Vital capacity is set by the balance between what the inspiratory muscles can ge
 
 ### Interpretation A: moderate weakness with stiffer lungs
 
-With inspiratory pressure at 30% of predicted and lung distensibility reduced until the model's vital capacity equals the measured 41%, the patient is stable: a rate of 15/min, a tidal volume of 362 mL, an effort of 40% of capacity, and a PaCO₂ holding at 44.3 mmHg for the whole run. He can stay like this between clinic visits, which is what the published patient did.
+With inspiratory pressure at 30% of predicted and lung distensibility reduced until the model's vital capacity equals the measured 41%, the patient is stable: a rate of 15/min, a tidal volume of 334 mL, an effort of 36% of capacity, and a PaCO₂ holding at 51.1 mmHg for the whole run. He can stay like this between clinic visits, which is what the published patient did.
 
 ### Interpretation B: severe weakness with normal lungs
 
-To reach the same vital capacity by weakness alone, inspiratory pressure has to fall to about 9% of predicted. The model then never settles. Tidal volume collapses toward the dead space at 222 mL, the rate climbs to 32/min, the requested muscle pressure reaches 183% of what the muscles can produce, fatigue accumulates, and PaCO₂ rises steadily: 44.6 mmHg in the first five minutes, 47.7 at 30 minutes, 51.7 at 90 minutes and 53.2 mmHg at 2 hours, still rising. This is a patient on the way to intubation, not a patient attending a clinic.
+To reach the same upright vital capacity by weakness alone, inspiratory pressure has to fall to about 5 cmH₂O, 6% of predicted. The model cannot breathe on that. Within a minute the rate is 29/min on a tidal volume of 164 mL and PaCO₂ is 56.6 mmHg; by 10 minutes the rate is 39/min, the tidal volume 141 mL, PaCO₂ 72.6 mmHg and saturation 78%. PaCO₂ passes 100 mmHg at 30 minutes and the run reaches the model's ceiling of 120.0 mmHg by 40 minutes, with saturation near zero. This is respiratory arrest, not a patient attending a clinic.
 
 ### Why the comparison matters
 
-Interpretation B passes through the published PaCO₂ of 54.4 mmHg on its way up, so a single blood gas cannot separate the two. The breathing pattern can: the published patient was stable, which only interpretation A reproduces. Read the other way, a patient whose vital capacity is 41% of predicted and who is stable cannot have inspiratory muscles at 9% of predicted.
+Interpretation B passes through the published PaCO₂ of 54.4 mmHg on its way up, so a single blood gas cannot separate the two. The breathing pattern can: the published patient was stable, which only interpretation A reproduces. Read the other way, a patient whose vital capacity is 41% of predicted and who is stable cannot have inspiratory muscles at 6% of predicted.
 
 <div style="page-break-before:always"></div>
 
@@ -48,23 +48,23 @@ Interpretation B passes through the published PaCO₂ of 54.4 mmHg on its way up
 
 *Figure 3. VentiVerse monitor on both interpretations: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 40 seconds after each is applied. VentiVerse simulation output.*
 
-**A note on the numbers.** Interpretation A holds a PaCO₂ of 44.3 mmHg, about 11 mmHg below this patient's published 54.4. Part of the gap is his obstruction: his FEV₁ of 81% with air trapping means some of his low vital capacity is not weakness at all, so an inspiratory pressure fixed at 30% of predicted understates how much of the picture is mechanical. The model is therefore being used here to compare two readings of the same chart, not to reproduce the published gas to the mmHg.
+**A note on the numbers.** Interpretation A holds a PaCO₂ of 51.1 mmHg, about 3 mmHg below this patient's published 54.4. Part of the gap is his obstruction: his FEV₁ of 81% with air trapping means some of his low vital capacity is not weakness at all, so an inspiratory pressure fixed at 30% of predicted understates how much of the picture is mechanical. The model is therefore being used here to compare two readings of the same chart, not to reproduce the published gas to the mmHg. In interpretation B the effort column exceeds 2000%: the controller is demanding a breath twenty times larger than 5 cmH₂O of muscle can make, so the number measures the unmet demand, not an effort the patient produces.
 
 <div style="page-break-before:always"></div>
 
 ## Results
 
-**Table 1. End-of-run values: means of the last 10 minutes of each run. Interpretation B has not reached a steady state; its PaCO₂ is still rising when the run ends. Effort is the pressure requested as a percentage of what the muscles can produce. VentiVerse simulation output.**
+**Table 1. End-of-run values: means of the last 10 minutes of each run. Interpretation B failed within 40 minutes; its row shows the model's limits (PaCO₂ ceiling 120 mmHg, saturation near zero), not a prediction. Effort is the pressure requested as a percentage of what the muscles can produce. VentiVerse simulation output.**
 
 | Setting | SaO₂ (%) | PaO₂ (mmHg) | PaCO₂ (mmHg) | pH | RR (/min) | VT (mL) | Effort (% max) | Machine breaths (%) |
 |---|---|---|---|---|---|---|---|---|
-| A: weakness 30% + stiffer lungs | 96.3 | 90 | 44.3 | 7.35 | 15 | 362 | 40 | 0 |
-| B: weakness alone (9%) | 93.4 | 80 | 53.2 | 7.27 | 32 | 222 | 183 | 0 |
+| A: weakness 30% + stiffer lungs | 95.1 | 82 | 51.1 | 7.37 | 15 | 334 | 36 | 0 |
+| B: weakness alone (MIP 5 cmH₂O) | 0.4 | 1 | 120.0 | 7.01 | 24 | 126 | 2046 | 0 |
 
 
 ![Ventilation and oxygenation](fig_results.png)
 
-*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath after the first hour of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. The wide spread in interpretation B is the drift of a patient who is decompensating, not breath-to-breath variability. VentiVerse simulation output.*
+*Figure 4. Ventilation (PaCO₂, pH) and oxygenation (SaO₂, PaO₂) for every breath after the first hour of each run. Boxes show the median and interquartile range; whiskers, the 5th–95th percentiles; the median is printed above each box. Interpretation B appears as a flat line because it had already reached the model's ceiling (PaCO₂ 120 mmHg, saturation near zero) by 40 minutes. VentiVerse simulation output.*
 
 ## How this compares with real patients
 
@@ -80,7 +80,7 @@ That vital capacity in neuromuscular weakness is lower than muscle strength alon
 
 ## Limitations
 
-The results are VentiVerse simulation output from one deterministic patient. Interpretation B does not reach a steady state within the 2-hour run, so its table row describes a trajectory. The model's interpretation A sits about 11 mmHg below the published PaCO₂, partly because the patient's coexisting obstruction is represented only through its effect on resistance and trapping.
+The results are VentiVerse simulation output from one deterministic patient. Interpretation B fails within 40 minutes, so its table row shows the model's limits rather than a steady state. The model's interpretation A sits about 3 mmHg below the published PaCO₂, partly because the patient's coexisting obstruction is represented only through its effect on resistance and trapping.
 
 ## References
 

@@ -30,23 +30,23 @@ The deformed rib cage is stiff and the inspiratory muscles work at a mechanical 
 
 ### Room air, unsupported
 
-PaCO₂ 50.8 mmHg with a pH of 7.31, a rate of 18/min and a tidal volume of 313 mL, at an effort of 23% of capacity. Saturation 94.6%: the oxygen is not the problem.
+PaCO₂ 58.2 mmHg with a pH of 7.34, a rate of 19/min and a tidal volume of 293 mL, at an effort of 22% of capacity. Saturation 92.5%: the oxygen is not the problem.
 
 ### Oxygen, FiO₂ 0.28
 
-The saturation goes to 98.1% and the PaO₂ to 123 mmHg, which looks like a success on the pulse oximeter. Meanwhile the rate falls from 18 to 14/min, minute ventilation falls from 5.5 to 4.8 L/min, and PaCO₂ rises from 50.8 to 54.2 mmHg. Oxygen has treated the number that was not abnormal and worsened the one that was.
+The saturation goes to 97.3% and the PaO₂ to 113 mmHg, which looks like a success on the pulse oximeter. Meanwhile the rate falls from 19 to 14/min, minute ventilation falls from 5.6 to 4.5 L/min, and PaCO₂ rises from 58.2 to 64.0 mmHg. Oxygen has treated the number that was not abnormal and worsened the one that was.
 
 ### CPAP 8 on room air
 
-Nothing changes: PaCO₂ 50.9 mmHg, tidal volume 323 mL, effort 24% of capacity, within noise of the unsupported run. CPAP offsets intrinsic PEEP and splints a collapsible airway. This patient has neither: his problem is that a stiff chest wall makes each breath small, and a pressure that is the same in inspiration and expiration cannot enlarge a breath.
+Nothing changes: PaCO₂ 58.4 mmHg, tidal volume 297 mL, effort 22% of capacity, within noise of the unsupported run. CPAP offsets intrinsic PEEP and splints a collapsible airway. This patient has neither: his problem is that a stiff chest wall makes each breath small, and a pressure that is the same in inspiration and expiration cannot enlarge a breath.
 
 ### S/T 18 over 12, backup 14
 
-Now there is a pressure difference, but only 6 cmH₂O of it, because the EPAP has been set high. PaCO₂ falls from 50.8 to 46.7 mmHg, the tidal volume rises to 375 mL and effort falls to 13%. It works, partly: the peak pressure of 18 cmH₂O is being spent mostly on holding the lung open rather than on inflating it.
+Now there is a pressure difference, but only 6 cmH₂O of it, because the EPAP has been set high. PaCO₂ falls from 58.2 to 54.0 mmHg, the tidal volume rises to 350 mL and effort falls to 12%. It works, partly: the peak pressure of 18 cmH₂O is being spent mostly on holding the lung open rather than on inflating it.
 
 ### S/T 14 over 4, backup 14
 
-The same peak pressure, redistributed: 10 cmH₂O of support instead of 6. The tidal volume is 386 mL, PaCO₂ falls to 44.3 mmHg with a pH of 7.36, the backup supplies 88% of the breaths and his own effort falls to 2% of capacity. Saturation is 96.4% on room air, without any oxygen. In restrictive disease the EPAP exists only to keep the mask circuit flushed; everything else should be support.
+The same peak pressure, redistributed: 10 cmH₂O of support instead of 6. The tidal volume is 371 mL, PaCO₂ falls to 51.6 mmHg with a pH of 7.39, the backup supplies 98% of the breaths and his own effort falls to 0% of capacity. Saturation is 95.1% on room air, without any oxygen. In restrictive disease the EPAP exists only to keep the mask circuit flushed; everything else should be support.
 
 <div style="page-break-before:always"></div>
 
@@ -56,7 +56,7 @@ The same peak pressure, redistributed: 10 cmH₂O of support instead of 6. The t
 
 *Figure 3. VentiVerse monitor unsupported and on the final settings: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 40 seconds after each change. VentiVerse simulation output.*
 
-**A note on the numbers.** On the final settings his own effort falls to 2% of capacity and 88% of the breaths come from the backup rate. That is nearly complete capture, acceptable at night but more support than an awake patient needs. In practice the backup is set a few breaths below the patient's spontaneous rate, so that the machine supports rather than replaces him.
+**A note on the numbers.** On the final settings his own effort falls to 0% of capacity and 98% of the breaths come from the backup rate. That is nearly complete capture, acceptable at night but more support than an awake patient needs. In practice the backup is set a few breaths below the patient's spontaneous rate, so that the machine supports rather than replaces him.
 
 <div style="page-break-before:always"></div>
 
@@ -66,11 +66,11 @@ The same peak pressure, redistributed: 10 cmH₂O of support instead of 6. The t
 
 | Setting | SaO₂ (%) | PaO₂ (mmHg) | PaCO₂ (mmHg) | pH | RR (/min) | VT (mL) | Effort (% max) | Machine breaths (%) |
 |---|---|---|---|---|---|---|---|---|
-| Found: room air, unsupported | 94.6 | 83 | 50.8 | 7.31 | 18 | 313 | 23 | 0 |
-| A: FiO₂ 0.28 | 98.1 | 123 | 54.2 | 7.28 | 14 | 336 | 25 | 0 |
-| B: CPAP 8 | 94.4 | 82 | 50.9 | 7.31 | 18 | 323 | 24 | 0 |
-| C: S/T 18/12, backup 14 | 95.6 | 86 | 46.7 | 7.34 | 15 | 375 | 13 | 27 |
-| Final: S/T 14/4, backup 14 | 96.4 | 89 | 44.3 | 7.36 | 14 | 386 | 2 | 88 |
+| Found: room air, unsupported | 92.5 | 74 | 58.2 | 7.34 | 19 | 293 | 22 | 0 |
+| A: FiO₂ 0.28 | 97.3 | 113 | 64.0 | 7.30 | 14 | 319 | 24 | 0 |
+| B: CPAP 8 | 92.2 | 74 | 58.4 | 7.34 | 19 | 297 | 22 | 0 |
+| C: S/T 18/12, backup 14 | 94.0 | 77 | 54.0 | 7.37 | 15 | 350 | 12 | 29 |
+| Final: S/T 14/4, backup 14 | 95.1 | 81 | 51.6 | 7.39 | 14 | 371 | 0 | 98 |
 
 
 ![Ventilation and oxygenation](fig_results.png)
@@ -83,11 +83,11 @@ Oxygen without ventilation in chronic hypercapnic restriction is the error this 
 
 ## Ventilation strategy: key takeaways
 
-- **Fix the ventilation, not the oximeter.** Oxygen raised the saturation to 98.1% and the PaCO₂ by 3.4 mmHg.
+- **Fix the ventilation, not the oximeter.** Oxygen raised the saturation to 97.3% and the PaCO₂ by 5.7 mmHg.
 - **CPAP does nothing in pure restriction.** With no intrinsic PEEP and no collapsible airway, PaCO₂ moved 0.1 mmHg.
 - **It is the difference between IPAP and EPAP that ventilates.** At the same peak pressure, 10 cmH₂O of support beat 6 by 2.4 mmHg of CO₂.
 - **Keep EPAP low in restriction.** Use the minimum that clears the circuit, usually 4 cmH₂O; reserve high EPAP for trapping or obstructive apnea.
-- **Correcting the ventilation corrects the oxygen.** The final setting gave 96.4% saturation on room air.
+- **Correcting the ventilation corrects the oxygen.** The final setting gave 95.1% saturation on room air.
 
 ## Limitations
 

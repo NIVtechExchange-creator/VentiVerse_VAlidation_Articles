@@ -30,19 +30,19 @@ Most patients with OHS also have obstructive sleep apnea: about 90% have OSA and
 
 ### Unsupported
 
-PaCO₂ 61.3 mmHg, pH 7.33, saturation 85.2% with the whole run below 90%, a rate of 27/min on 396 mL and a dead-space fraction of 60%.
+PaCO₂ 59.3 mmHg, pH 7.31, saturation 86.2% with the whole run below 90%, a rate of 27/min on 405 mL and a dead-space fraction of 59%.
 
 ### CPAP 10
 
-CPAP reduces the dead-space fraction from 60% to 49% by holding lung volume above the closing volume, and the rate falls from 27 to 23/min. PaCO₂ improves by 3.0 mmHg, to 58.4 mmHg, and the saturation does not improve at all: 85.5%, still below 90% for the whole run. Awake, this patient's problem is not a closing airway, and a pressure that is the same in inspiration and expiration cannot make his breath bigger. CPAP is the right treatment for the apneas he also has at night; it is not the treatment for his hypoventilation.
+CPAP reduces the dead-space fraction from 59% to 50% by holding lung volume above the closing volume, and the rate falls from 27 to 24/min. PaCO₂ improves by 3.2 mmHg, to 56.1 mmHg, and the saturation does not improve at all: 86.4%, still below 90% for the whole run. Awake, this patient's problem is not a closing airway, and a pressure that is the same in inspiration and expiration cannot make his breath bigger. CPAP is the right treatment for the apneas he also has at night; it is not the treatment for his hypoventilation.
 
 ### S/T 18 over 7, backup 15
 
-An 11 cmH₂O pressure difference does what CPAP cannot: the tidal volume rises from 396 to 631 mL, the dead-space fraction falls to 31%, PaCO₂ falls from 61.3 to 44.1 mmHg and the saturation rises to 91.1% on room air. His effort falls to 0% of capacity, with the machine delivering 100% of the breaths. That last number is the warning: the backup rate of 15 is above his supported spontaneous rate, so the device has taken over completely, which is acceptable asleep but is more than an awake patient needs.
+An 11 cmH₂O pressure difference does what CPAP cannot: the tidal volume rises from 405 to 631 mL, the dead-space fraction falls to 31%, PaCO₂ falls from 59.3 to 42.3 mmHg and the saturation rises to 91.5% on room air. His effort falls to 0% of capacity, with the machine delivering 100% of the breaths. That last number is the warning: the backup rate of 15 is above his supported spontaneous rate, so the device has taken over completely, which is acceptable asleep but is more than an awake patient needs.
 
 ### Volume-targeted ventilation with a target of 500 mL
 
-A target of 500 mL sounds generous until it is compared with what the bilevel setting actually delivered. The device reaches the target, 502 mL, by lowering the pressure to 12 cmH₂O, which is less than the fixed setting was giving. PaCO₂ is therefore worse than on S/T, 54.6 against 44.1 mmHg, the saturation falls back to 88.0% and the whole run is spent below 90% again. The lesson is about the target, not about the mode: 500 mL is 7.1 mL per kg of this patient's predicted body weight of 70 kg, but his dead space is large, so a volume that is adequate for a lean patient underventilates him. Set the target from the volume that corrected the blood gas, which here was above 600 mL.
+A target of 500 mL sounds generous until it is compared with what the bilevel setting actually delivered. The device reaches the target, 538 mL, by lowering the pressure to 16 cmH₂O, which is less than the fixed setting was giving. PaCO₂ is therefore worse than on S/T, 50.9 against 42.3 mmHg, the saturation falls back to 89.0% and the whole run is spent below 90% again. The lesson is about the target, not about the mode: 500 mL is 7.1 mL per kg of this patient's predicted body weight of 70 kg, but his dead space is large, so a volume that is adequate for a lean patient underventilates him. Set the target from the volume that corrected the blood gas, which here was above 600 mL.
 
 <div style="page-break-before:always"></div>
 
@@ -52,7 +52,7 @@ A target of 500 mL sounds generous until it is compared with what the bilevel se
 
 *Figure 3. VentiVerse monitor unsupported and on AVAPS: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 40 seconds after each change. VentiVerse simulation output.*
 
-**A note on the numbers.** On S/T the pH reaches 7.46, an alkalosis, because the acute fall in PaCO₂ is not matched by any change in the bicarbonate of 30 mEq/L: the kidney needs days to excrete it. The same thing happens clinically when a patient with chronic hypercapnia is ventilated effectively for the first time, which is why the initial target is a partial correction of the CO₂, not a normal value.
+**A note on the numbers.** On S/T the pH reaches 7.45, an alkalosis, because the acute fall in PaCO₂ is not matched by any change in the bicarbonate of 30 mEq/L: the kidney needs days to excrete it. The same thing happens clinically when a patient with chronic hypercapnia is ventilated effectively for the first time, which is why the initial target is a partial correction of the CO₂, not a normal value.
 
 <div style="page-break-before:always"></div>
 
@@ -62,10 +62,10 @@ A target of 500 mL sounds generous until it is compared with what the bilevel se
 
 | Setting | SaO₂ (%) | PaO₂ (mmHg) | PaCO₂ (mmHg) | pH | RR (/min) | VT (mL) | Effort (% max) | Machine breaths (%) |
 |---|---|---|---|---|---|---|---|---|
-| Found: unsupported | 85.2 | 59 | 61.3 | 7.33 | 27 | 396 | 21 | 0 |
-| A: CPAP 10 | 85.5 | 58 | 58.4 | 7.34 | 23 | 392 | 19 | 0 |
-| B: S/T 18/7, backup 15 | 91.1 | 60 | 44.1 | 7.46 | 15 | 631 | 0 | 100 |
-| Check: AVAPS, target 500 mL | 88.0 | 60 | 54.6 | 7.37 | 16 | 502 | 12 | 22 |
+| Found: unsupported | 86.2 | 61 | 59.3 | 7.31 | 27 | 405 | 21 | 0 |
+| A: CPAP 10 | 86.4 | 59 | 56.1 | 7.33 | 24 | 392 | 19 | 0 |
+| B: S/T 18/7, backup 15 | 91.5 | 61 | 42.3 | 7.45 | 15 | 631 | 0 | 100 |
+| Check: AVAPS, target 500 mL | 89.0 | 61 | 50.9 | 7.37 | 15 | 538 | 3 | 77 |
 
 
 ![Ventilation and oxygenation](fig_results.png)
@@ -78,8 +78,8 @@ Two randomized trials frame the choice. Piper and colleagues compared CPAP with 
 
 ## Ventilation strategy: key takeaways
 
-- **CPAP treats the airway, not the hypoventilation.** It changed PaCO₂ by 3.0 mmHg and left the saturation at 85.5%.
-- **The pressure difference is what ventilates.** Eleven cmH₂O of support raised the tidal volume by 235 mL and corrected the saturation on room air.
+- **CPAP treats the airway, not the hypoventilation.** It changed PaCO₂ by 3.2 mmHg and left the saturation at 86.4%.
+- **The pressure difference is what ventilates.** Eleven cmH₂O of support raised the tidal volume by 226 mL and corrected the saturation on room air.
 - **Set EPAP for the airway, support for the CO₂.** In obesity both are needed, unlike pure chest-wall restriction where EPAP can stay low.
 - **A volume target must fit the patient's dead space.** 500 mL, 7.1 mL/kg of predicted weight, left him hypoxemic; the effective volume was above 600 mL.
 - **Watch the backup rate.** At 100% machine breaths the device was doing all the work; set the backup below the patient's own rate when awake.

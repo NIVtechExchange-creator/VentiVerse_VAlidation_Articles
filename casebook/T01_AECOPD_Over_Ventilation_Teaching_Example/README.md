@@ -32,23 +32,23 @@ Chronic hypercapnia also moves the chemoreflex. With a bicarbonate of 31 mEq/L, 
 
 ### Found: S/T 14/6, FiO₂ 0.28
 
-The settings the simulation hands over are not enough for this exacerbation. The presenting PaCO₂ of 62 mmHg climbs to 83 mmHg (pH 7.22), the rate rises to 32/min on a tidal volume of only 259 mL, intrinsic PEEP reaches 8.1 cmH₂O and the muscles work at 32% of capacity. SaO₂ is 88.6%.
+The settings the simulation hands over are not enough for this exacerbation. The presenting PaCO₂ of 62 mmHg climbs to 79 mmHg (pH 7.22), the rate rises to 32/min on a tidal volume of only 261 mL, intrinsic PEEP reaches 8.1 cmH₂O and the muscles work at 32% of capacity. SaO₂ is 90.1%.
 
 ### Attempt A: FiO₂ raised to 0.40
 
-Alarmed by the saturation, the registrar raises FiO₂ to 0.40. PaO₂ overshoots to 130 mmHg and SaO₂ to 97.3%, well above the 88–92% target for COPD. PaCO₂ does not improve (82.6 mmHg): oxygen treats the number, not the load.
+Alarmed by the saturation, the registrar raises FiO₂ to 0.40. PaO₂ overshoots to 133 mmHg and SaO₂ to 97.6%, well above the 88–92% target for COPD. PaCO₂ does not improve (78.3 mmHg): oxygen treats the number, not the load.
 
 ### Attempt B: the drugs that were missing
 
-Salbutamol, ipratropium and an intravenous corticosteroid are given. This is the step that treats the exacerbation. Airway resistance falls, so the same pressure support delivers 377 mL instead of 291 mL, the rate falls to 14/min, intrinsic PEEP falls to 2.0 cmH₂O, effort falls from 27% to 11% of capacity, and PaCO₂ falls to 75.3 mmHg.
+Salbutamol, ipratropium and an intravenous corticosteroid are given. This is the step that treats the exacerbation. Airway resistance falls, so the same pressure support delivers 381 mL instead of 297 mL, the rate falls to 14/min, intrinsic PEEP falls to 2.1 cmH₂O, effort falls from 28% to 11% of capacity, and PaCO₂ falls to 70.7 mmHg.
 
 ### Attempt C: pressure support raised to 14
 
-Still unhappy with the dyspnea, the registrar raises pressure support from 8 to 14 cmH₂O. The tidal volume rises to 558 mL and PaCO₂ falls to 46.1 mmHg with a pH of 7.46. That is the trap: the bicarbonate is still 31, so the pH is now alkalotic, the PaCO₂ is below the shifted apneic threshold, muscle pressure falls to zero and 100% of breaths are machine breaths. The patient has stopped breathing for himself, on a mask.
+Still unhappy with the dyspnea, the registrar raises pressure support from 8 to 14 cmH₂O. The tidal volume rises to 558 mL and PaCO₂ falls to 45.9 mmHg with a pH of 7.44. That is the trap: the bicarbonate is still 31, so the pH is now alkalotic, the PaCO₂ is below the shifted apneic threshold, muscle pressure falls to zero and 100% of breaths are machine breaths. The patient has stopped breathing for himself, on a mask.
 
 ### Final: back to FiO₂ 0.28 and a pressure support of 8
 
-With the support and the oxygen returned to where they started, PaCO₂ rises to 75.6 mmHg, the pH returns to 7.26, SaO₂ settles at 93.0% and drive comes back: machine breaths fall from 100% to 47% and the muscles again work at 8% of capacity. Recovery is not instant, because the bicarbonate cannot be excreted in minutes.
+With the support and the oxygen returned to where they started, PaCO₂ rises to 71.2 mmHg, the pH returns to 7.26, SaO₂ settles at 94.1% and drive comes back: machine breaths fall from 100% to 27% and the muscles again work at 11% of capacity. Recovery is not instant, because the bicarbonate cannot be excreted in minutes.
 
 <div style="page-break-before:always"></div>
 
@@ -68,11 +68,11 @@ With the support and the oxygen returned to where they started, PaCO₂ rises to
 
 | Setting | SaO₂ (%) | PaO₂ (mmHg) | PaCO₂ (mmHg) | pH | RR (/min) | VT (mL) | V̇E (L/min) | Effort (% max) | Machine breaths (%) |
 |---|---|---|---|---|---|---|---|---|---|
-| Found | 88.6 | 77 | 82.7 | 7.22 | 32 | 259 | 8.2 | 32 | 0 |
-| A | 97.3 | 130 | 82.6 | 7.22 | 24 | 291 | 7.1 | 27 | 0 |
-| B | 98.4 | 145 | 75.3 | 7.26 | 14 | 377 | 5.4 | 11 | 19 |
-| C | 99.6 | 175 | 46.1 | 7.46 | 12 | 558 | 6.7 | 0 | 100 |
-| Final | 93.0 | 88 | 75.6 | 7.26 | 14 | 370 | 5.2 | 8 | 47 |
+| Found | 90.1 | 80 | 78.8 | 7.22 | 32 | 261 | 8.3 | 32 | 0 |
+| A | 97.6 | 133 | 78.3 | 7.22 | 25 | 297 | 7.3 | 28 | 0 |
+| B | 98.6 | 150 | 70.7 | 7.26 | 14 | 381 | 5.5 | 11 | 15 |
+| C | 99.6 | 176 | 45.9 | 7.44 | 12 | 558 | 6.7 | 0 | 100 |
+| Final | 94.1 | 91 | 71.2 | 7.26 | 14 | 388 | 5.4 | 11 | 27 |
 
 
 ![Ventilation and oxygenation](fig_results.png)
@@ -81,14 +81,14 @@ With the support and the oxygen returned to where they started, PaCO₂ rises to
 
 ## How this compares with real patients
 
-The renal compensation in this patient follows the measured relationship: Schwartz and colleagues found bicarbonate rises about 0.35 mEq/L for each mmHg of chronic PaCO₂ elevation [1], which for a PaCO₂ of 62 predicts about 31.7 mEq/L, close to the 31 the case specifies. British Thoracic Society guidance sets the saturation target in hypercapnic COPD at 88–92% [2], and the simulated FiO₂ of 0.40 takes the patient to 97%, outside it. Austin and colleagues found that titrated oxygen in the ambulance halved mortality compared with high-flow oxygen [3]. Post-hypercapnic alkalosis with loss of drive is the mechanism behind a common weaning failure on noninvasive ventilation [4].
+The renal compensation in this patient follows the measured relationship: Schwartz and colleagues found bicarbonate rises about 0.35 mEq/L for each mmHg of chronic PaCO₂ elevation [1], which for a PaCO₂ of 62 predicts about 31.7 mEq/L, close to the 31 the case specifies. British Thoracic Society guidance sets the saturation target in hypercapnic COPD at 88–92% [2], and the simulated FiO₂ of 0.40 takes the patient to 98%, outside it. Austin and colleagues found that titrated oxygen in the ambulance halved mortality compared with high-flow oxygen [3]. Post-hypercapnic alkalosis with loss of drive is the mechanism behind a common weaning failure on noninvasive ventilation [4].
 
 ## Ventilation strategy: key takeaways
 
-- **Treat the exacerbation, not the number.** The drugs lowered PaCO₂ by 7 mmHg and cut effort by two thirds; the oxygen changed nothing but the saturation.
-- **Target the patient's own baseline.** In a chronic retainer, aim at a PaCO₂ near his usual value, not at 40 mmHg. Here a pressure support of 14 produced a pH of 7.46 and apnea.
+- **Treat the exacerbation, not the number.** The drugs lowered PaCO₂ by 8 mmHg and cut effort by two thirds; the oxygen changed nothing but the saturation.
+- **Target the patient's own baseline.** In a chronic retainer, aim at a PaCO₂ near his usual value, not at 40 mmHg. Here a pressure support of 14 produced a pH of 7.44 and apnea.
 - **Watch the triggering, not only the gas.** The first sign of over-ventilation is that the patient stops triggering: machine breaths rose to 100%.
-- **Keep SpO₂ at 88–92%.** Oxygen that pushes PaO₂ to 130 mmHg offers no benefit and loses hypoxic pulmonary vasoconstriction.
+- **Keep SpO₂ at 88–92%.** Oxygen that pushes PaO₂ to 133 mmHg offers no benefit and loses hypoxic pulmonary vasoconstriction.
 - **Recovery takes hours.** Bicarbonate is excreted over 24–72 hours, so after an episode of over-ventilation the patient stays vulnerable to it.
 
 ## Limitations

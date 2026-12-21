@@ -30,17 +30,17 @@ The patient first compensates with a rapid, shallow breathing pattern that keeps
 
 ### Admission: a bicarbonate of 39.4
 
-A bicarbonate of 39.4 mEq/L is the kidney's record of weeks of hypercapnia. It also moves the patient's CO₂ set point: at that bicarbonate a PaCO₂ in the 60s gives a near-normal pH, so the chemoreceptors stop defending a normal CO₂. In the model, starting from that bicarbonate on 28% oxygen, PaCO₂ climbs from 65 toward a new plateau, reaching 64.6 mmHg at 2 hours while the pH stays at 7.34. She breathes 25 times a minute with a tidal volume of 173 mL, 62% of it dead space, and her muscles are asked for 108% of what they can produce. The saturation is 97.5%: on oxygen, the oximeter shows nothing wrong.
+A bicarbonate of 39.4 mEq/L is the kidney's record of weeks of hypercapnia. It also moves the patient's CO₂ set point: at that bicarbonate a PaCO₂ in the 60s gives a near-normal pH, so the chemoreceptors stop defending a normal CO₂. In the model, starting from that bicarbonate on 28% oxygen, PaCO₂ climbs steadily through the run and is still rising slowly at 2 hours, at 75.0 mmHg, while the pH stays at 7.35. She breathes 26 times a minute with a tidal volume of 165 mL, 64% of it dead space, and her muscles are asked for 116% of what they can produce. The saturation is 96.2%: on oxygen, the oximeter shows nothing wrong.
 
 ### Room air
 
-Without the oxygen, PaCO₂ settles at 61.1 mmHg and PaO₂ falls to 71 mmHg, saturation 91.3%. That is the alveolar gas equation at work: every mmHg of CO₂ in the alveolus displaces oxygen, so on room air the alveolar PO₂ is roughly 150 minus 1.25 times the PaCO₂.
+Without the oxygen she collapses. For the first hour she holds a PaCO₂ near 69 mmHg with a saturation of 86%, breathing 34 times a minute. Then fatigue passes the point where her muscles can meet the demand: by 80 minutes the saturation is 69% and by 90 minutes PaCO₂ is above 100 mmHg with a saturation of 16%. The run ends at the model's ceiling of 120.0 mmHg with a saturation of 0.4%, which is the model's limit rather than a prediction of how long she would survive. That is the alveolar gas equation at work: every mmHg of CO₂ in the alveolus displaces oxygen, so on room air the alveolar PO₂ is roughly 150 minus 1.25 times the PaCO₂.
 
 Applied to the published gas, the equation gives a result that cannot exist. At a PaCO₂ of 124 mmHg on room air, the alveolar PO₂ would be about 150 − 155 = −5 mmHg. No one can be alive with that gas on room air. The arterial sample showing 124 must have been drawn on supplemental oxygen, and the room-air saturation of 97% at admission belongs to an earlier, less hypercapnic state. When a chart contains both a high PaCO₂ and a normal room-air saturation, the alveolar gas equation says which one is from a different time or a different FiO₂.
 
 ### S/T 14 over 5 on 28% oxygen
 
-PaCO₂ falls to 33.6 mmHg and the pH rises to 7.47, with a tidal volume of 420 mL at 12 a minute. Every breath is delivered by the machine at the backup rate and her own effort falls to 0%. The published patient reached 40.6 mmHg on her assumed settings; the model, with no mask leak and no awake periods off the machine, over-ventilates her. The bicarbonate falls with it, to 24.0 mEq/L, which in the model happens over hours rather than the days the kidney would take.
+PaCO₂ falls to 38.4 mmHg and the pH rises to 7.41, with a tidal volume of 393 mL at 12 a minute. Every breath is delivered by the machine at the backup rate and her own effort falls to 2%. The published patient reached 40.6 mmHg on her assumed settings; the model, with no mask leak and no awake periods off the machine, over-ventilates her. The bicarbonate falls with it, to 24.0 mEq/L, which in the model happens over hours rather than the days the kidney would take.
 
 <div style="page-break-before:always"></div>
 
@@ -50,7 +50,7 @@ PaCO₂ falls to 33.6 mmHg and the pH rises to 7.47, with a tidal volume of 420 
 
 *Figure 3. VentiVerse monitor on admission and on S/T 14 over 5: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 40 seconds after each change. VentiVerse simulation output.*
 
-**A note on the numbers.** On admission the requested muscle pressure is 108% of what her muscles can produce, rising to 153% on room air. A value above 100% means the controller is asking for more than the muscles can deliver, so the breath is smaller than intended: 173 mL at 25/min. That shortfall is why the PaCO₂ keeps rising through the admission run. Respiratory-onset motor neuron disease produces exactly this rapid shallow pattern, which, together with the raised residual volume, is why it is so often mistaken for obstructive disease.
+**A note on the numbers.** On admission the requested muscle pressure is 116% of what her muscles can produce; on room air it ends at over 1600%, which is the controller demanding a breath the muscles cannot come close to making rather than a measurable effort. A value above 100% means the controller is asking for more than the muscles can deliver, so the breath is smaller than intended: 165 mL at 26/min. That shortfall is why the PaCO₂ keeps rising through the admission run. Respiratory-onset motor neuron disease produces exactly this rapid shallow pattern, which, together with the raised residual volume, is why it is so often mistaken for obstructive disease.
 
 <div style="page-break-before:always"></div>
 
@@ -60,9 +60,9 @@ PaCO₂ falls to 33.6 mmHg and the pH rises to 7.47, with a tidal volume of 420 
 
 | Setting | SaO₂ (%) | PaO₂ (mmHg) | PaCO₂ (mmHg) | pH | RR (/min) | VT (mL) | Effort (% max) | Machine breaths (%) |
 |---|---|---|---|---|---|---|---|---|
-| Found: admission, CPAP 3, FiO₂ 0.28 | 97.5 | 112 | 64.6 | 7.34 | 25 | 173 | 108 | 0 |
-| A: room air | 91.3 | 71 | 61.1 | 7.34 | 32 | 159 | 153 | 0 |
-| Final: S/T 14/5, FiO₂ 0.28 | 99.4 | 141 | 33.6 | 7.47 | 12 | 420 | 0 | 100 |
+| Found: admission, CPAP 3, FiO₂ 0.28 | 96.2 | 102 | 75.0 | 7.35 | 26 | 165 | 116 | 0 |
+| A: room air | 0.4 | 1 | 120.0 | 7.23 | 47 | 86 | 1644 | 0 |
+| Final: S/T 14/5, FiO₂ 0.28 | 99.1 | 137 | 38.4 | 7.41 | 12 | 393 | 2 | 97 |
 
 
 ![Ventilation and oxygenation](fig_results.png)
@@ -76,10 +76,10 @@ Kordi and colleagues describe this patient: progressive breathlessness, weight l
 ## Ventilation strategy: key takeaways
 
 - **A high bicarbonate is a history of hypercapnia.** 39.4 mEq/L means weeks of a raised CO₂.
-- **Oxygen hides hypoventilation from the oximeter.** Saturation 97.5% at a PaCO₂ of 65.
+- **Oxygen hides hypoventilation from the oximeter.** Saturation 96.2% at a PaCO₂ of 75.
 - **Check every gas against the alveolar gas equation.** A PaCO₂ of 124 cannot coexist with room air.
 - **A raised residual volume with a low vital capacity can be weakness.** Measure inspiratory and expiratory pressures before calling it obstruction.
-- **Expect noninvasive ventilation to take over a weak patient.** On S/T 14/5 the machine delivered every breath and PaCO₂ fell to 34.
+- **Expect noninvasive ventilation to take over a weak patient.** On S/T 14/5 the machine delivered every breath and PaCO₂ fell to 38.
 
 ## Limitations
 

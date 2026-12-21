@@ -30,19 +30,19 @@ Injury to the epithelium and endothelium floods and collapses alveoli. Three con
 
 ### Found: pressure control 22 above PEEP 8, rate 20
 
-The set pressure delivers 644 mL, which is 9.1 mL per kg of predicted body weight, with a driving pressure of 22 cmH₂O. The gas looks good and then goes past good: PaCO₂ falls to 20.4 mmHg with a pH of 7.58, and PaO₂ is 84 mmHg on FiO₂ 0.70, a P/F ratio of 120. Nothing on the monitor says "injury". The normal-looking CO₂ is the false reassurance: large tidal volumes clear CO₂ efficiently while stretching the aerated lung that is left.
+The set pressure delivers 644 mL, which is 9.1 mL per kg of predicted body weight, with a driving pressure of 22 cmH₂O. The gas looks good and then goes past good: PaCO₂ falls to 19.7 mmHg with a pH of 7.72, and PaO₂ is 77 mmHg on FiO₂ 0.70, a P/F ratio of 110. Nothing on the monitor says "injury". The normal-looking CO₂ is the false reassurance: large tidal volumes clear CO₂ efficiently while stretching the aerated lung that is left.
 
 ### Attempt A: pressure control 14 above PEEP 14, rate 24
 
-Setting the volume from predicted body weight gives 387 mL, 5.5 mL/kg, at a driving pressure of 14 cmH₂O. The rate is raised to 24/min to limit the fall in pH. PaCO₂ rises from 20 to 44.1 mmHg and the pH settles at 7.26: that is permissive hypercapnia, accepted deliberately in exchange for a smaller breath. The higher PEEP also improves oxygenation, with PaO₂ rising to 101 mmHg, a P/F of 145.
+Setting the volume from predicted body weight gives 387 mL, 5.5 mL/kg, at a driving pressure of 14 cmH₂O. The rate is raised to 24/min to limit the fall in pH. PaCO₂ rises from 20 to 41.7 mmHg and the pH settles at 7.39: that is permissive hypercapnia, accepted deliberately in exchange for a smaller breath. The higher PEEP also improves oxygenation, with PaO₂ rising to 93 mmHg, a P/F of 133.
 
 ### Attempt B: prone
 
-Prone positioning redistributes ventilation toward the dorsal lung, which keeps most of the blood flow. Oxygenation improves without any change in the ventilator: PaO₂ rises from 101 to 145 mmHg (P/F 208) and SaO₂ to 98.9%. PaCO₂ is unchanged at 44.5 mmHg, because the volume and rate are unchanged.
+Prone positioning redistributes ventilation toward the dorsal lung, which keeps most of the blood flow. Oxygenation improves without any change in the ventilator: PaO₂ rises from 93 to 140 mmHg (P/F 200) and SaO₂ to 99.1%. PaCO₂ is unchanged at 41.9 mmHg, because the volume and rate are unchanged.
 
 ### Final: prone with FiO₂ 0.60
 
-With the shunt improved, the oxygen can come down. PaO₂ is 122 mmHg on FiO₂ 0.60, a P/F of 203, with SaO₂ 98.1% and PaCO₂ 44.4 mmHg. The end point is a small breath, a low driving pressure, a tolerated PaCO₂ and a falling oxygen requirement.
+With the shunt improved, the oxygen can come down. PaO₂ is 114 mmHg on FiO₂ 0.60, a P/F of 191, with SaO₂ 98.4% and PaCO₂ 41.8 mmHg. The end point is a small breath, a low driving pressure, a tolerated PaCO₂ and a falling oxygen requirement.
 
 <div style="page-break-before:always"></div>
 
@@ -52,7 +52,7 @@ With the shunt improved, the oxygen can come down. PaO₂ is 122 mmHg on FiO₂ 
 
 *Figure 3. VentiVerse monitor on the admission settings and on the final settings: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 40 seconds after each change. VentiVerse simulation output.*
 
-**A note on the numbers in Figure 3.** The admission pH of 7.58 is a severe respiratory alkalosis, which is more extreme than most patients ventilated at 9 mL/kg show. Two things drive it in the model: the rate of 20/min is fixed by the ventilator with no patient effort to oppose it, so minute ventilation is 12.9 L/min, and the dead-space fraction of this preset is 38%, lower than the 0.55–0.65 measured in moderate ARDS. The teaching point is unaffected: a comfortable or low PaCO₂ is not evidence that the lung is safe.
+**A note on the numbers in Figure 3.** The admission pH of 7.72 is a severe respiratory alkalosis, which is more extreme than most patients ventilated at 9 mL/kg show. Two things drive it in the model: the rate of 20/min is fixed by the ventilator with no patient effort to oppose it, so minute ventilation is 12.9 L/min, and the dead-space fraction of this preset is 38%, lower than the 0.55–0.65 measured in moderate ARDS. The teaching point is unaffected: a comfortable or low PaCO₂ is not evidence that the lung is safe.
 
 <div style="page-break-before:always"></div>
 
@@ -62,10 +62,10 @@ With the shunt improved, the oxygen can come down. PaO₂ is 122 mmHg on FiO₂ 
 
 | Setting | SaO₂ (%) | PaO₂ (mmHg) | PaCO₂ (mmHg) | pH | RR (/min) | VT (mL) | Effort (% max) | Machine breaths (%) |
 |---|---|---|---|---|---|---|---|---|
-| Found: PC 22/PEEP 8, rate 20 | 98.0 | 84 | 20.4 | 7.58 | 20 | 644 | 0 | 100 |
-| A: PC 14/PEEP 14, rate 24 | 96.8 | 101 | 44.1 | 7.26 | 24 | 387 | 0 | 100 |
-| B: prone | 98.9 | 145 | 44.5 | 7.26 | 24 | 387 | 0 | 100 |
-| Final: prone, FiO₂ 0.60 | 98.1 | 122 | 44.4 | 7.26 | 24 | 387 | 0 | 100 |
+| Found: PC 22/PEEP 8, rate 20 | 98.2 | 77 | 19.7 | 7.72 | 20 | 644 | 0 | 100 |
+| A: PC 14/PEEP 14, rate 24 | 97.0 | 93 | 41.7 | 7.39 | 24 | 387 | 0 | 100 |
+| B: prone | 99.1 | 140 | 41.9 | 7.39 | 24 | 387 | 0 | 100 |
+| Final: prone, FiO₂ 0.60 | 98.4 | 114 | 41.8 | 7.39 | 24 | 387 | 0 | 100 |
 
 
 ![Ventilation and oxygenation](fig_results.png)
@@ -79,10 +79,10 @@ The ARDS Network trial compared 6 mL/kg with 12 mL/kg of predicted body weight a
 ## Ventilation strategy: key takeaways
 
 - **Set the volume from height, not from weight.** At 9.1 mL/kg predicted weight this patient had a normal-looking gas and a driving pressure of 22 cmH₂O.
-- **Driving pressure is the number to watch.** Cutting ΔP from 22 to 14 cmH₂O was the protective step; the PaCO₂ rose by 24 mmHg as a consequence, not as a complication.
+- **Driving pressure is the number to watch.** Cutting ΔP from 22 to 14 cmH₂O was the protective step; the PaCO₂ rose by 22 mmHg as a consequence, not as a complication.
 - **A normal PaCO₂ is not reassurance.** Efficient CO₂ clearance at a large tidal volume means the lung is being stretched to achieve it.
-- **Proning treats oxygenation, not ventilation.** PaO₂ rose by 44 mmHg with no change in PaCO₂.
-- **Wean the oxygen after the lung improves.** FiO₂ came down from 0.70 to 0.60 with a P/F of 203 maintained.
+- **Proning treats oxygenation, not ventilation.** PaO₂ rose by 47 mmHg with no change in PaCO₂.
+- **Wean the oxygen after the lung improves.** FiO₂ came down from 0.70 to 0.60 with a P/F of 191 maintained.
 
 ## Limitations
 

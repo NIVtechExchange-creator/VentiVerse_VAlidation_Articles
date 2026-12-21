@@ -30,21 +30,21 @@ Three processes raise airway resistance: smooth-muscle contraction, inflammatory
 
 ### Found: pressure control 44 above PEEP 0, rate 20, Ti 0.8 s
 
-At a rate of 20/min with an inspiratory time of 0.8 s, expiration lasts 2.2 s. Measured airway resistance is 30 cmH₂O/L/s, which with this patient's compliance gives a time constant close to 1 s, so the lung needs about 3 s to empty and does not get it. Trapped gas raises end-expiratory alveolar pressure to 5.0 cmH₂O, and because each breath now starts from that higher pressure the set pressure delivers only 547 mL. Dead space takes 85% of every breath, so 10.9 L/min of ventilation produces only 1.6 L/min of alveolar ventilation and PaCO₂ settles at 78.6 mmHg with a pH of 7.07. Cardiac output falls to 4.0 L/min as the trapped volume compresses the circulation.
+At a rate of 20/min with an inspiratory time of 0.8 s, expiration lasts 2.2 s. Measured airway resistance is 30 cmH₂O/L/s, which with this patient's compliance gives a time constant close to 1 s, so the lung needs about 3 s to empty and does not get it. Trapped gas raises end-expiratory alveolar pressure to 5.0 cmH₂O, and because each breath now starts from that higher pressure the set pressure delivers only 547 mL. Dead space takes 85% of every breath, so 10.9 L/min of ventilation produces only 1.6 L/min of alveolar ventilation and PaCO₂ settles at 84.4 mmHg with a pH of 7.13. Cardiac output falls to 4.0 L/min as the trapped volume compresses the circulation.
 
 The instinct at this point is to raise the rate. That shortens expiration further and traps more gas.
 
 ### Attempt A: rate 16, Ti 1.0 s
 
-Expiration now lasts 2.75 s. Trapped pressure falls to 4.3 cmH₂O, the same set pressure delivers 639 mL instead of 547 mL, and the dead-space fraction falls to 75%. Minute ventilation is slightly lower than before, at 10.2 L/min, yet PaCO₂ falls from 79 to 58.8 mmHg and the pH rises to 7.19. Fewer, larger breaths clear more CO₂ than more, smaller ones.
+Expiration now lasts 2.75 s. Trapped pressure falls to 4.3 cmH₂O, the same set pressure delivers 639 mL instead of 547 mL, and the dead-space fraction falls to 75%. Minute ventilation is slightly lower than before, at 10.2 L/min, yet PaCO₂ falls from 84 to 62.4 mmHg and the pH rises to 7.26. Fewer, larger breaths clear more CO₂ than more, smaller ones.
 
 ### Attempt B: the drugs
 
-Nebulized salbutamol and ipratropium with intravenous magnesium. Airway resistance falls from 30 to 13 cmH₂O/L/s. The unchanged pressure of 44 cmH₂O now delivers 845 mL, which is 15 mL per kg of predicted body weight, and PaCO₂ falls to 28.7 mmHg with a pH of 7.49. The patient has gone from dangerous hypercapnia to dangerous alkalosis without anyone touching the ventilator. In pressure control the tidal volume follows the mechanics, so as the bronchospasm resolves the pressure must come down.
+Nebulized salbutamol and ipratropium with intravenous magnesium. Airway resistance falls from 30 to 13 cmH₂O/L/s. The unchanged pressure of 44 cmH₂O now delivers 845 mL, which is 15 mL per kg of predicted body weight, and PaCO₂ falls to 29.9 mmHg with a pH of 7.57. The patient has gone from dangerous hypercapnia to dangerous alkalosis without anyone touching the ventilator. In pressure control the tidal volume follows the mechanics, so as the bronchospasm resolves the pressure must come down.
 
 ### Final: pressure control 34, FiO₂ 0.50
 
-The volume returns to 653 mL, trapped pressure falls to 2.6 cmH₂O, peak pressure falls from 47 to 37 cmH₂O and PaCO₂ settles at 52.1 mmHg with a pH of 7.24. That is the maintenance setting: a tolerated hypercapnia with a lung that empties.
+The volume returns to 653 mL, trapped pressure falls to 2.6 cmH₂O, peak pressure falls from 47 to 37 cmH₂O and PaCO₂ settles at 55.0 mmHg with a pH of 7.31. That is the maintenance setting: a tolerated hypercapnia with a lung that empties.
 
 <div style="page-break-before:always"></div>
 
@@ -54,7 +54,7 @@ The volume returns to 653 mL, trapped pressure falls to 2.6 cmH₂O, peak pressu
 
 *Figure 3. VentiVerse monitor on the settings as found and on the maintenance settings: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 40 seconds after each change. VentiVerse simulation output.*
 
-**A note on the numbers in Figure 3.** Two values stand out. The peak pressure of 47 cmH₂O is alarming in isolation, but in severe asthma most of it is spent driving gas through the airways; the pressure that reaches the alveoli is far lower, which is why the peak is the wrong number to judge the lung by. The PaO₂ of 206 mmHg on FiO₂ 0.60 is high because asthma is a ventilation problem rather than a shunt: oxygenation is usually easy, and the FiO₂ can be reduced early. The number that signals danger is the one on the auto-PEEP display, 5.0 cmH₂O, together with an expiratory flow that never returns to zero.
+**A note on the numbers in Figure 3.** Two values stand out. The peak pressure of 47 cmH₂O is alarming in isolation, but in severe asthma most of it is spent driving gas through the airways; the pressure that reaches the alveoli is far lower, which is why the peak is the wrong number to judge the lung by. The PaO₂ of 202 mmHg on FiO₂ 0.60 is high because asthma is a ventilation problem rather than a shunt: oxygenation is usually easy, and the FiO₂ can be reduced early. The number that signals danger is the one on the auto-PEEP display, 5.0 cmH₂O, together with an expiratory flow that never returns to zero.
 
 <div style="page-break-before:always"></div>
 
@@ -64,10 +64,10 @@ The volume returns to 653 mL, trapped pressure falls to 2.6 cmH₂O, peak pressu
 
 | Setting | SaO₂ (%) | PaO₂ (mmHg) | PaCO₂ (mmHg) | pH | RR (/min) | VT (mL) | Effort (% max) | Machine breaths (%) |
 |---|---|---|---|---|---|---|---|---|
-| Found: PC 44/0, rate 20, Ti 0.8 s | 99.1 | 206 | 78.6 | 7.07 | 20 | 547 | 0 | 100 |
-| A: rate 16, Ti 1.0 s | 99.6 | 233 | 58.8 | 7.19 | 16 | 639 | 0 | 100 |
-| B: bronchodilators given | 99.9 | 291 | 28.7 | 7.49 | 16 | 845 | 0 | 100 |
-| Final: PC 34, FiO₂ 0.50 | 99.5 | 203 | 52.1 | 7.24 | 16 | 653 | 0 | 100 |
+| Found: PC 44/0, rate 20, Ti 0.8 s | 99.1 | 202 | 84.4 | 7.13 | 20 | 547 | 0 | 100 |
+| A: rate 16, Ti 1.0 s | 99.6 | 231 | 62.4 | 7.26 | 16 | 639 | 0 | 100 |
+| B: bronchodilators given | 99.9 | 290 | 29.9 | 7.57 | 16 | 845 | 0 | 100 |
+| Final: PC 34, FiO₂ 0.50 | 99.6 | 201 | 55.0 | 7.31 | 16 | 653 | 0 | 100 |
 
 
 ![Ventilation and oxygenation](fig_results.png)
@@ -80,11 +80,11 @@ Tuxen and Lane measured the determinants of hyperinflation directly in ventilate
 
 ## Ventilation strategy: key takeaways
 
-- **The rate is the lever, not the pressure.** Cutting the rate from 20 to 16 lengthened expiration by 0.55 s, and PaCO₂ fell by 20 mmHg on less minute ventilation.
+- **The rate is the lever, not the pressure.** Cutting the rate from 20 to 16 lengthened expiration by 0.55 s, and PaCO₂ fell by 22 mmHg on less minute ventilation.
 - **Never raise the rate for hypercapnia in severe asthma.** More breaths means less time to empty and more trapped gas.
 - **Judge the lung by auto-PEEP and plateau pressure, not by the peak.** Here the peak was 47 cmH₂O while the problem was 5.0 cmH₂O of trapped pressure.
-- **Treat the airways, then come back to the ventilator.** Bronchodilators cut resistance by more than half, after which the unchanged pressure delivered 15 mL/kg and the pH rose to 7.49.
-- **Accept the CO₂.** A PaCO₂ near 52 mmHg with a pH of 7.24 is a safer end point than a normal gas bought with hyperinflation.
+- **Treat the airways, then come back to the ventilator.** Bronchodilators cut resistance by more than half, after which the unchanged pressure delivered 15 mL/kg and the pH rose to 7.57.
+- **Accept the CO₂.** A PaCO₂ near 55 mmHg with a pH of 7.31 is a safer end point than a normal gas bought with hyperinflation.
 
 ## Limitations
 
