@@ -5,7 +5,7 @@
 \item Adult KS severity is keyed to FVC (\% predicted), with knots at 61\%, 40\%, 30\% and 19\%: chest-wall and lung compliance fall together and MIP falls to 56 cmH₂O; resistance, shunt and neural rate are unchanged.
 \item Awake PaCO₂ was 48.4, 54.2, 58.0 and 60.8 mmHg at FVC 61, 40, 30 and 19\%, each within the published mean ± SD.
 \item Sleep PaCO₂ was 4–5 mmHg above awake, and T90 rose from 0\% to 95\% across the scale.
-\item S/T 14/4 lowered PaCO₂ by 12\% and S/T 15/4 by 21\% (Buyse: 21\%).
+\item S/T 14/4 lowered PaCO₂ by 12\% and S/T 15/4 by 22\% (Buyse: 21\%).
 \item Mismatches: FiO₂ 0.28 raised PaCO₂ by 5.2 mmHg (Pilcher: +0.2 on 50\% oxygen); at FVC 19\% the chest wall is stiffer and the lung less stiff than Conti's partitioned values.
 \end{itemize}
 \end{keypoints}
@@ -74,7 +74,7 @@ Starting PaCO₂ / HCO₃⁻ & 45 / 25; 60 / 31 at FVC 19\% & Kafer; Buyse 2003;
 \end{dzquote}
 
 \begin{dzquote}
-\textbf{Essentials: sleep and support} (Chapter 11, \S\ref{sec:modes-psvfull}). Sleep PaCO₂ is 4–5 mmHg above awake, and T90 rises from 0\% to 95\% across the scale. S/T 14/4 lowers PaCO₂ by 12\% and S/T 15/4 by 21\% (Buyse: 21\%); the simulated patient stops triggering once support exceeds about 10 cmH₂O.
+\textbf{Essentials: sleep and support} (Chapter 11, \S\ref{sec:modes-psvfull}). Sleep PaCO₂ is 4–5 mmHg above awake, and T90 rises from 0\% to 96\% across the scale. S/T 14/4 lowers PaCO₂ by 12\% and S/T 15/4 by 21\% (Buyse: 21\%); the simulated patient stops triggering once support exceeds about 10 cmH₂O.
 \end{dzquote}
 
 \setcounter{subsection}{0}\subsection{Which mechanisms are modeled, and which are left as limitations}\label{sec:KS:2.1}
@@ -184,11 +184,11 @@ PaCO₂ in mmHg, SaO₂ in \%, RR in /min, VT in mL.
 
 \setcounter{subsection}{1}\subsection{Kafer 1975 and 1976: stable idiopathic scoliosis}\label{sec:KS:4.2}
 
-At FVC 61\%, the model's \(C_{rs}\) was 51.3 against 49 mL/cmH₂O, \(C_{cw}\) 74 against 80 [3], VD/VT 44\% against 43.8\% and PaCO₂ 48.4 against 42.4 ± 8.0 mmHg [4]. PaCO₂ is inside 1 SD but 6 mmHg above the mean. The patients were 25 years old on average, and PaCO₂ rose with age in Kafer's data.
+At FVC 61\%, the model's \(C_{rs}\) was 51.3 against 49 mL/cmH₂O, \(C_{cw}\) 74 against 80 [3], VD/VT 44\% against 43.8\% and PaCO₂ 48.6 against 42.4 ± 8.0 mmHg [4]. PaCO₂ is inside 1 SD but 6 mmHg above the mean. The patients were 25 years old on average, and PaCO₂ rose with age in Kafer's data.
 
 \setcounter{subsection}{2}\subsection{Buyse 2003, Sawicka 1987 and Kinnear 2021: hypercapnic KS}\label{sec:KS:4.3}
 
-Buyse's oxygen group (VC 40 ± 16\%) had PaCO₂ 7.3 ± 0.9 kPa (55 ± 7 mmHg) and the NIPPV group (VC 32 ± 12\%) 8.0 ± 1.0 kPa (60 ± 8 mmHg) [11]; the model gave 54.2 at FVC 40\% and 58.0 at 30\%. Kinnear's patients started NIV at PaCO₂ 55 ± 23 mmHg and FVC 18.5\% [13]; the model gave 60.8. Piesiak's patients had PaCO₂ 9.51 ± 1.08 kPa (71.3 ± 8.1 mmHg) [15], higher than the model reaches unsupported at any level. That cohort may have been more decompensated, or weaker, than the model's MIP of 56.
+Buyse's oxygen group (VC 40 ± 16\%) had PaCO₂ 7.3 ± 0.9 kPa (55 ± 7 mmHg) and the NIPPV group (VC 32 ± 12\%) 8.0 ± 1.0 kPa (60 ± 8 mmHg) [11]; the model gave 54.3 at FVC 40\% and 58.1 at 30\%. Kinnear's patients started NIV at PaCO₂ 55 ± 23 mmHg and FVC 18.5\% [13]; the model gave 61.0. Piesiak's patients had PaCO₂ 9.51 ± 1.08 kPa (71.3 ± 8.1 mmHg) [15], higher than the model reaches unsupported at any level. That cohort may have been more decompensated, or weaker, than the model's MIP of 56.
 
 \setcounter{subsection}{3}\subsection{Conti 1997: mechanics in severe KS}\label{sec:KS:4.4}
 
@@ -196,38 +196,38 @@ At FVC 30\%, \(C_{rs}\) was 37.4 against 36 ± 10 mL/cmH₂O [5]. At FVC 19\% it
 
 \setcounter{subsection}{4}\subsection{Sleep: Sawicka 1987 and Mezon 1980}\label{sec:KS:4.5}
 
-Sleep PaCO₂ exceeded awake PaCO₂ by 4.4–5.2 mmHg at every level, and T90 rose from 0\% (FVC 61\%) to 95\% (FVC 19\%), with the lowest saturations in REM (Figure~\thechapter.2). This matches the direction and REM predominance reported [8, 9]. The abstracts give no means that could be compared with the model numerically. The preset has no upper-airway collapse, so the obstructive events of Guilleminault 1981 [10] are not reproduced.
+Sleep PaCO₂ exceeded awake PaCO₂ by 4.2–4.6 mmHg at every level, and T90 rose from 0\% (FVC 61\%) to 96\% (FVC 19\%), with the lowest saturations in REM (Figure~\thechapter.2). This matches the direction and REM predominance reported [8, 9]. The abstracts give no means that could be compared with the model numerically. The preset has no upper-airway collapse, so the obstructive events of Guilleminault 1981 [10] are not reproduced.
 
 \setcounter{subsection}{5}\subsection{Oxygen: Pilcher 2020}\label{sec:KS:4.6}
 
-At FVC 30\%, FiO₂ 0.28 raised awake PaCO₂ from 58.0 to 63.2 mmHg (+5.2) and sleep PaCO₂ from 62.5 to 72.2, with the rate falling from 18.6 to 14.0/min. FiO₂ 0.40 gave similar values (63.3 awake, 73.6 asleep). At FVC 61\%, FiO₂ 0.50 raised awake PaCO₂ by 2.1. Pilcher measured +0.2 mmHg (95\% CI −0.4 to 0.9) after 30 min of 50\% oxygen in stable neuromuscular disease and KS [16]. \textbf{This is a mismatch.} The model's runs are longer than 30 min, but the difference is too large to be explained by time. The model's hypoxic contribution to rate is probably too large for this phenotype. It was not retuned, because the chemoreflex is shared by every preset.
+At FVC 30\%, FiO₂ 0.28 raised awake PaCO₂ from 58.1 to 63.6 mmHg (+5.5) and sleep PaCO₂ from 62.3 to 71.8, with the rate falling from 18.7 to 14.1/min. FiO₂ 0.40 gave similar values (63.5 awake, 73.1 asleep). At FVC 61\%, FiO₂ 0.50 raised awake PaCO₂ by 2.1. Pilcher measured +0.2 mmHg (95\% CI −0.4 to 0.9) after 30 min of 50\% oxygen in stable neuromuscular disease and KS [16]. \textbf{This is a mismatch.} The model's runs are longer than 30 min, but the difference is too large to be explained by time. The model's hypoxic contribution to rate is probably too large for this phenotype. It was not retuned, because the chemoreflex is shared by every preset.
 
 \begin{figure}[!tbp]\centering\includegraphics[width=.62\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ks__ks_trend_support.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.4. FVC 30\% on room air, oxygen FiO₂ 0.28, CPAP 8, S/T 18/12 and S/T 14/4.\par}\end{figure}
 
 \setcounter{subsection}{6}\subsection{CPAP and bilevel: Buyse 2003, Piesiak 2015, Ellis 1988}\label{sec:KS:4.7}
 
-CPAP 8 left PaCO₂ unchanged (58.1 awake, 62.1 asleep) and sleep T90 at 35\%. S/T with EPAP 4 and backup 14 (Figure~\thechapter.5):
+CPAP 8 left PaCO₂ unchanged (58.3 awake, 62.6 asleep) and sleep T90 at 47\%. S/T with EPAP 4 and backup 14 (Figure~\thechapter.5):
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
 \par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=2.932\hsize}L>{\hsize=0.649\hsize}L>{\hsize=0.649\hsize}L>{\hsize=0.692\hsize}L>{\hsize=0.692\hsize}L>{\hsize=0.692\hsize}L>{\hsize=0.692\hsize}L@{}}
 \toprule
 \textbf{Pressure support (IPAP − EPAP)} & \textbf{6} & \textbf{8} & \textbf{10} & \textbf{11} & \textbf{12} & \textbf{14}\\
 \midrule
-Awake PaCO₂ (mmHg) & 53.8 & 52.7 & 51.3 & 46.0 & 41.5 & 34.7\\
-Sleep PaCO₂ (mmHg) & 56.7 & 55.9 & 49.3 & 42.3 & 36.6 & 29.3\\
-Awake VT (mL) & 353 & 351 & 372 & 410 & 447 & 521\\
+Awake PaCO₂ (mmHg) & 53.9 & 52.9 & 51.2 & 45.5 & 40.8 & 33.5\\
+Sleep PaCO₂ (mmHg) & 56.9 & 55.7 & 49.3 & 42.3 & 36.8 & 29.3\\
+Awake VT (mL) & 352 & 357 & 372 & 410 & 447 & 521\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
-At PS 10, PaCO₂ fell 12\% from the unsupported awake value. At PS 11 it fell 21\%, the fall Buyse reported [11]. Piesiak reported a fall of 1.8 ± 0.8 kPa (13.5 mmHg) after 5 days of AVAPS [15], and the model fell 12.0 mmHg at PS 11. The response is steep between PS 8 and 12. Above about PS 10 the simulated patient stops triggering (P0.1 ≈ 0) and the backup rate sets ventilation, so small changes produce large ones in PaCO₂. Hoeppner's patients needed 28–35 cmH₂O through a tracheostomy [17], and clinical IPAPs in KS are often 18–25 cmH₂O. The model needs less, partly because it has no leak, no upper-airway resistance and no glottic closure, and partly because its muscles respond to support with no lag.
+At PS 10, PaCO₂ fell 12\% from the unsupported awake value. At PS 11 it fell 22\%, close to the 21\% fall Buyse reported [11]. Piesiak reported a fall of 1.8 ± 0.8 kPa (13.5 mmHg) after 5 days of AVAPS [15], and the model fell 12.6 mmHg at PS 11. The response is steep between PS 8 and 12. Validation case V13 models Buyse's older ventilated group (age 61, VC 32\%): on the same S/T 15/4, sleep PaCO₂ on the ventilator was 38\% below the unsupported awake value. That fall is measured with the ventilator on, whereas Buyse measured PaCO₂ off the ventilator after months of use, so the two are not the same quantity; together they show how steep the response is in this range. Above about PS 10 the simulated patient stops triggering (P0.1 ≈ 0) and the backup rate sets ventilation, so small changes produce large ones in PaCO₂. Hoeppner's patients needed 28–35 cmH₂O through a tracheostomy [17], and clinical IPAPs in KS are often 18–25 cmH₂O. The model needs less, partly because it has no leak, no upper-airway resistance and no glottic closure, and partly because its muscles respond to support with no lag.
 
-\textbf{EPAP uses up pressure support.} S/T 18/12 (PS 6) gave 53.6 mmHg awake, the same as S/T 10/4 (PS 6, 53.8). S/T 18/4 (PS 14) gave 34.7. With intrinsic PEEP near zero in KS [5], EPAP above 4–5 cmH₂O adds nothing unless obstructive apnea coexists.
+\textbf{EPAP uses up pressure support.} S/T 18/12 (PS 6) gave 53.6 mmHg awake, the same as S/T 10/4 (PS 6, 53.9). S/T 18/4 (PS 14) gave 33.5. With intrinsic PEEP near zero in KS [5], EPAP above 4–5 cmH₂O adds nothing unless obstructive apnea coexists.
 
 \begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ks__ks_titration.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.5. PaCO₂ against pressure support at FVC 30\% (left) and against the VAPS target at FVC 19\% (right). Gray band: Buyse's 21\% fall from 60 mmHg (± 3.5).\par}\end{figure}
 
 \setcounter{subsection}{7}\subsection{\texorpdfstring{Volume targeting at FVC 19\%}{Volume targeting at FVC 19\%}}\label{sec:KS:4.8}
 
-With VAPS (EPAP 5, PS 4–25, backup 14), sleep PaCO₂ was 58.8, 51.9, 42.1 and 34.9 mmHg at VT targets of 300, 350, 400 and 450 mL (4.5–6.8 mL/kg of the 66-kg ideal body weight). Mean peak pressure was 18.4 cmH₂O at 350 mL and 22.3 at 450. Fixed S/T 18/10 (PS 8) gave 57.1, S/T 15/5 (PS 10) 56.3 and S/T 20/5 (PS 15) 43.3. Laserna found volume and pressure devices equivalent [19]. In the model, VAPS and S/T are likewise equivalent at the same delivered volume, and the volume target removes the guesswork about compliance.
+With VAPS (EPAP 5, PS 4–25, backup 14), sleep PaCO₂ was 58.7, 51.9, 42.0 and 34.9 mmHg at VT targets of 300, 350, 400 and 450 mL (4.5–6.8 mL/kg of the 66-kg ideal body weight). Mean peak pressure was 18.4 cmH₂O at 350 mL and 22.3 at 450. Fixed S/T 18/10 (PS 8) gave 57.2, S/T 15/5 (PS 10) 56.7 and S/T 20/5 (PS 15) 43.5. Laserna found volume and pressure devices equivalent [19]. In the model, VAPS and S/T are likewise equivalent at the same delivered volume, and the volume target removes the guesswork about compliance.
 
 \begin{figure}[!tbp]\centering\includegraphics[width=.62\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ks__ks_trend_vaps.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.6. FVC 19\% on room air and on VAPS with targets 300, 350 and 450 mL.\par}\end{figure}
 
@@ -239,17 +239,17 @@ With VAPS (EPAP 5, PS 4–25, backup 14), sleep PaCO₂ was 58.8, 51.9, 42.1 and
 \textbf{Comparison} & \textbf{Published} & \textbf{Model} & \textbf{Type}\\
 \midrule
 \(C_{rs}\), VC 61\% (mL/cmH₂O) & 49 (SEM 4) [3] & 51.3 & Calibration (preset)\\
-PaCO₂, VC 61\% (mmHg) & 42.4 ± 8.0 [4] & 48.4 & Independent\\
+PaCO₂, VC 61\% (mmHg) & 42.4 ± 8.0 [4] & 48.6 & Independent\\
 VD/VT, VC 61\% & 0.438 ± 0.074 [4] & 0.44 & Independent\\
-PaCO₂, VC 40\% (mmHg) & 7.3 ± 0.9 kPa (55 ± 7) [11] & 54.2 & Independent\\
-PaCO₂, VC 32\% (mmHg) & 8.0 ± 1.0 kPa (60 ± 8) [11] & 58.0 (FVC 30\%) & Independent\\
-PaCO₂, FVC 18.5\% (mmHg) & 55 ± 23 [13] & 60.8 (FVC 19\%) & Independent\\
+PaCO₂, VC 40\% (mmHg) & 7.3 ± 0.9 kPa (55 ± 7) [11] & 54.3 & Independent\\
+PaCO₂, VC 32\% (mmHg) & 8.0 ± 1.0 kPa (60 ± 8) [11] & 58.1 (FVC 30\%) & Independent\\
+PaCO₂, FVC 18.5\% (mmHg) & 55 ± 23 [13] & 61.0 (FVC 19\%) & Independent\\
 \(C_{rs}\), severe KS (mL/cmH₂O) & 36 ± 10 [5] & 37.4 (FVC 30\%) & Independent\\
 \(C_L\) / \(C_{cw}\), severe KS & 66.7 ± 7.2 / 84 ± 8.2 [5] & 79 / 40 (FVC 19\%) & Independent, \textbf{mismatch}\\
 MIP, FVC 38\% (cmH₂O) & 55.8 ± 17.4 [14] & 56 & Calibration\\
-PaCO₂ fall on NIV & −21\% [11] & −12\% (PS 10), −21\% (PS 11) & Independent\\
-PaCO₂ fall after 5 days of AVAPS & 1.8 ± 0.8 kPa (13.5 mmHg) [15] & 12.0 mmHg (PS 11) & Independent\\
-PaCO₂ change on oxygen & +0.2 (−0.4 to 0.9) mmHg [16] & +5.2 (FiO₂ 0.28) & Independent, \textbf{mismatch}\\
+PaCO₂ fall on NIV & −21\% [11] & −12\% (PS 10), −22\% (PS 11) & Independent\\
+PaCO₂ fall after 5 days of AVAPS & 1.8 ± 0.8 kPa (13.5 mmHg) [15] & 12.6 mmHg (PS 11) & Independent\\
+PaCO₂ change on oxygen & +0.2 (−0.4 to 0.9) mmHg [16] & +5.5 (FiO₂ 0.28) & Independent, \textbf{mismatch}\\
 Sleep worse than wake, worst in REM & Yes [8, 9] & Yes (+4–5 mmHg) & Independent, qualitative\\
 \bottomrule
 \end{tabularx}\par\smallskip}
@@ -281,7 +281,7 @@ Unsupported, the preset starts 1.1 mmHg below the published group mean. On S/T t
 \setcounter{section}{4}\section{Ventilation Strategies in Kyphoscoliosis: What the Literature Shows and What the Simulator Adds}\label{sec:KS:5}
 
 \begin{enumerate}[leftmargin=*,itemsep=1pt,label=\arabic*.]
-\item \textbf{Measure CO₂ at night.} Sleep PaCO₂ exceeded awake PaCO₂ at every severity, and T90 was 37\% at FVC 30\% while awake SaO₂ was 93\%.
+\item \textbf{Measure CO₂ at night.} Sleep PaCO₂ exceeded awake PaCO₂ at every severity, and T90 was 29\% at FVC 30\% while awake SaO₂ was 92\%.
 \item \textbf{Oxygen alone is not treatment for hypercapnic failure.} It corrects SaO₂. The model overstates the CO₂ rise, but the published observational data favor adding NIV [11, 12].
 \item \textbf{CPAP does not ventilate.} Use it only for coexisting obstructive apnea.
 \item \textbf{Pressure support, not EPAP, lowers CO₂.} Keep EPAP at 4–5 unless upper-airway obstruction needs more; raise IPAP in small steps.

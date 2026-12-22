@@ -4,7 +4,7 @@
 \begin{itemize}[leftmargin=*,itemsep=1pt]
 \item The intubated example (28-year-old woman, 62 kg; respiratory-system compliance 29.5 mL/cmH₂O; effective resistance 30.5 cmH₂O/L/s; a slow compartment) is ventilated passively on volume control, VT 613 mL and Ti 0.47 s.
 \item Lowering the rate from 18 to 12 to 6/min lowered plateau pressure from 24.6 to 22.9 to 21.7 cmH₂O (Leatherman 2004: 25.4, 23.3, 21.3); peak pressure stayed at 67–69 cmH₂O (published 66–68).
-\item At about 200 mL/kg/min, PaCO₂ was 65.5 mmHg (Tuxen 1992: 63 ± 17).
+\item At about 200 mL/kg/min, PaCO₂ was 45.0 mmHg (Tuxen 1992: 63 ± 17).
 \item Bronchodilators lowered resistance 56\% at 30 minutes and peak pressure from 67.6 to 49.1 cmH₂O, with almost no change in plateau pressure.
 \item External PEEP raised plateau pressure one-for-one: controlled hypoventilation with low rate and short Ti is the strategy the model supports.
 \item Children (Pediatric presets): untreated, the acute severe preset starts at PaCO₂ 56.3 mmHg (Akingbola 2002: 54.6). With bronchodilators and S/T 16/6 it falls to 36.5 mmHg at 3–4 hours (published 36.4), but the drugs do most of the work and the rate falls less than published. The moderate preset sleeps at a mean SaO₂ of 93.8\% (Panagiotou 2025: 93.7\%).
@@ -54,7 +54,7 @@ Age, sex, weight, height & 28 years, female, 62 kg, 163 cm (PBW 55 kg) & Typical
 Respiratory-system compliance & 29.5 mL/cmH₂O & Leatherman 2004: Pplat 21–25 cmH₂O at VT 613 mL with modest PEEPi [1] & \S\ref{sec:mech-two}\\
 Effective airway resistance (with ETT) & 30.5 cmH₂O/L/s & Peak minus plateau pressure about 43 cmH₂O at 79 L/min [1] & \S\ref{sec:mech-two}\\
 Slow-compartment compliance fraction; time-constant ratio & 0.30; 40 & Heterogeneous emptying [2, 8] & \S\ref{sec:mech-pendelluft}\\
-Alveolar dead space & 5.9 mL/kg & PaCO₂ about 63 mmHg at about 200 mL/kg/min [3] & \S\ref{sec:co2-vd}\\
+Alveolar dead space & 4.4 mL/kg & PaCO₂ 45 mmHg at about 200 mL/kg/min (Tuxen: 63 ± 17 [3]), with VD/VT capped at 80\% & \S\ref{sec:co2-vd}\\
 Oxygen consumption & 1.15 × predicted & Increased metabolic rate in acute asthma & \S\ref{sec:dz-normal2patient}\\
 Low-V/Q fraction; V/Q ratio & 0.30; 0.25 & Asthma hypoxemia is mainly low V/Q and responds to O₂ & \S\ref{sec:gx-vq}\\
 Ventilator peak-pressure limit & 90 cmH₂O & Peak pressures of 60–70 cmH₂O are expected under passive VC ventilation [1, 2] & \S\ref{sec:modes-vc}\\
@@ -70,7 +70,7 @@ Ventilator peak-pressure limit & 90 cmH₂O & Peak pressures of 60–70 cmH₂O 
 \end{dzquote}
 
 \begin{dzquote}
-\textbf{Essentials: a large alveolar dead space} (\S\ref{sec:co2-vd}). Alveolar dead space is 5.9 mL/kg, representing ventilation of overdistended, poorly perfused units; it is set from the mean PaCO₂ at about 200 mL/kg/min of ventilation [3].
+\textbf{Essentials: a large alveolar dead space} (\S\ref{sec:co2-vd}). Alveolar dead space is 4.4 mL/kg, representing ventilation of overdistended, poorly perfused units; it was first set from the mean PaCO₂ at about 200 mL/kg/min of ventilation [3] and then lowered when VD/VT was capped at 80\%, which leaves PaCO₂ at the low end of that cohort.
 \end{dzquote}
 
 \begin{dzquote}
@@ -133,7 +133,7 @@ The parameters of the simulated example and their published basis are listed in 
 
 \setcounter{subsection}{4}\subsection{Simulated examples}\label{sec:Status_Asthmaticus:3.5}
 
-All simulated examples start with the patient intubated (8.0 mm ETT), deeply sedated and passive, on volume-controlled ventilation with zero external PEEP and FiO₂ 0.50. Each example was run three times, and the tables report the mean of the three runs. The mechanics settle within about 1 minute; the values reported are averaged over a later steady window.
+All simulated examples start with the patient intubated (7.0 mm ETT), deeply sedated and passive, on volume-controlled ventilation with zero external PEEP and FiO₂ 0.50. Each example was run three times, and the tables report the mean of the three runs. The mechanics settle within about 1 minute; the values reported are averaged over a later steady window.
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
 \par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=0.821\hsize}L>{\hsize=1.753\hsize}L>{\hsize=0.446\hsize}L>{\hsize=0.980\hsize}L@{}}
@@ -190,7 +190,7 @@ Leatherman et al. found that lowering the rate from 18 to 12 to 6 breaths/min (e
 1 & Peak pressure (cmH₂O) & RR 18, Leatherman 2004 & 66.8 & 68.6\\
 2 & Peak pressure (cmH₂O) & RR 12, Leatherman 2004 & 66.4 & 67.6\\
 3 & Peak pressure (cmH₂O) & RR 6, Leatherman 2004 & 67.8 & 67.4\\
-1 & PaCO₂ (mmHg) & VE \textasciitilde{}200 mL/kg/min, Tuxen 1992 & 63 & 65.5\\
+1 & PaCO₂ (mmHg) & VE \textasciitilde{}200 mL/kg/min, Tuxen 1992 & 63 & 45.0\\
 1 & ΔPlateau pressure (cmH₂O) & RR 18→12, Leatherman 2004 & −2.1 & −1.7\\
 2 & ΔPlateau pressure (cmH₂O) & RR 12→6, Leatherman 2004 & −2.0 & −1.2\\
 2 & PaCO₂ (mmHg) & Child before NIV, no drugs, Akingbola 2002 (calibration) & 54.6 & 56.3\\
@@ -203,7 +203,7 @@ Leatherman et al. found that lowering the rate from 18 to 12 to 6 breaths/min (e
 \bottomrule
 \end{tabularx}\par\smallskip}
 
-The plateau and peak pressures lie within about 1 and 2 cmH₂O of identity. The simulated PaCO₂ lies within the published standard deviation (63 ± 17 mmHg). Lowering the rate reduces plateau pressure slightly less in the simulated example than in Leatherman's patients, particularly from 12 to 6/min. At the longest expiratory times, the slow compartment empties more completely in the model than it did in the published patients.
+The plateau and peak pressures lie within about 1 and 2 cmH₂O of identity. The simulated PaCO₂ (45.0 mmHg) lies just below the published range (63 ± 17 mmHg). With alveolar dead space capped at 80\% of each breath, VD/VT is 75\% at this ventilation; Tuxen's mean PaCO₂ would need about 82\%. Lowering the rate reduces plateau pressure slightly less in the simulated example than in Leatherman's patients, particularly from 12 to 6/min. At the longest expiratory times, the slow compartment empties more completely in the model than it did in the published patients.
 
 The pediatric points are discussed in section 4.7. Both pediatric PaCO₂ values lie within 1.4 mmHg of identity, but the rate on NIV and the fall in rate are below the published values.
 
@@ -214,17 +214,17 @@ The pediatric points are discussed in section 4.7. Both pediatric PaCO₂ values
 \toprule
 \textbf{Simulated example} & \textbf{VE (L/min)} & \textbf{PEEPi} & \textbf{Pplat} & \textbf{VEI above FRC, mL (mL/kg)} & \textbf{Ppeak} & \textbf{Cardiac output (L/min)}\\
 \midrule
-RR 6, VT 613 & 3.7 & 0.9 & 21.7 & 640 (10.3) & 67.4 & 4.86\\
-RR 12, VT 613 & 7.4 & 2.1 & 22.9 & 675 (10.9) & 67.6 & 4.83\\
-RR 18, VT 613 & 11.0 & 3.8 & 24.6 & 725 (11.7) & 68.6 & 4.67\\
-RR 20, VT 620 & 12.4 & 4.6 & 25.6 & 756 (12.2) & 70.0 & 4.65\\
-RR 26, VT 613 & 15.9 & 7.8 & 28.6 & 843 (13.6) & 72.1 & 4.63\\
+RR 6, VT 613 & 3.7 & 0.9 & 21.7 & 640 (10.3) & 67.4 & 4.49\\
+RR 12, VT 613 & 7.4 & 2.1 & 22.9 & 675 (10.9) & 67.6 & 4.33\\
+RR 18, VT 613 & 11.0 & 3.8 & 24.6 & 725 (11.7) & 68.6 & 4.18\\
+RR 20, VT 620 & 12.4 & 4.6 & 25.6 & 756 (12.2) & 70.0 & 4.13\\
+RR 26, VT 613 & 15.9 & 7.8 & 28.6 & 843 (13.6) & 72.1 & 3.96\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
 \begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_sa__sa_vent.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.7. Effect of minute ventilation and external PEEP in the simulated example. A: plateau pressure (blue, left axis) and VEI above FRC in mL/kg (light blue, right axis) as minute ventilation rises; the dashed line is the 30 cmH₂O plateau limit and the dash-dot line is Tuxen's 20 mL/kg VEI limit. B: plateau pressure and total PEEP as external PEEP is raised from 0 to 10 cmH₂O at RR 12/min.\par}\end{figure}
 
-Raising minute ventilation from 3.7 to 15.9 L/min raises plateau pressure from 21.7 to 28.6 cmH₂O, approaching the 30 cmH₂O limit (Figure~\thechapter.7A). Tuxen and Lane found that the ventilation needed for normocapnia before paralysis (15.7 L/min) caused hypotension in 7 of 9 patients [2]. In this simulated example, the VEI at 15.9 L/min is 13.6 mL/kg, below the 20 mL/kg threshold Tuxen used to reduce ventilation [3]. The low compliance limits how much volume a given PEEPi can hold. In this example, plateau pressure is therefore the more sensitive limit. PaCO₂ is the cost: at 12.4 L/min, PaCO₂ is 65.5 mmHg with pH 7.14. Lower ventilation produces progressively more severe hypercapnia, and in practice that is accepted only as far as pH and the circulation allow.
+Raising minute ventilation from 3.7 to 15.9 L/min raises plateau pressure from 21.7 to 28.6 cmH₂O, approaching the 30 cmH₂O limit (Figure~\thechapter.7A). Tuxen and Lane found that the ventilation needed for normocapnia before paralysis (15.7 L/min) caused hypotension in 7 of 9 patients [2]. In this simulated example, the VEI at 15.9 L/min is 13.6 mL/kg, below the 20 mL/kg threshold Tuxen used to reduce ventilation [3]. The low compliance limits how much volume a given PEEPi can hold. In this example, plateau pressure is therefore the more sensitive limit. PaCO₂ is the cost: at 12.4 L/min, PaCO₂ is 45.0 mmHg with pH 7.30. Lower ventilation produces progressively more hypercapnia (47.2 mmHg at 7.4 L/min; 53.4 mmHg and still rising after 15 minutes at 3.7 L/min), and in practice that is accepted only as far as pH and the circulation allow.
 
 \setcounter{subsection}{4}\subsection{External PEEP}\label{sec:Status_Asthmaticus:4.5}
 
@@ -233,9 +233,9 @@ Raising minute ventilation from 3.7 to 15.9 L/min raises plateau pressure from 2
 \toprule
 \textbf{External PEEP} & \textbf{PEEPi} & \textbf{Total PEEP} & \textbf{Pplat} & \textbf{Ppeak} & \textbf{VEI above FRC (mL)} & \textbf{Cardiac output (L/min)}\\
 \midrule
-0 & 2.1 & 2.1 & 22.9 & 67.6 & 675 & 4.83\\
-5 & 2.1 & 7.1 & 27.9 & 72.6 & 823 & 4.83\\
-10 & 2.1 & 12.1 & 32.9 & 77.6 & 970 & 4.83\\
+0 & 2.1 & 2.1 & 22.9 & 67.6 & 675 & 4.34\\
+5 & 2.1 & 7.1 & 27.9 & 72.6 & 823 & 4.15\\
+10 & 2.1 & 12.1 & 32.9 & 77.6 & 970 & 3.96\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
@@ -392,15 +392,15 @@ The simulated example reproduces the central quantitative finding of Leatherman 
 
 The examples also show why peak pressure misleads. Peak pressure in the 60s and 70s cmH₂O reflects the resistive pressure across narrowed airways at high flow; it falls sharply with bronchodilators while plateau pressure barely moves. The quantities linked to barotrauma and hypotension are the trapped volume and the plateau pressure [2, 4]. VentiVerse reports both directly, and the VEI it reports corresponds to Tuxen's apnea measurement, so students can practice the bedside maneuver.
 
-Controlled hypoventilation produces marked hypercapnia in this simulated example: PaCO₂ is about 65 mmHg at 12.4 L/min, and higher at lower ventilation. Darioli and Perret, and later Tuxen, showed that this degree of hypercapnia is well tolerated when oxygenation is maintained and the hyperinflation is controlled [3, 5]. In teaching practice, the simulated example lets students choose ventilator settings with pH, plateau pressure and VEI all in view.
+Controlled hypoventilation produces marked hypercapnia in this simulated example: PaCO₂ is about 45 mmHg at 12.4 L/min and rises as ventilation is lowered, to 53 mmHg and still climbing after 15 minutes at 3.7 L/min. Darioli and Perret, and later Tuxen, showed that hypercapnia well above this level is tolerated when oxygenation is maintained and the hyperinflation is controlled [3, 5]. In teaching practice, the simulated example lets students choose ventilator settings with pH, plateau pressure and VEI all in view.
 
 \setcounter{subsection}{0}\subsection{Limitations}\label{sec:Status_Asthmaticus:6.1}
 
 \begin{itemize}[leftmargin=*,itemsep=1pt]
-\item \textbf{Circulation:} cardiac output in the model barely falls with hyperinflation. The hypotension and pulsus paradoxus that Tuxen and Lane described at high lung volumes [2] are therefore not reproduced.
+\item \textbf{Circulation:} cardiac output in the model falls only 9–12\% with hyperinflation (4.49 to 3.96 L/min). The hypotension and pulsus paradoxus that Tuxen and Lane described at high lung volumes [2] are therefore not reproduced.
 \item \textbf{Linear airways:} airway resistance does not change with flow or lung volume within a breath. Expiratory flow limitation, the PEEP waterfall and paradoxical PEEP responses [8] are not represented.
 \item \textbf{Two compartments:} two compartments approximate the continuous distribution of time constants. At very long expiratory times, the slow compartment empties more completely than in patients.
-\item \textbf{Dead space:} alveolar dead space is set from the mean PaCO₂ of one cohort [3]. Individual patients vary widely (SD 17 mmHg), and the value is fixed rather than varying with lung volume.
+\item \textbf{Dead space:} alveolar dead space was set from the mean PaCO₂ of one cohort [3] and then lowered when VD/VT was capped at 80\%, so the model sits at the low end of that cohort (45 against 63 mmHg). Individual patients vary widely (SD 17 mmHg), and the value is fixed rather than varying with lung volume.
 \item \textbf{CO₂ kinetics:} body CO₂ stores are smaller than in real patients, so PaCO₂ reaches a new steady state faster than it would at the bedside.
 \item \textbf{Disease processes not modeled:} mucus plugging, its clearance, airway-wall edema resolution over days, heliox, ketamine, inhaled anesthetics and extracorporeal CO₂ removal.
 \item \textbf{Medication effects:} drug effects are simplified, with population-average profiles. Bronchodilator response in near-fatal asthma varies widely between patients.

@@ -295,9 +295,9 @@ Matsuura case & 52-year-old man, 170 cm, 70 kg, HCO₃⁻ 27; preset Pcrit −5 
 \toprule
 \textbf{Scenario} & \textbf{Awake PaCO₂} & \textbf{Awake PaO₂} & \textbf{Sleep PaCO₂} & \textbf{Mean sleep SaO₂} & \textbf{T90} & \textbf{Nadir (8-s)} & \textbf{AHI} & \textbf{REM / NREM AHI} & \textbf{ODI} & \textbf{Sleep time (h)}\\
 \midrule
-COPD only & 45.2 & 73 & 52.4 & 90\% & 30\% & 82\% & 0.9 & 3 / 0 & 1 & 5.8\\
-OSA only (normal lungs) & 43.6 & 89 & 45.2 & 89\% & 39\% & 30\% & 60.7 & 102 / 57 & 39 & 3.7\\
-Overlap & 45.2 & 73 & 47.5 & 83\% & 93\% & 54\% & 52.1 & 125 / 43 & 38 & 4.0\\
+COPD only & 45.2 & 73 & 52.7 & 90\% & 37\% & 83\% & 0.5 & 2 / 0 & 1 & 5.8\\
+OSA only (normal lungs) & 43.5 & 89 & 45.4 & 89\% & 40\% & 40\% & 67.9 & 114 / 57 & 41 & 3.5\\
+Overlap & 45.2 & 73 & 47.7 & 84\% & 92\% & 55\% & 42.4 & 83 / 38 & 43 & 4.1\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
@@ -307,9 +307,9 @@ Overlap & 45.2 & 73 & 47.5 & 83\% & 93\% & 54\% & 52.1 & 125 / 43 & 38 & 4.0\\
 
 \textbf{Figure~\thechapter.2.} Sleep oxygenation and events in COPD only, OSA only, and overlap.
 
-The COPD-only patient has no obstructive events but spends 30\% of sleep below 90\%: this is the sustained REM and NREM hypoventilation of COPD. The OSA-only patient has 61 events per hour, but because he starts from a normal PaO₂ (89 mmHg) most events cause only brief dips, and T90 is 39\%. The overlap patient combines the two: the AHI is similar to the OSA-only patient, but every event starts from a lower saturation, so mean sleep SaO₂ (83\%) and the nadir (54\%) are the lowest of the three. This is the pattern reported in the Sleep Heart Health Study, where patients with both conditions had more desaturation than patients with either alone [12], and by Chaouat et al. [4].
+The COPD-only patient has no obstructive events but spends 37\% of sleep below 90\%: this is the sustained REM and NREM hypoventilation of COPD. The OSA-only patient has 68 events per hour, but because he starts from a normal PaO₂ (89 mmHg) most events cause only brief dips, and T90 is 40\%. The overlap patient combines the two: the AHI is lower than in the OSA-only patient (42 against 68/h), but every event starts from a lower saturation, so mean sleep SaO₂ (84\%) is the lowest and T90 (92\%) the highest of the three. This is the pattern reported in the Sleep Heart Health Study, where patients with both conditions had more desaturation than patients with either alone [12], and by Chaouat et al. [4].
 
-Mean sleep PaCO₂ is lower in the overlap night (47 mmHg) than in the COPD-only night (52 mmHg), because the overlap patient spends more time in arousals and recovery breathing; the COPD-only patient sleeps longer and hypoventilates without interruption. Clinically, overlap patients are more often hypercapnic awake; in the model this is a property of the preset's lungs (Section~\ref{sec:COPD_OSA_Overlap:4.5}) rather than of the events.
+Mean sleep PaCO₂ is lower in the overlap night (48 mmHg) than in the COPD-only night (53 mmHg), because the overlap patient spends more time in arousals and recovery breathing; the COPD-only patient sleeps longer and hypoventilates without interruption. Clinically, overlap patients are more often hypercapnic awake; in the model this is a property of the preset's lungs (Section~\ref{sec:COPD_OSA_Overlap:4.5}) rather than of the events.
 
 \setcounter{subsection}{1}\subsection{The untreated overlap patient: Chaouat 1995, Radwan 1995, and de Miguel 2002}\label{sec:COPD_OSA_Overlap:4.2}
 
@@ -323,7 +323,7 @@ Mean sleep PaCO₂ is lower in the overlap night (47 mmHg) than in the COPD-only
 
 Awake, the overlap patient has PaO₂ 73 mmHg, PaCO₂ 45 mmHg, SaO₂ 94\%, and an estimated mPAP of 16 mmHg. In Chaouat's 30 overlap patients the corresponding values were 66 ± 10, 42 ± 6, and 20 ± 6 mmHg [4]. The simulated PaO₂ and PaCO₂ are both within one standard deviation; the PaCO₂ is about 3 mmHg high because the preset was calibrated between Chaouat's cohort and the more hypercapnic patients of de Miguel and Matsuura. The mPAP estimate is low, as discussed in Section~\ref{sec:COPD_OSA_Overlap:6}.
 
-Asleep, the AHI was 52/h (125/h in REM and 43/h in NREM), mean sleep SaO₂ 83\%, T90 93\%, ODI 38/h, and estimated mPAP during sleep 23 mmHg. Radwan et al. reported an AHI of 54/h and a mean sleep SaO₂ of 84\% in their overlap patients [7]; de Miguel et al. reported a mean AHI of 37 [13]. The simulated mean SaO₂ is within 1 percentage point of Radwan's and the AHI matches Radwan's, but it is higher than de Miguel's, mainly because of REM. Sleep was fragmented (total sleep time 4.0 of 6 hours), as expected in severe OSA.
+Asleep, the AHI was 42/h (83/h in REM and 38/h in NREM), mean sleep SaO₂ 84\%, T90 92\%, ODI 43/h, and estimated mPAP during sleep 23 mmHg. Radwan et al. reported an AHI of 54/h and a mean sleep SaO₂ of 84\% in their overlap patients [7]; de Miguel et al. reported a mean AHI of 37 [13]. The simulated mean SaO₂ is within 1 percentage point of Radwan's, and the AHI lies between Radwan's 54/h and de Miguel's 37/h. Sleep was fragmented (total sleep time 4.1 of 6 hours), as expected in severe OSA.
 
 \setcounter{subsection}{2}\subsection{Oxygen and nasal high-flow: Spicuzza et al. 2023}\label{sec:COPD_OSA_Overlap:4.3}
 
@@ -334,19 +334,19 @@ Spicuzza et al. studied 40 elderly overlap patients on room air, on conventional
 \toprule
 \textbf{Measure} & \textbf{Spicuzza room air} & \textbf{VentiVerse room air} & \textbf{Spicuzza O₂} & \textbf{VentiVerse O₂ 2 L/min} & \textbf{Spicuzza high-flow} & \textbf{VentiVerse high-flow 30 L/min}\\
 \midrule
-AHI (/h) & 25.4 & 52 & 19.4 & 47 & 5.4 & 1.2\\
-Change in AHI & — & — & −24\% & −11\% & −79\% & −98\%\\
-Mean sleep SaO₂ & 86.2\% & 83.1\% & 91.8\% & 95.4\% & 93.9\% & 97.2\%\\
-T90 & 48.7\% & 93\% & 16.8\% & 3.1\% & 8.8\% & 0.1\%\\
-Sleep PaCO₂ (mmHg) & — & 47.5 & — & 49.3 & — & 50.7\\
+AHI (/h) & 25.4 & 42 & 19.4 & 46 & 5.4 & 2.6\\
+Change in AHI & — & — & −24\% & +9\% & −79\% & −94\%\\
+Mean sleep SaO₂ & 86.2\% & 83.6\% & 91.8\% & 95.6\% & 93.9\% & 97.1\%\\
+T90 & 48.7\% & 92\% & 16.8\% & 5.1\% & 8.8\% & 0.4\%\\
+Sleep PaCO₂ (mmHg) & — & 47.7 & — & 50.1 & — & 50.8\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
 \textbf{Table~\thechapter.2.} Oxygen and nasal high-flow in the overlap preset compared with Spicuzza et al.
 
-Oxygen at 2 L/min raised mean sleep SaO₂ from 83\% to 95\% and reduced T90 from 93\% to 3\%, but the AHI fell only from 52 to 47/h (−11\%); Spicuzza found a reduction from 25.4 to 19.4/h (−24\%). Oxygen raises the baseline from which each event starts, so fewer events reach the 3\% desaturation needed to score a hypopnea, but it does not open the pharynx. Sleep PaCO₂ rose by 1.8 mmHg.
+Oxygen at 2 L/min raised mean sleep SaO₂ from 84\% to 96\% and reduced T90 from 92\% to 5\%, but the AHI did not fall (42 to 46/h, +9\%); Spicuzza found a reduction from 25.4 to 19.4/h (−24\%). Oxygen raises the baseline from which each event starts, so fewer events reach the 3\% desaturation needed to score a hypopnea, but it does not open the pharynx. In the model the obstructions are set by Pcrit, which oxygen leaves unchanged, and the difference between two single simulated nights (sleep staging and arousals are random) is larger than the few hypopneas that oxygen removes, so Spicuzza's fall is not reproduced. Sleep PaCO₂ rose by 2.4 mmHg.
 
-Nasal high-flow at 30 L/min reduced the AHI to 1.2/h (published 5.4/h), with most residual events in REM (8/h against 0.5/h in NREM), because the expiratory pressure it generates, about 2–4 cmH₂O at the nose, adds to the airway's patency, and its FiO₂ of 30\% corrects the hypoxemia. Both simulated therapies raised SaO₂ more and reduced T90 more than in Spicuzza's patients, which is consistent with the model's tendency to overstate the oxygen response of the low-V/Q compartment.
+Nasal high-flow at 30 L/min reduced the AHI to 2.6/h (published 5.4/h), with most residual events in REM (11/h against 0.5/h in NREM), because the expiratory pressure it generates, about 2–4 cmH₂O at the nose, adds to the airway's patency, and its FiO₂ of 30\% corrects the hypoxemia. Both simulated therapies raised SaO₂ more and reduced T90 more than in Spicuzza's patients, which is consistent with the model's tendency to overstate the oxygen response of the low-V/Q compartment.
 
 \setcounter{subsection}{3}\subsection{CPAP titration: de Miguel 2002, Mansfield 1999, and Kuklisova 2017}\label{sec:COPD_OSA_Overlap:4.4}
 
@@ -355,13 +355,13 @@ Nasal high-flow at 30 L/min reduced the AHI to 1.2/h (published 5.4/h), with mos
 \toprule
 \textbf{Scenario} & \textbf{Awake PaCO₂} & \textbf{Awake PaO₂} & \textbf{Sleep PaCO₂} & \textbf{Mean sleep SaO₂} & \textbf{T90} & \textbf{Nadir (8-s)} & \textbf{AHI} & \textbf{REM / NREM AHI} & \textbf{ODI} & \textbf{Sleep time (h)}\\
 \midrule
-Room air & 45.2 & 73 & 47.5 & 83\% & 93\% & 54\% & 52.1 & 125 / 43 & 38 & 4.0\\
-CPAP 5 & 45.0 & 72 & 52.4 & 90\% & 43\% & 68\% & 1.0 & 8 / 0 & 3 & 5.8\\
-CPAP 7 & 44.9 & 72 & 51.5 & 90\% & 24\% & 81\% & 1.2 & 6 / 0 & 1 & 5.8\\
-CPAP 10 & 44.7 & 71 & 50.6 & 91\% & 23\% & 83\% & 1.0 & 8 / 0 & 1 & 5.8\\
-CPAP 7 + FiO₂ 28\% & 45.9 & 104 & 54.2 & 97\% & 0\% & 94\% & 0.0 & 0 / 0 & 0 & 5.9\\
-S/T 16/8, backup 12 & 41.6 & 74 & 45.3 & 93\% & 0\% & 90\% & 0.2 & 1 / 0 & 0 & 5.9\\
-S/T 16/8 + FiO₂ 28\% & 41.6 & 105 & 46.1 & 98\% & 0\% & 97\% & 0.0 & 0 / 0 & 0 & 5.8\\
+Room air & 45.2 & 73 & 47.7 & 84\% & 92\% & 55\% & 42.4 & 83 / 38 & 43 & 4.1\\
+CPAP 5 & 45.1 & 72 & 52.4 & 90\% & 41\% & 75\% & 0.9 & 3 / 0 & 3 & 5.8\\
+CPAP 7 & 44.9 & 72 & 52.0 & 90\% & 42\% & 83\% & 1.0 & 6 / 0 & 1 & 5.8\\
+CPAP 10 & 44.7 & 71 & 51.0 & 90\% & 24\% & 84\% & 1.6 & 7 / 1 & 1 & 5.8\\
+CPAP 7 + FiO₂ 28\% & 45.9 & 104 & 54.3 & 97\% & 0\% & 93\% & 0.2 & 1 / 0 & 0 & 5.9\\
+S/T 16/8, backup 12 & 41.5 & 74 & 45.3 & 93\% & 0\% & 90\% & 0.5 & 3 / 0 & 0 & 5.9\\
+S/T 16/8 + FiO₂ 28\% & 41.6 & 105 & 45.6 & 98\% & 0\% & 97\% & 0.0 & 0 / 0 & 0 & 5.9\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
@@ -371,11 +371,11 @@ S/T 16/8 + FiO₂ 28\% & 41.6 & 105 & 46.1 & 98\% & 0\% & 97\% & 0.0 & 0 / 0 & 0
 
 \textbf{Figure~\thechapter.5.} AHI, sleep T90, mean sleep SaO₂, and mean sleep PaCO₂ across the therapy suite.
 
-CPAP 5 cmH₂O reduced the AHI to 1.0/h, with the residual events in REM (8.1/h) and an ODI of 3/h from residual flow limitation; CPAP 7 cmH₂O reduced the AHI to 1.2/h (REM 6.0/h) and CPAP 10 to 1.0/h. The lowest pressure that brought the AHI below 5/h and removed obstruction in every stage, including REM, was therefore 7 cmH₂O, matching the mean effective CPAP of 7.3 cmH₂O in de Miguel et al. [13]. This follows directly from the Starling resistor. The most collapsible REM epochs have a Pcrit of up to +2.5 cmH₂O (the +3 SD bound), and normal peak inspiratory flow requires P\_nose about 5 cmH₂O above Pcrit (Figure~\thechapter.1B).
+CPAP 5 cmH₂O reduced the AHI to 0.9/h, with the residual events in REM (2.9/h) and an ODI of 3/h from residual flow limitation; CPAP 7 cmH₂O reduced the AHI to 1.0/h (REM 5.8/h, ODI 1/h) and CPAP 10 to 1.6/h. Every pressure brought the AHI below 5/h; the residual REM events vary between single nights and are mostly REM hypoventilation scored by tidal volume (see the hypercapnic variant below). The lowest pressure that also removed the residual flow limitation was 7 cmH₂O, matching the mean effective CPAP of 7.3 cmH₂O in de Miguel et al. [13]. This follows directly from the Starling resistor. The most collapsible REM epochs have a Pcrit of up to +2.5 cmH₂O (the +3 SD bound), and normal peak inspiratory flow requires P\_nose about 5 cmH₂O above Pcrit (Figure~\thechapter.1B).
 
-CPAP consolidated sleep (total sleep time 5.8 h compared with 4.0 h) and raised the nadir from 54\% to 81\%, but it did not correct the hypoxemia of the lungs: T90 remained 24\% on CPAP 7 and 23\% on CPAP 10, and the night now looks like the COPD-only night. Adding FiO₂ 28\% to CPAP 7 reduced T90 to 0.0\% and left no scored events (AHI 0.0/h). With the airway splinted, the few REM events on CPAP alone are REM hypoventilation scored as hypopneas (Section~\ref{sec:COPD_OSA_Overlap:4.5}). This is the clinical rule that overlap patients who remain hypoxemic on CPAP need supplemental oxygen [5].
+CPAP consolidated sleep (total sleep time 5.8 h compared with 4.1 h) and raised the nadir from 55\% to 83\%, but it did not correct the hypoxemia of the lungs: T90 remained 42\% on CPAP 7 and 24\% on CPAP 10, and the night now looks like the COPD-only night. Adding FiO₂ 28\% to CPAP 7 reduced T90 to 0.0\% and left almost no scored events (AHI 0.2/h). With the airway splinted, the few REM events on CPAP alone are REM hypoventilation scored as hypopneas (Section~\ref{sec:COPD_OSA_Overlap:4.5}). This is the clinical rule that overlap patients who remain hypoxemic on CPAP need supplemental oxygen [5].
 
-In a single night, CPAP did not lower PaCO₂: mean sleep PaCO₂ was 51 mmHg on CPAP 7 against 47 mmHg on room air. Mansfield and Naughton reported a fall in awake PaCO₂ from 58 to 48 mmHg after three months of CPAP in compliant patients [43], and de Miguel reported a fall after six months [13]. Those changes are chronic: correcting nocturnal hypoventilation lowers the bicarbonate that sets the daytime CO₂ setpoint, and lung function improves. The model holds bicarbonate fixed for a night, so it cannot reproduce them; with HCO₃⁻ lowered by 4 mmol/L, the model's daytime PaCO₂ would fall by about 6 mmHg (\S\ref{sec:dz-hypercap-tol}).
+In a single night, CPAP did not lower PaCO₂: mean sleep PaCO₂ was 52 mmHg on CPAP 7 against 48 mmHg on room air. Mansfield and Naughton reported a fall in awake PaCO₂ from 58 to 48 mmHg after three months of CPAP in compliant patients [43], and de Miguel reported a fall after six months [13]. Those changes are chronic: correcting nocturnal hypoventilation lowers the bicarbonate that sets the daytime CO₂ setpoint, and lung function improves. The model holds bicarbonate fixed for a night, so it cannot reproduce them; with HCO₃⁻ lowered by 4 mmol/L, the model's daytime PaCO₂ would fall by about 6 mmHg (\S\ref{sec:dz-hypercap-tol}).
 
 \setcounter{subsection}{4}\subsection{The hypercapnic overlap patient: CPAP failure and bilevel rescue}\label{sec:COPD_OSA_Overlap:4.5}
 
@@ -386,16 +386,16 @@ Kuklisova et al. found that CPAP failed in 23\% of overlap patients, and that fa
 \toprule
 \textbf{Scenario} & \textbf{Awake PaCO₂} & \textbf{Awake PaO₂} & \textbf{Sleep PaCO₂} & \textbf{Mean sleep SaO₂} & \textbf{T90} & \textbf{Nadir (8-s)} & \textbf{AHI} & \textbf{REM / NREM AHI} & \textbf{ODI} & \textbf{Sleep time (h)}\\
 \midrule
-Room air & 53.9 & 60 & 54.9 & 76\% & 100\% & 63\% & 69.0 & 134 / 62 & 26 & 3.2\\
-CPAP 8 & 53.0 & 60 & 61.4 & 81\% & 98\% & 69\% & 5.3 & 33 / 1 & 9 & 5.6\\
-S/T 18/8, backup 14 & 48.6 & 63 & 55.2 & 86\% & 90\% & 69\% & 2.7 & 2 / 3 & 4 & 5.6\\
-S/T 18/8 + FiO₂ 28\% & 48.9 & 96 & 57.5 & 96\% & 0\% & 91\% & 0.7 & 2 / 0 & 0 & 5.8\\
+Room air & 54.0 & 60 & 55.1 & 76\% & 100\% & 58\% & 70.3 & 163 / 54 & 30 & 3.2\\
+CPAP 8 & 53.0 & 60 & 61.3 & 81\% & 98\% & 69\% & 3.6 & 30 / 0 & 6 & 5.8\\
+S/T 18/8, backup 14 & 48.7 & 63 & 55.3 & 86\% & 87\% & 69\% & 2.8 & 4 / 2 & 5 & 5.7\\
+S/T 18/8 + FiO₂ 28\% & 48.8 & 96 & 58.1 & 95\% & 0\% & 91\% & 1.6 & 4 / 1 & 0 & 5.7\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
 \textbf{Table~\thechapter.4.} The hypercapnic overlap variant.
 
-CPAP 8 cmH₂O abolished the NREM obstructive events (NREM AHI 0.6/h) but not the REM events (REM AHI 33/h), and T90 remained 98\%. The REM events on CPAP are not obstructions; the airway is splinted. They are REM hypoventilation: tidal volume falls more than 30\% when the accessory muscles are inhibited, and the saturation falls more than 3\% because the patient is on the steep part of the curve. A clinical polysomnogram would score them as hypopneas, and the patient would be labeled a CPAP failure. Bilevel S/T 18/8 cmH₂O with a backup rate of 14 lowered the awake PaCO₂ from 54 to 49 mmHg and the REM AHI to 2/h, and with FiO₂ 28\% T90 fell to 0.0\%. The REM AHI on bilevel with oxygen (2/h) is again REM hypoventilation scored by tidal volume, while the saturation stays above 90\%; it shows that a tidal-volume-based AHI overstates residual disease in a patient on bilevel, and that the transcutaneous or arterial CO₂ and the oximetry are the better targets. This is the published sequence: CPAP first, bilevel with oxygen when hypercapnia and hypoxemia persist [44, 5].
+CPAP 8 cmH₂O abolished the NREM obstructive events (NREM AHI 0.0/h) but not the REM events (REM AHI 31/h), and T90 remained 98\%. The REM events on CPAP are not obstructions; the airway is splinted. They are REM hypoventilation: tidal volume falls more than 30\% when the accessory muscles are inhibited, and the saturation falls more than 3\% because the patient is on the steep part of the curve. A clinical polysomnogram would score them as hypopneas, and the patient would be labeled a CPAP failure. Bilevel S/T 18/8 cmH₂O with a backup rate of 14 lowered the awake PaCO₂ from 54 to 49 mmHg and the REM AHI to 4/h, and with FiO₂ 28\% T90 fell to 0.0\%. The REM AHI on bilevel with oxygen (4.5/h) is again REM hypoventilation scored by tidal volume, while the saturation stays above 90\%; it shows that a tidal-volume-based AHI overstates residual disease in a patient on bilevel, and that the transcutaneous or arterial CO₂ and the oximetry are the better targets. This is the published sequence: CPAP first, bilevel with oxygen when hypercapnia and hypoxemia persist [44, 5].
 
 \setcounter{subsection}{5}\subsection{A published case: Matsuura et al. 2008}\label{sec:COPD_OSA_Overlap:4.6}
 
@@ -406,9 +406,9 @@ The patient was a 52-year-old non-obese man with emphysema, FEV₁/FVC 59\%, PaO
 \toprule
 \textbf{Scenario} & \textbf{Awake PaCO₂} & \textbf{Awake PaO₂} & \textbf{Sleep PaCO₂} & \textbf{Mean sleep SaO₂} & \textbf{T90} & \textbf{Nadir (8-s)} & \textbf{AHI} & \textbf{REM / NREM AHI} & \textbf{ODI} & \textbf{Sleep time (h)}\\
 \midrule
-Preset Pcrit −5, room air & 45.5 & 74 & 50.5 & 88\% & 62\% & 70\% & 29.8 & 87 / 24 & 29 & 4.7\\
-Fitted Pcrit −4, room air & 45.5 & 74 & 47.7 & 85\% & 86\% & 61\% & 67.9 & 114 / 61 & 41 & 3.9\\
-Fitted Pcrit −4, CPAP 8 & 45.3 & 73 & 50.9 & 91\% & 22\% & 86\% & 0.5 & 2 / 0 & 1 & 5.9\\
+Preset Pcrit −5, room air & 45.5 & 74 & 50.2 & 88\% & 59\% & 67\% & 32.2 & 68 / 26 & 29 & 4.7\\
+Fitted Pcrit −4, room air & 45.5 & 74 & 47.6 & 85\% & 85\% & 61\% & 67.1 & 107 / 54 & 43 & 3.8\\
+Fitted Pcrit −4, CPAP 8 & 45.3 & 73 & 51.5 & 91\% & 27\% & 85\% & 0.7 & 2 / 0 & 1 & 5.7\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
@@ -416,7 +416,7 @@ Published: PaO₂ 62, PaCO₂ 47 Torr, AHI 70/h (REM-predominant), mPAP 27 mmHg.
 
 \textbf{Table~\thechapter.5.} Matsuura case simulated with the preset Pcrit and with a case-fitted Pcrit.
 
-With the preset's pharynx (Pcrit −5 cmH₂O) the simulated AHI was 30/h. Because the patient was not obese, the preset's Pcrit, which represents a typical, mostly obese overlap cohort, does not describe his anatomically narrow airway. Raising Pcrit to −4 cmH₂O, a value between Gleadhill's snorer and hypopnea groups [40], gave an AHI of 68/h (REM 114/h), comparable to the published 70/h and REM-predominant. Awake PaCO₂ was 46 mmHg (published 47) and PaO₂ 74 mmHg (published 62). CPAP 8 cmH₂O abolished the events (AHI 0.5/h). The simulated mPAP (15 mmHg) was far below the published 27 mmHg.
+With the preset's pharynx (Pcrit −5 cmH₂O) the simulated AHI was 32/h. Because the patient was not obese, the preset's Pcrit, which represents a typical, mostly obese overlap cohort, does not describe his anatomically narrow airway. Raising Pcrit to −4 cmH₂O, a value between Gleadhill's snorer and hypopnea groups [40], gave an AHI of 67/h (REM 107/h), comparable to the published 70/h and REM-predominant. Awake PaCO₂ was 46 mmHg (published 47) and PaO₂ 74 mmHg (published 62). CPAP 8 cmH₂O abolished the events (AHI 0.7/h). The simulated mPAP (15 mmHg) was far below the published 27 mmHg.
 
 \setcounter{subsection}{6}\subsection{Summary of agreement across studies}\label{sec:COPD_OSA_Overlap:4.7}
 
@@ -434,31 +434,31 @@ With the preset's pharynx (Pcrit −5 cmH₂O) the simulated AHI was 30/h. Becau
 Chaouat 1995 & Chaouat awake PaO₂ & 66 & 73.0 & no\\
 Chaouat 1995 & Chaouat awake PaCO₂ & 42 & 45.2 & yes\\
 Chaouat 1995 & Chaouat mPAP & 20 & 15.9 & no\\
-Radwan 1995 & Radwan AHI & 54 & 52.1 & yes\\
-Radwan 1995 & Radwan mean sleep SaO₂ & 84 & 83.1 & yes\\
-de Miguel 2002 & de Miguel AHI & 37.3 & 52.1 & no\\
+Radwan 1995 & Radwan AHI & 54 & 42.4 & no\\
+Radwan 1995 & Radwan mean sleep SaO₂ & 84 & 83.6 & yes\\
+de Miguel 2002 & de Miguel AHI & 37.3 & 42.4 & no\\
 de Miguel 2002 & de Miguel effective CPAP (cmH₂O) & 7.3 & 7.0 & yes\\
-Spicuzza 2023 & Spicuzza SaO₂ room air & 86.2 & 83.1 & yes\\
-Spicuzza 2023 & Spicuzza SaO₂ O₂ & 91.8 & 95.4 & yes\\
-Spicuzza 2023 & Spicuzza SaO₂ high-flow & 93.9 & 97.2 & yes\\
-Spicuzza 2023 & Spicuzza T90 room air & 48.7 & 93.1 & no\\
-Spicuzza 2023 & Spicuzza T90 O₂ & 16.8 & 3.1 & no\\
-Spicuzza 2023 & Spicuzza T90 high-flow & 8.8 & 0.1 & no\\
-Spicuzza 2023 & Spicuzza AHI room air & 25.4 & 52.1 & no\\
-Spicuzza 2023 & Spicuzza AHI O₂ & 19.4 & 46.6 & no\\
-Spicuzza 2023 & Spicuzza AHI high-flow & 5.4 & 1.2 & no\\
-Mansfield 1999 & Mansfield awake PaCO₂ & 58 & 53.9 & yes\\
-Mansfield 1999 & Mansfield awake PaO₂ & 54.8 & 60.3 & no\\
+Spicuzza 2023 & Spicuzza SaO₂ room air & 86.2 & 83.6 & yes\\
+Spicuzza 2023 & Spicuzza SaO₂ O₂ & 91.8 & 95.6 & yes\\
+Spicuzza 2023 & Spicuzza SaO₂ high-flow & 93.9 & 97.1 & yes\\
+Spicuzza 2023 & Spicuzza T90 room air & 48.7 & 92.5 & no\\
+Spicuzza 2023 & Spicuzza T90 O₂ & 16.8 & 5.1 & no\\
+Spicuzza 2023 & Spicuzza T90 high-flow & 8.8 & 0.4 & no\\
+Spicuzza 2023 & Spicuzza AHI room air & 25.4 & 42.4 & no\\
+Spicuzza 2023 & Spicuzza AHI O₂ & 19.4 & 46.1 & no\\
+Spicuzza 2023 & Spicuzza AHI high-flow & 5.4 & 2.6 & no\\
+Mansfield 1999 & Mansfield awake PaCO₂ & 58 & 54.0 & yes\\
+Mansfield 1999 & Mansfield awake PaO₂ & 54.8 & 60.3 & yes\\
 Matsuura 2008 & Matsuura PaO₂ & 62 & 74.0 & no\\
 Matsuura 2008 & Matsuura PaCO₂ & 47 & 45.5 & yes\\
 Matsuura 2008 & Matsuura mPAP & 27 & 15.4 & no\\
-Matsuura 2008 & Matsuura AHI (fitted Pcrit) & 70 & 67.9 & yes\\
+Matsuura 2008 & Matsuura AHI (fitted Pcrit) & 70 & 67.1 & yes\\
 \bottomrule
 \end{tabularx}\par\smallskip}
 
 \textbf{Table~\thechapter.6.} All quantitative comparisons. "Within" means within 10\% or 2 units of the published value.
 
-10 of the 22 comparisons were within 10\% or 2 units. Blood gases agreed best (mean bias +3.7 mmHg). Sleep oxygenation agreed in cohorts with similar OSA severity, but the model overestimated T90 in Spicuzza's milder cohort. The AHI was overestimated except in the case-fitted Matsuura simulation and on high-flow. mPAP was underestimated in both comparisons.
+10 of the 22 comparisons were within 10\% or 2 units. Blood gases agreed best (mean bias +3.7 mmHg). Sleep oxygenation agreed in cohorts with similar OSA severity, but the model overestimated T90 in Spicuzza's milder cohort. The AHI fell between the means of Radwan's and de Miguel's cohorts, was overestimated in Spicuzza's milder cohort, and matched the case-fitted Matsuura simulation. mPAP was underestimated in both comparisons.
 
 \setcounter{subsection}{7}\subsection{Disease duration: the FEV₁ clock}\label{sec:COPD_OSA_Overlap:4.8}
 
@@ -510,7 +510,7 @@ The overlap preset reproduces the defining features of the syndrome without any 
 
 \setcounter{subsection}{1}\subsection{Why predictions differ from published values}\label{sec:COPD_OSA_Overlap:6.2}
 
-\textbf{AHI and REM.} The REM AHI (125/h) is about 2.9 times the NREM AHI (43/h), higher than the 1.5- to 2-fold ratio of most clinical series. REM occupied only 11\% of sleep, however, so the whole-night AHI (52/h) is close to Radwan's 54/h. The REM offset of +1.5 cmH₂O is retained because it also sets the CPAP requirement: with it, CPAP 7 cmH₂O is the lowest pressure that removes obstruction in REM, matching the mean effective CPAP of 7.3 cmH₂O in de Miguel et al. [13], and a smaller REM offset would place the effective pressure below the published value. Two features of the model raise the REM AHI. The offset is applied to every REM epoch, whereas real REM collapsibility varies between phasic and tonic REM. And the scoring counts REM hypoventilation with a 3\% desaturation as a hypopnea, which inflates the REM AHI in hypoxemic patients even when the airway is open.
+\textbf{AHI and REM.} The REM AHI (83/h) is about 2.2 times the NREM AHI (38/h), higher than the 1.5- to 2-fold ratio of most clinical series. The whole-night AHI (42/h) lies between Radwan's 54/h and de Miguel's 37/h. The REM offset of +1.5 cmH₂O is retained because it also sets the CPAP requirement: with it, CPAP 7 cmH₂O is the lowest pressure that removes obstruction in REM, matching the mean effective CPAP of 7.3 cmH₂O in de Miguel et al. [13], and a smaller REM offset would place the effective pressure below the published value. Two features of the model raise the REM AHI. The offset is applied to every REM epoch, whereas real REM collapsibility varies between phasic and tonic REM. And the scoring counts REM hypoventilation with a 3\% desaturation as a hypopnea, which inflates the REM AHI in hypoxemic patients even when the airway is open.
 
 \textbf{T90.} The model spends more time below 90\% than Spicuzza's patients, both on room air and on oxygen. The preset is more hypoxemic during NREM sleep than many overlap patients, because the model's sleep-related fall in ventilation in COPD is large (sleep PaCO₂ rises 7 mmHg in the COPD-only night).
 
