@@ -142,4 +142,28 @@ Published patients and study averages run on the VentiVerse simulator and compar
 
 | Case | Article | Main-book chapters |
 |---|---|---|
+| V1 | [ALS Presenting as Respiratory Failure: Bilateral Phrenic Nerve Palsy](V01_ALS_Respiratory_Onset_Bilateral_Phrenic_Palsy/README.md) | Chapter 28 (Amyotrophic Lateral Sclerosis) |
+| V2 | [ALS on Volume-Targeted Noninvasive Ventilation](V02_ALS_Bulbar_Onset_Volume_Targeted_NIV/README.md) | Chapter 28 (Amyotrophic Lateral Sclerosis) |
+| V3 | [ALS with Positional Desaturation in Sleep](V03_ALS_Positional_Nocturnal_Desaturation/README.md) | Chapter 28 (Amyotrophic Lateral Sclerosis) |
+| V4 | [Respiratory-Onset MND Misread as Obstructive Disease](V04_Respiratory_Onset_MND_Misread_As_Obstruction/README.md) | Chapter 28 (Amyotrophic Lateral Sclerosis) |
+| V5 | [DMD: Extubation After LVAD Implantation](V05_DMD_Extubation_After_LVAD/README.md) | Chapter 29 (Duchenne Muscular Dystrophy) |
+| V6 | [DMD: Chronic Respiratory Failure on Nasal NIV](V06_DMD_Chronic_Failure_Nasal_NIV/README.md) | Chapter 29 (Duchenne Muscular Dystrophy) |
+| V7 | [GBS: BiPAP in Early Respiratory Weakness](V07_GBS_BiPAP_Fails_Early/README.md) | Chapter 32 (Guillain–Barré Syndrome) |
+| V8 | [COPD–OSA Overlap in a Non-Obese Man](V08_COPD_OSA_Overlap_Non_Obese/README.md) | Chapter 27 (COPD–Obstructive Sleep Apnea Overlap) |
+| V9 | [Acquired Central Hypoventilation After a Medullary Stroke](V09_Lateral_Medullary_Infarction_Sleep_Hypoventilation/README.md) | Chapter 25 (Acquired Central Hypoventilation) |
+| V10 | [Tracheobronchomalacia: Stridor and Respiratory Failure](V10_Tracheobronchomalacia_Stridor_COPD/README.md) | Chapter 54 (Tracheobronchomalacia) |
+| V11 | [Diaphragm Dysfunction in a Child: Pressure Support After NAVA Failed](V11_Pediatric_Diaphragm_Dysfunction_PSV_vs_NAVA/README.md) | Chapter 49 (Diaphragm Paralysis in Children) |
+| V12 | [Duchenne Muscular Dystrophy: Night Desaturation With Normal Daytime Gases](V12_DMD_Nocturnal_Desaturation_Elective_NIV/README.md) | Chapter 29 (Duchenne Muscular Dystrophy) |
+| V13 | [Kyphoscoliosis With Chronic Respiratory Failure: Oxygen or Ventilation?](V13_Kyphoscoliosis_Oxygen_or_Ventilation/README.md) | Chapter 34 (Kyphoscoliosis) |
+| V14 | [Status Asthmaticus on the Ventilator: Does Slowing the Rate Help?](V14_Status_Asthmaticus_Expiratory_Time/README.md) | Chapter 39 (Status Asthmaticus in Adults and Children) |
+| V15 | [Pneumonia With Hypoxemic Failure on NIV: How Big Are the Breaths?](V15_Pneumonia_NIV_Tidal_Volume/README.md) | Chapter 37 (Lobar Pneumonia) |
+| V16 | [Children With Cystic Fibrosis: Pressure Support or Volume Ventilation?](V16_Cystic_Fibrosis_PS_vs_Volume_NIV/README.md) | Chapter 44 (Cystic Fibrosis) |
 | V17 | [COPD Exacerbation: Does PEEP Add to Pressure Support?](V17_AECOPD_PEEP_During_Pressure_Support/README.md) | Chapter 41 (Acute Exacerbation of COPD) |
+| V18 | [Central Hypoventilation in Sleep: Is REM or NREM Worse?](V18_CCHS_Sleep_Stage_Hypoventilation/README.md) | Chapter 24 (Congenital Central Hypoventilation Syndrome) |
+| V19 | [Children on Home Mask Ventilation: Does NIV Reverse Hypercapnia?](V19_Pediatric_Home_Mask_Ventilation/README.md) | Chapter 29 (Duchenne Muscular Dystrophy) |
+| V20 | [End-Stage Pulmonary Fibrosis on the Ventilator](V20_End_Stage_IPF_Mechanics/README.md) | Chapter 35 (Idiopathic Pulmonary Fibrosis) |
+| V21 | [Chronic Hypercapnia: Does the Mask Matter?](V21_Chronic_Hypercapnia_NIV_Mask_Choice/README.md) | Chapter 42 (COPD with Chronic Bronchitis) |
+| V22 | [GBS with COPD: NIV Instead of Intubation](V22_GBS_COPD_NIV_Avoids_Intubation/README.md) | Chapter 32 (Guillain–Barré Syndrome) |
+| V23 | [Stable Hypercapnic COPD: Does the Backup Rate Matter?](V23_COPD_High_Pressure_vs_High_Intensity_NIV/README.md) | Chapter 40 (COPD with Emphysema) |
+| V24 | [DMD on NIV: Hypercapnia from Overfeeding](V24_DMD_Overfeeding_Hypercapnia_on_NIV/README.md) | Chapter 29 (Duchenne Muscular Dystrophy) |
+| V25 | [Cystic Fibrosis: Setting Noninvasive Pressure Support](V25_CF_Setting_Pressure_Support/README.md) | Chapter 44 (Cystic Fibrosis) |
