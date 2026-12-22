@@ -135,3 +135,11 @@ Guided teaching examples and recorded-night playbacks from the simulator, in the
 | T56 | [CPAP 6 or BiPAP 14/6 in a Child with Pneumonia?](T56_Pediatric_Pneumonia_CPAP_Versus_BiPAP/README.md) | Chapter 50 (Community-Acquired Pneumonia in Children) |
 | T57 | [Acute Severe Asthma in a Child: Drugs First, Then Bilevel Support](T57_Pediatric_Acute_Severe_Asthma_Drugs_Then_Bilevel/README.md) | Chapter 39 (Status Asthmaticus in Adults and Children) |
 | T58 | [Why the Child with Asthma Is Worse at Night](T58_Moderate_Pediatric_Asthma_Awake_Then_Asleep/README.md) | Chapter 39 (Status Asthmaticus in Adults and Children) |
+
+## Validation Cases
+
+Published patients and study averages run on the VentiVerse simulator and compared with the reported values.
+
+| Case | Article | Main-book chapters |
+|---|---|---|
+| V17 | [COPD Exacerbation: Does PEEP Add to Pressure Support?](V17_AECOPD_PEEP_During_Pressure_Support/README.md) | Chapter 41 (Acute Exacerbation of COPD) |

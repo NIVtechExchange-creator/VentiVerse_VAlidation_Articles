@@ -1,12 +1,12 @@
-\chapter{Acute Exacerbation of COPD}\label{ch:COPD_AE}
+\chapter{Acute Exacerbation of COPD: When to Give Oxygen, High-Flow, Noninvasive Ventilation or Invasive Ventilation — A Simulation-Based Validation in VentiVerse}\label{ch:COPD_AE}
 
 \begin{keypoints}
 \begin{itemize}[leftmargin=*,itemsep=1pt]
-\item The simulated exacerbation (65-year-old man, 72 kg, FEV₁ 28\%, HCO₃⁻ 33 mmol/L) settles on room air at PaCO₂ 62.4 mmHg, PaO₂ 55.3 mmHg and pH 7.34, with rate 31/min, VT 243 mL and intrinsic PEEP 6.7 cmH₂O, matching Brochard et al. 1990.
-\item NIV with pressure support 10 and EPAP 5 cmH₂O lowered PaCO₂ to 51.5 mmHg at 45 min (published 55); at 2 h HFNT lowered PaCO₂ by 3.9 and NIV by 11.5 mmHg (published 6.8 and 9.5).
-\item Uncontrolled oxygen (FiO₂ 1.0) raised PaCO₂ by 6.6 mmHg, against 3.0 mmHg with controlled 24\% oxygen.
-\item In invasive ventilation, raising minute ventilation from 4.2 to 15.6 L/min raised intrinsic PEEP from 2.2 to 17.3 cmH₂O and caused severe alkalemia.
-\item Mismatch: raising EPAP from 4 to 8 cmH₂O barely changed effort (+2\%), whereas Appendini et al. measured a 37\% fall in diaphragm pressure–time product.
+\item The simulated exacerbation (65-year-old man, 72 kg, FEV₁ 28\%, HCO₃⁻ 33 mmol/L) settles on room air at PaCO₂ 63.4 mmHg, PaO₂ 54.4 mmHg and pH 7.33, with rate 31/min, VT 239 mL and intrinsic PEEP 7.7 cmH₂O, matching Brochard et al. 1990.
+\item NIV with pressure support 10 and EPAP 5 cmH₂O lowered PaCO₂ to 50.8 mmHg at 45 min (published 55); at 2 h HFNT lowered PaCO₂ by 5.3 and NIV by 13.1 mmHg (published 6.8 and 9.5).
+\item Uncontrolled oxygen (FiO₂ 1.0) raised PaCO₂ by 7.6 mmHg, against 3.2 mmHg with controlled 24\% oxygen.
+\item In invasive ventilation, raising minute ventilation from 4.2 to 15.6 L/min raised intrinsic PEEP from 1.1 to 10.3 cmH₂O and caused severe alkalemia.
+\item Mismatch: PEEP at 80–90\% of intrinsic PEEP lowered effort by 24\% (validation case V17), against a 37\% fall in diaphragm pressure–time product (Appendini et al.); raising EPAP from 4 to 8 cmH₂O, above the remaining intrinsic PEEP, added nothing (+3\%).
 \end{itemize}
 \end{keypoints}
 
@@ -14,88 +14,63 @@
 
 A COPD exacerbation is an acute worsening of dyspnea, cough and sputum, most often triggered by viral or bacterial infection. The physiological core is a sudden rise in airway resistance and expiratory flow limitation in a patient who already has little ventilatory reserve. The breathing pattern becomes rapid and shallow, expiration is cut short before the lung empties, and air is trapped. Trapped air raises end-expiratory lung volume, creates intrinsic PEEP and flattens the diaphragm, so each breath costs more effort while delivering less alveolar ventilation. When the load exceeds the capacity of the respiratory muscles, PaCO₂ rises faster than the kidneys can buffer it and acute respiratory acidosis develops.
 
-About one in five patients admitted with an exacerbation is hypercapnic, and acidosis is the strongest single predictor of the need for ventilatory support and of death. Many patients with severe COPD live with a chronically raised PaCO₂ and a compensating bicarbonate. The clinical question is therefore whether the acute component is producing acidemia, and whether it is improving with treatment.
+About one in five patients admitted with an exacerbation is hypercapnic, and acidosis is the strongest single predictor of the need for ventilatory support and of death. The clinical question is therefore not whether the patient is hypercapnic — many patients with severe COPD live with a chronically raised PaCO₂ and a compensating bicarbonate — but whether the acute component is producing acidemia, and whether it is improving with treatment.
 
 VentiVerse represents this sequence with a two-compartment resistance–compliance lung, a neural breathing controller with chemoreflex and load reflexes, a respiratory muscle model with capacity, effort and fatigue, a body CO₂ compartment and acid–base model, and a simplified pharmacological layer for bronchodilators and corticosteroids. Each part has published support, and the combined behavior is tested here against the published effects of oxygen, HFNT, NIV and invasive ventilation in COPD-AE.
 
-\begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ct__ct_aecopd.jpg}\par\smallskip{\footnotesize\itshape \par}\end{figure}
+\setcounter{section}{1}\section{The Model at a Glance}\label{sec:COPD_AE:2}
 
-\emph{CT Plate~\thechapter.1. Acute exacerbation of COPD, the same patient at stable baseline and during an exacerbation. The centrilobular emphysema is unchanged. New bronchial wall thickening, mucus plugs and tree-in-bud nodules (infective bronchiolitis) appear, and the coronal view shows a flattened diaphragm.}
-
-CT does not diagnose an exacerbation. When the exacerbation is infective, CT may show new bronchial wall thickening, mucus plugs and tree-in-bud nodules, centrilobular branching opacities that indicate bronchiolar disease [23].
-
-\setcounter{subsection}{0}\subsection{Airway resistance, expiratory flow limitation and dynamic hyperinflation}\label{sec:COPD_AE:1.1}
-
-In the simulated example, airway resistance is 20 cmH₂O/L/s (four times the normal adult value), static lung compliance is raised (loss of elastic recoil), and expiratory flow limitation is active during tidal breathing. The passive expiratory time constant τ = R·C is long. When the time available for expiration (TE) is shorter than about three time constants, the next inspiration begins before the lung has returned to relaxation volume. The volume still in the lung at end-expiration (the end-expiratory lung volume above relaxation volume, EELV) is held by an elastic recoil pressure, intrinsic PEEP (PEEPi), which the inspiratory muscles must overcome before any inspiratory flow can begin.
-
-\setcounter{subsection}{1}\subsection{The rapid shallow breathing pattern}\label{sec:COPD_AE:1.2}
-
-Patients with an exacerbation breathe at 25–35 breaths/min with tidal volumes of 250–350 mL. This pattern is a response to load: it reduces the elastic and resistive work per breath but raises the dead-space fraction of every breath and shortens expiration further. In the model, a spontaneous breath in COPD-AE may begin before passive emptying is complete; the rate ceiling therefore permits rapid breathing and the cost appears as trapped volume and intrinsic PEEP, as it does in patients.
-
-\setcounter{subsection}{2}\subsection{Gas exchange}\label{sec:COPD_AE:1.3}
-
-Hypercapnia in COPD-AE comes from a combination of reduced alveolar ventilation (rapid shallow breathing on a large anatomic dead space) and ventilation–perfusion mismatch. Units with low ventilation relative to perfusion cause hypoxemia; units with high ventilation relative to perfusion behave as alveolar dead space. Hypoxemia is mainly due to low V/Q units rather than true shunt, which is why modest increases in inspired oxygen correct it.
-
-\setcounter{subsection}{3}\subsection{Oxygen-induced hypercapnia}\label{sec:COPD_AE:1.4}
-
-Giving oxygen to a hypoxemic, hypercapnic COPD patient can raise PaCO₂. Aubier et al. (1980) gave 100\% oxygen to 22 patients in acute respiratory failure: minute ventilation fell transiently and returned close to baseline, while PaCO₂ rose by 23 mmHg. Robinson et al. (2000) used the multiple inert gas technique and showed that the rise comes from two effects acting together: a fall in ventilation in some patients and a worsening of V/Q matching in all, as oxygen releases hypoxic pulmonary vasoconstriction and redirects blood flow toward poorly ventilated units, increasing alveolar dead space. The Haldane effect (oxygenated hemoglobin carries less CO₂) contributes further. Austin et al. (2010) showed in a prehospital randomized trial that titrating oxygen to SpO₂ 88–92\% reduced mortality compared with high-flow oxygen (relative risk 0.42).
-
-\setcounter{subsection}{4}\subsection{Medications}\label{sec:COPD_AE:1.5}
-
-Inhaled β₂-agonists (salbutamol) and antimuscarinic agents (ipratropium) reduce airway resistance; in mechanically ventilated COPD patients, inhaled albuterol lowers airway resistance within 5 minutes and intrinsic PEEP by 15 minutes, with effects lasting at least an hour (Dhand et al. 1995) and returning to baseline by about 4 hours (Duarte et al. 2000). The effect in COPD is modest, a 14–18\% fall in resistance (Duarte et al. 2000), much less than in acute asthma. Ipratropium has a slower onset (about 15 minutes), a peak at 1–2 hours and a duration of 4–8 hours. Systemic corticosteroids act over hours to days: in the SCCOPE trial (Niewoehner et al. 1999), FEV₁ was 0.10 L higher by day 1 and treatment failure was lower at 30 days.
-
-\newpage\setcounter{section}{1}\section{The Model at a Glance}\label{sec:COPD_AE:2}
-
-The equations are the same for every disease and are derived in Parts II–IV of the book. This section lists the settings that make the exacerbation, the evidence for each, and where it is explained. The VentiVerse exacerbation example has no disease-duration clock. It represents one admission, held at a fixed load for 2 hours.
+The equations are the same for every disease and are derived in Part I. This section lists the settings that make the exacerbation, the evidence for each, and where it is explained. The VentiVerse exacerbation example has no disease-duration clock: it represents one admission, held at a fixed load for 2 hours.
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=0.665\hsize}L>{\hsize=0.799\hsize}L>{\hsize=2.105\hsize}L>{\hsize=0.431\hsize}L@{}}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.649\hsize}L>{\hsize=0.715\hsize}L>{\hsize=2.208\hsize}L>{\hsize=0.428\hsize}L@{}}
 \toprule
 \textbf{Parameter} & \textbf{Value} & \textbf{Basis} & \textbf{Explained in}\\
-\midrule
-Airway resistance & 4.0 × normal (about 20 cmH₂O/L/s effective) & Severe obstruction with expiratory flow limitation; room-air rate, VT and intrinsic PEEP (Brochard 1990; Appendini 1994) & \S\ref{sec:mech-two}\\
-Lung compliance & 1.2 × normal & Emphysematous loss of elastic recoil & \S\ref{sec:mech-two}\\
-Expiratory flow limitation gain & 4.5 & Dynamic hyperinflation and intrinsic PEEP during rapid breathing & \S\ref{sec:mech-efl}\\
-High-V/Q dead space & 0.15 VT, plus 0.10 VT × (FiO₂ − 0.21)/0.79 & Room-air PaCO₂ (Brochard 1990); oxygen term sized to the measured VD/VT rise of 6 points on oxygen (Dunn 1991) & \S\ref{sec:co2-vd}\\
-Shunt fraction & 2\% & Near-zero shunt in exacerbations by multiple inert gas measurement (Barberà 1997) & \S\ref{sec:gx-vq}\\
-Low-V/Q fraction (V/Q ratio) & 20\% (0.30) & Low-V/Q perfusion 10–20\% in exacerbations (Torres 1989; Barberà 1997); room-air PaO₂ 52 mmHg (Brochard 1990) & \S\ref{sec:gx-vq}\\
-CO₂ setpoint & 36 mmHg × HCO₃⁻/24 = 49.5 mmHg & Rate still above 20/min when NIV lowers PaCO₂ to the mid-50s (Brochard 1990) & \S\ref{sec:dz-hypercap-tol}\\
-Neural CO₂ gain G & 1.0 cmH₂O/mmHg (normal) & Normal neural drive in COPD; the low ventilatory CO₂ response comes from the mechanics & \S\ref{sec:ctl-amp}\\
-Basal neural rate & 22/min & NIV breathing rate 21/min (Brochard 1990) & \S\ref{sec:ctl-load}\\
-Bicarbonate & 33 mmol/L & Chronic renal compensation; pH 7.27–7.31 at PaCO₂ near 70 mmHg & \S\ref{sec:dz-hypercap-tol}\\
-VO₂ & 1.00 × predicted, plus the modeled oxygen cost of breathing & Room-air PaCO₂ (Brochard 1990) & \S\ref{sec:dz-normal2patient}\\
+\midrule\endhead
+Airway resistance & 4.0 × normal (about 20 cmH₂O·L⁻¹·s⁻¹ effective) & Severe obstruction with expiratory flow limitation; room-air rate, VT and intrinsic PEEP (Brochard 1990; Appendini 1994) & §6.1\\
+Lung compliance & 1.2 × normal & Emphysematous loss of elastic recoil & §6.1\\
+Expiratory flow limitation gain & 0.5 & Residual dynamic airway narrowing during rapid breathing; reduced from 4.5 when the choke point was added, so that flow limitation is not counted twice & §6.3\\
+Choke-point (waterfall) pressure & 4 cmH₂O & External PEEP below about 85\% of intrinsic PEEP offsets it without adding hyperinflation; higher PEEP raises total PEEP (Ranieri 1993) [23] & §6.3\\
+High-V/Q dead space & 0.15 VT, plus 0.10 VT × (FiO₂ − 0.21)/0.79 & Room-air PaCO₂ (Brochard 1990); oxygen term sized to the measured VD/VT rise of 6 points on oxygen (Dunn 1991) & §10.4\\
+Shunt fraction & 2\% & Near-zero shunt in exacerbations by multiple inert gas measurement (Barberà 1997) & §9.2\\
+Low-V/Q fraction (V/Q ratio) & 20\% (0.30) & Low-V/Q perfusion 10–20\% in exacerbations (Torres 1989; Barberà 1997); room-air PaO₂ 52 mmHg (Brochard 1990) & §9.2\\
+CO₂ set point & 36 mmHg × HCO₃⁻/24 = 49.5 mmHg & Rate still above 20/min when NIV lowers PaCO₂ to the mid-50s (Brochard 1990) & §12.5\\
+Neural CO₂ gain G & 1.0 cmH₂O/mmHg (normal) & Normal neural drive in COPD; the low ventilatory CO₂ response comes from the mechanics & §8.2\\
+Basal neural rate & 22/min & NIV breathing rate 21/min (Brochard 1990) & §8.4\\
+Bicarbonate & 33 mmol/L & Chronic renal compensation; pH 7.27–7.31 at PaCO₂ near 70 mmHg & §12.5\\
+VO₂ & 1.00 × predicted, plus the modeled oxygen cost of breathing & Room-air PaCO₂ (Brochard 1990) & §12.1\\
 \bottomrule
-\end{tabularx}\par\smallskip}
+\end{xltabular}}
 
 \begin{dzquote}
-\textbf{Essentials: the rate ceiling and dynamic hyperinflation} (\S\ref{sec:mech-efl}, \S\ref{sec:ctl-load}). The neural rate is capped at \(f_{max}=60/(T_{I,n}+0.5\,\tau)\), with neural inspiratory time 0.8 s and \(\tau\) the current effective time constant. The next breath may start after half a time constant, so the patient can breathe fast but cannot empty: at 31 breaths/min intrinsic PEEP is 6.7 cmH₂O.
+\textbf{Essentials: the rate ceiling and dynamic hyperinflation} (§6.3, §8.4). The neural rate is capped at \(f_{max}=60/(T_{I,n}+0.5\,\tau)\), with neural inspiratory time 0.8 s and \(\tau\) the current effective time constant. The next breath may start after half a time constant, so the patient can breathe fast but cannot empty: at 31 breaths/min intrinsic PEEP is 6.7 cmH₂O.
 \end{dzquote}
 
 \begin{dzquote}
-\textbf{Essentials: dead space that grows with oxygen} (\S\ref{sec:co2-vd}, \S\ref{sec:gx-hpv}). Physiological dead space is the anatomic and fixed alveolar dead space plus \((0.15+0.10\,\phi_{O_2})V_T\), where \(\phi_{O_2}=(F_IO_2-0.21)/0.79\). The oxygen term is sized to the 6-point rise in VD/VT measured on oxygen (Dunn 1991). On room air VD/VT is 0.81; uncontrolled oxygen raises PaCO₂ by 6.6 mmHg.
+\textbf{Essentials: dead space that grows with oxygen} (§10.4, §9.4). Physiological dead space is the anatomic and fixed alveolar dead space plus \((0.15+0.10\,\phi_{O_2})V_T\), where \(\phi_{O_2}=(F_IO_2-0.21)/0.79\). The oxygen term is sized to the 6-point rise in VD/VT measured on oxygen (Dunn 1991). On room air VD/VT is 0.81; uncontrolled oxygen raises PaCO₂ by 7.6 mmHg.
 \end{dzquote}
 
 \begin{dzquote}
-\textbf{Essentials: the setpoint and post-hypercapnic alkalosis} (\S\ref{sec:dz-hypercap-tol}). HCO₃⁻ 33 mmol/L sets the CO₂ setpoint at \(36\times33/24=49.5\) mmHg. Ventilating him to a normal PaCO₂ leaves the bicarbonate unopposed and produces severe alkalemia.
+\textbf{Essentials: the setpoint and post-hypercapnic alkalosis} (§12.5). HCO₃⁻ 33 mmol/L sets the CO₂ setpoint at \(36\times33/24=49.5\) mmHg. Ventilating him to a normal PaCO₂ leaves the bicarbonate unopposed and produces severe alkalemia.
 \end{dzquote}
 
 \begin{dzquote}
-\textbf{Essentials: drugs act through resistance} (Section~\ref{sec:COPD_AE:3.5}). Bronchodilators and corticosteroids are effect-compartment multipliers on resistance with published onset and duration: salbutamol −14\%, ipratropium −18\% and IV corticosteroid −10\% (with less V/Q scatter and shunt) at peak effect.
+\textbf{Essentials: drugs act through resistance} (Section~\ref{sec:COPD_AE:4.5}). Bronchodilators and corticosteroids are effect-compartment multipliers on resistance with published onset and duration: salbutamol −14\%, ipratropium −18\% and IV corticosteroid −10\% (with less V/Q scatter and shunt) at peak effect.
 \end{dzquote}
 
 \begin{dzquote}
-\textbf{Essentials: what each interface unloads} (\S\ref{sec:modes-cpapfull}, \S\ref{sec:modes-hf}). High flow unloads only the nasal resistance in inspiration, adds a small flow-dependent expiratory pressure, washes out upper-airway dead space and lengthens expiratory time. NIV adds inspiratory pressure and EPAP; invasive ventilation sets the rate and tidal volume, and with them the expiratory time.
+\textbf{Essentials: what each interface unloads} (§13.7, §13.4). High flow unloads only the nasal resistance in inspiration, adds a small flow-dependent expiratory pressure, washes out upper-airway dead space and lengthens expiratory time. NIV adds inspiratory pressure and EPAP; invasive ventilation sets the rate and tidal volume, and with them the expiratory time.
 \end{dzquote}
 
 \setcounter{subsection}{0}\subsection{Which mechanisms are modeled, and which are left as limitations}\label{sec:COPD_AE:2.1}
 
-A mechanism was included only if it is measured, can be calibrated, is bounded, and matters for validation (\S\ref{sec:overview-scope}).
+A mechanism was included only if it is measured, can be calibrated, is bounded, and matters for validation (§2.4).
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=1.290\hsize}L>{\hsize=0.820\hsize}L>{\hsize=0.578\hsize}L>{\hsize=1.312\hsize}L@{}}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.243\hsize}L>{\hsize=0.791\hsize}L>{\hsize=0.656\hsize}L>{\hsize=1.310\hsize}L@{}}
 \toprule
 \textbf{Mechanism} & \textbf{Physiological effect} & \textbf{In the model?} & \textbf{Reason}\\
-\midrule
+\midrule\endhead
 Two-compartment mechanics with expiratory flow limitation and intrinsic PEEP & Dynamic hyperinflation, threshold load & Yes & Intrinsic PEEP is measured in exacerbations and drives the load on the muscles\\
 Breathing-rate ceiling set by the time constant & Short expiration traps gas at high rate & Yes & Explains why rate cannot rise to clear CO₂\\
 High-V/Q dead space that grows with tidal volume and FiO₂ & Raised VD/VT, oxygen-induced CO₂ rise & Yes & Needed for the controlled-oxygen comparisons\\
@@ -107,17 +82,39 @@ Dose size, plasma concentration, tolerance and adverse drug effects & Size and s
 Secretions, mucus plugging, cough and the course of infection & Varying resistance and shunt & No; limitation & Not measured in a way that can be calibrated\\
 Haldane effect as a separate CO₂-content shift & CO₂ rise on oxygen & No; represented through ventilation and the oxygen dead-space term & Its share of the CO₂ rise is small and not separable in the data\\
 Circulatory effect of intrinsic PEEP (hypotension) & Lower venous return & No; limitation & Not needed for the gas-exchange comparisons\\
-NIV intolerance, leak and asynchrony & NIV failure & No; limitation & Patient behavior, not physiology; reported as a limitation\\
-Unloading by external PEEP & Lower inspiratory effort & Barely; effort +2\% against a published 37\% fall & A single choke point under-predicts the published unloading\\
+NIV intolerance, leak and asynchrony & NIV failure & No; limitation & Patient behaviour, not physiology; reported as a limitation\\
+Unloading by external PEEP & Lower inspiratory effort & Partly; with PEEP at 80–90\% of intrinsic PEEP, effort falls 24\% against the published 37\% (validation case V17) & The drive has no load or dyspnea component, so part of the unloading goes into larger breaths\\
 Early fall in ventilation on 100\% oxygen & Transient fall in minute ventilation & No; limitation & The controller has no peripheral oxygen-withdrawal response\\
 Recovery over days, renal compensation and weaning & Course over days & No; limitation & The simulations last hours\\
 Spread of responses between patients & Range of outcomes & No; limitation & One preset represents the mean patient\\
 \bottomrule
-\end{tabularx}\par\smallskip}
+\end{xltabular}}
 
-\setcounter{section}{2}\section{The Simulator in the COPD Exacerbation Preset}\label{sec:COPD_AE:3}
+\setcounter{section}{2}\section{Physiology of the exacerbation}\label{sec:COPD_AE:3}
 
-\setcounter{subsection}{0}\subsection{Respiratory mechanics and intrinsic PEEP}\label{sec:COPD_AE:3.1}
+\setcounter{subsection}{0}\subsection{Airway resistance, expiratory flow limitation and dynamic hyperinflation}\label{sec:COPD_AE:3.1}
+
+In the simulated example, airway resistance is 20 cmH₂O·L⁻¹·s⁻¹ (four times the normal adult value), static lung compliance is raised (loss of elastic recoil), and expiratory flow limitation is active during tidal breathing. The passive expiratory time constant τ = R·C is long. When the time available for expiration (TE) is shorter than about three time constants, the next inspiration begins before the lung has returned to relaxation volume. The volume still in the lung at end-expiration (the end-expiratory lung volume above relaxation volume, EELV) is held by an elastic recoil pressure, intrinsic PEEP (PEEPi), which the inspiratory muscles must overcome before any inspiratory flow can begin.
+
+\setcounter{subsection}{1}\subsection{The rapid shallow breathing pattern}\label{sec:COPD_AE:3.2}
+
+Patients with an exacerbation breathe at 25–35 breaths/min with tidal volumes of 250–350 mL. This pattern is a response to load: it reduces the elastic and resistive work per breath but raises the dead-space fraction of every breath and shortens expiration further. In the model, a spontaneous breath in COPD-AE may begin before passive emptying is complete; the rate ceiling therefore permits rapid breathing and the cost appears as trapped volume and intrinsic PEEP, as it does in patients.
+
+\setcounter{subsection}{2}\subsection{Gas exchange}\label{sec:COPD_AE:3.3}
+
+Hypercapnia in COPD-AE comes from a combination of reduced alveolar ventilation (rapid shallow breathing on a large anatomic dead space) and ventilation–perfusion mismatch. Units with low ventilation relative to perfusion cause hypoxemia; units with high ventilation relative to perfusion behave as alveolar dead space. Hypoxemia is mainly due to low V/Q units rather than true shunt, which is why modest increases in inspired oxygen correct it.
+
+\setcounter{subsection}{3}\subsection{Oxygen-induced hypercapnia}\label{sec:COPD_AE:3.4}
+
+Giving oxygen to a hypoxemic, hypercapnic COPD patient can raise PaCO₂. Aubier et al. (1980) gave 100\% oxygen to 22 patients in acute respiratory failure: minute ventilation fell transiently and returned close to baseline, while PaCO₂ rose by 23 mmHg. Robinson et al. (2000) used the multiple inert gas technique and showed that the rise comes from two effects acting together: a fall in ventilation in some patients and a worsening of V/Q matching in all, as oxygen releases hypoxic pulmonary vasoconstriction and redirects blood flow toward poorly ventilated units, increasing alveolar dead space. The Haldane effect (oxygenated hemoglobin carries less CO₂) contributes further. Austin et al. (2010) showed in a prehospital randomized trial that titrating oxygen to SpO₂ 88–92\% reduced mortality compared with high-flow oxygen (relative risk 0.42).
+
+\setcounter{subsection}{4}\subsection{Medications}\label{sec:COPD_AE:3.5}
+
+Inhaled β₂-agonists (salbutamol) and antimuscarinic agents (ipratropium) reduce airway resistance; in mechanically ventilated COPD patients, inhaled albuterol lowers airway resistance within 5 minutes and intrinsic PEEP by 15 minutes, with effects lasting at least an hour (Dhand et al. 1995) and returning to baseline by about 4 hours (Duarte et al. 2000). The magnitude in COPD is modest: a 14–18\% fall in resistance (Duarte et al. 2000), much less than in acute asthma. Ipratropium has a slower onset (about 15 minutes), a peak at 1–2 hours and a duration of 4–8 hours. Systemic corticosteroids act over hours to days: in the SCCOPE trial (Niewoehner et al. 1999), FEV₁ was 0.10 L higher by day 1 and treatment failure was lower at 30 days.
+
+\setcounter{section}{3}\section{Mathematical model}\label{sec:COPD_AE:4}
+
+\setcounter{subsection}{0}\subsection{Respiratory mechanics and intrinsic PEEP}\label{sec:COPD_AE:4.1}
 
 The lung is integrated with an explicit Euler scheme at a fixed time step. During expiration, the volume above relaxation volume in each compartment decays according to
 
@@ -133,7 +130,7 @@ where \(EELV_1\) and \(EELV_2\) are the end-expiratory volumes above relaxation 
 
 with \(V_T\) the tidal volume and \(C_{rs}\) the respiratory system compliance.
 
-\setcounter{subsection}{1}\subsection{Breathing-rate ceiling in the exacerbation}\label{sec:COPD_AE:3.2}
+\setcounter{subsection}{1}\subsection{Breathing-rate ceiling in the exacerbation}\label{sec:COPD_AE:4.2}
 
 The neural respiratory rate \(f_n\) is the sum of a basal oscillator rate and chemoreflex, hypoxic and load-related increments. In COPD-AE it is limited by
 
@@ -141,7 +138,7 @@ The neural respiratory rate \(f_n\) is the sum of a basal oscillator rate and ch
 
 where \(T_{I,n}\) = 0.8 s is the patient's neural inspiratory time, \(R_{eff}\) the current effective airway resistance (including the drug effect) and \(C_{tot}\) the total compliance. Allowing the next breath to begin after half a time constant means rapid breathing is possible but incomplete emptying, and therefore dynamic hyperinflation, is the consequence. Bronchodilators shorten τ and so raise the ceiling and reduce the trapped volume at the same rate.
 
-\setcounter{subsection}{2}\subsection{Dead space and alveolar ventilation}\label{sec:COPD_AE:3.3}
+\setcounter{subsection}{2}\subsection{Dead space and alveolar ventilation}\label{sec:COPD_AE:4.3}
 
 Physiological dead space is
 
@@ -153,11 +150,11 @@ where \(V_{D,anat}\) is the anatomic dead space (plus any mask or circuit dead s
 
 where \(f\) is the breathing rate, \(\dot V CO_2\) the CO₂ production (oxygen consumption times respiratory quotient) and 0.863 the constant that converts units to mmHg at body temperature. Arterial PaCO₂ approaches \(P_aCO_{2,ss}\) through a first-order body CO₂ compartment, and pH follows from the Henderson–Hasselbalch equation using the patient's bicarbonate (33 mmol/L, chronic compensation).
 
-\setcounter{subsection}{3}\subsection{Respiratory drive and muscle effort}\label{sec:COPD_AE:3.4}
+\setcounter{subsection}{3}\subsection{Respiratory drive and muscle effort}\label{sec:COPD_AE:4.4}
 
-Neural drive rises with PaCO₂ above the patient's setpoint, with hypoxemia and with mechanical load, and is limited by the muscles' pressure-generating capacity, which falls with hyperinflation. Effort is reported as the inspiratory muscle pressure as a percentage of the maximum available pressure at the current lung volume. Sedation in the intubated scenarios removes spontaneous drive and lowers oxygen consumption by about 15\%.
+Neural drive rises with PaCO₂ above the patient's set point, with hypoxemia and with mechanical load, and is limited by the muscles' pressure-generating capacity, which falls with hyperinflation. Effort is reported as the inspiratory muscle pressure as a percentage of the maximum available pressure at the current lung volume. Sedation in the intubated scenarios removes spontaneous drive and lowers oxygen consumption by about 15\%.
 
-\setcounter{subsection}{4}\subsection{Medication timing}\label{sec:COPD_AE:3.5}
+\setcounter{subsection}{4}\subsection{Medication timing}\label{sec:COPD_AE:4.5}
 
 Each dose has an effect profile in simulated time, \(t\) minutes after the dose:
 
@@ -170,178 +167,133 @@ where \(\tau_a\) is the absorption (onset) time constant, \(\tau_e\) the elimina
 where \(r_d\) is the maximal resistance multiplier of drug \(d\). The values used are:
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=0.726\hsize}L>{\hsize=1.396\hsize}L>{\hsize=0.425\hsize}L>{\hsize=0.425\hsize}L>{\hsize=2.028\hsize}L@{}}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.726\hsize}L>{\hsize=1.396\hsize}L>{\hsize=0.425\hsize}L>{\hsize=0.425\hsize}L>{\hsize=2.028\hsize}L@{}}
 \toprule
 \textbf{Drug} & \textbf{Maximal effect on resistance} & \textbf{τa (min)} & \textbf{τe (min)} & \textbf{Resulting time course}\\
-\midrule
+\midrule\endhead
 Salbutamol (SABA) & −14\% in COPD (Duarte 2000) & 6 & 90 & Measurable at 5 min, peak about 17 min, about 10\% of peak at 4 h\\
 Ipratropium & −18\% (Gross 1988) & 25 & 240 & Onset about 15 min, peak about 1 h, 4–8 h duration\\
 IV corticosteroid & −10\%, plus reduced V/Q scatter and shunt & 180 & 1440 & Effect builds over hours (Niewoehner 1999)\\
 \bottomrule
-\end{tabularx}\par\smallskip}
+\end{xltabular}}
 
-This is an effect-compartment model, not a full pharmacokinetic model: it reproduces the published timing and size of the bronchodilator response but does not represent plasma concentrations, dose size, receptor tolerance or side effects such as tachycardia and hypokalemia. For live teaching, VentiVerse also offers an accelerated timing in which the same effects appear within seconds and wear off after 10 real-time minutes; all results in this chapter use the physiological timing.
+This is an effect-compartment model, not a full pharmacokinetic model: it reproduces the published timing and size of the bronchodilator response but does not represent plasma concentrations, dose size, receptor tolerance or side effects such as tachycardia and hypokalemia. For live teaching, VentiVerse also offers an accelerated timing in which the same effects appear within seconds and wear off after 10 real-time minutes; all results in this article use the physiological timing.
 
-\setcounter{subsection}{5}\subsection{Therapy interfaces}\label{sec:COPD_AE:3.6}
+\setcounter{subsection}{5}\subsection{Therapy interfaces}\label{sec:COPD_AE:4.6}
 
-Controlled oxygen sets FiO₂ directly (a Venturi mask). HFNT delivers a set flow and FiO₂. It unloads only the nasal (upper-airway) resistance during inspiration, adds a small flow-dependent expiratory pressure, washes out upper-airway dead space in proportion to expiratory time, and lengthens expiratory time, which slows breathing; the last two terms were calibrated to McKinstry et al. (2018) in stable COPD (Part IV). NIV in S/T mode delivers pressure support above EPAP with a backup rate through a full-face mask, with mask dead space and leak. Invasive ventilation uses an endotracheal tube with no leak, volume control with a set tidal volume, rate and inspiratory time, and sedation.
+Controlled oxygen sets FiO₂ directly (a Venturi mask). HFNT delivers a set flow and FiO₂. It unloads only the nasal (upper-airway) resistance during inspiration, adds a small flow-dependent expiratory pressure, washes out upper-airway dead space in proportion to expiratory time, and lengthens expiratory time, which slows breathing; the last two terms were calibrated to McKinstry et al. (2018) in stable COPD (Chapter 13 of Part 1). NIV in S/T mode delivers pressure support above EPAP with a backup rate through a full-face mask, with mask dead space and leak. Invasive ventilation uses an endotracheal tube with no leak, volume control with a set tidal volume, rate and inspiratory time, and sedation.
 
-\setcounter{subsection}{6}\subsection{The simulated example}\label{sec:COPD_AE:3.7}
+\setcounter{section}{4}\section{The simulated example}\label{sec:COPD_AE:5}
 
 The simulated example is a 65-year-old man, 72 kg, with severe COPD (FEV₁ 28\% predicted) admitted after three days of increasing dyspnea and purulent sputum. He is drowsy but rousable (GCS 13). His chronic compensation is a bicarbonate of 33 mmol/L.
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=1.522\hsize}L>{\hsize=0.950\hsize}L>{\hsize=0.528\hsize}L@{}}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=1.522\hsize}L>{\hsize=0.950\hsize}L>{\hsize=0.528\hsize}L@{}}
 \toprule
 \textbf{Room air, steady state} & \textbf{Brochard et al. 1990 (mean)} & \textbf{VentiVerse}\\
-\midrule
-PaCO₂ (mmHg) & 68 & 62.4\\
-PaO₂ (mmHg) & 52 & 55.3\\
-pH & 7.31 & 7.34\\
+\midrule\endhead
+PaCO₂ (mmHg) & 68 & 63.4\\
+PaO₂ (mmHg) & 52 & 54.4\\
+pH & 7.31 & 7.33\\
 Respiratory rate (/min) & 31 & 31.2\\
-Tidal volume (mL) & rapid, shallow & 242.7\\
-Minute ventilation (L/min) & — & 7.6\\
-VD/VT & 0.5–0.7 typical & 0.81\\
-Intrinsic PEEP (cmH₂O) & 5.4 dynamic (Appendini 1994) & 6.7\\
-Inspiratory effort (\% of maximum) & — & 39.9\%\\
+Tidal volume (mL) & rapid, shallow & 239.1\\
+Minute ventilation (L/min) & — & 7.5\\
+VD/VT & 0.5–0.7 typical & 0.82\\
+Intrinsic PEEP (cmH₂O) & 5.4 dynamic (Appendini 1994) & 7.7\\
+Inspiratory effort (\% of maximum) & — & 41.8\%\\
 \bottomrule
-\end{tabularx}\par\smallskip}
+\end{xltabular}}
 
 The parameters that define the simulated example, and the published observation each one is set against, are listed in Section~\ref{sec:COPD_AE:2}.
 
-His pH of 7.34 with PaCO₂ 62.4 mmHg and a rate above 30/min places him in the group for whom NIV is recommended once initial medical treatment has been given (pH ≤ 7.35, PaCO₂ > 45 mmHg, RR > 20–24/min).
+His pH of 7.33 with PaCO₂ 63.4 mmHg and a rate above 30/min places him in the group for whom NIV is recommended once initial medical treatment has been given (pH ≤ 7.35, PaCO₂ > 45 mmHg, RR > 20–24/min).
 
-\setcounter{subsection}{7}\subsection{Simulations}\label{sec:COPD_AE:3.8}
+\setcounter{section}{5}\section{Simulations}\label{sec:COPD_AE:6}
 
 Each scenario starts with 30 minutes of room air to reach a steady state, after which the therapy is applied (time 0 in the figures) and the run continues for a further 90 minutes. Results are reported as means over 15–20 minute windows: before therapy, at 15 minutes, at 45 minutes and at 2 hours. Each scenario was run three times; while the patient is awake the model's variability is small (standard deviation below 0.5 mmHg for PaCO₂ in every scenario), so the means are reported.
 
-\setcounter{subsection}{8}\subsection{Results at 45 minutes}\label{sec:COPD_AE:3.9}
+\setcounter{subsection}{0}\subsection{Results at 45 minutes}\label{sec:COPD_AE:6.1}
 
 {\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=4.567\hsize}L>{\hsize=0.695\hsize}L>{\hsize=0.663\hsize}L>{\hsize=0.543\hsize}L>{\hsize=0.663\hsize}L>{\hsize=0.543\hsize}L>{\hsize=0.543\hsize}L>{\hsize=0.566\hsize}L>{\hsize=0.543\hsize}L>{\hsize=0.674\hsize}L@{}}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=4.567\hsize}L>{\hsize=0.695\hsize}L>{\hsize=0.663\hsize}L>{\hsize=0.543\hsize}L>{\hsize=0.663\hsize}L>{\hsize=0.543\hsize}L>{\hsize=0.543\hsize}L>{\hsize=0.566\hsize}L>{\hsize=0.543\hsize}L>{\hsize=0.674\hsize}L@{}}
 \toprule
 \textbf{Simulated therapy (applied at 30 min)} & \textbf{PaCO₂} & \textbf{pH} & \textbf{PaO₂} & \textbf{RR} & \textbf{VT} & \textbf{VE} & \textbf{VD/VT} & \textbf{Effort} & \textbf{Intrinsic PEEP}\\
-\midrule
-Room air (FiO₂ 0.21) & 65.4 & 7.32 & 52 & 31.2 & 271 & 8.5 & 75\% & 46\% & 7.3\\
-Controlled oxygen, Venturi 24\% & 67.3 & 7.31 & 69 & 31.2 & 265 & 8.3 & 76\% & 45\% & 7.1\\
-Controlled oxygen, Venturi 28\% & 68.2 & 7.30 & 89 & 30.2 & 267 & 8.1 & 76\% & 44\% & 6.7\\
-Uncontrolled oxygen, FiO₂ 1.0 & 73.0 & 7.27 & 493 & 28.2 & 298 & 8.4 & 81\% & 49\% & 6.5\\
-Venturi 28\% + salbutamol + ipratropium + IV corticosteroid & 60.6 & 7.35 & 98 & 24.1 & 316 & 7.6 & 67\% & 32\% & 3.9\\
-High-flow nasal therapy 40 L/min, FiO₂ 0.28 + medications & 59.3 & 7.36 & 99 & 20.1 & 305 & 6.1 & 58\% & 29\% & 2.5\\
-NIV S/T, PS 10 / EPAP 5, FiO₂ 0.28 + medications & 51.5 & 7.42 & 105 & 22.0 & 400 & 8.8 & 62\% & 13\% & 4.9\\
-NIV S/T, PS 10 / EPAP 4, FiO₂ 0.28 + medications & 51.5 & 7.42 & 105 & 21.8 & 397 & 8.7 & 61\% & 13\% & 4.8\\
-NIV S/T, PS 10 / EPAP 8, FiO₂ 0.28 + medications & 51.6 & 7.42 & 104 & 21.9 & 412 & 9.0 & 63\% & 13\% & 4.6\\
-Intubated, VC 420 mL × 10/min, PEEP 5 + medications & 65.1 & 7.32 & 126 & 10.0 & 420 & 4.2 & 59\% & 0\% & 2.2\\
-Intubated, VC 480 mL × 14/min, PEEP 5 + medications & 51.5 & 7.42 & 138 & 14.0 & 480 & 6.7 & 56\% & 0\% & 4.1\\
-Intubated, VC 600 mL × 26/min, PEEP 5 + medications & 31.3 & 7.63 & 153 & 26.0 & 600 & 15.6 & 59\% & 0\% & 17.3\\
+\midrule\endhead
+Room air (FiO₂ 0.21) & 66.5 & 7.31 & 51 & 31.2 & 269 & 8.4 & 75\% & 47\% & 8.0\\
+Controlled oxygen, Venturi 24\% & 68.5 & 7.30 & 68 & 31.2 & 263 & 8.2 & 77\% & 46\% & 7.9\\
+Controlled oxygen, Venturi 28\% & 70.0 & 7.29 & 87 & 30.9 & 262 & 8.1 & 78\% & 46\% & 7.8\\
+Uncontrolled oxygen, FiO₂ 1.0 & 75.3 & 7.26 & 489 & 28.8 & 295 & 8.5 & 82\% & 52\% & 7.6\\
+Venturi 28\% + salbutamol + ipratropium + IV corticosteroid & 63.3 & 7.33 & 96 & 25.9 & 298 & 7.7 & 70\% & 36\% & 6.1\\
+High-flow nasal therapy 40 L/min, FiO₂ 0.28 + medications & 58.3 & 7.37 & 100 & 19.8 & 312 & 6.2 & 56\% & 27\% & 1.4\\
+NIV S/T, PS 10 / EPAP 5, FiO₂ 0.28 + medications & 50.8 & 7.43 & 105 & 22.0 & 403 & 8.9 & 62\% & 12\% & 3.5\\
+NIV S/T, PS 10 / EPAP 4, FiO₂ 0.28 + medications & 50.7 & 7.43 & 105 & 22.0 & 400 & 8.8 & 61\% & 12\% & 3.5\\
+NIV S/T, PS 10 / EPAP 8, FiO₂ 0.28 + medications & 51.0 & 7.42 & 105 & 22.1 & 413 & 9.1 & 63\% & 12\% & 3.4\\
+Intubated, VC 420 mL × 10/min, PEEP 5 + medications & 65.3 & 7.32 & 126 & 10.0 & 420 & 4.2 & 59\% & 0\% & 1.1\\
+Intubated, VC 480 mL × 14/min, PEEP 5 + medications & 51.5 & 7.42 & 139 & 14.0 & 480 & 6.7 & 55\% & 0\% & 2.2\\
+Intubated, VC 600 mL × 26/min, PEEP 5 + medications & 30.9 & 7.64 & 154 & 26.0 & 600 & 15.6 & 58\% & 0\% & 10.3\\
 \bottomrule
-\end{tabularx}\par\smallskip}
+\end{xltabular}}
 
 {\small\itshape Table~\thechapter.1. Steady-state values 45 minutes after each therapy change (PaCO₂ and PaO₂ in mmHg, RR in breaths/min, VT in mL, VE in L/min, intrinsic PEEP in cmH₂O).\par}\nopagebreak
 
-\setcounter{subsection}{9}\subsection{Controlled versus uncontrolled oxygen}\label{sec:COPD_AE:3.10}
+\setcounter{subsection}{1}\subsection{Controlled versus uncontrolled oxygen}\label{sec:COPD_AE:6.2}
 
-\begin{figure}[!tbp]\centering\includegraphics[width=.6\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ae__ae_oxygen_meds.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. Room air, controlled 28\% oxygen, FiO₂ 1.0, and 28\% oxygen with bronchodilators and corticosteroid. Therapy is applied at time 0.\par}\end{figure}
+\begin{wrapfigure}{r}{.44\linewidth}\vspace{-10pt}\centering\includegraphics[width=\linewidth]{dz/fig_ae__ae_oxygen_meds.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.1. Room air, controlled 28\% oxygen, FiO₂ 1.0, and 28\% oxygen with bronchodilators and corticosteroid. Therapy is applied at time 0.\par}\vspace{-8pt}\end{wrapfigure}
 
-Venturi 24\% oxygen raised PaO₂ from 55 to 69 mmHg (SaO₂ 89\%) with a PaCO₂ rise of +4.9 mmHg. Venturi 28\% raised PaO₂ to 89 mmHg (SaO₂ 94\%), above the 88–92\% target, and PaCO₂ by +5.7 mmHg. FiO₂ 1.0 raised PaO₂ to 499 mmHg and PaCO₂ by +6.6 mmHg within 15 minutes (Aubier 1980: PaO₂ 225 mmHg, PaCO₂ +23 mmHg), lowering pH to 7.27.
+Venturi 24\% oxygen raised PaO₂ from 54 to 68 mmHg (SaO₂ 88\%) with a PaCO₂ rise of +5.1 mmHg. Venturi 28\% raised PaO₂ to 87 mmHg (SaO₂ 94\%), above the 88–92\% target, and PaCO₂ by +6.6 mmHg. FiO₂ 1.0 raised PaO₂ to 496 mmHg and PaCO₂ by +7.6 mmHg within 15 minutes (Aubier 1980: PaO₂ 225 mmHg, PaCO₂ +23 mmHg), lowering pH to 7.26.
 
-In the model the rise in PaCO₂ comes from dead space: oxygen releases hypoxic pulmonary vasoconstriction, perfusion is redistributed toward poorly ventilated units, and at 45 minutes VD/VT was 81\% on FiO₂ 1.0, against 75\% on room air. Minute ventilation did not fall. It changed from 7.6 to 7.8 L/min at 15 minutes, because the rising CO₂ stimulus outweighs the loss of hypoxic drive while the breathing rate stays near its mechanical limit. Aubier observed an early fall in ventilation of 18\%, recovering to 7\% below baseline at 15 minutes, and Robinson found a 20\% fall in retainers. The oxygen dead-space term was sized to the 6-point rise in VD/VT measured by Dunn et al. and was not enlarged to reach Aubier's value. The resulting rise is smaller than Aubier's +23 mmHg at 15 minutes but close to Robinson's +8.3 ± 5.6 mmHg after 20 minutes or more; the model assigns to dead space part of what, in patients, comes from reduced ventilation. The clinical conclusion is the same as in the trial of Austin et al.: titrate oxygen to SpO₂ 88–92\%. In this simulated example Venturi 24\% reaches the target and 28\% already overshoots it.
+In the model the rise in PaCO₂ comes from dead space: oxygen releases hypoxic pulmonary vasoconstriction, perfusion is redistributed toward poorly ventilated units, and VD/VT rose from 0.82 to 0.81. Minute ventilation did not fall: it changed from 7.5 to 7.6 L/min at 15 minutes, because the rising CO₂ stimulus outweighs the loss of hypoxic drive while the breathing rate stays near its mechanical limit. Aubier observed an early fall in ventilation of 18\%, recovering to 7\% below baseline at 15 minutes, and Robinson found a 20\% fall in retainers. The oxygen dead-space term was sized to the 6-point rise in VD/VT measured by Dunn et al. and was not enlarged to reach Aubier's value. The resulting rise is smaller than Aubier's +23 mmHg at 15 minutes but close to Robinson's +8.3 ± 5.6 mmHg after 20 minutes or more; the model assigns to dead space part of what, in patients, comes from reduced ventilation. The clinical conclusion is the same as in the trial of Austin et al.: titrate oxygen to SpO₂ 88–92\%. In this simulated example Venturi 24\% reaches the target and 28\% already overshoots it.
 
-Oxygen corrects hypoxemia but does not treat the acidosis: with controlled oxygen alone the pH stays at 7.30.
+Oxygen corrects hypoxemia but does not treat the acidosis: with controlled oxygen alone the pH stays at 7.29.
 
-\setcounter{subsection}{10}\subsection{Bronchodilators and corticosteroids}\label{sec:COPD_AE:3.11}
+\setcounter{subsection}{2}\subsection{Bronchodilators and corticosteroids}\label{sec:COPD_AE:6.3}
 
-\begin{figure}[!tbp]\centering\includegraphics[width=.8\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ae__ae_drug_timing.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. Airway resistance and intrinsic PEEP after salbutamol, ipratropium and IV corticosteroid, given together at time 0 with physiological drug timing.\par}\end{figure}
+\begin{figure}[!htbp]\centering\includegraphics[width=.8\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ae__ae_drug_timing.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.2. Airway resistance and intrinsic PEEP after salbutamol, ipratropium and IV corticosteroid, given together at time 0 with physiological drug timing.\par}\end{figure}
 
-With salbutamol, ipratropium and IV corticosteroid given at time 0, airway resistance fell from 20.0 to 15.7 cmH₂O/L/s at 15 minutes and 14.3 at 45 minutes. Intrinsic PEEP fell from 6.7 to 3.9 cmH₂O, the breathing rate from 31.2 to 24.1/min, and effort from 40\% to 32\%. PaCO₂ was 60.6 mmHg at 45 minutes, against 68.2 mmHg with oxygen alone, so medication lowered PaCO₂ by about 8 mmHg. The pH (7.35) was still at the 7.35 threshold for NIV. This mirrors clinical practice: medical treatment is given first, but when acidosis persists after it, ventilatory support is indicated.
+With salbutamol, ipratropium and IV corticosteroid given at time 0, airway resistance fell from 20.0 to 15.7 cmH₂O·L⁻¹·s⁻¹ at 15 minutes and 14.3 at 45 minutes. Intrinsic PEEP fell from 7.7 to 6.1 cmH₂O, the breathing rate from 31.2 to 25.9/min, and effort from 42\% to 36\%. PaCO₂ was 63.3 mmHg at 45 minutes, against 70.0 mmHg with oxygen alone, so medication lowered PaCO₂ by about 7 mmHg. The pH (7.33) remained below 7.35. This mirrors clinical practice: medical treatment is given first, but when acidosis persists after it, ventilatory support is indicated.
 
-\setcounter{subsection}{11}\subsection{High-flow nasal therapy}\label{sec:COPD_AE:3.12}
+\setcounter{subsection}{3}\subsection{High-flow nasal therapy}\label{sec:COPD_AE:6.4}
 
-HFNT at 40 L/min with FiO₂ 0.28 (with the same medications, started from room air) lowered PaCO₂ to 59.3 mmHg at 45 minutes and raised pH to 7.36. VD/VT fell from 0.81 to 0.58, the breathing rate from 31.2 to 20.1/min and effort to 29\%. Much of the fall in rate in this example comes from relief of hypoxemia by oxygen rather than from high flow, because it starts from room air.
+HFNT at 40 L/min with FiO₂ 0.28 (with the same medications, started from room air) lowered PaCO₂ to 58.3 mmHg at 45 minutes and raised pH to 7.37. VD/VT fell from 0.82 to 0.56, the breathing rate from 31.2 to 19.8/min and effort to 27\%. Much of the fall in rate in this example comes from relief of hypoxemia by oxygen rather than from high flow, because it starts from room air.
 
-Cortegiani et al. (2020) started HFNT at 60 L/min in patients already on titrated oxygen (PaO₂/FiO₂ 203), with PaCO₂ 73.7 mmHg, pH 7.30, HCO₃⁻ 34.3 mmol/L and a rate of 27/min. For this comparison a second scenario starts on FiO₂ 0.32 with HCO₃⁻ 34 mmol/L and applies HFNT 60 L/min with the same medications. Baseline PaCO₂ was 65.0 mmHg and the rate 24.2/min. At the 2-hour window PaCO₂ had changed by −3.9 mmHg and the rate by −4.7/min, against −6.8 ± 8.7 mmHg and about −5/min published. The simulated fall in PaCO₂ is smaller than published, though within one standard deviation. The published value is a within-group change over 2 hours, so it also includes medication, sedation and recovery, and the trial's baseline PaCO₂ was higher than the model's. The parameters were not refitted to this trial.
+Cortegiani et al. (2020) started HFNT at 60 L/min in patients already on titrated oxygen (PaO₂/FiO₂ 203), with PaCO₂ 73.7 mmHg, pH 7.30, HCO₃⁻ 34.3 mmol/L and a rate of 27/min. For this comparison a second scenario starts on FiO₂ 0.32 with HCO₃⁻ 34 mmol/L and applies HFNT 60 L/min with the same medications. Baseline PaCO₂ was 67.4 mmHg and the rate 25.7/min. At the 2-hour window PaCO₂ had changed by -7.4 mmHg and the rate by -6.5/min, against −6.8 ± 8.7 mmHg and about −5/min published. The simulated fall in PaCO₂ is smaller than published, though within one standard deviation. The published value is a within-group change over 2 hours, so it also includes medication, sedation and recovery, and the trial's baseline PaCO₂ was higher than the model's. The parameters were not refitted to this trial.
 
-\setcounter{subsection}{12}\subsection{Noninvasive ventilation}\label{sec:COPD_AE:3.13}
+\setcounter{subsection}{4}\subsection{Noninvasive ventilation}\label{sec:COPD_AE:6.5}
 
-\begin{figure}[!tbp]\centering\includegraphics[width=.6\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ae__ae_support.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. Medical therapy alone, HFNT, and NIV at three settings. Therapy is applied at time 0.\par}\end{figure}
+\begin{wrapfigure}{r}{.44\linewidth}\vspace{-10pt}\centering\includegraphics[width=\linewidth]{dz/fig_ae__ae_support.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.3. Medical therapy alone, HFNT, and NIV at three settings. Therapy is applied at time 0.\par}\vspace{-8pt}\end{wrapfigure}
 
-NIV with pressure support 10 cmH₂O above EPAP 5 cmH₂O lowered PaCO₂ from 62.5 to 54.1 mmHg at 15 minutes and 51.5 mmHg at 45 minutes, and raised pH from 7.34 to 7.42. Tidal volume rose from 244 to 400 mL and the breathing rate fell from 31.2 to 22.0/min. Brochard et al. (1990) reported, after 45 minutes of mask pressure support, a fall in PaCO₂ from 68 to 55 mmHg, a rise in pH from 7.31 to 7.38 and a fall in rate from 31 to 21/min. The simulated gas exchange and breathing rate follow the same course. The rate stays above 20/min because the patient's CO₂ setpoint (49.5 mmHg) lies below the PaCO₂ reached on NIV, so chemical drive persists while the ventilator carries most of the work.
+NIV with pressure support 10 cmH₂O above EPAP 5 cmH₂O lowered PaCO₂ from 63.6 to 53.1 mmHg at 15 minutes and 50.8 mmHg at 45 minutes, and raised pH from 7.33 to 7.43. Tidal volume rose from 239 to 403 mL and the breathing rate fell from 31.2 to 22.0/min. Brochard et al. (1990) reported, after 45 minutes of mask pressure support, a fall in PaCO₂ from 68 to 55 mmHg, a rise in pH from 7.31 to 7.38 and a fall in rate from 31 to 21/min. The simulated gas exchange and breathing rate follow the same course. The rate stays above 20/min because the patient's CO₂ set point (49.5 mmHg) lies below the PaCO₂ reached on NIV, so chemical drive persists while the ventilator carries most of the work.
 
-\textbf{The role of EPAP.} With the same pressure support of 10 cmH₂O, raising EPAP from 4 to 8 cmH₂O (8 cmH₂O is close to the intrinsic PEEP measured before support) left inspiratory effort at about 13\% of maximum (a 2\% relative change), and PaCO₂ from 51.5 to 51.6 mmHg. External PEEP set below intrinsic PEEP counterbalances the threshold load: the patient no longer has to generate a pressure equal to intrinsic PEEP before the ventilator can be triggered and flow can begin. Appendini et al. (1994) found that adding PEEP at 80–90\% of dynamic intrinsic PEEP to pressure support lowered the diaphragm pressure–time product from 322 to 203 cmH₂O·s/min (−37\%). The simulated effect is in the same direction but smaller, because with pressure support of 10 cmH₂O and medication, effort has already fallen to about 13\% of maximum and intrinsic PEEP to 4.8 cmH₂O, leaving little threshold load for EPAP to counterbalance. The model therefore underestimates the effort saved by external PEEP (Section~\ref{sec:COPD_AE:6}).
+\textbf{The role of EPAP.} With the same pressure support of 10 cmH₂O, raising EPAP from 4 to 8 cmH₂O (8 cmH₂O is close to the intrinsic PEEP measured before support) changed inspiratory effort from 12\% to 12\% of maximum (3\%), and PaCO₂ from 50.7 to 51.0 mmHg. External PEEP set below intrinsic PEEP counterbalances the threshold load: the patient no longer has to generate a pressure equal to intrinsic PEEP before the ventilator can be triggered and flow can begin. Appendini et al. (1994) found that adding PEEP at 80–90\% of dynamic intrinsic PEEP to pressure support lowered the diaphragm pressure–time product from 322 to 203 cmH₂O·s/min (−37\%). The two comparisons differ. Here, with pressure support of 10 cmH₂O and medication, intrinsic PEEP has already fallen to 3.5 cmH₂O at EPAP 4, which is the model's 4 cmH₂O choke point, so EPAP 8 lies above the remaining intrinsic PEEP and adds no unloading, as Ranieri et al. found for PEEP above about 85\% of intrinsic PEEP [23]. Appendini's protocol started from pressure support without PEEP. In validation case V17, which simulates it, adding PEEP 6 to pressure support 10 lowered intrinsic PEEP from 7.6 to 4.2 cmH₂O and effort by 24\%, against the published 37\% (Section~\ref{sec:COPD_AE:9}).
 
-\setcounter{subsection}{13}\subsection{Invasive mechanical ventilation}\label{sec:COPD_AE:3.14}
+\setcounter{subsection}{5}\subsection{Invasive mechanical ventilation}\label{sec:COPD_AE:6.6}
 
-\begin{figure}[!tbp]\centering\includegraphics[width=.62\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ae__ae_imv.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.4. Invasive volume-controlled ventilation at three minute ventilations. Ventilation starts at time 0 with sedation.\par}\end{figure}
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ae__ae_imv.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.4. Invasive volume-controlled ventilation at three minute ventilations. Ventilation starts at time 0 with sedation.\par}\end{figure}
 
 Three invasive strategies were compared, each with sedation, PEEP 5 cmH₂O, FiO₂ 0.35 and the same medications:
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=2.574\hsize}L>{\hsize=0.722\hsize}L>{\hsize=0.634\hsize}L>{\hsize=0.543\hsize}L>{\hsize=0.835\hsize}L>{\hsize=0.693\hsize}L@{}}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=2.574\hsize}L>{\hsize=0.722\hsize}L>{\hsize=0.634\hsize}L>{\hsize=0.543\hsize}L>{\hsize=0.835\hsize}L>{\hsize=0.693\hsize}L@{}}
 \toprule
 \textbf{Intubated strategy} & \textbf{VE (L/min)} & \textbf{PaCO₂} & \textbf{pH} & \textbf{Intrinsic PEEP} & \textbf{Peak pressure}\\
-\midrule
-Low VE, long expiration: 420 mL × 10 & 4.2 & 65.1 & 7.32 & 2.2 & 21\\
-Moderate VE: 480 mL × 14 & 6.7 & 51.5 & 7.42 & 4.1 & 25\\
-High VE: 600 mL × 26 & 15.6 & 31.3 & 7.63 & 17.3 & 40\\
+\midrule\endhead
+Low VE, long expiration: 420 mL × 10 & 4.2 & 65.3 & 7.32 & 1.1 & 20\\
+Moderate VE: 480 mL × 14 & 6.7 & 51.5 & 7.42 & 2.2 & 23\\
+High VE: 600 mL × 26 & 15.6 & 30.9 & 7.64 & 10.3 & 33\\
 \bottomrule
-\end{tabularx}\par\smallskip}
+\end{xltabular}}
 
-The low-VE strategy kept PaCO₂ close to the pre-intubation level (65.1 mmHg) with pH 7.32 and the least trapped volume. Raising minute ventilation increased intrinsic PEEP progressively, and at 15.6 L/min, the minute ventilation that Tuxen and Lane (1987) needed for normocapnia in severe obstruction, intrinsic PEEP reached 17.3 cmH₂O, peak pressure 40 cmH₂O, and the patient, whose bicarbonate is 33 mmol/L, became severely alkalemic (pH 7.63). Tuxen and Lane showed that end-inspiratory lung volume rises with minute ventilation and tidal volume and with shorter expiratory time, and that normocapnic ventilation caused hypotension. The simulated hyperinflation follows the same direction. Two lessons follow: in obstructive disease the ventilator should be set for a low minute ventilation with a long expiratory time, accepting PaCO₂ near the patient's usual value; and in a patient with chronic CO₂ retention, the target is the patient's baseline pH and PaCO₂, not a normal PaCO₂, because rapid correction causes post-hypercapnic metabolic alkalosis.
+The low-VE strategy kept PaCO₂ close to the pre-intubation level (65.3 mmHg) with pH 7.32 and the least trapped volume. Raising minute ventilation increased intrinsic PEEP progressively, and at 15.6 L/min — the minute ventilation that Tuxen and Lane (1987) needed for normocapnia in severe obstruction — intrinsic PEEP reached 10.3 cmH₂O, peak pressure 33 cmH₂O, and the patient, whose bicarbonate is 33 mmol/L, became severely alkalemic (pH 7.64). Tuxen and Lane showed that end-inspiratory lung volume rises with minute ventilation and tidal volume and with shorter expiratory time, and that normocapnic ventilation caused hypotension. The simulated hyperinflation follows the same direction. Two lessons follow: in obstructive disease the ventilator should be set for a low minute ventilation with a long expiratory time, accepting PaCO₂ near the patient's usual value; and in a patient with chronic CO₂ retention, the target is the patient's baseline pH and PaCO₂, not a normal PaCO₂, because rapid correction causes post-hypercapnic metabolic alkalosis.
 
-\setcounter{section}{3}\section{Validation Against Published Studies}\label{sec:COPD_AE:4}
-
-\begin{figure}[!tbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{dz/fig_ae__ae_identity3.jpg}\par\smallskip{\footnotesize\itshape Figure~\thechapter.5. Published versus VentiVerse values. Left: PaCO₂ on a 45° identity chart (mmHg; error bars, published SD where reported). Right: VentiVerse ÷ published for the other quantitative comparisons; changes are compared as the ratio of the changes, and points beyond the axis are labeled with their ratio. Dashed lines, identity; dotted lines, ±10\%. Filled, independent check; open, calibration target or input.\par}\end{figure}
-
-{\small\itshape Table~\thechapter.2. Absolute values plotted in Figure~\thechapter.5.\par}\nopagebreak
-
-{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=0.449\hsize}L>{\hsize=1.241\hsize}L>{\hsize=2.204\hsize}L>{\hsize=0.474\hsize}L>{\hsize=0.632\hsize}L@{}}
-\toprule
-\textbf{\#} & \textbf{Variable} & \textbf{Comparison} & \textbf{Published} & \textbf{VentiVerse}\\
-\midrule
-1 & PaCO₂ (mmHg) & Room air, Brochard 1990 & 68 & 62.4\\
-2 & PaCO₂ (mmHg) & NIV 45 min, Brochard 1990 & 55 & 51.5\\
-3 & pH & Room air, Brochard 1990 & 7.31 & 7.34\\
-4 & pH & NIV 45 min, Brochard 1990 & 7.38 & 7.42\\
-5 & PaO₂ (mmHg) & Room air, Brochard 1990 & 52 & 55.3\\
-6 & PaO₂ (mmHg) & FiO₂ 1.0 15 min, Aubier 1980 & 225 & 499.1\\
-7 & Breathing rate (/min) & Room air, Brochard 1990 & 31 & 31.2\\
-8 & Breathing rate (/min) & NIV 45 min, Brochard 1990 & 21 & 22.0\\
-\bottomrule
-\end{tabularx}\par\smallskip}
-
-{\small\itshape Table~\thechapter.3. Changes plotted in Figure~\thechapter.5.\par}\nopagebreak
-
-{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=0.443\hsize}L>{\hsize=1.356\hsize}L>{\hsize=2.226\hsize}L>{\hsize=0.443\hsize}L>{\hsize=0.533\hsize}L@{}}
-\toprule
-\textbf{\#} & \textbf{Variable} & \textbf{Comparison} & \textbf{Published} & \textbf{VentiVerse}\\
-\midrule
-1 & ΔPaCO₂ (mmHg) & NIV 45 min, Brochard 1990 & −13 & −10.9\\
-2 & ΔPaCO₂ (mmHg) & NIV 2 h, Cortegiani 2020 & −9.5 & −11.5\\
-3 & ΔPaCO₂ (mmHg) & HFNT 2 h, Cortegiani 2020 & −6.8 & −3.9\\
-4 & ΔPaCO₂ (mmHg) & FiO₂ 1.0 15 min, Aubier 1980 & +23 & +6.6\\
-5 & ΔpH & NIV 45 min, Brochard 1990 & +0.07 & +0.08\\
-6 & ΔBreathing rate (/min) & NIV 45 min, Brochard 1990 & −10 & −9.2\\
-7 & ΔBreathing rate (/min) & HFNT 2 h, Cortegiani 2020 & −5 & −4.7\\
-8 & Relative change (\%) & VE, first 2 min of FiO₂ 1.0, Aubier 1980 & −18 & −8.4\\
-9 & Relative change (\%) & VE, 15 min of FiO₂ 1.0, Aubier 1980 & −7 & +2.1\\
-10 & Relative change (\%) & Effort, EPAP 8 vs 4, Appendini 1994 & −37 & +1.7\\
-11 & Relative change (\%) & Intrinsic PEEP, EPAP 8 vs 4, Appendini 1994 & −43 & −4.5\\
-\bottomrule
-\end{tabularx}\par\smallskip}
-
-Room-air PaCO₂, PaO₂ and rate, and PaCO₂, pH and rate after 45 minutes of NIV lie close to identity (ratio near 1.0). Among the changes, the falls in PaCO₂ and breathing rate with NIV and the fall in PaCO₂ with HFNT lie within the published standard deviations. On 100\% oxygen the PaCO₂ rise (+6.6 mmHg at 15 minutes) is well below Aubier's +23 mmHg and PaO₂ (499 mmHg) is far above his 225 mmHg; at 45 minutes the rise (+10.4 mmHg) is close to the +8.3 ± 5.6 mmHg that Robinson et al. measured after 20 minutes or more on oxygen. The model uses the near-zero shunt measured by inert-gas studies in exacerbations; Aubier's PaO₂ would require a shunt of about 13\%, which those studies do not support, so the difference is reported as a conflict between published studies rather than fitted (Section~\ref{sec:COPD_AE:3.10}). Minute ventilation does not show Aubier's early fall on oxygen. The benefit of raising EPAP is smaller than Appendini's, as discussed in Section~\ref{sec:COPD_AE:3.13}.
-
-\setcounter{section}{4}\section{Ventilation Strategies in the COPD Exacerbation: What the Literature Shows and What the Simulator Adds}\label{sec:COPD_AE:5}
+\setcounter{section}{6}\section{Why and when to ventilate}\label{sec:COPD_AE:7}
 
 The simulations and the literature agree on a stepwise framework. The decision at each step rests on pH, the trajectory over the first 1–2 hours, the work of breathing and the patient's ability to protect the airway, not on PaCO₂ alone.
 
 {\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
-\par\noindent\begin{tabularx}{\linewidth}{@{}>{\hsize=0.569\hsize}L>{\hsize=0.879\hsize}L>{\hsize=1.696\hsize}L>{\hsize=0.855\hsize}L@{}}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.569\hsize}L>{\hsize=0.879\hsize}L>{\hsize=1.696\hsize}L>{\hsize=0.855\hsize}L@{}}
 \toprule
 \textbf{Step} & \textbf{Physiological rationale} & \textbf{When it is appropriate} & \textbf{When to move up}\\
-\midrule
+\midrule\endhead
 Controlled oxygen, SpO₂ 88–92\% (Venturi 24–28\% or nasal 1–2 L/min) & Corrects hypoxemia from low V/Q units; avoids hyperoxic hypercapnia & Every hypoxemic patient, from first contact (Austin 2010; BTS/ICS 2016) & pH < 7.35 with PaCO₂ > 45 mmHg after initial medical therapy\\
 Bronchodilators and systemic corticosteroids & Lower resistance, shorten τ, reduce intrinsic PEEP and effort & All patients; repeat bronchodilators as needed (GOLD) & Persistent acidosis despite treatment\\
 HFNT & Washes out anatomic dead space, gives a small expiratory pressure, warms and humidifies & Mild acidosis (pH 7.25–7.35) when NIV is not tolerated or as a step down after NIV; may be considered as an alternative in mild acidosis (Cortegiani 2020, with about one-third switching to NIV) & Failure to improve pH and rate within 1–2 h → NIV\\
@@ -349,11 +301,58 @@ NIV (bilevel S/T, EPAP 4–6, IPAP titrated to 15–25) & Unloads inspiratory mu
 Intubation and invasive ventilation & Secures the airway and fully unloads the muscles & Respiratory or cardiac arrest; pH < 7.20, or 7.20–7.25 on two samples 1 h apart; hypercapnic coma (GCS < 8); PaO₂ < 45 mmHg despite oxygen; vomiting, inability to protect the airway or hemodynamic instability; NIV failure (Plant 2000; BTS/ICS 2016) & —\\
 Invasive strategy & Avoid dynamic hyperinflation & VT 6–8 mL/kg predicted body weight, low rate, long TE (I:E ≥ 1:3), plateau < 30 cmH₂O, target the patient's baseline PaCO₂ and pH & Monitor intrinsic PEEP and plateau pressure; reduce VE if they rise\\
 \bottomrule
-\end{tabularx}\par\smallskip}
+\end{xltabular}}
 
-In the simulated example, the pH of 7.34 on room air and 7.35 after medication and controlled oxygen meets the criteria for NIV; NIV corrects the acidosis within 15 minutes. If the same patient had presented with a pH below 7.20, coma or exhaustion, or had failed to improve on NIV, intubation with a low minute-ventilation strategy would be the correct step.
+In the simulated example, the pH of 7.33 on room air and 7.33 after medication and controlled oxygen meets the criteria for NIV; NIV corrects the acidosis within 15 minutes. If the same patient had presented with a pH below 7.20, coma or exhaustion, or had failed to improve on NIV, intubation with a low minute-ventilation strategy would be the correct step.
 
-\setcounter{section}{5}\section{General Discussion}\label{sec:COPD_AE:6}
+\setcounter{section}{7}\section{Validation against published data}\label{sec:COPD_AE:8}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ae__ae_identity_abs.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.5. Identity charts of absolute values, one panel per variable: PaCO₂, pH, PaO₂ and breathing rate. Each point is one published observation: the published mean is on the horizontal axis (dark gray) and the VentiVerse simulated value under the same conditions is on the vertical axis (blue). The dashed line is identity; a point on the line means the simulation reproduces the published value. Points are numbered as in Table~\thechapter.2.\par}\end{figure}
+
+{\small\itshape Table~\thechapter.2. Absolute values plotted in Figure~\thechapter.5.\par}\nopagebreak
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.449\hsize}L>{\hsize=1.241\hsize}L>{\hsize=2.204\hsize}L>{\hsize=0.474\hsize}L>{\hsize=0.632\hsize}L@{}}
+\toprule
+\textbf{\#} & \textbf{Variable} & \textbf{Comparison} & \textbf{Published} & \textbf{VentiVerse}\\
+\midrule\endhead
+1 & PaCO2 (mmHg) & Room air, Brochard 1990 & 68 & 63.4\\
+2 & PaCO2 (mmHg) & NIV 45 min, Brochard 1990 & 55 & 50.8\\
+3 & pH & Room air, Brochard 1990 & 7.31 & 7.33\\
+4 & pH & NIV 45 min, Brochard 1990 & 7.38 & 7.43\\
+5 & PaO2 (mmHg) & Room air, Brochard 1990 & 52 & 54.4\\
+6 & PaO2 (mmHg) & FiO2 1.0 15 min, Aubier 1980 & 225 & 495.8\\
+7 & Breathing rate (/min) & Room air, Brochard 1990 & 31 & 31.2\\
+8 & Breathing rate (/min) & NIV 45 min, Brochard 1990 & 21 & 22.0\\
+\bottomrule
+\end{xltabular}}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.62\linewidth,height=0.42\textheight,keepaspectratio]{dz/fig_ae__ae_identity_delta.png}\par\smallskip{\footnotesize\itshape Figure~\thechapter.6. Identity charts of therapy-induced changes: change in PaCO₂, pH and breathing rate, and relative changes in minute ventilation, inspiratory effort and intrinsic PEEP. Each change is the value after therapy minus the value before therapy in the same simulated run. Axes and colors as in Figure~\thechapter.5; points are numbered as in Table~\thechapter.3.\par}\end{figure}
+
+{\small\itshape Table~\thechapter.3. Changes plotted in Figure~\thechapter.6.\par}\nopagebreak
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.439\hsize}L>{\hsize=1.302\hsize}L>{\hsize=2.287\hsize}L>{\hsize=0.439\hsize}L>{\hsize=0.534\hsize}L@{}}
+\toprule
+\textbf{\#} & \textbf{Variable} & \textbf{Comparison} & \textbf{Published} & \textbf{VentiVerse}\\
+\midrule\endhead
+1 & ΔPaCO2 (mmHg) & NIV 45 min, Brochard 1990 & -13 & -12.8\\
+2 & ΔPaCO2 (mmHg) & NIV 2 h, Cortegiani 2020 & -9.5 & -13.1\\
+3 & ΔPaCO2 (mmHg) & HFNT 2 h, Cortegiani 2020 & -6.8 & -7.4\\
+4 & ΔPaCO2 (mmHg) & FiO2 1.0 15 min, Aubier 1980 & 23 & +7.6\\
+5 & ΔpH & NIV 45 min, Brochard 1990 & 0.07 & +0.10\\
+6 & ΔBreathing rate (/min) & NIV 45 min, Brochard 1990 & -10 & -9.2\\
+7 & ΔBreathing rate (/min) & HFNT 2 h, Cortegiani 2020 & -5 & -6.5\\
+8 & Relative change (\%) & VE, first 2 min of FiO2 1.0, Aubier 1980 & -18 & -13.2\\
+9 & Relative change (\%) & VE, 15 min of FiO2 1.0, Aubier 1980 & -7 & +1.2\\
+10 & Relative change (\%) & Effort, PEEP added to PSV 10 (V17), Appendini 1994 & -37 & -24.1\\
+11 & Relative change (\%) & Intrinsic PEEP, PEEP added to PSV 10 (V17), Appendini 1994 & -43 & -45.5\\
+\bottomrule
+\end{xltabular}}
+
+Room-air PaCO₂, PaO₂ and rate, and PaCO₂, pH and rate after 45 minutes of NIV lie close to the identity line. Among the changes, the falls in PaCO₂ and breathing rate with NIV and the fall in PaCO₂ with HFNT lie within the published standard deviations. On 100\% oxygen the PaCO₂ rise (+7.6 mmHg at 15 minutes) is well below Aubier's +23 mmHg and PaO₂ (496 mmHg) is far above his 225 mmHg; at 45 minutes the rise (+11.8 mmHg) is close to the +8.3 ± 5.6 mmHg that Robinson et al. measured after 20 minutes or more on oxygen. The model uses the near-zero shunt measured by inert-gas studies in exacerbations; Aubier's PaO₂ would require a shunt of about 13\%, which those studies do not support, so the difference is reported as a conflict between published studies rather than fitted (Section~\ref{sec:COPD_AE:6.2}). Minute ventilation does not show Aubier's early fall on oxygen. Raising EPAP above the remaining intrinsic PEEP adds no unloading, as discussed in Section~\ref{sec:COPD_AE:6.5}.
+
+\setcounter{section}{8}\section{Limitations}\label{sec:COPD_AE:9}
 
 \begin{itemize}[leftmargin=*,itemsep=1pt]
 \item \textbf{Medication model.} Drug effects are effect-compartment multipliers on resistance, shunt and V/Q scatter with published onset and duration. Dose size, plasma concentration, tolerance and adverse effects are not modeled.
@@ -361,15 +360,15 @@ In the simulated example, the pH of 7.34 on room air and 7.35 after medication a
 \item \textbf{Haldane effect.} The CO₂ rise with oxygen is represented through ventilation and an oxygen-dependent dead-space term; the Haldane effect is not modeled as a separate CO₂-content shift.
 \item \textbf{Circulation.} Cardiac output is reduced by sedation but changes little with intrinsic PEEP, so the hypotension of severe dynamic hyperinflation described by Tuxen and Lane is not reproduced. Intrinsic PEEP and plateau pressure should be used as the hyperinflation markers in the simulator.
 \item \textbf{NIV tolerance and leak.} The simulated patient tolerates the mask perfectly and synchronizes with the ventilator; NIV failure from intolerance, leak or asynchrony is not modeled.
-\item \textbf{External PEEP.} Raising EPAP lowers intrinsic PEEP in the model but barely changes effort (+2\%), whereas Appendini et al. measured a 37\% fall in diaphragm pressure–time product.
+\item \textbf{External PEEP.} PEEP set at 80–90\% of intrinsic PEEP lowers effort by 24\% in the model (validation case V17), against the 37\% fall in diaphragm pressure–time product reported by Appendini et al. The model's drive has no load or dyspnea component, so part of the unloading goes into larger breaths.
 \item \textbf{Ventilatory response to oxygen.} The PaCO₂ rise on 100\% oxygen agrees with Robinson et al. but not with Aubier et al. (+23 mmHg at 15 minutes, PaO₂ 225 mmHg): with the near-zero shunt of inert-gas studies, the model gives a smaller rise and a much higher PaO₂. The early fall in minute ventilation reported by Aubier is not reproduced.
 \item \textbf{Time course.} All scenarios run for 2 hours. Recovery of the exacerbation over days, renal compensation and weaning are outside the scope of these simulations.
 \item \textbf{Variability.} The awake model has small run-to-run variability; it does not represent the spread of responses seen across patients in clinical trials.
 \end{itemize}
 
-\setcounter{section}{6}\section{Conclusions}\label{sec:COPD_AE:7}
+\setcounter{section}{9}\section{Conclusions}\label{sec:COPD_AE:10}
 
-The VentiVerse COPD-AE model reproduces the room-air physiology of hypercapnic exacerbation: rapid shallow breathing, high dead space, intrinsic PEEP and acute respiratory acidosis. It also reproduces the published direction and size of the response to controlled oxygen, bronchodilators, HFNT, NIV and invasive ventilation. The simulated examples support the clinical sequence: controlled oxygen and medication for all, NIV for persistent acidosis, HFNT for milder cases or NIV intolerance, and intubation for severe or worsening acidosis, coma, refractory hypoxemia or NIV failure, followed by a low minute-ventilation strategy that targets the patient's baseline PaCO₂.
+The VentiVerse COPD-AE model reproduces the room-air physiology of hypercapnic exacerbation — rapid shallow breathing, high dead space, intrinsic PEEP and acute respiratory acidosis — and the published direction and size of the response to controlled oxygen, bronchodilators, HFNT, NIV and invasive ventilation. The simulated examples support the clinical sequence: controlled oxygen and medication for all, NIV for persistent acidosis, HFNT for milder cases or NIV intolerance, and intubation for severe or worsening acidosis, coma, refractory hypoxemia or NIV failure, followed by a low minute-ventilation strategy that targets the patient's baseline PaCO₂.
 
 \clearpage\section*{References}
 
@@ -397,6 +396,6 @@ The VentiVerse COPD-AE model reproduces the room-air physiology of hypercapnic e
 \item Barberà JA, Roca J, Ferrer A, et al. Mechanisms of worsening gas exchange during acute exacerbations of chronic obstructive pulmonary disease. Eur Respir J. 1997;10:1285–1291.
 \item Torres A, Reyes A, Roca J, Wagner PD, Rodriguez-Roisin R. Ventilation-perfusion mismatching in chronic obstructive pulmonary disease during ventilator weaning. Am Rev Respir Dis. 1989;140:1246–1250.
 \item Dunn WF, Nelson SB, Hubmayr RD. Oxygen-induced hypercarbia in obstructive pulmonary disease. Am Rev Respir Dis. 1991;144:526–530.
-\item Hansell DM, Bankier AA, MacMahon H, McLoud TC, Müller NL, Remy J. Fleischner Society: glossary of terms for thoracic imaging. Radiology. 2008;246(3):697-722. doi:10.1148/radiol.2462070712.
+\item Ranieri VM, Giuliani R, Cinnella G, et al. Physiologic effects of positive end-expiratory pressure in patients with chronic obstructive pulmonary disease during acute ventilatory failure and controlled mechanical ventilation. Am Rev Respir Dis. 1993;147(1):5–13.
 \end{enumerate}
 \par}

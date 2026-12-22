@@ -33,7 +33,7 @@ When the load exceeds the capacity of the respiratory muscles, PaCO₂ rises fas
 
 The night resident, Dr K., is called because the oximeter reads 81%. She starts bilevel NIV through a full-face mask, but cautiously: IPAP 8, EPAP 4 cmH₂O, backup rate 10/min. Her first concern is the saturation, so she sets FiO₂ to 0.60. Within minutes the oximeter reads 100% and the nurse is reassured.
 
-This is a common pattern: the low saturation is the most visible number and is corrected first, while the hypercapnia that is making him drowsy is treated with a "start low" pressure support of only 4 cmH₂O. After two hours in VentiVerse, SaO₂ was 99.9% and PaO₂ 293 mmHg, but PaCO₂ was still 53.6 mmHg and peak inspiratory muscle pressure (Pmus) 14.5 cmH₂O. The monitor looked good; the patient was still working hard.
+This is a common pattern: the low saturation is the most visible number and is corrected first, while the hypercapnia that is making him drowsy is treated with a "start low" pressure support of only 4 cmH₂O. After two hours in VentiVerse, SaO₂ was 99.9% and PaO₂ 296 mmHg, but PaCO₂ was still 51.5 mmHg and peak inspiratory muscle pressure (Pmus) 11.9 cmH₂O. The monitor looked good; the patient was still working hard.
 
 Free oxygen is not harmless here. Aubier et al. saw PaCO₂ rise by 23 mmHg on 100% oxygen [4], Robinson et al. attributed most of the rise to redistribution of ventilation and perfusion rather than to a fall in breathing [5], and in a prehospital randomized trial oxygen titrated to SpO₂ 88–92% reduced mortality compared with high-flow oxygen [6].
 
@@ -41,17 +41,17 @@ Free oxygen is not harmless here. Aubier et al. saw PaCO₂ rise by 23 mmHg on 1
 
 At the two-hour review he is still drowsy. Dr K. raises IPAP to 14 cmH₂O and reduces FiO₂ to 0.35. She also reasons that, since the chest is hyperinflated, any expiratory pressure must make it worse, so she lowers EPAP to 3 cmH₂O. This is a frequent misunderstanding: EPAP is avoided as a cause of hyperinflation rather than used as a counterweight to intrinsic PEEP. Expiratory flow limitation leaves pressure in the chest at end-expiration that the patient must overcome before a breath can trigger, and external PEEP near that level reduces the load: in Appendini et al., PEEP of 5 cmH₂O reduced the diaphragm pressure–time product, and PEEP with pressure support reduced it most [7].
 
-In VentiVerse the larger pressure support (11 cmH₂O) raised tidal volume to 447 mL and lowered PaCO₂ to 50.8 mmHg, but intrinsic PEEP rose to 4.9 cmH₂O.
+In VentiVerse the larger pressure support (11 cmH₂O) raised tidal volume to 457 mL and lowered PaCO₂ to 48.6 mmHg, but intrinsic PEEP rose to 3.9 cmH₂O.
 
 ### Attempt C and D: the published answer, and what EPAP was worth
 
-The consultant resets the prescription to the case's published answer: S/T mode, IPAP 12, EPAP 6 cmH₂O, backup 14/min, FiO₂ 0.45. PaCO₂ fell to 51.9 mmHg and pH rose to 7.37.
+The consultant resets the prescription to the case's published answer: S/T mode, IPAP 12, EPAP 6 cmH₂O, backup 14/min, FiO₂ 0.45. PaCO₂ fell to 49.7 mmHg and pH rose to 7.39.
 
-To settle the argument about EPAP, the team repeated attempt B's IPAP of 14 with EPAP restored to 6 (attempt D). Intrinsic PEEP fell from 4.9 to 4.0 cmH₂O, Pmus from 11.0 to 10.4 cmH₂O and the work per breath from 0.41 to 0.34 J, with a *lower* pressure support of 8 instead of 11 cmH₂O. The same unloading was bought with less pressure.
+To settle the argument about EPAP, the team repeated attempt B's IPAP of 14 with EPAP restored to 6 (attempt D). Intrinsic PEEP fell from 3.9 to 2.3 cmH₂O, Pmus from 8.8 to 7.7 cmH₂O and the work per breath from 0.31 to 0.25 J, with a *lower* pressure support of 8 instead of 11 cmH₂O. The same unloading was bought with less pressure.
 
 ### The final settings: titrating the oxygen down
 
-One number in the answer key did not survive the run. On FiO₂ 0.45 the simulated SaO₂ was 99.6% and PaO₂ 199 mmHg, far above the 88–92% target for a CO₂ retainer [6]. The team lowered the oxygen at the same pressures: FiO₂ 0.28 gave SaO₂ 97.7%, and 0.24 gave 96.0%, with PaCO₂ 51.1–51.3 mmHg and pH 7.38. Even the lowest oxygen the ward could deliver left this simulated patient above the target range.
+One number in the answer key did not survive the run. On FiO₂ 0.45 the simulated SaO₂ was 99.7% and PaO₂ 202 mmHg, far above the 88–92% target for a CO₂ retainer [6]. The team lowered the oxygen at the same pressures: FiO₂ 0.28 gave SaO₂ 98.0%, and 0.24 gave 96.5%, with PaCO₂ 48.9–49.1 mmHg and pH 7.40. Even the lowest oxygen the ward could deliver left this simulated patient above the target range.
 
 
 ## The VentiVerse model
@@ -66,12 +66,12 @@ One number in the answer key did not survive the run. On FiO₂ 0.45 the simulat
 
 | Run | IPAP/EPAP, FiO₂, backup | PaCO₂ (mmHg) | pH | SaO₂ (%) | PaO₂ (mmHg) | RR (/min) | VT (mL) | Intrinsic PEEP (cmH₂O) | Pmus (cmH₂O) | WOB (J/breath) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| A | 8/4, 0.60, 10 | 53.6 | 7.36 | 99.9 | 293 | 22.6 | 390 | 3.9 | 14.5 | 0.48 |
-| B | 14/3, 0.35, 14 | 50.8 | 7.38 | 99.0 | 142 | 22.2 | 447 | 4.9 | 11.0 | 0.41 |
-| C | 12/6, 0.45, 14 | 51.9 | 7.37 | 99.6 | 199 | 22.5 | 388 | 3.9 | 12.4 | 0.41 |
-| D | 14/6, 0.35, 14 | 50.2 | 7.39 | 99.0 | 142 | 22.1 | 387 | 4.0 | 10.4 | 0.34 |
-| Final | 12/6, 0.28, 14 | 51.3 | 7.38 | 97.7 | 107 | 22.3 | 372 | 3.7 | 11.6 | 0.37 |
-| Final, FiO₂ 0.24 | 12/6, 0.24, 14 | 51.1 | 7.38 | 96.0 | 87 | 23.5 | 361 | 4.0 | 11.6 | 0.36 |
+| A | 8/4, 0.60, 10 | 51.5 | 7.38 | 99.9 | 296 | 22.2 | 397 | 2.1 | 11.9 | 0.39 |
+| B | 14/3, 0.35, 14 | 48.6 | 7.40 | 99.1 | 144 | 22.1 | 457 | 3.9 | 8.8 | 0.31 |
+| C | 12/6, 0.45, 14 | 49.7 | 7.39 | 99.7 | 202 | 22.1 | 397 | 2.2 | 9.8 | 0.32 |
+| D | 14/6, 0.35, 14 | 47.6 | 7.41 | 99.2 | 144 | 22.0 | 398 | 2.3 | 7.7 | 0.25 |
+| Final | 12/6, 0.28, 14 | 49.1 | 7.40 | 98.0 | 109 | 22.0 | 382 | 2.1 | 9.2 | 0.29 |
+| Final, FiO₂ 0.24 | 12/6, 0.24, 14 | 48.9 | 7.40 | 96.5 | 89 | 22.4 | 377 | 2.1 | 9.0 | 0.28 |
 
 
 All six runs passed the skill-practice success criteria (PaCO₂ below 72 mmHg, pH above 7.22, SaO₂ above 88%). The criteria test whether the patient improved, not whether he was over-oxygenated or still working too hard, so the two missteps were caught by reading the run, not by the score.
@@ -82,13 +82,13 @@ All six runs passed the skill-practice success criteria (PaCO₂ below 72 mmHg, 
 
 ## How this compares with real patients
 
-The simulated course matches the published response in direction and size: on NIV, PaCO₂ fell from 64 to about 51 mmHg, pH rose from 7.29 to 7.38 and respiratory rate fell from 31 to about 22/min within two hours. In Brochard et al. PaCO₂ fell and pH rose within the first hour of face-mask pressure support, with a fall in rate [1]; Chapter 41 compares the model with those values in detail. The pH and the early response also predict failure in patients [8].
+The simulated course matches the published response in direction and size: on NIV, PaCO₂ fell from 64 to about 49 mmHg, pH rose from 7.29 to 7.40 and respiratory rate fell from 31 to about 22/min within two hours. In Brochard et al. PaCO₂ fell and pH rose within the first hour of face-mask pressure support, with a fall in rate [1]; Chapter 41 compares the model with those values in detail. The pH and the early response also predict failure in patients [8].
 
-Two effects are smaller in the model than in patients. EPAP reduced intrinsic PEEP but changed inspiratory effort only a little, whereas Appendini et al. measured a large fall in diaphragm work with PEEP [7]. High oxygen raised PaCO₂ by about 2 mmHg here, much less than the 23 mmHg of Aubier et al. [4]. Both mismatches are listed in Chapter 41. A real patient would show the harm of both missteps more clearly than VentiVerse does.
+Two effects are smaller in the model than in patients. EPAP reduced intrinsic PEEP and peak Pmus, but Pmus fell by 13%, less than the 37% fall in diaphragm work that Appendini et al. measured with PEEP [7]. High oxygen raised PaCO₂ by about 2 mmHg here, much less than the 23 mmHg of Aubier et al. [4]. Both mismatches are listed in Chapter 41. A real patient would show the harm of both missteps more clearly than VentiVerse does.
 
 ## Ventilation strategy: key takeaways
 
-- Treat the CO₂, not the oximeter. A saturation of 100% on 60% oxygen hid a PaCO₂ of 54 mmHg and a patient still working hard.
+- Treat the CO₂, not the oximeter. A saturation of 100% on 60% oxygen hid a PaCO₂ of 52 mmHg and a patient still working hard.
 - Titrate oxygen to SpO₂ 88–92% [6]. In this model even the published answer's FiO₂ of 0.45 over-oxygenated the patient.
 - EPAP is not the cause of hyperinflation. It offsets intrinsic PEEP and lowers trigger work [7], and it let the same unloading be reached with less pressure support.
 - Raise pressure support in steps and check the response: blood gas, respiratory rate, accessory-muscle use and mental state [8].

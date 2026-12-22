@@ -30,19 +30,19 @@ When the load exceeds the capacity of the respiratory muscles, PaCO₂ rises fas
 
 ### Room air
 
-PaO₂ 52 mmHg and saturation 79.4%, with the whole run below 90%: dangerous hypoxemia. PaCO₂ is 65.8 mmHg at a pH of 7.32. He breathes 32 times a minute with a tidal volume of only 269 mL, and 73% of each breath is dead space. Intrinsic PEEP has reached 7.4 cmH₂O, which he must generate before any gas can enter, and he is using 46% of his inspiratory capacity per breath.
+PaO₂ 51 mmHg and saturation 78.5%, with the whole run below 90%: dangerous hypoxemia. PaCO₂ is 66.6 mmHg at a pH of 7.32. He breathes 32 times a minute with a tidal volume of only 268 mL, and 74% of each breath is dead space. Intrinsic PEEP has reached 8.1 cmH₂O, which he must generate before any gas can enter, and he is using 47% of his inspiratory capacity per breath.
 
 ### Step 1: controlled oxygen at 28%
 
-The hypoxemia is corrected: PaO₂ 88 mmHg, saturation 94.0%, no time below 90%. PaCO₂ rises from 65.8 to 69.3 mmHg, because relieving the hypoxic drive and releasing hypoxic vasoconstriction worsens ventilation–perfusion matching. That rise is the price of the step and it is worth paying: hypoxemia kills in minutes, hypercapnia over hours, and the rise is modest because the oxygen was controlled. Uncontrolled oxygen in this patient would raise it much further.
+The hypoxemia is corrected: PaO₂ 86 mmHg, saturation 93.5%, no time below 90%. PaCO₂ rises from 66.6 to 71.1 mmHg, because relieving the hypoxic drive and releasing hypoxic vasoconstriction worsens ventilation–perfusion matching. That rise is the price of the step and it is worth paying: hypoxemia kills in minutes, hypercapnia over hours, and the rise is modest because the oxygen was controlled. Uncontrolled oxygen in this patient would raise it much further.
 
 ### Step 2: salbutamol, ipratropium and corticosteroid
 
-The drugs treat the mechanical cause. Intrinsic PEEP falls from 7.0 to 3.1 cmH₂O, the tidal volume rises from 266 to 318 mL, the rate falls from 31 to 23/min and the dead-space fraction from 75% to 65%. PaCO₂ falls to 58.5 mmHg and the effort nearly halves, from 45% to 27% of capacity. This is the largest single improvement in the case.
+The drugs treat the mechanical cause. Intrinsic PEEP falls from 7.9 to 5.6 cmH₂O, the tidal volume rises from 264 to 305 mL, the rate falls from 32 to 24/min and the dead-space fraction from 75% to 68%. PaCO₂ falls to 61.7 mmHg and the effort nearly halves, from 48% to 33% of capacity. This is the largest single improvement in the case.
 
 ### Step 3: noninvasive ventilation, S/T 15 over 5
 
-The EPAP of 5 cmH₂O offsets most of the remaining trapping and the 10 cmH₂O of support enlarges the breath: tidal volume 363 mL, PaCO₂ 52.3 mmHg, pH 7.41. His effort falls from 27% to 15% of capacity, which is the change that prevents intubation: patients in this situation are intubated because they tire, and the machine is now doing most of the work of each breath.
+The EPAP of 5 cmH₂O offsets part of the remaining trapping and the 10 cmH₂O of support enlarges the breath: tidal volume 376 mL, PaCO₂ 49.7 mmHg, pH 7.43. His effort falls from 33% to 10% of capacity, which is the change that prevents intubation: patients in this situation are intubated because they tire, and the machine is now doing most of the work of each breath.
 
 <div style="page-break-before:always"></div>
 
@@ -52,7 +52,7 @@ The EPAP of 5 cmH₂O offsets most of the remaining trapping and the 10 cmH₂O 
 
 *Figure 3. VentiVerse monitor on arrival and on NIV: patient, waveforms, PIP/VTE/RR, estimated blood gas and settings, about 40 seconds after each change. VentiVerse simulation output.*
 
-**A note on the numbers.** The tidal volume on arrival, 269 mL at a rate of 32/min, is small for an adult of 70 kg, and the reason is in the two columns beside it: there is not enough expiratory time at this rate, so 7.4 cmH₂O of pressure is trapped in the chest and the dead-space fraction reaches 73%. Published tidal volumes in this situation are larger; this patient's pattern is at the severe end, which is why each rung of the ladder produces a visible change.
+**A note on the numbers.** The tidal volume on arrival, 268 mL at a rate of 32/min, is small for an adult of 70 kg, and the reason is in the two columns beside it: there is not enough expiratory time at this rate, so 8.1 cmH₂O of pressure is trapped in the chest and the dead-space fraction reaches 74%. Published tidal volumes in this situation are larger; this patient's pattern is at the severe end, which is why each rung of the ladder produces a visible change.
 
 <div style="page-break-before:always"></div>
 
@@ -62,10 +62,10 @@ The EPAP of 5 cmH₂O offsets most of the remaining trapping and the 10 cmH₂O 
 
 | Setting | SaO₂ (%) | PaO₂ (mmHg) | PaCO₂ (mmHg) | pH | RR (/min) | VT (mL) | Effort (% max) | Machine breaths (%) |
 |---|---|---|---|---|---|---|---|---|
-| Found: room air | 79.4 | 52 | 65.8 | 7.32 | 32 | 269 | 46 | 0 |
-| Step 1: controlled oxygen, FiO₂ 28% | 94.0 | 88 | 69.3 | 7.30 | 31 | 266 | 45 | 0 |
-| Step 2: salbutamol, ipratropium and corticosteroid | 97.0 | 102 | 58.5 | 7.36 | 23 | 318 | 27 | 0 |
-| Step 3: NIV S/T 15/5, FiO₂ 28% | 97.8 | 106 | 52.3 | 7.41 | 22 | 363 | 15 | 0 |
+| Found: room air | 78.5 | 51 | 66.6 | 7.32 | 32 | 268 | 47 | 0 |
+| Step 1: controlled oxygen, FiO₂ 28% | 93.5 | 86 | 71.1 | 7.29 | 32 | 264 | 48 | 0 |
+| Step 2: salbutamol, ipratropium and corticosteroid | 96.5 | 99 | 61.7 | 7.34 | 24 | 305 | 33 | 0 |
+| Step 3: NIV S/T 15/5, FiO₂ 28% | 98.1 | 108 | 49.7 | 7.43 | 22 | 376 | 10 | 0 |
 
 
 ![Ventilation and oxygenation](fig_results.png)
@@ -78,11 +78,11 @@ Each rung has trial evidence behind it. Controlled oxygen targeted to 88–92% h
 
 ## Ventilation strategy: key takeaways
 
-- **Correct the hypoxemia first, and control it.** Saturation 79.4% to 94.0%, at a cost of 3.5 mmHg of PaCO₂.
+- **Correct the hypoxemia first, and control it.** Saturation 78.5% to 93.5%, at a cost of 4.5 mmHg of PaCO₂.
 - **Expect that rise and do not withhold oxygen for it.** Target 88–92% rather than a normal saturation.
-- **Drugs give the biggest single gain.** PaCO₂ fell 10.8 mmHg and the effort nearly halved.
-- **Add NIV for a pH that stays below 7.35.** It took the effort from 27% to 15% of capacity.
-- **Set EPAP against the trapping.** Here 7.4 cmH₂O on arrival, so an EPAP of 5 was appropriate.
+- **Drugs treat the cause.** PaCO₂ fell 9.4 mmHg and effort fell from 48% to 33% of capacity, without any ventilator.
+- **Add NIV for a pH that stays below 7.35.** It took the effort from 33% to 10% of capacity.
+- **Set EPAP against the trapping.** Here 8.1 cmH₂O on arrival, so an EPAP of 5 was appropriate.
 
 ## Limitations
 
