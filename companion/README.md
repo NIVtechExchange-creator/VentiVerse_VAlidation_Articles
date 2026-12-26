@@ -10,7 +10,7 @@ Companion book to *Mathematical Modeling of Mechanical Ventilation*. Black and w
 | II. CT Quiz (19 images, five choices each) | [VentiVerse_CT_Quiz_v2.pdf](ct_quiz/VentiVerse_CT_Quiz_v2.pdf) | `ct_quiz/` — `items.py`, `build2.py`, `ann/`, `key/` |
 | III. Blood-Gas Workbook | [ABG_Workbook.pdf](blood_gas/ABG_Workbook.pdf) | `blood_gas/` — `data.py`, `mcq2.py`, `build2.py` |
 | IV. VentiVerse Lab Manual (Lab Exercises 1–12) | [Lab_Manual.pdf](lab_manual/Lab_Manual.pdf) | `lab_manual/` — `data.py`, `mcq.py`, `build.py` |
-| V. Disease Profiles (Chapters 24–54) | [Disease_Profiles.pdf](disease_profiles/Disease_Profiles.pdf) | `disease_profiles/` — `p1.py`–`p3.py` data, `build_prof.py`, `mk_main.py` |
+| V. Disease Profiles (Chapters 24–54) | [Disease_Profiles.pdf](disease_profiles/Disease_Profiles.pdf) | `disease_profiles/` — `p1.py`–`p3.py` data, `prose1.py`–`prose3.py` text, `build_prof.py`, `mk_main.py` |
 
 ## Building
 Python 3 with matplotlib and numpy, and XeLaTeX (TeX Gyre Termes). In each folder run the build script, then `xelatex` the `.tex` file twice. `Companion.tex` in this folder assembles the five PDFs with the introduction.

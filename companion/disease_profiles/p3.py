@@ -44,7 +44,7 @@ glance=[('Prevalence','Common in very preterm infants and inversely related to g
  ('Survival','Prophylactic surfactant lowered neonatal mortality (RR 0.60) [1].'),
  ('Ventilation evidence','Grade A: CPAP, surfactant and antenatal steroids each improve outcomes [1,2].')],
 hist=[('1959','Avery and Mead link hyaline membrane disease to surfactant deficiency.'),
- ('1963','Patrick Bouvier Kennedy dies of RDS at 39 days.'),
+ ('1963','Patrick Bouvier Kennedy dies of RDS about 39 hours after birth.'),
  ('1971','Gregory introduces CPAP for RDS.'),
  ('1972','Liggins and Howie: antenatal corticosteroids.'),
  ('1980','Fujiwara: surfactant replacement.')],
