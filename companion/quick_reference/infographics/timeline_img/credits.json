@@ -44,7 +44,7 @@
  "irds": {
   "file": "X-ray_of_infant_respiratory_distress_syndrome_(IRDS).png",
   "lic": "CC0",
-  "artist": "Mikael H\u00e4ggstr\u00f6m, M.D. Author info - Reusing images- Conflicts of interest: None",
+  "artist": "Mikael Häggström, M.D. Author info - Reusing images- Conflicts of interest: None",
   "page": "https://commons.wikimedia.org/wiki/File:X-ray_of_infant_respiratory_distress_syndrome_(IRDS).png"
  },
  "cpap": {
@@ -52,12 +52,6 @@
   "lic": "CC BY-SA 3.0",
   "artist": "PruebasBMA",
   "page": "https://commons.wikimedia.org/wiki/File:CPAP.png"
- },
- "brochard": {
-  "file": "Laurent_BROCHARD.jpg",
-  "lic": "CC BY-SA 3.0",
-  "artist": "Eric HOUDAS",
-  "page": "https://commons.wikimedia.org/wiki/File:Laurent_BROCHARD.jpg"
  },
  "niv": {
   "file": "BIPAP.JPG",
@@ -88,5 +82,75 @@
   "lic": "CC BY-SA 4.0",
   "artist": "Larry O'Connell",
   "page": "https://commons.wikimedia.org/wiki/File:Clark_Oxygen_Electrode.png"
+ },
+ "draeger": {
+  "file": "HL Damals – Heinrich Dräger sen.jpg",
+  "lic": "Public domain",
+  "artist": "Unknown authorUnknown author - Author wrote the Story but he used and didn't cre",
+  "credit": "Heinrich Dräger. In: Von Lübecks Türmen, 24. Jahrgang, Nr. 32, Ausgabe vom 8. August 1914, S. 253.",
+  "page": "https://commons.wikimedia.org/wiki/File:HL_Damals_%E2%80%93_Heinrich_Dr%C3%A4ger_sen.jpg"
+ },
+ "harvey": {
+  "file": "William_Harvey_2.jpg",
+  "lic": "Public domain",
+  "artist": "After Daniël Mijtens",
+  "credit": "National Portrait Gallery: NPG 5115",
+  "page": "https://commons.wikimedia.org/wiki/File:William_Harvey_2.jpg"
+ },
+ "priestley": {
+  "file": "Joseph_Priestley_(NPG).jpg",
+  "lic": "Public domain",
+  "artist": "James Sharples",
+  "credit": "https://npg.si.edu/object/npg_NPG.77.160?destination=node/63231%3Fedan_local%3D1%26edan_q%3DJoseph",
+  "page": "https://commons.wikimedia.org/wiki/File:Joseph_Priestley_(NPG).jpg"
+ },
+ "hutchinson": {
+  "file": "John_Hutchinson_(1811–1861).jpeg",
+  "lic": "Public domain",
+  "artist": "Unknown authorUnknown author",
+  "credit": "http://www.chestjournal.org/cgi/content/full/121/5_suppl/219S/F1",
+  "page": "https://commons.wikimedia.org/wiki/File:John_Hutchinson_(1811%E2%80%931861).jpeg"
+ },
+ "macewen": {
+  "file": "MacEwen-surgeon_and_neurosurgeon.jpg",
+  "lic": "Public domain",
+  "artist": "Unknown/неизвестен",
+  "credit": "Б.Л.Лихтерман Нейрохирургия: Становление клинической дисциплины Москва. 2007 с.137",
+  "page": "https://commons.wikimedia.org/wiki/File:MacEwen-surgeon_and_neurosurgeon.jpg"
+ },
+ "sauerbruch": {
+  "file": "Bundesarchiv_Bild_183-R45871,_Prof._Dr._Ferdinand_Sauerbruch.jpg",
+  "lic": "CC BY-SA 3.0 de",
+  "artist": "UnknownUnknown",
+  "credit": "This image was provided to Wikimedia Commons by the German Federal Archive (Deutsches Bundesarchiv) ",
+  "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-R45871,_Prof._Dr._Ferdinand_Sauerbruch.jpg"
+ },
+ "rhs": {
+  "file": "A_man_recuperating_in_bed_at_a_receiving-house_of_the_Royal_Wellcome_V0016537.jpg",
+  "lic": "CC BY 4.0",
+  "artist": "",
+  "credit": "https://wellcomeimages.org/indexplus/obf_images/4c/f3/3e7559fc53d0b3565aedd646323b.jpg Gallery: http",
+  "page": "https://commons.wikimedia.org/wiki/File:A_man_recuperating_in_bed_at_a_receiving-house_of_the_Royal_Wellcome_V0016537.jpg"
+ },
+ "ecmo": {
+  "file": "MeInEcmo.jpg",
+  "lic": "CC BY 3.0",
+  "artist": "Edtdaja",
+  "credit": "Own work",
+  "page": "https://commons.wikimedia.org/wiki/File:MeInEcmo.jpg"
+ },
+ "covid": {
+  "file": "Covid-19_SP_-_UTI_V._Nova_Cachoeirinha.jpg",
+  "lic": "CC BY-SA 4.0",
+  "artist": "Gustavo Basso",
+  "credit": "https://www.flickr.com/photos/gustavocb/49913440386",
+  "page": "https://commons.wikimedia.org/wiki/File:Covid-19_SP_-_UTI_V._Nova_Cachoeirinha.jpg"
+ },
+ "als": {
+  "file": "ALS_Affected_neurons_and_muscles.png",
+  "lic": "CC BY-SA 4.0",
+  "artist": "PaulWicks",
+  "credit": "Own work",
+  "page": "https://commons.wikimedia.org/wiki/File:ALS_Affected_neurons_and_muscles.png"
  }
 }
