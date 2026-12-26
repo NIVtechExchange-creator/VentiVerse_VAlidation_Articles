@@ -5,7 +5,7 @@ glance=[('Prevalence','Rare: estimated 1 in 148,000 (Japan) to 1 in 200,000 (Fra
  ('How breathing fails','Absent or blunted response to CO2 and O2; breathing is too shallow in sleep and, in severe genotypes, awake as well [2].'),
  ('Survival','No population survival statistics exist. Without ventilatory support during sleep, infants with CCHS die [2].'),
  ('Ventilation evidence','Grade C: survival depends on lifelong ventilation, but controlled trials are neither possible nor ethical.')],
-hist=[('1962','Severinghaus and Mitchell use the name ``Ondine\'s curse\'\' for loss of automatic breathing after brainstem surgery [5].'),
+hist=[('1962','Severinghaus and Mitchell coin ``Ondine\'s curse\'\' for adults who lost automatic breathing after brainstem surgery, an acquired form (see Chapter 25). The name later passed to the congenital disease [5].'),
  ('1970','Mellins describes the first infant with congenital failure of automatic breathing [1].'),
  ('1970s--80s','Home ventilation by tracheostomy, and later phrenic (diaphragm) pacing, lets affected children leave hospital.'),
  ('2003','Amiel and colleagues identify PHOX2B as the disease gene [4].'),
