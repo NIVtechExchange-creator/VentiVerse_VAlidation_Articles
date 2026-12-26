@@ -18,46 +18,71 @@ main{max-width:760px;margin:0 auto;padding:20px}
 .btn{font:inherit;background:#000;color:#fff;border:0;border-radius:4px;padding:10px 18px;cursor:pointer}.btn.alt{background:#fff;color:#000;border:1.5px solid #000}
 #bar{height:6px;border:1px solid #000;margin-top:6px}#bar div{height:100%;background:#000;width:0}
 footer{max-width:760px;margin:30px auto;padding:0 20px;font-size:.8rem;color:#444}
-#done{display:none;text-align:center}
+#done{display:none;text-align:center}#bye{display:none;text-align:center}
+#big{font-size:3rem;font-weight:bold;margin:6px 0}table{border-collapse:collapse;margin:14px auto;font-size:.95rem}td,th{border:1px solid #000;padding:4px 10px}
+#sum{margin:8px 0}.small{font-size:.85rem;color:#444}
 </style></head><body>
 <header><h1>VentiVerse Self-Assessment</h1><div id="stats"></div></header>
 <main>
 <div id="quiz"><div id="ch"></div><p id="q"></p><img id="fig" alt="Chart for this question"><div id="opts"></div>
 <div id="fb"><div class="v"></div><div class="e"></div></div>
-<div class="row"><button class="btn" id="next" style="display:none">Next question</button><button class="btn alt" id="skip">Skip</button><button class="btn alt" id="restart">Start over</button></div>
+<div class="row"><button class="btn" id="next" style="display:none">Next question</button><button class="btn alt" id="skip">Skip</button><button class="btn alt" id="quitr">Quit round</button></div>
 <div id="bar"><div></div></div></div>
-<div id="done"><h2>Finished</h2><p id="final"></p><button class="btn" onclick="restart()">Start again in a new order</button></div>
+<div id="done"><h2 id="dt">Round complete</h2><div id="big"></div><p id="final"></p>
+<div class="row" style="justify-content:center"><button class="btn" id="again">Restart: new 20 questions</button><button class="btn alt" id="quit">Quit</button></div>
+<h3>Your scores</h3><div id="sum"></div><div id="hist"></div><p class="small"><button class="btn alt" id="clear">Clear score history</button></p></div>
+<div id="bye"><h2>Thanks for practising</h2><p>Your scores are saved in this browser. Come back any time.</p><div id="sum2"></div><div class="row" style="justify-content:center"><button class="btn" id="again2">Start a new round</button></div></div>
 </main>
-<footer>690 questions from the VentiVerse Companion chapter self-assessments, asked in random order. Chart waveforms are teaching illustrations from a single-compartment model, not patient recordings. Your progress is saved in this browser.</footer>
+<footer>Each round asks 20 random questions from the 690 in the VentiVerse Companion chapter self-assessments. Questions do not repeat until all 690 have been asked. Chart waveforms are teaching illustrations from a single-compartment model, not patient recordings. Your scores are saved in this browser only.</footer>
 <script>
-let Q=[],S;const K='vv-quiz-v1';
+const N=20,KS='vv-quiz-round-v2',KD='vv-quiz-deck-v2',KH='vv-quiz-history-v2';let Q=[],S,deck=[],H=[];
 const $=id=>document.getElementById(id);
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function fresh(){return{order:shuffle([...Q.keys()]),i:0,right:0,answered:0,opts:null,picked:null}}
-function save(){localStorage.setItem(K,JSON.stringify(S))}
-function stats(){const p=S.answered?Math.round(100*S.right/S.answered):0;$('stats').textContent=`Question ${Math.min(S.i+1,Q.length)} of ${Q.length} · Score ${S.right}/${S.answered}${S.answered?` (${p}%)`:''}`;$('bar').firstElementChild.style.width=(100*S.i/Q.length)+'%'}
+function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}}
+function save(){localStorage.setItem(KS,JSON.stringify(S));localStorage.setItem(KD,JSON.stringify(deck));localStorage.setItem(KH,JSON.stringify(H))}
+function draw(){deck=deck.filter(i=>i<Q.length);if(deck.length<N){const have=new Set(deck);deck=deck.concat(shuffle([...Q.keys()].filter(i=>!have.has(i))))}return deck.splice(0,N)}
+function fresh(){return{round:draw(),i:0,right:0,answered:0,opts:null,picked:null,done:false}}
+function track(b){fetch('/.netlify/functions/track',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).catch(()=>{})}
+function pct(r,n){return n?Math.round(100*r/n):0}
+function stats(){$('stats').textContent=S.done?'':`Question ${Math.min(S.i+1,N)} of ${S.round.length} · Score ${S.right}/${S.answered}${S.answered?` (${pct(S.right,S.answered)}%)`:''}`;$('bar').firstElementChild.style.width=(100*S.i/S.round.length)+'%'}
+function summary(){
+ if(!H.length)return'<p>No finished rounds yet.</p>';
+ const best=Math.max(...H.map(h=>pct(h.r,h.n))),tr=H.reduce((a,h)=>a+h.r,0),tn=H.reduce((a,h)=>a+h.n,0);
+ return`<p>${H.length} round${H.length>1?'s':''} · best ${best}% · overall ${tr}/${tn} (${pct(tr,tn)}%) · ${tn} questions answered in total</p>`}
+function history(){if(!H.length)return'';return'<table><tr><th>#</th><th>Date</th><th>Score</th><th>%</th></tr>'+H.slice(-10).reverse().map((h,k)=>`<tr><td>${H.length-k}</td><td>${new Date(h.d).toLocaleString()}</td><td>${h.r}/${h.n}${h.s?` (${h.s} skipped)`:''}</td><td>${pct(h.r,h.n)}%</td></tr>`).join('')+'</table>'+(H.length>10?'<p class="small">Showing the last 10 rounds.</p>':'')}
+function finish(){
+ if(!S.done){S.done=true;const sk=S.i-S.answered;if(S.answered>0){H.push({d:Date.now(),r:S.right,n:S.answered,s:Math.max(0,sk)});track({event:'round',right:S.right,n:S.answered})}}
+ $('quiz').style.display='none';$('bye').style.display='none';$('done').style.display='block';
+ $('dt').textContent=S.i>=S.round.length?'Round complete':'Round ended early';
+ $('big').textContent=`${S.right} / ${S.answered}`;$('final').textContent=S.answered?`${pct(S.right,S.answered)}% correct`+(S.i-S.answered>0?` · ${S.i-S.answered} skipped`:''):'No questions answered.';
+ $('sum').innerHTML=summary();$('hist').innerHTML=history();stats();save()}
 function show(){
- if(S.i>=Q.length){$('quiz').style.display='none';$('done').style.display='block';$('final').textContent=`You answered ${S.answered} questions and got ${S.right} right (${S.answered?Math.round(100*S.right/S.answered):0}%).`;stats();return}
- $('quiz').style.display='block';$('done').style.display='none';
- const q=Q[S.order[S.i]];
+ if(S.done||S.i>=S.round.length){finish();return}
+ $('quiz').style.display='block';$('done').style.display='none';$('bye').style.display='none';
+ const q=Q[S.round[S.i]];
  if(!S.opts) S.opts=q.k==='T'?q.o:shuffle(q.o);
  $('ch').textContent=`Chapter ${q.ch}: ${q.t}`;$('q').textContent=q.q;
  if(q.f){$('fig').src='figs/'+q.f+'.png';$('fig').style.display='block'}else{$('fig').style.display='none';$('fig').removeAttribute('src')}
  const box=$('opts');box.innerHTML='';
  S.opts.forEach((o,n)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<b>${q.k==='T'?'':String.fromCharCode(65+n)+'.'}</b>`;b.append(o);b.onclick=()=>pick(o);box.append(b)});
  $('fb').style.display='none';$('next').style.display='none';$('skip').style.display='inline-block';
+ $('next').textContent=S.i===S.round.length-1?'See my score':'Next question';
  if(S.picked!==null) reveal(S.picked,false);
  stats();save()}
 function reveal(o,count){
- const q=Q[S.order[S.i]],ok=o===q.a;
+ const q=Q[S.round[S.i]],ok=o===q.a;
  if(count){S.answered++;if(ok)S.right++;S.picked=o}
  [...$('opts').children].forEach((b,n)=>{b.disabled=true;const v=S.opts[n];if(v===q.a)b.classList.add('right');else if(v===o)b.classList.add('wrong')});
  const f=$('fb');f.style.display='block';f.querySelector('.v').textContent=ok?'✓ Correct':'✗ Incorrect — the answer is: '+q.a;f.querySelector('.e').textContent=q.e;
  $('next').style.display='inline-block';$('skip').style.display='none';stats();save()}
 function pick(o){if(S.picked===null)reveal(o,true)}
 function next(){S.i++;S.opts=null;S.picked=null;show();window.scrollTo(0,0)}
-function restart(){if(S.answered&&S.i<Q.length&&!confirm('Start over in a new random order? Your score will reset.'))return;S=fresh();show()}
-$('next').onclick=next;$('skip').onclick=next;$('restart').onclick=restart;
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('next').style.display!=='none')next();const n='abcde'.indexOf(e.key.toLowerCase());if(n>=0&&S.picked===null&&S.opts&&S.opts[n])pick(S.opts[n])});
-fetch('questions.json').then(r=>r.json()).then(d=>{Q=d;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}if(!S||!S.order||S.order.length!==Q.length)S=fresh();show()});
+function newRound(){S=fresh();show();window.scrollTo(0,0)}
+function quit(){$('done').style.display='none';$('quiz').style.display='none';$('bye').style.display='block';$('sum2').innerHTML=summary();$('stats').textContent=''}
+$('next').onclick=next;$('skip').onclick=next;$('again').onclick=newRound;$('again2').onclick=newRound;$('quit').onclick=quit;
+$('quitr').onclick=()=>{if(confirm('End this round now? Your score so far will be saved.'))finish()};
+$('clear').onclick=()=>{if(confirm('Delete all saved scores?')){H=[];save();finish()}};
+document.addEventListener('keydown',e=>{if($('quiz').style.display==='none')return;if(e.key==='Enter'&&$('next').style.display!=='none')next();const n='abcde'.indexOf(e.key.toLowerCase());if(n>=0&&S.picked===null&&S.opts&&S.opts[n])pick(S.opts[n])});
+if(!sessionStorage.getItem('vv-visit')){sessionStorage.setItem('vv-visit','1');track({event:'visit'})}
+fetch('questions.json').then(r=>r.json()).then(d=>{Q=d;deck=load(KD,[]);H=load(KH,[]);S=load(KS,null);if(!S||!Array.isArray(S.round)||S.round.some(i=>i>=Q.length))S=fresh();show()});
 </script></body></html>
