@@ -12,6 +12,8 @@
 {\large William Truschel \quad Michelle Chatwin}\par\vspace{0.6in}\end{titlepage}
 \pagestyle{plain}\pagenumbering{roman}
 \chapter*{Introduction: why this book exists}\addcontentsline{toc}{chapter}{Introduction}
+In the summer of 1952, in Copenhagen, the most important ventilator in the world was a medical student with a rubber bag. Hundreds of students sat at bedsides in shifts, squeezing breath into polio patients by hand, watching the chest rise, feeling a stiff lung resist and a patient fight the bag. They learned respiratory therapy by doing it. The machines have changed beyond recognition since then, but the skill has not: someone must still read the patient, the waveform and the gas, and decide what to do next. This book is about that skill.
+
 The main book, \emph{Mathematical Modeling of Mechanical Ventilation}, explains how the respiratory system and the ventilator can be written as equations, how those equations are solved quickly enough to run a patient in real time, and how each disease model in VentiVerse was checked against published patients. It is a book about mechanisms. It asks the reader to follow a derivation, read a simulation and judge whether the model agrees with the literature.
 
 Respiratory therapy is practised at the bedside, not in the equations. A therapist must read a pressure scalar in a few seconds, recognise a missed trigger, interpret a blood gas, know when a patient with ALS needs NIV, and understand why a low tidal volume saves lives in ARDS. Those skills come from practice: seeing many waveforms, answering many questions, and running many patients. This companion supplies that practice. It is meant to be used beside the main book, chapter by chapter, but it can also be used on its own as a review of respiratory therapy and mechanical ventilation.
@@ -37,9 +39,24 @@ Read a main-book chapter, take its self-assessment, then read the matching disea
 
 \cleardoublepage\tableofcontents
 \cleardoublepage\pagenumbering{arabic}
+\clearpage\vspace*{2in}\begin{center}{\Large\bfseries Part I --- Chapter Self-Assessments}\end{center}\bigskip
+Every respiratory therapist remembers the first waveform they could not explain: a flow trace that never returned to zero, a pressure curve with a notch in it, a patient breathing at thirty while the ventilator counted fifteen. The questions in this part are built from such moments. Some test the equations, some the history that gave us our machines, and some the diseases a therapist may meet only a few times in a career. Taken together they ask whether you understand not only what to do, but why.
+\clearpage
 \includepdf[pages=-,addtotoc={1,chapter,0,Part I --- Chapter Self-Assessments,p1}]{self_assessments/Self_Assessments.pdf}
+\clearpage\vspace*{2in}\begin{center}{\Large\bfseries Part II --- CT Quiz}\end{center}\bigskip
+La\"ennec listened to the chest through a rolled tube of paper in 1816. Today we can look inside it, slice by slice. A CT scan shows what the stethoscope and the chest film only hint at: the honeycomb of fibrosis, the ground glass of a flooded lung, the trachea folding shut as the patient breathes out. The nineteen images in this part come from the diseases of the main book. Each is labelled with its findings but not its name. The name is your task.
+\clearpage
 \includepdf[pages=-,addtotoc={1,chapter,0,Part II --- CT Quiz,p2}]{ct_quiz/VentiVerse_CT_Quiz_v2.pdf}
+\clearpage\vspace*{2in}\begin{center}{\Large\bfseries Part III --- Blood-Gas Workbook}\end{center}\bigskip
+In the mid-1950s Leland Clark built an electrode that could measure oxygen in blood, and in 1958 John Severinghaus and Freeman Bradley added one for carbon dioxide. Together they gave the bedside numbers that cannot be guessed by looking at the patient. A blood gas is the most candid report a patient can give: it tells how well the lungs exchange gas, how the body is defending its pH, and whether the treatment is working. This workbook teaches the reading of it, one gas at a time.
+\clearpage
 \includepdf[pages=-,addtotoc={1,chapter,0,Part III --- Blood-Gas Workbook,p3}]{blood_gas/ABG_Workbook.pdf}
+\clearpage\vspace*{2in}\begin{center}{\Large\bfseries Part IV --- VentiVerse Lab Manual}\end{center}\bigskip
+Ibsen's students learned on real patients because there was nothing else. A therapist today can make the first mistakes on a simulator. In VentiVerse a patient with COPD can be ventilated too fast until air is trapped in the chest, and then rescued, as many times as the learner needs. The twelve exercises in this part ask you to set the ventilator, watch what the model does, record it and explain it.
+\clearpage
 \includepdf[pages=-,addtotoc={1,chapter,0,Part IV --- VentiVerse Lab Manual,p4}]{lab_manual/Lab_Manual.pdf}
+\clearpage\vspace*{2in}\begin{center}{\Large\bfseries Part V --- Disease Profiles}\end{center}\bigskip
+Every disease in the main book has a history, and most have a turning point at which breathing support changed what it meant to have the disease. For a child with spinal muscular atrophy, a boy with Duchenne dystrophy or an adult with ARDS, that turning point decided whether they lived. Each profile in this part tells that story: where the disease comes from, whom it strikes, what it does to breathing, and what ventilation has done about it.
+\clearpage
 \includepdf[pages=-,addtotoc={1,chapter,0,Part V --- Disease Profiles,p5}]{disease_profiles/Disease_Profiles.pdf}
 \end{document}

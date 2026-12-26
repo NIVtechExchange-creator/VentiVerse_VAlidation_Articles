@@ -109,7 +109,7 @@ glance=[('Prevalence','COPD is the third leading cause of death worldwide: 3.4 m
  ('How breathing fails','Loss of elastic recoil causes airway collapse, flow limitation, hyperinflation and V/Q mismatch.'),
  ('Survival','Advanced hypercapnic COPD: 1-year mortality 33\\% without home NIV in K\\"ohnlein\'s control group [3].'),
  ('Ventilation evidence','Grade A: continuous oxygen [2] and high-intensity home NIV [3] each improved survival in randomised trials.')],
-hist=[('1821','La\\"ennec describes emphysematous lungs.'),
+hist=[('1819','La\\"ennec describes emphysematous lungs in his treatise on auscultation.'),
  ('1963','Laurell and Eriksson identify alpha-1 antitrypsin deficiency.'),
  ('1980','NOTT: continuous oxygen beats nocturnal oxygen [2].'),
  ('2014','K\\"ohnlein: home NIV targeted at PaCO2 lowers 1-year mortality [3].')],

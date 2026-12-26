@@ -4,6 +4,9 @@ import p1,p2,p3,prose1,prose2,prose3
 P=p1.P+p2.P+p3.P
 X={**prose1.X,**prose2.X,**prose3.X}
 for p in P: p.update(X[p['ch']])
+import origins
+for p in P:
+    if p['ch'] in origins.O: p['lede']=p['lede'].rstrip()+' '+origins.O[p['ch']]
 os.makedirs('figs',exist_ok=True)
 plt.rcParams.update({'font.family':'serif','font.size':9})
 def tx(s):
