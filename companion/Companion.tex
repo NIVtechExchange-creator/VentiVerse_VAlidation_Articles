@@ -1,0 +1,45 @@
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[letterpaper,margin=0.85in]{geometry}\usepackage{fontspec,enumitem,pdfpages,booktabs,tabularx}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setmainfont{TeX Gyre Termes}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\usepackage{titlesec}\titleformat{\chapter}[hang]{\Large\bfseries}{}{0pt}{}\titlespacing*{\chapter}{0pt}{0pt}{12pt}
+\titleformat*{\section}{\normalsize\bfseries}
+\begin{document}
+\begin{titlepage}\centering\vspace*{1.8in}
+{\Huge\bfseries VentiVerse Companion}\par\bigskip
+{\Large Assessments, Workbooks, Lab Exercises and Disease Profiles}\par\bigskip
+{\large A companion to \emph{Mathematical Modeling of Mechanical Ventilation}}\par\vfill
+{\large William Truschel \quad Michelle Chatwin}\par\vspace{0.6in}\end{titlepage}
+\pagestyle{plain}\pagenumbering{roman}
+\chapter*{Introduction: why this book exists}\addcontentsline{toc}{chapter}{Introduction}
+The main book, \emph{Mathematical Modeling of Mechanical Ventilation}, explains how the respiratory system and the ventilator can be written as equations, how those equations are solved quickly enough to run a patient in real time, and how each disease model in VentiVerse was checked against published patients. It is a book about mechanisms. It asks the reader to follow a derivation, read a simulation and judge whether the model agrees with the literature.
+
+Respiratory therapy is practised at the bedside, not in the equations. A therapist must read a pressure scalar in a few seconds, recognise a missed trigger, interpret a blood gas, know when a patient with ALS needs NIV, and understand why a low tidal volume saves lives in ARDS. Those skills come from practice: seeing many waveforms, answering many questions, and running many patients. This companion supplies that practice. It is meant to be used beside the main book, chapter by chapter, but it can also be used on its own as a review of respiratory therapy and mechanical ventilation.
+
+\section*{What is in it}
+\begin{description}[itemsep=2pt]
+\item[Part I --- Chapter Self-Assessments.] 602 questions, grouped by the chapters of the main book, with extra weight on the disease chapters. They go beyond the text to general respiratory physiology, cardiopulmonary function, the history of mechanical ventilation, the equations every therapist should know, and 32 chart questions on scalars, loops, ventilator readouts, capnograms and oximetry. Someone who scores well should have a strong grasp of both the practice and the science.
+\item[Part II --- CT Quiz.] Nineteen annotated chest and airway CT images in random order, each with five choices and one correct answer.
+\item[Part III --- Blood-Gas Workbook.] General arterial blood-gas interpretation: acid--base status, the cause of hypoxaemia and the next step, without arithmetic for its own sake.
+\item[Part IV --- VentiVerse Lab Manual.] Twelve lab exercises in the VentiVerse simulator. Each gives the settings to run, a table for the values the app returns and questions about what changed and why.
+\item[Part V --- Disease Profiles.] One standard profile for each disease chapter: history, prevalence, who it affects, how it affects breathing, survival, treatments, and how mechanical ventilation and respiratory support changed the outcome, with a table of landmark studies and a forest plot drawn the same way for every disease.
+\end{description}
+Answer keys are at the back of each part.
+
+\section*{How the disease profiles fit}
+The main book asks whether a model reproduces a published patient. The profiles ask a different question: what does this disease do to people, and what has ventilation done about it? For some diseases the answer is dramatic. Bulbar polio in Copenhagen in 1952, Duchenne muscular dystrophy and congenital central hypoventilation went from usually fatal to survivable once patients could be ventilated. For others, such as ARDS and exacerbations of COPD, randomised trials show that the \emph{way} we ventilate changes mortality. For idiopathic pulmonary fibrosis and bronchiolitis obliterans, ventilation is a bridge and does not change the course. The standard layout and the shared forest-plot axis make these differences easy to see across chapters.
+
+\section*{Published data, model output and assumptions}
+VentiVerse follows one rule: the code is the truth, not the article. A number in this companion is one of three kinds, and they are never mixed. \textbf{Published data} (the disease profiles, the history questions) are cited to their source; where good data do not exist, the text says so. \textbf{Model output} (the lab-manual reference values and the chart waveforms) comes from the simulator or a simple equation-of-motion model and is labelled as such; it is a teaching illustration, not a patient recording. \textbf{Assumptions} (for example, a patient's weight in a lab exercise) are stated as inputs, not as findings.
+
+\section*{How to use it}
+Read a main-book chapter, take its self-assessment, then read the matching disease profile. Run the related lab exercise in the app and compare what you see with the chart questions. Use the CT quiz and the blood-gas workbook as general review. Everything is printed in black and white so it can be copied for teaching.
+
+\cleardoublepage\tableofcontents
+\cleardoublepage\pagenumbering{arabic}
+\includepdf[pages=-,addtotoc={1,chapter,0,Part I --- Chapter Self-Assessments,p1}]{self_assessments/Self_Assessments.pdf}
+\includepdf[pages=-,addtotoc={1,chapter,0,Part II --- CT Quiz,p2}]{ct_quiz/VentiVerse_CT_Quiz_v2.pdf}
+\includepdf[pages=-,addtotoc={1,chapter,0,Part III --- Blood-Gas Workbook,p3}]{blood_gas/ABG_Workbook.pdf}
+\includepdf[pages=-,addtotoc={1,chapter,0,Part IV --- VentiVerse Lab Manual,p4}]{lab_manual/Lab_Manual.pdf}
+\includepdf[pages=-,addtotoc={1,chapter,0,Part V --- Disease Profiles,p5}]{disease_profiles/Disease_Profiles.pdf}
+\end{document}

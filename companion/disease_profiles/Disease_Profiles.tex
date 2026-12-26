@@ -1,0 +1,63 @@
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[letterpaper,margin=0.85in]{geometry}\usepackage{fontspec,enumitem,graphicx,booktabs,tabularx,longtable,needspace}
+\setmainfont{TeX Gyre Termes}\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}\pagestyle{plain}
+\usepackage{titlesec}\titleformat{\chapter}[hang]{\Large\bfseries}{}{0pt}{}\titlespacing*{\chapter}{0pt}{0pt}{10pt}
+\titleformat*{\section}{\normalsize\bfseries}\titlespacing*{\section}{0pt}{6pt}{2pt}
+\begin{document}
+\begin{titlepage}\centering\vspace*{2in}{\Huge\bfseries Disease Profiles}\par\bigskip{\Large How each disease affects people, and how ventilation changed the outcome}\par\bigskip{\large Companion to \emph{Mathematical Modeling of Mechanical Ventilation}}\vfill\end{titlepage}
+\chapter*{How to read a disease profile}
+Every disease chapter of the main book (Chapters 24--54) has a profile here, laid out the same way so diseases can be compared side by side.
+\begin{description}[itemsep=1pt]
+\item[At a glance] Prevalence, who is affected, how breathing fails, survival, and a one-line grade for the evidence that ventilation or respiratory support changes the outcome.
+\item[History] From the first description to the milestones that changed treatment.
+\item[Who it affects; How it affects breathing] Demographics and the mechanism of respiratory failure.
+\item[Natural history and survival] What happens without and with modern care.
+\item[Treatments] Treatments other than ventilation.
+\item[How ventilation changed the outcome] The landmark studies, with a table of effect sizes and a forest plot.
+\end{description}
+\section*{The forest plot}
+Every plot uses the same log-scale axis from 0.01 to 20, with a dashed line at 1 (no difference). A \textbf{filled square} is a treatment comparison: a ratio below 1 means the treatment (usually ventilation or respiratory support) lowered the risk of the outcome. An \textbf{open circle} is a natural-history comparison marked ``harm'': a ratio above 1 means the untreated disease raised risk. Horizontal lines are 95\% confidence intervals unless stated otherwise. Where a paper reported only percentages or counts, the risk ratio and its interval were computed from them and are marked with an asterisk. Odds ratios, risk ratios and hazard ratios are not identical, but all three read the same way on this axis.
+\section*{Evidence grades}
+\begin{description}[itemsep=1pt]
+\item[Grade A] A randomised trial or meta-analysis shows that the support (or a treatment that prevents the need for it) lowers mortality or the need for intubation.
+\item[Grade B] A randomised trial shows benefit on another hard outcome (escalation of care, hospital days), or a cohort shows a survival difference.
+\item[Grade C] Historical or uncontrolled series only. Many of the most dramatic gains (polio, Duchenne, CCHS) are here, because a trial withholding ventilation would be unethical.
+\item[Grade D] No evidence that ventilation changes the course; it is a bridge to recovery, transplantation or palliation.
+\end{description}
+Every number is cited to the source listed at the end of its profile. Where good data do not exist, the profile says so rather than estimating. Published figures are kept separate from VentiVerse simulations, which appear only in the main book and the casebook.
+\section*{Summary}
+{\footnotesize\begin{longtable}{@{}p{0.3in}>{\raggedright\arraybackslash}p{2.0in}p{0.45in}>{\raggedright\arraybackslash}p{3.5in}@{}}\toprule\textbf{Ch.}&\textbf{Condition}&\textbf{Grade}&\textbf{Survival}\\\midrule\endhead
+24 & Congenital Central Hypoventilation Syndrome (CCHS) & C & No population survival statistics exist. Without ventilatory support during sleep, infants with CCHS die \textsuperscript{[2]}.\\
+25 & Acquired Central Hypoventilation after a Brainstem Lesion & C & Depends on the cause; no pooled survival data.\\
+26 & Obesity Hypoventilation Syndrome (OHS) & B & Untreated, 18-month mortality 23\% vs 9\% in equally obese patients without hypoventilation (HR 4.0) \textsuperscript{[2]}.\\
+27 & COPD--Obstructive Sleep Apnea Overlap & B & Untreated overlap: mortality RR 1.79 vs COPD alone over 9.4 years \textsuperscript{[1]}.\\
+28 & Amyotrophic Lateral Sclerosis (ALS) & A & Median survival is about 2--4 years from onset; respiratory failure is the usual cause of death.\\
+29 & Duchenne Muscular Dystrophy (DMD) & C & Mean age at death 14.4 years in the 1960s; 25.3 years for men ventilated since 1990 \textsuperscript{[1]}.\\
+30 & Spinal Muscular Atrophy (SMA) & A & Untreated type 1: most infants die or need permanent ventilation before age 2 \textsuperscript{[4]}.\\
+31 & Myasthenic Crisis & C & Crisis mortality fell from 42\% to 6\% over two decades of ICU care \textsuperscript{[4]}; 4\% in a 1983--1994 series \textsuperscript{[3]}.\\
+32 & Guillain--Barr\'e Syndrome (GBS) & A & 20--30\% need mechanical ventilation; mortality 3--7\% \textsuperscript{[2]}.\\
+33 & Cervical Spinal Cord Injury & C & Respiratory complications are a leading cause of death after injury \textsuperscript{[1]}.\\
+34 & Kyphoscoliosis & C & In a retrospective series, 1-year survival was 100\% with NIV plus oxygen vs 66\% with oxygen alone \textsuperscript{[1]}.\\
+35 & Idiopathic Pulmonary Fibrosis (IPF) & D & Pooled 3-year survival 61.8\% and 5-year survival 45.6\% \textsuperscript{[2]}.\\
+36 & Acute Respiratory Distress Syndrome (ARDS) & A & Hospital mortality 34.9\% (mild), 40.3\% (moderate) and 46.1\% (severe) \textsuperscript{[1]}.\\
+37 & Lobar (Community-Acquired) Pneumonia & A/B & Before antibiotics, about 80\% of bacteraemic pneumococcal pneumonia patients died; with penicillin about 17\% \textsuperscript{[2]}.\\
+38 & Postoperative Atelectasis & A & Postoperative pulmonary complications raise mortality and length of stay \textsuperscript{[2]}.\\
+39 & Status Asthmaticus & C & No reliable pooled mortality for ventilated asthma; deaths now concentrate outside hospital.\\
+40 & COPD with Emphysema & A & Advanced hypercapnic COPD: 1-year mortality 33\% without home NIV in K\"ohnlein's control group \textsuperscript{[3]}.\\
+41 & Acute Exacerbation of COPD & A & Readmission or death within a year is common after hypercapnic admission \textsuperscript{[3]}.\\
+42 & Chronic Bronchitis & A & In the MRC trial, 30 of 45 controls died within 5 years vs 19 of 42 on oxygen \textsuperscript{[1]}.\\
+43 & Bronchiectasis & D & Varies with cause, severity and Pseudomonas infection; no single survival figure applies.\\
+44 & Cystic Fibrosis (CF) & D & Median predicted survival was about 10 years in the 1960s; it is now over 50 years in high-income countries.\\
+45 & Bronchopulmonary Dysplasia (BPD) & A & Most infants survive; severe BPD carries risks of pulmonary hypertension and tracheostomy.\\
+46 & RSV Bronchiolitis & B & About 101,400 deaths in children under 5 in 2019, mostly in low- and middle-income countries \textsuperscript{[1]}.\\
+47 & Neonatal Respiratory Distress Syndrome (RDS) & A & Prophylactic surfactant lowered neonatal mortality (RR 0.60) \textsuperscript{[1]}.\\
+48 & Bronchiolitis Obliterans & D & Median BOS-free survival after lung transplant is 3.2--3.6 years \textsuperscript{[2]}.\\
+49 & Pediatric Diaphragm Paralysis & C & Driven mainly by the underlying heart disease.\\
+50 & Pediatric Community-Acquired Pneumonia & A/B & Hypoxaemia strongly predicts death; oxygen availability saves lives.\\
+51 & Pediatric Neurological Breathing Disorders (Rett Syndrome and Others) & C & Varies widely by condition; no pooled data.\\
+52 & Expiratory Flow Limitation (Physiology Profile) & -- & Not applicable.\\
+53 & Tracheal Stenosis & D & Usually good after treatment; no pooled data.\\
+54 & Tracheobronchomalacia (TBM) & C & Most children improve with growth; no pooled data.\\
+\bottomrule\end{longtable}}
+\input{profiles_body}
+\end{document}
