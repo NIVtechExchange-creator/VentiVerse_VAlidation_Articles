@@ -20,7 +20,7 @@ A={
  ('M','First-line oral antibiotic for uncomplicated pediatric CAP is usually:','Amoxicillin',['Ciprofloxacin','Vancomycin','Gentamicin','Metronidazole'],'BTS and IDSA guidance.'),
  ('M','A child with pneumonia and persistent fever after 48 hours of antibiotics may have:','Parapneumonic effusion or empyema',['Asthma','Normal recovery','Bronchiolitis','Croup'],'Ultrasound helps.'),
  ('T','Mycoplasma pneumonia is more common in school-age children than in infants.',True,'Atypical pneumonia.'),
- ('M','Respiratory rate considered fast in a child aged 1--5 years is above:','40/min',['20/min','60/min','80/min','15/min'],'Above 50 in infants 2--12 months.'),
+ ('M','Respiratory rate considered fast in a child aged 1--5 years is at least:','40/min',['20/min','60/min','80/min','15/min'],'WHO threshold; 50/min or more in infants 2--12 months.'),
  ('M','Hypoxaemia in pediatric pneumonia is treated to keep SpO2:','At or above about 92%',['Above 99%','Above 80%','Between 85 and 88%','No target'],'Higher targets in some guidelines.'),
  ('M','Which vaccine has most reduced pediatric pneumonia?','Pneumococcal conjugate vaccine',['BCG','Rotavirus','Hepatitis A','Varicella'],'Also Hib vaccine.')],
 51:[('M','Children with severe neurological impairment are at high risk of pneumonia mainly from:','Aspiration and weak cough',['Asthma','Pneumothorax','Pulmonary embolism','Fibrosis'],'Swallowing problems and reflux.'),
@@ -74,5 +74,5 @@ A={
  ('T','Sensitivity analysis shows how much outputs change when uncertain parameters vary.',True,'It identifies the parameters that matter.'),
  ('M','Which result is strongest evidence for a model?','Prediction of outcomes in a group not used for calibration',['Matching one case it was tuned to','Matching normal values','A plausible figure','Agreement with a textbook diagram'],'Prospective validation.'),
  ('M','In critical appraisal of a clinical trial, allocation concealment protects against:','Selection bias',['Measurement error','Publication bias','Attrition only','Confounding after randomisation'],'Investigators cannot foresee the next allocation.'),
- ('M','A p-value below 0.05 means:','Results this extreme would occur less than 5% of the time if there were no true effect',['The effect is clinically important','The hypothesis is proven','There is a 95% chance the treatment works','There is no bias'],'Statistical, not clinical, significance.')],
+ ('M','A p-value below 0.05 means:','Results at least this extreme would occur less than 5% of the time if there were no true effect',['The effect is clinically important','The hypothesis is proven','There is a 95% chance the treatment works','There is no bias'],'Statistical, not clinical, significance.')],
 }
