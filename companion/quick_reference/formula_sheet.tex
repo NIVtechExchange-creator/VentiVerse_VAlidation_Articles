@@ -1,0 +1,160 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.45in,top=0.4in,bottom=0.4in]{geometry}
+\usepackage[math-style=upright]{unicode-math}\usepackage{fontspec,xcolor,tcolorbox,multicol,array,colortbl}
+\setmainfont{TeX Gyre Termes}\setmathfont{TeX Gyre Termes Math}
+\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\columnsep}{8pt}
+\ifdefined\COLOR
+ \definecolor{hd}{HTML}{1F4E9A}\definecolor{hdt}{HTML}{FFFFFF}\definecolor{box}{HTML}{F4F8FD}\definecolor{alt}{HTML}{EAF1FB}
+\else
+ \definecolor{hd}{gray}{0.15}\definecolor{hdt}{gray}{1}\definecolor{box}{gray}{0.96}\definecolor{alt}{gray}{0.92}
+\fi
+\newenvironment{fb}[1]{\begin{tcolorbox}[colback=box,colframe=hd,boxrule=0.6pt,arc=1pt,left=3pt,right=3pt,top=1pt,bottom=1pt,title={\bfseries #1},fonttitle=\normalsize,coltitle=hdt,before skip=4pt,after skip=4pt]\small\setlength{\parskip}{1.5pt}}{\end{tcolorbox}}
+\newcommand{\eq}[2]{\textbf{#1}\hfill $#2$\par}
+\begin{document}
+{\Large\bfseries\color{hd} Equations Every Respiratory Therapist Should Know}\hfill{\large\bfseries 1 · Mechanics, timing, ventilation}\par\smallskip
+\begin{multicols}{2}
+\begin{fb}{Equation of motion}
+$P_{aw} + P_{mus} = PEEP_{tot} + R\,\dot V + V/C$\par
+Resistive pressure $= R\,\dot V$; elastic pressure $= V/C$; $PEEP_{tot} = PEEP + PEEP_i$\par
+VentiVerse: $R\,dV/dt = (P_{aw} - PEEP) - P_m - s(V)\,V/C$, with $P_m < 0$ in inspiration
+\end{fb}
+\begin{fb}{Compliance and resistance}
+\eq{Static compliance}{C_{st} = V_T/(P_{plat} - PEEP_{tot})}
+\eq{Dynamic compliance}{C_{dyn} = V_T/(PIP - PEEP_{tot})}
+\eq{Lung and chest wall in series}{1/C_{rs} = 1/C_L + 1/C_{cw}}
+\eq{Airway resistance (VC, square flow)}{R_{aw} = (PIP - P_{plat})/\dot V\ \text{(L/s)}}
+\eq{Transpulmonary pressure}{P_L = P_{aw} - P_{es}}
+\eq{Poiseuille (laminar)}{R = 8\mu L/(\pi r^4)}
+\eq{Rohrer (laminar + turbulent)}{\Delta P = k_1\dot V + k_2\dot V^2}
+\eq{Laplace}{P = 2T/r}
+\end{fb}
+\begin{fb}{Pressures and lung protection}
+\eq{Driving pressure}{\Delta P = P_{plat} - PEEP = V_T/C_{rs}}
+\eq{Intrinsic PEEP}{PEEP_i = P_{tot,end\text{-}exp\ hold} - PEEP_{set}}
+\eq{Mean airway pressure (square wave)}{\bar P_{aw} \approx (PIP - PEEP)\,T_i/T_{tot} + PEEP}
+\eq{Mechanical power (VC)}{MP \approx 0.098\,RR\,V_T\,(P_{peak} - \Delta P/2)}
+\eq{Predicted body weight, men}{PBW = 50 + 0.91\,(h_{cm} - 152.4)}
+\eq{Predicted body weight, women}{PBW = 45.5 + 0.91\,(h_{cm} - 152.4)}
+Targets: VT 4–8 mL/kg PBW, P$_{plat}$ ≤ 30, $\Delta P$ ≤ 15 cmH$_2$O
+\end{fb}
+\begin{fb}{Time constants}
+\eq{Time constant}{\tau = R \times C}
+\eq{Fraction filled or emptied}{1 - e^{-t/\tau}}
+1 $\tau$ = 63\% \quad 2 $\tau$ = 86\% \quad 3 $\tau$ = 95\% \quad 5 $\tau$ = 99\%\par
+\eq{PC tidal volume}{V_T \approx \Delta P\,C_{rs}\,(1 - e^{-T_i/\tau})}
+Example: R 10 cmH$_2$O/L/s × C 0.05 L/cmH$_2$O = 0.5 s; allow Te ≥ 1.5 s
+\end{fb}
+\columnbreak
+\begin{fb}{Timing}
+\eq{Total cycle time}{T_{tot} = 60/RR}
+\eq{Expiratory time}{T_e = T_{tot} - T_i}
+\eq{I:E ratio}{I{:}E = 1{:}(T_e/T_i)}
+\eq{Duty cycle}{T_i/T_{tot}}
+\eq{VC inspiratory time}{T_i = V_T/\dot V + T_{pause}}
+\eq{Flow units}{\dot V\ (\text{L/s}) = \dot V\ (\text{L/min})/60}
+Example: RR 20, Ti 1 s $\rightarrow$ T$_{tot}$ 3 s, Te 2 s, I:E 1:2
+\end{fb}
+\begin{fb}{Ventilation and CO$_2$}
+\eq{Minute ventilation}{\dot V_E = V_T \times RR}
+\eq{Alveolar ventilation}{\dot V_A = (V_T - V_D) \times RR}
+\eq{Alveolar ventilation equation}{PaCO_2 = 0.863\,\dot V_{CO_2}/\dot V_A}
+\eq{Dead space (Bohr–Enghoff)}{V_D/V_T = (PaCO_2 - P_{\bar E}CO_2)/PaCO_2}
+\eq{New rate for a target PaCO$_2$}{RR_2 = RR_1 \times PaCO_{2,1}/PaCO_{2,2}}
+\eq{New VT for a target PaCO$_2$}{V_{T2} - V_D = (V_{T1} - V_D)\,PaCO_{2,1}/PaCO_{2,2}}
+\eq{Respiratory quotient}{RQ = \dot V_{CO_2}/\dot V_{O_2} \approx 0.8}
+Anatomical dead space ≈ 2.2 mL/kg (≈ 150 mL in an adult)
+\end{fb}
+\begin{fb}{NIV}
+\eq{Pressure support}{PS = IPAP - EPAP}
+\eq{Bilevel tidal volume}{V_T \approx PS \times C_{rs}\ (+\ effort)}
+\eq{Timed-breath interval}{60/RR_{backup}\ \text{s}}
+\eq{Unintentional leak}{\text{total leak} - \text{intentional (vent) leak}}
+\eq{High-flow ROX index}{ROX = (SpO_2/FiO_2)/RR}
+\end{fb}
+\begin{fb}{Weaning and muscles}
+\eq{Rapid shallow breathing index}{RSBI = RR/V_T\ (\text{L})\ \ (<105)}
+\eq{Tension–time index}{TTI = (\bar P_{mus}/MIP)\times(T_i/T_{tot})\ \ (>0.15\ \text{fatigue})}
+\eq{Work of breathing}{W = \textstyle\int P\,dV}
+\eq{20/30/40 rule (neuromuscular)}{VC < 20\ \text{mL/kg},\ MIP > -30,\ MEP < 40}
+\end{fb}
+\begin{fb}{Numerical methods (VentiVerse)}
+\eq{Forward Euler}{x_{n+1} = x_n + \Delta t\,f(x_n,t_n)}
+\eq{Euler stability for $\tau\,dx/dt = x_\infty - x$}{\Delta t < 2\tau}
+\eq{Exact first-order update}{x(t+T) = x_\infty + (x - x_\infty)\,e^{-T/\tau}}
+\end{fb}
+\end{multicols}
+\newpage
+{\Large\bfseries\color{hd} Equations Every Respiratory Therapist Should Know}\hfill{\large\bfseries 2 · Oxygenation, acid–base, normal values}\par\smallskip
+\begin{multicols}{2}
+\begin{fb}{Oxygenation}
+\eq{Alveolar gas equation}{PAO_2 = FiO_2\,(P_B - 47) - PaCO_2/R}
+\eq{A–a gradient}{P(A{-}a)O_2 = PAO_2 - PaO_2}
+\eq{Expected A–a on room air}{\approx \text{age}/4 + 4\ \text{mmHg}}
+\eq{a/A ratio}{PaO_2/PAO_2}
+\eq{P/F ratio}{PaO_2/FiO_2}
+\eq{S/F ratio}{SpO_2/FiO_2}
+\eq{Oxygenation index}{OI = FiO_2 \times \bar P_{aw}\times 100/PaO_2}
+\eq{Oxygen saturation index}{OSI = FiO_2 \times \bar P_{aw}\times 100/SpO_2}
+Berlin ARDS (PEEP ≥ 5): mild 200–300, moderate 100–200, severe ≤ 100
+\end{fb}
+\begin{fb}{Oxygen content and delivery}
+\eq{Arterial O$_2$ content}{CaO_2 = 1.34\,Hb\,SaO_2 + 0.0031\,PaO_2}
+\eq{Oxygen delivery}{DO_2 = CO \times CaO_2 \times 10}
+\eq{Fick cardiac output}{CO = \dot V_{O_2}/(CaO_2 - C\bar vO_2)}
+\eq{Oxygen extraction}{O_2ER = (CaO_2 - C\bar vO_2)/CaO_2}
+\eq{Shunt fraction}{Q_s/Q_t = (CcO_2 - CaO_2)/(CcO_2 - C\bar vO_2)}
+\eq{Cardiac index}{CI = CO/BSA}
+\end{fb}
+\begin{fb}{Acid–base}
+\eq{Henderson–Hasselbalch}{pH = 6.1 + \log\big(HCO_3^-/(0.03\,PaCO_2)\big)}
+\eq{Expected PaCO$_2$ in metabolic acidosis (Winters)}{1.5\,HCO_3^- + 8 \pm 2}
+\eq{Acute respiratory change}{\Delta pH \approx 0.008 \times \Delta PaCO_2}
+\eq{Anion gap}{Na^+ - (Cl^- + HCO_3^-)}
+\end{fb}
+\begin{fb}{Unit conversions}
+1 kPa = 7.50 mmHg \quad 1 mmHg = 1.36 cmH$_2$O \quad 1 cmH$_2$O = 0.735 mmHg\par
+1 L/s = 60 L/min\par
+P$_B$ at sea level = 760 mmHg; water vapour at 37 °C = 47 mmHg
+\end{fb}
+\columnbreak
+\begin{fb}{Normal adult values}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}p{1.75in}p{1.5in}@{}}
+\rowcolor{alt}pH & 7.35–7.45\\
+PaCO$_2$ & 35–45 mmHg\\
+\rowcolor{alt}PaO$_2$ (room air, sea level) & 80–100 mmHg\\
+HCO$_3^-$ & 22–26 mmol/L\\
+\rowcolor{alt}Base excess & −2 to +2 mmol/L\\
+SaO$_2$ & 95–100\%\\
+\rowcolor{alt}P$\bar{\text{v}}$O$_2$ / S$\bar{\text{v}}$O$_2$ & 35–45 mmHg / 65–75\%\\
+PETCO$_2$ & 35–45 mmHg; PaCO$_2$–PETCO$_2$ gap 2–5\\
+\rowcolor{alt}P/F ratio & > 400\\
+A–a gradient (young adult) & 5–15 mmHg\\
+\rowcolor{alt}Hb & 12–16 g/dL (women), 13.5–17.5 (men)\\
+CaO$_2$ / C$\bar{\text{v}}$O$_2$ & about 20 / 15 mL/dL\\
+\rowcolor{alt}DO$_2$ & about 1000 mL/min\\
+$\dot{\text{V}}$O$_2$ / $\dot{\text{V}}$CO$_2$ & about 250 / 200 mL/min\\
+\rowcolor{alt}Cardiac output / index & 4–8 L/min / 2.5–4 L/min/m$^2$\\
+P$_{50}$ & 26.8 mmHg\\
+\rowcolor{alt}VT (spontaneous) & 5–7 mL/kg\\
+Respiratory rate & 12–20 /min\\
+\rowcolor{alt}$\dot{\text{V}}$E & 5–8 L/min\\
+VD/VT & 0.2–0.35\\
+\rowcolor{alt}Vital capacity & 65–75 mL/kg\\
+MIP & more negative than −80 cmH$_2$O (men), −60 (women)\\
+\rowcolor{alt}C$_{rs}$ (ventilated, normal lungs) & 50–100 mL/cmH$_2$O\\
+R$_{aw}$ (spontaneous) & 0.6–2.4 cmH$_2$O/L/s\\
+\rowcolor{alt}R (intubated, with tube) & 5–10 cmH$_2$O/L/s\\
+Time constant (normal) & about 0.5 s\\
+\rowcolor{alt}FRC / TLC & about 2.4 / 6 L\\
+RSBI & < 105 breaths/min/L\\
+\end{tabular}
+\end{fb}
+\begin{fb}{Neonates and children (approximate)}
+Respiratory rate fast: ≥ 60 (< 2 months), ≥ 50 (2–12 months), ≥ 40 (1–5 years)\par
+Anatomical dead space ≈ 2.2–3.3 mL/kg, relatively larger in infants\par
+Oxygenation index: > 25 severe, > 40 often considered for ECMO in neonates
+\end{fb}
+\end{multicols}
+\vfill{\tiny Values vary between laboratories, guidelines and populations; check your local reference ranges.}
+\end{document}

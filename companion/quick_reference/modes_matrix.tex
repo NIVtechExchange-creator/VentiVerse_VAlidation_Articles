@@ -1,0 +1,81 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.45in,top=0.4in,bottom=0.4in]{geometry}
+\usepackage[math-style=upright]{unicode-math}\usepackage{fontspec,tabularx,graphicx,array,xcolor,colortbl,tcolorbox}
+\setmainfont{TeX Gyre Termes}\setmathfont{TeX Gyre Termes Math}
+\pagestyle{empty}\setlength{\parindent}{0pt}
+\ifdefined\COLOR
+ \definecolor{hd}{HTML}{1F4E9A}\definecolor{hdt}{HTML}{FFFFFF}\definecolor{alt}{HTML}{EAF1FB}\definecolor{box}{HTML}{FFF4E0}\definecolor{acc}{HTML}{B22222}\def\FD{figs_color}
+\else
+ \definecolor{hd}{gray}{0.15}\definecolor{hdt}{gray}{1}\definecolor{alt}{gray}{0.92}\definecolor{box}{gray}{0.95}\definecolor{acc}{gray}{0}\def\FD{figs_bw}
+\fi
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.05}
+\newcommand{\md}[3]{\textbf{#1}\newline{\scriptsize #2}\newline\includegraphics[width=1.0in]{\FD/#3.pdf}}
+\newcommand{\hdr}{\rowcolor{hd}\color{hdt}\bfseries Mode & \color{hdt}\bfseries Trigger · Target · Cycle & \color{hdt}\bfseries You set & \color{hdt}\bfseries Relationships & \color{hdt}\bfseries Varies · Watch for\\}
+\newcommand{\R}{\\\hline}
+\begin{document}\scriptsize
+%%%%% LEFT PAGE
+{\Large\bfseries\color{hd} Modes and Settings at a Glance}\hfill{\large\bfseries 1 · Invasive modes}\par\smallskip
+\begin{tabularx}{\linewidth}{|L{1.25in}|L{1.05in}|L{1.35in}|Y|L{1.3in}|}\hline\hdr\hline
+\md{Volume control A/C}{VC-CMV · set-point}{VC} & Time or patient \newline Flow (volume) \newline Volume / time & VT, peak flow and pattern (or Ti), rate, PEEP, FiO$_2$, trigger, pause &
+$T_i = V_T/\dot V$ (+ pause), $\dot V$ in L/s = L/min ÷ 60\newline $T_e = 60/RR - T_i$\newline min $\dot V_E = RR_{set}\times V_T$\newline $P_{aw} = PEEP + R\dot V + V/C$\newline $R_{aw} = (PIP - P_{plat})/\dot V$, \ $C_{st} = V_T/(P_{plat} - PEEP)$ &
+\textbf{Varies:} PIP, P$_{plat}$, actual rate\newline \textbf{Watch:} flow starvation; high-pressure limit ends the breath early\R
+\rowcolor{alt}\md{Pressure control A/C}{PC-CMV · set-point}{PC} & Time or patient \newline Pressure \newline Time & P$_{insp}$ above PEEP, Ti (or I:E), rate, PEEP, FiO$_2$, rise time, trigger &
+$PIP = PEEP + \Delta P$\newline $V_T \approx \Delta P\,C_{rs}\,(1 - e^{-T_i/\tau})$, \ $\tau = R\,C_{rs}$\newline $T_e = 60/RR - T_i$, \ $I{:}E = 1{:}(T_e/T_i)$\newline $\bar P_{aw} \approx \Delta P\,(T_i/T_{tot}) + PEEP$ &
+\textbf{Varies:} VT, flow, $\dot V_E$\newline \textbf{Watch:} VT falls as C$_{rs}$ falls or R rises; auto-PEEP if $T_e < 3\tau$\R
+\md{SIMV + pressure support}{VC- or PC-IMV}{SIMV} & Time, synchronised to effort \newline Flow or pressure (mandatory); pressure (spontaneous) \newline Time; flow for PS breaths & Mandatory rate, VT (or P$_{insp}$) and Ti, PS, PEEP, FiO$_2$ &
+min $\dot V_E = f_{SIMV}\times V_{T,set}$\newline total $\dot V_E = f_{SIMV}V_{T,set} + f_{spont}V_{T,spont}$\newline spontaneous $PIP = PEEP + PS$ &
+\textbf{Varies:} spontaneous rate and VT\newline \textbf{Watch:} work of poorly supported breaths\R
+\rowcolor{alt}\md{PRVC / VC+}{PC-CMV · adaptive}{PRVC} & Time or patient \newline Pressure, adjusted to a VT target \newline Time & Target VT, Ti, rate, PEEP, FiO$_2$, pressure limit &
+$P_{insp,next} \approx P_{insp}\times V_{T,target}/V_{T,meas}$, in small steps, up to the limit\newline $T_e = 60/RR - T_i$ &
+\textbf{Varies:} P$_{insp}$\newline \textbf{Watch:} strong effort raises VT, so support is withdrawn\R
+\md{Pressure support}{PC-CSV · set-point}{PSV} & Patient \newline Pressure \newline Flow (\% of peak) & PS, PEEP, FiO$_2$, trigger, cycle (ETS \%), rise time, apnoea backup &
+$PIP = PEEP + PS$\newline cycle when $\dot V \le ETS\times\dot V_{peak}$\newline $V_T \approx (PS + P_{mus})\,C_{rs}$\newline $RSBI = RR/V_T$ (L) &
+\textbf{Varies:} rate, VT, Ti\newline \textbf{Watch:} late cycling in COPD (raise ETS); apnoea\R
+\rowcolor{alt}\md{CPAP}{PC-CSV · no support}{CPAP} & Patient \newline Baseline pressure \newline Patient & CPAP level, FiO$_2$ &
+$P_{aw} = CPAP$ throughout the breath\newline $EELV \approx FRC + CPAP\times C_{rs}$ &
+\textbf{Varies:} rate, VT, $\dot V_E$\newline \textbf{Watch:} gives no ventilation; apnoea alarm\R
+\md{APRV / BiLevel}{PC-IMV · time-cycled levels}{APRV} & Time \newline P$_{high}$ and P$_{low}$ \newline Time; spontaneous breathing at both levels & P$_{high}$, P$_{low}$, T$_{high}$, T$_{low}$, FiO$_2$ &
+release rate $= 60/(T_{high} + T_{low})$\newline $\bar P_{aw} \approx (P_{high}T_{high} + P_{low}T_{low})/(T_{high} + T_{low})$\newline release $V_T \approx (P_{high} - P_{low})\,C_{rs}$\newline end T$_{low}$ at 50–75\% of peak expiratory flow &
+\textbf{Varies:} release VT, spontaneous $\dot V_E$\newline \textbf{Watch:} derecruitment if T$_{low}$ is too long\R
+\end{tabularx}\par\smallskip
+\begin{tcolorbox}[colback=box,colframe=hd,boxrule=0.6pt,arc=1pt,left=4pt,right=4pt,top=2pt,bottom=2pt,title={\bfseries Timing for every mode},fonttitle=\small,coltitle=hdt]
+\small $T_{tot} = 60/RR$ \quad·\quad $T_e = T_{tot} - T_i$ \quad·\quad $I{:}E = 1{:}(T_e/T_i)$ \quad·\quad $T_i/T_{tot} = T_i\times RR/60$ \quad·\quad $\dot V_E = V_T\times RR$ \quad·\quad $\dot V_A = (V_T - V_D)\times RR$\newline
+Example: RR 20, Ti 1.0 s $\rightarrow$ T$_{tot}$ 3 s, Te 2 s, I:E = 1:2. \quad Volume control: VT 0.5 L at 60 L/min (1 L/s) $\rightarrow$ Ti 0.5 s.
+\end{tcolorbox}
+\vfill{\tiny Waveforms: pressure (P) and flow (F) sketches from a single-compartment equation-of-motion model; teaching illustrations, not patient recordings. Mode names follow common usage; set-point, adaptive and servo targeting follow Chatburn's taxonomy.}
+\newpage
+%%%%% RIGHT PAGE
+{\Large\bfseries\color{hd} Modes and Settings at a Glance}\hfill{\large\bfseries 2 · Noninvasive, adaptive and high-frequency}\par\smallskip
+\begin{tabularx}{\linewidth}{|L{1.25in}|L{1.05in}|L{1.35in}|Y|L{1.3in}|}\hline\hdr\hline
+\md{Bilevel NIV, S mode}{PC-CSV}{NIVS} & Patient \newline IPAP \newline Flow (or Ti max) & IPAP, EPAP, FiO$_2$ or O$_2$ bleed, rise, Ti min/max, trigger and cycle &
+$PS = IPAP - EPAP$\newline $V_T \approx PS\times C_{rs}$ (+ effort)\newline EPAP splints the upper airway and offsets PEEPi &
+\textbf{Varies:} rate, VT, leak\newline \textbf{Watch:} leak causes auto-triggering and late cycling\R
+\rowcolor{alt}\md{Bilevel S/T and T}{PC-IMV}{NIVST} & Patient, or time if no effort \newline IPAP \newline Flow (spontaneous); set Ti (timed) & IPAP, EPAP, backup rate, Ti for timed breaths, rise &
+timed breath if no effort within $60/RR_{backup}$ s\newline timed $I{:}E = 1{:}\big((60/RR - T_i)/T_i\big)$\newline min $\dot V_E \approx RR_{backup}\times PS\times C_{rs}$ &
+\textbf{Varies:} spontaneous rate\newline \textbf{Watch:} backup rate too low in sleep; T mode in neuromuscular disease\R
+\md{AVAPS / iVAPS}{PC-IMV · adaptive}{AVAPS} & Patient or time \newline IPAP, adjusted to a volume target \newline Flow or time & Target VT (AVAPS) or $\dot V_A$ (iVAPS), IPAP or PS min and max, EPAP, backup rate &
+IPAP moves between min and max to meet the target\newline iVAPS target $\dot V_A = (V_T - V_D)\times RR$\newline $PS = IPAP - EPAP$ &
+\textbf{Varies:} IPAP\newline \textbf{Watch:} leak can mislead the volume estimate; slow response\R
+\rowcolor{alt}\md{ASV}{PC-IMV · optimal targeting}{ASV} & Time or patient \newline Pressure, adjusted to a VE target \newline Time or flow & \% MinVol, height and sex (PBW), PEEP, FiO$_2$, pressure limit &
+target $\dot V_E = \%MinVol\times 0.1$ L/kg/min $\times$ PBW (adult)\newline rate from Otis's least-work equation, using measured RC$_e$ and VD\newline $V_T = \dot V_E/RR$ &
+\textbf{Varies:} P$_{insp}$, rate\newline \textbf{Watch:} wrong height gives wrong PBW and target\R
+\md{PAV+}{PC-CSV · servo}{PAV} & Patient \newline Pressure in proportion to effort \newline Flow & \% support, PEEP, FiO$_2$, cycle threshold &
+$P_{aw} - PEEP = \%\,support\times(R\dot V + E\,V)$, \ $E = 1/C$\newline patient's share of work $\approx 1 - \%\,support$ &
+\textbf{Varies:} everything follows effort\newline \textbf{Watch:} leak and intrinsic PEEP distort the assist\R
+\rowcolor{alt}\md{NAVA}{PC-CSV · servo}{NAVA} & Diaphragm electrical activity (Edi) \newline Pressure in proportion to Edi \newline Edi falls to about 70\% of peak & NAVA level (cmH$_2$O/µV), Edi trigger (µV), PEEP, FiO$_2$, backup &
+$P_{aw} = PEEP + NAVA\ level\times(Edi - Edi_{min})$ &
+\textbf{Varies:} everything follows neural drive\newline \textbf{Watch:} Edi catheter position\R
+\md{HFOV}{high frequency}{HFOV} & Time \newline Oscillation about a mean pressure \newline Time (Ti \%) & Mean airway pressure, amplitude ($\Delta P$), frequency (Hz), Ti \% (often 33\%), bias flow, FiO$_2$ &
+oxygenation $\propto \bar P_{aw}$ and FiO$_2$\newline CO$_2$ removal $\propto f\times V_T^2$; a lower Hz gives a larger VT\newline $OI = FiO_2\times\bar P_{aw}\times 100/PaO_2$ &
+\textbf{Varies:} VT (rarely measured)\newline \textbf{Watch:} haemodynamics; over-distension\R
+\rowcolor{alt}\md{High-flow nasal cannula}{not a ventilator mode}{HFNC} & — \newline Flow \newline — & Flow (L/min), FiO$_2$, temperature &
+delivered FiO$_2$ $\approx$ set FiO$_2$ when flow exceeds the patient's peak inspiratory flow\newline about 0.5–1 cmH$_2$O per 10 L/min, mouth closed\newline $ROX = (SpO_2/FiO_2)/RR$ &
+\textbf{Varies:} airway pressure (mouth open or closed)\newline \textbf{Watch:} delayed intubation\R
+\end{tabularx}\par\smallskip
+\begin{tcolorbox}[colback=box,colframe=hd,boxrule=0.6pt,arc=1pt,left=4pt,right=4pt,top=2pt,bottom=2pt,title={\bfseries Pressure and volume for every mode},fonttitle=\small,coltitle=hdt]
+\small $\Delta P = P_{plat} - PEEP = V_T/C_{rs}$ \quad·\quad $PS = IPAP - EPAP$ \quad·\quad $PEEP_{tot} = PEEP + PEEP_i$ \quad·\quad $\tau = R\times C_{rs}$: 63, 86, 95\% filled at 1, 2, 3 $\tau$\newline
+$P_{aw} + P_{mus} = PEEP_{tot} + R\dot V + V/C$ (equation of motion) \quad·\quad mechanical power $\approx 0.098\times RR\times V_T\times(P_{peak} - \Delta P/2)$
+\end{tcolorbox}
+\end{document}

@@ -20,11 +20,12 @@ Respiratory therapy is practised at the bedside, not in the equations. A therapi
 
 \section*{What is in it}
 \begin{description}[itemsep=2pt]
-\item[Part I --- Chapter Self-Assessments.] 602 questions, grouped by the chapters of the main book, with extra weight on the disease chapters. They go beyond the text to general respiratory physiology, cardiopulmonary function, the history of mechanical ventilation, the equations every therapist should know, and 32 chart questions on scalars, loops, ventilator readouts, capnograms and oximetry. Someone who scores well should have a strong grasp of both the practice and the science.
+\item[Part I --- Chapter Self-Assessments.] 690 questions, grouped by the chapters of the main book, with extra weight on the disease chapters. They go beyond the text to general respiratory physiology, cardiopulmonary function, the history of mechanical ventilation, the equations every therapist should know, and 32 chart questions on scalars, loops, ventilator readouts, capnograms and oximetry. Someone who scores well should have a strong grasp of both the practice and the science.
 \item[Part II --- CT Quiz.] Nineteen annotated chest and airway CT images in random order, each with five choices and one correct answer.
 \item[Part III --- Blood-Gas Workbook.] General arterial blood-gas interpretation: acid--base status, the cause of hypoxaemia and the next step, without arithmetic for its own sake.
 \item[Part IV --- VentiVerse Lab Manual.] Twelve lab exercises in the VentiVerse simulator. Each gives the settings to run, a table for the values the app returns and questions about what changed and why.
 \item[Part V --- Disease Profiles.] One standard profile for each disease chapter: history, prevalence, who it affects, how it affects breathing, survival, treatments, and how mechanical ventilation and respiratory support changed the outcome, with a table of landmark studies and a forest plot drawn the same way for every disease.
+\item[Part VI --- Quick Reference.] A two-page spread of the ventilation modes and their settings, a two-page sheet of the equations and normal values every therapist should know, and seven one-page figures: the disease mechanics map, the pressure budget, time constants, the oxygen cascade, a hypoxaemia decision tree, PaCO$_2$ against alveolar ventilation, and a history of mechanical ventilation.
 \end{description}
 Answer keys are at the back of each part.
 
@@ -59,4 +60,11 @@ Ibsen's students learned on real patients because there was nothing else. A ther
 Every disease in the main book has a history, and most have a turning point at which breathing support changed what it meant to have the disease. For a child with spinal muscular atrophy, a boy with Duchenne dystrophy or an adult with ARDS, that turning point decided whether they lived. Each profile in this part tells that story: where the disease comes from, whom it strikes, what it does to breathing, and what ventilation has done about it.
 \clearpage
 \includepdf[pages=-,addtotoc={1,chapter,0,Part V --- Disease Profiles,p5}]{disease_profiles/Disease_Profiles.pdf}
+\clearpage\vspace*{2in}\begin{center}{\Large\bfseries Part VI --- Quick Reference}\end{center}\bigskip
+Generations of therapists have carried a folded sheet of formulas in a scrub pocket. This part is that card, enlarged. The modes matrix is laid out as a spread: open the book flat and every common mode is in view, with what you set, what the ventilator decides, and the few relationships that tie them together. The formula sheet collects the equations that the questions in Part I ask about. The figures that follow draw the main ideas of the book on a single page each. The waveforms and the disease map come from the VentiVerse model; they are teaching illustrations, not patient recordings.
+\clearpage\ifodd\value{page}\null\thispagestyle{empty}\clearpage\fi
+\includepdf[pages=-,addtotoc={1,chapter,0,Part VI --- Quick Reference,p6}]{quick_reference/Modes_Matrix_BW.pdf}
+\includepdf[pages=-]{quick_reference/Formula_Sheet_BW.pdf}
+\includepdf[pages=1-6]{quick_reference/Infographics_bw.pdf}
+\includepdf[pages=7,landscape]{quick_reference/Infographics_bw.pdf}
 \end{document}
