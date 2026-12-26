@@ -171,14 +171,14 @@ def f_fv_saw():
     fig.tight_layout(); fig.savefig(OUT+'fv_saw.pdf'); plt.close(fig)
 
 def f_spiro():
-    fig,ax=plt.subplots(1,4,figsize=(6.4,2.2),sharey=True)
+    fig,ax=plt.subplots(1,4,figsize=(6.4,2.2),sharey=True,sharex=True)
     def loop(a,vc,pef,shape,pif,title,flat=None):
         v=np.linspace(0,vc,300)
         e=pef*np.where(v<0.12*vc,v/(0.12*vc),1)*(1-((v-0.12*vc).clip(0)/(0.88*vc)))**shape
         e[-1]=0
         i=-pif*np.sin(np.pi*v/vc)
         if flat: e=np.minimum(e,flat); i=np.maximum(i,-flat)
-        a.plot(v,e,color=K); a.plot(v,i,color=K); a.axhline(0,color=G,lw=0.5); a.set_title(title); a.set_xlabel('Volume (L)')
+        a.plot(v,e,color=K); a.plot(v,i,color=K); a.axhline(0,color=G,lw=0.5); a.set_title(title); a.set_xlim(0,5); a.set_xlabel('Volume (L)')
     loop(ax[0],4.8,9,1.0,6,'Loop 1'); loop(ax[1],3.6,4.5,2.6,5,'Loop 2'); loop(ax[2],2.6,7,1.0,4.5,'Loop 3'); loop(ax[3],4.6,9,1.0,6,'Loop 4',flat=3.0)
     ax[0].set_ylabel('Flow (L/s)')
     fig.tight_layout(); fig.savefig(OUT+'spiro.pdf'); plt.close(fig)
