@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VentiVerse Self-Assessment</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,"Times New Roman",serif;background:#fff;color:#000;line-height:1.45}
+header{border-bottom:2px solid #000;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+h1{font-size:1.25rem;margin:0}#stats{font-size:.95rem}
+main{max-width:760px;margin:0 auto;padding:20px}
+#ch{font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:#444;margin-bottom:6px}
+#q{font-size:1.15rem;margin:0 0 14px}
+#fig{display:block;max-width:100%;margin:0 auto 14px;border:1px solid #000}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:1rem;background:#fff;color:#000;border:1.5px solid #000;border-radius:4px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.opt:hover:not(:disabled){background:#eee}.opt:disabled{cursor:default}
+.opt b{display:inline-block;width:1.6em}
+.right{background:#000!important;color:#fff!important}
+.wrong{background:repeating-linear-gradient(45deg,#fff,#fff 6px,#ddd 6px,#ddd 12px)!important;text-decoration:line-through}
+#fb{display:none;border:2px solid #000;padding:12px;margin-top:14px}#fb .v{font-weight:bold;font-size:1.1rem;margin-bottom:4px}
+.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{font:inherit;background:#000;color:#fff;border:0;border-radius:4px;padding:10px 18px;cursor:pointer}.btn.alt{background:#fff;color:#000;border:1.5px solid #000}
+#bar{height:6px;border:1px solid #000;margin-top:6px}#bar div{height:100%;background:#000;width:0}
+footer{max-width:760px;margin:30px auto;padding:0 20px;font-size:.8rem;color:#444}
+#done{display:none;text-align:center}
+</style></head><body>
+<header><h1>VentiVerse Self-Assessment</h1><div id="stats"></div></header>
+<main>
+<div id="quiz"><div id="ch"></div><p id="q"></p><img id="fig" alt="Chart for this question"><div id="opts"></div>
+<div id="fb"><div class="v"></div><div class="e"></div></div>
+<div class="row"><button class="btn" id="next" style="display:none">Next question</button><button class="btn alt" id="skip">Skip</button><button class="btn alt" id="restart">Start over</button></div>
+<div id="bar"><div></div></div></div>
+<div id="done"><h2>Finished</h2><p id="final"></p><button class="btn" onclick="restart()">Start again in a new order</button></div>
+</main>
+<footer>602 questions from the VentiVerse Companion chapter self-assessments, asked in random order. Chart waveforms are teaching illustrations from a single-compartment model, not patient recordings. Your progress is saved in this browser.</footer>
+<script>
+let Q=[],S;const K='vv-quiz-v1';
+const $=id=>document.getElementById(id);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function fresh(){return{order:shuffle([...Q.keys()]),i:0,right:0,answered:0,opts:null,picked:null}}
+function save(){localStorage.setItem(K,JSON.stringify(S))}
+function stats(){const p=S.answered?Math.round(100*S.right/S.answered):0;$('stats').textContent=`Question ${Math.min(S.i+1,Q.length)} of ${Q.length} · Score ${S.right}/${S.answered}${S.answered?` (${p}%)`:''}`;$('bar').firstElementChild.style.width=(100*S.i/Q.length)+'%'}
+function show(){
+ if(S.i>=Q.length){$('quiz').style.display='none';$('done').style.display='block';$('final').textContent=`You answered ${S.answered} questions and got ${S.right} right (${S.answered?Math.round(100*S.right/S.answered):0}%).`;stats();return}
+ $('quiz').style.display='block';$('done').style.display='none';
+ const q=Q[S.order[S.i]];
+ if(!S.opts) S.opts=q.k==='T'?q.o:shuffle(q.o);
+ $('ch').textContent=`Chapter ${q.ch}: ${q.t}`;$('q').textContent=q.q;
+ if(q.f){$('fig').src='figs/'+q.f+'.png';$('fig').style.display='block'}else{$('fig').style.display='none';$('fig').removeAttribute('src')}
+ const box=$('opts');box.innerHTML='';
+ S.opts.forEach((o,n)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<b>${q.k==='T'?'':String.fromCharCode(65+n)+'.'}</b>`;b.append(o);b.onclick=()=>pick(o);box.append(b)});
+ $('fb').style.display='none';$('next').style.display='none';$('skip').style.display='inline-block';
+ if(S.picked!==null) reveal(S.picked,false);
+ stats();save()}
+function reveal(o,count){
+ const q=Q[S.order[S.i]],ok=o===q.a;
+ if(count){S.answered++;if(ok)S.right++;S.picked=o}
+ [...$('opts').children].forEach((b,n)=>{b.disabled=true;const v=S.opts[n];if(v===q.a)b.classList.add('right');else if(v===o)b.classList.add('wrong')});
+ const f=$('fb');f.style.display='block';f.querySelector('.v').textContent=ok?'✓ Correct':'✗ Incorrect — the answer is: '+q.a;f.querySelector('.e').textContent=q.e;
+ $('next').style.display='inline-block';$('skip').style.display='none';stats();save()}
+function pick(o){if(S.picked===null)reveal(o,true)}
+function next(){S.i++;S.opts=null;S.picked=null;show();window.scrollTo(0,0)}
+function restart(){if(S.answered&&S.i<Q.length&&!confirm('Start over in a new random order? Your score will reset.'))return;S=fresh();show()}
+$('next').onclick=next;$('skip').onclick=next;$('restart').onclick=restart;
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('next').style.display!=='none')next();const n='abcde'.indexOf(e.key.toLowerCase());if(n>=0&&S.picked===null&&S.opts&&S.opts[n])pick(S.opts[n])});
+fetch('questions.json').then(r=>r.json()).then(d=>{Q=d;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}if(!S||!S.order||S.order.length!==Q.length)S=fresh();show()});
+</script></body></html>
